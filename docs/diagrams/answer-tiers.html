@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Answer Engine v2 - 4-Tier Architecture</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --t1: #10b981;
+      --t2: #3b82f6;
+      --t3: #8b5cf6;
+      --t4: #f59e0b;
+      --shield: #ef4444;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 32px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .tier-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .tier-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tier-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .tier-1 { border-left-color: var(--t1); }
+    .tier-2 { border-left-color: var(--t2); }
+    .tier-3 { border-left-color: var(--t3); }
+    .tier-4 { border-left-color: var(--t4); }
+    .tier-shield { border-left-color: var(--shield); }
+
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tier-title {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tier-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pill-t1 { background: rgba(16, 185, 129, 0.2); color: var(--t1); }
+    .pill-t2 { background: rgba(59, 130, 246, 0.2); color: var(--t2); }
+    .pill-t3 { background: rgba(139, 92, 246, 0.2); color: var(--t3); }
+    .pill-t4 { background: rgba(245, 158, 11, 0.2); color: var(--t4); }
+    .pill-shield { background: rgba(239, 68, 68, 0.2); color: var(--shield); }
+
+    .tier-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .metrics-row {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.6);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    .metric-item span {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Answer Engine v2: 4-Tier Grounding Architecture</h1>
+      <div class="subtitle">Deterministic, value-first response pipeline eliminating hallucinations and marketing hype</div>
+    </div>
+
+    <div class="tier-stack">
+      <!-- Guardrail Shield -->
+      <div class="tier-box tier-shield">
+        <div class="tier-header">
+          <div class="tier-title">Pre-Flight Guardrail Shield</div>
+          <span class="tier-pill pill-shield">Intercept (<1 ms)</span>
+        </div>
+        <div class="tier-desc">Intercepts prompt injections, attempts to leak internal developer prompts, personal staff contact info requests, and job/salary guarantee promises before any retrieval or inference.</div>
+        <div class="metrics-row">
+          <div class="metric-item"><span>Rules:</span> Anti-Guarantee, Contact Shield, Prompt Defense</div>
+          <div class="metric-item"><span>Outcome:</span> Neutral policy clarification + official site redirect</div>
+        </div>
+      </div>
+
+      <!-- Tier 1 -->
+      <div class="tier-box tier-1">
+        <div class="tier-header">
+          <div class="tier-title">Tier 1: Verified Answer Cards</div>
+          <span class="tier-pill pill-t1">Primary Path (0.5 ms)</span>
+        </div>
+        <div class="tier-desc">66 structured YAML cards audited against source PDFs with 100% verification. Matches exact queries, typos, short forms, and Hinglish. Delivers verified company facts, vision concept disclosures, or honest "no confirmed info" cards.</div>
+        <div class="metrics-row">
+          <div class="metric-item"><span>Cards:</span> 66 Verified</div>
+          <div class="metric-item"><span>Variants:</span> 405 Phrasing Variants (5+ per card)</div>
+          <div class="metric-item"><span>Latency:</span> &lt;1 ms</div>
+          <div class="metric-item"><span>Grounding:</span> 100% Verbatim Evidence</div>
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="tier-box tier-2">
+        <div class="tier-header">
+          <div class="tier-title">Tier 2: Hybrid RAG Vector Retrieval</div>
+          <span class="tier-pill pill-t2">Semantic Search</span>
+        </div>
+        <div class="tier-desc">Dense SentenceTransformer embeddings (all-MiniLM-L6-v2) stored in persistent Chroma DB, combined with title and keyword boosting for named entities. Answers strictly grounded in retrieved chunks using local llama3.2:3b.</div>
+        <div class="metrics-row">
+          <div class="metric-item"><span>Threshold:</span> Calibrated 0.42 Cosine Similarity</div>
+          <div class="metric-item"><span>Filter:</span> Product Metadata Partitioning</div>
+          <div class="metric-item"><span>Model:</span> llama3.2:3b (Local Ollama)</div>
+        </div>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="tier-box tier-3">
+        <div class="tier-header">
+          <div class="tier-title">Tier 3: Career Advice Library</div>
+          <span class="tier-pill pill-t3">Domain Guidance</span>
+        </div>
+        <div class="tier-desc">Curated practical advice from knowledge/career_tips/ covering the STAR method, resume ATS optimization, quantifiable metrics, interview weakness framing, and campus placement roadmaps without unvalidated product claims.</div>
+        <div class="metrics-row">
+          <div class="metric-item"><span>Coverage:</span> Behavioral interviews, ATS resumes, GD tips</div>
+          <div class="metric-item"><span>Tone:</span> Neutral, actionable, zero hype words</div>
+        </div>
+      </div>
+
+      <!-- Tier 4 -->
+      <div class="tier-box tier-4">
+        <div class="tier-header">
+          <div class="tier-title">Tier 4: Honest Unknown & Escalation</div>
+          <span class="tier-pill pill-t4">Safe Fallback</span>
+        </div>
+        <div class="tier-desc">When similarity falls below 0.42 or query is out of scope, the bot states: "I don't have confirmed details on that yet", points to official web portals (smartcookie.in / cjnnow.com), and presents the "Ask the Team" inquiry form.</div>
+        <div class="metrics-row">
+          <div class="metric-item"><span>Safety:</span> Zero hallucinated facts</div>
+          <div class="metric-item"><span>Escalation:</span> Consented "Ask the Team" lead form</div>
+          <div class="metric-item"><span>Audit:</span> Logged to unanswered_questions.md</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

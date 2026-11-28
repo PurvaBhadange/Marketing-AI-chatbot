@@ -24,7 +24,9 @@ from backend.app.schemas.chat import (
     TeacherFlowRequest, TeacherFlowResponse,
     DataDeletionRequest, DataDeletionResponse,
     ShareCardRequest, ShareCardResponse,
-    GamificationActivityRequest
+    GamificationActivityRequest,
+    ResumeCheckRequest, ResumeCheckResponse,
+    PersonalGuideRequest, PersonalGuideResponse
 )
 from backend.app.llm.ollama import ollama_client
 from backend.app.rag.retriever import rag_retriever
@@ -39,6 +41,8 @@ from backend.app.marketing.teacher_flow import generate_teacher_pitch
 from backend.app.marketing.lead_scoring import compute_lead_score_and_temperature, validate_lead_consent
 from backend.app.marketing.share_card import generate_share_card
 from backend.app.marketing.gamification import get_daily_challenge, record_user_activity
+from backend.app.marketing.resume_check import score_resume_quick_check
+from backend.app.marketing.personal_guide import generate_personal_plan
 
 router = APIRouter()
 
@@ -567,3 +571,21 @@ async def log_gamification_activity(req: GamificationActivityRequest, db: AsyncS
         activity_type=req.activity_type,
         db=db
     )
+
+
+@router.post("/resume/check", response_model=ResumeCheckResponse)
+async def check_resume_endpoint(req: ResumeCheckRequest):
+    """
+    Module M-B: Resume Quick Check endpoint.
+    Evaluates up to 4000 characters against code rubric. Zero text storage.
+    """
+    res = score_resume_quick_check(req.resume_text)
+    return ResumeCheckResponse(**res)
+
+
+@router.post("/personal-guide", response_model=PersonalGuideResponse)
+async def personal_guide_endpoint(req: PersonalGuideRequest):
+    """Personal Guide: generates a 3-step action plan and 2 personalized CTAs."""
+    plan = generate_personal_plan({"role": req.role, "year": req.year, "goal": req.goal})
+    return PersonalGuideResponse(**plan)
+

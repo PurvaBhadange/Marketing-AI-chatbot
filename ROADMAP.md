@@ -11,7 +11,7 @@ Following the successful completion of **Phase 0 (Governance & Environment)**, *
 | **Phase 0** | **Governance, Skills & Environment** | Scaffold, governance files, skills install, local models, source PDFs. | **DONE** |
 | **Phase 1** | **The Brain (Backend + RAG + Minimal Chat)** | Config, PostgreSQL database, Ollama client, Chroma RAG over curated knowledge, guardrails, API, pytest & eval set, minimal chat UI. | **DONE** |
 | **Phase 2** | **The Marketing Engine (Funnel, Quizzes, Playbook, Leads, Cards & Polish)** | 4 conversational paths, Answer+Bridge+CTA reply contract, editable marketing playbook, general career tips, tracked redirects with UTMs, consented DPDP lead capture, Pillow share cards, daily retention challenges, funnel report, and unslop UI. | **DONE** |
-| **Phase 3** | **Quality and Conversion Upgrade (Final Build Phase)** | Smart Cookie mobile app fact removal (web-only platform), B1-B10 browser fixes, Answer Engine v2 (4 tiers with 60+ cards), Intent Router + 6-turn memory, Model Benchmark CLI, Personal Guide, Ask the Team, Resume Quick Check, Insights Admin page, 120-Q real-user evaluation. | **IN PROGRESS** |
+| **Phase 3** | **Quality and Conversion Upgrade (Final Build Phase)** | Smart Cookie mobile app fact removal (web-only platform), B1-B10 browser fixes, Answer Engine v2 (4 tiers with 66 verified cards), Intent Router + 6-turn memory, Model Benchmark CLI, Personal Guide, Ask the Team, Resume Quick Check, Insights Admin page, 120-Q real-user evaluation. | **DONE** |
 
 ---
 

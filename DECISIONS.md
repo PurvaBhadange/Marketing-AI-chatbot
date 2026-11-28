@@ -224,3 +224,19 @@ This document records all significant technical, design, and architectural decis
   6. **Comprehensive 120-Q Evaluation**: Validate across short, misspelt, Hinglish, comparison, and out-of-scope real-user prompts.
 - **Reason**: Direct response to real-world browser testing feedback from Purva, closing user experience gaps, eliminating hallucination risks, and ensuring robust conversion mechanics for presentation to management.
 - **Consequences**: Changes span `knowledge/`, `backend/app/rag/`, `backend/app/core/`, `marketing/playbook.yaml`, and React frontend components. All changes verified by automated regression test suites.
+
+---
+
+### DEC-023: Answer Cards Verbatim Audit & 100% Grounding Verification against Source PDFs
+- **Date**: 2026-11-28
+- **Decision**: Implemented strict grounding verification for all 66 YAML answer cards (`backend/app/rag/verify_cards.py`). Each card must have exact, verbatim quotes ($\le 12$ words) extracted directly from the approved source PDFs (`SmartCookie_Writeup_20251209_RK1.pdf` and `CJN_AI_WriteUp_20251209_RK2-1.pdf`) or active live sites. Cards without explicit PDF evidence are strictly categorized as `NO_CONFIRMED_INFO`, `ADVICE`, or `BOT_POLICY`.
+- **Reason**: Eradicates all synthetic descriptions, imagined rubrics, and competitor claims. Coverage targets never justify invented claims.
+- **Consequences**: 66 of 66 answer cards achieved 100% automated verification pass rate. Enforced via `tests/test_cards_verified.py` in CI/testing.
+
+---
+
+### DEC-024: Measured Model Selection & Privacy Verification
+- **Date**: 2026-11-28
+- **Decision**: Formally select `llama3.2:3b` as the primary local LLM engine. Reject `gpt-oss:20b-cloud` due to `HTTP 402 Payment Required` barrier.
+- **Reason**: Empirical benchmark across 30 questions proved `llama3.2:3b` operates reliably on local hardware (8.4 tokens/sec, 100% plain-text compliance, 0 external network calls). Cloud-tagged models fail without paid commercial subscriptions and introduce privacy risks.
+- **Consequences**: Documented in `docs/test-reports/model_benchmark.md`. Chatbot operates 100% free of external API fees and guarantees zero user PII transmission to external LLM servers.

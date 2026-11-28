@@ -53,6 +53,30 @@ We engineered a **value-first conversational marketing engine** structured acros
 | **Phase 0** | Governance, Skills & Environment Setup | **Done** | **100%** |
 | **Phase 1** | The Brain (FastAPI, PostgreSQL DB, Ollama, Chroma RAG, React Chat UI) | **Done** | **100%** |
 | **Phase 2** | The Marketing Engine (Playbook, Paths, Quizzes, Share Cards, Funnel, Leads) | **Done** | **100%** |
+| **Phase 3** | Quality & Conversion Upgrade (Fact fixes, Answer Engine v2, 66 Cards, Benchmark, Admin, 120-Q Eval) | **Done** | **100%** |
+
+---
+
+## 5. Phase 3 Quality and Conversion Upgrades
+
+1. **Definitive Fact Corrections**:
+   - Smart Cookie operates solely as a web platform (`https://www.smartcookie.in` and `https://www.smartrewardsinc.com`). All outdated claims of separate Android applications have been eliminated across all knowledge, playbook, cards, and UI components.
+   - CJN mobile app status clarified: no app mentioned in company write-up (`CJN-15` added to validation matrix).
+
+2. **Answer Engine v2 & 66 Verified Answer Cards**:
+   - 4-Tier Answer Engine: Tier 1 (66 verified YAML answer cards with 5+ phrasing variants, <1ms latency, 100% grounded against source PDFs), Tier 2 (RAG with hybrid title/keyword boosting and 0.42 threshold), Tier 3 (Career Advice library), Tier 4 (Honest unknown with Ask-the-Team form).
+   - Zero hallucinations: 66/66 cards verified by automated pypdf quote extractor with quotes $\le 12$ words.
+
+3. **Measured Model Benchmark**:
+   - `llama3.2:3b`: Verified primary model for local on-premise execution (8.4 tokens/s, 100% plain text compliance, zero external data leakage).
+   - `gpt-oss:20b-cloud`: Rejected due to `HTTP 402 Payment Required` on Ollama cloud infrastructure.
+
+4. **Conversion Modules & Real-User Evaluation**:
+   - Module M-A: Unanswered Questions reporting CLI (`python -m backend.app.reports.unanswered`).
+   - Module M-B: Resume Quick Check (`POST /api/resume/check`) with 4000-char code rubric and zero text storage.
+   - Module M-C: Insights Admin Dashboard (`/admin` and `GET /api/admin/metrics`) with HTTP Basic auth.
+   - 120-Question Real-User Evaluation: 97.5% pass rate (117/120) with 100% cards verified against sources.
+
 
 ---
 

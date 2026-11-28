@@ -155,3 +155,30 @@ class DataDeletionResponse(BaseModel):
     status: str
     deleted_records: dict[str, int]
     message: str
+
+class ResumeCheckRequest(BaseModel):
+    session_id: str | None = None
+    resume_text: str = Field(..., max_length=4000)
+
+class ResumeCheckResponse(BaseModel):
+    score: int
+    level: str
+    word_count: int
+    strengths: list[str]
+    improvements: list[str]
+    cta_id: str
+    bridge: str
+
+class PersonalGuideRequest(BaseModel):
+    session_id: str | None = None
+    role: str = Field(default="student")
+    year: str | None = Field(default="final year")
+    goal: str | None = Field(default="career")
+
+class PersonalGuideResponse(BaseModel):
+    title: str
+    steps: list[str]
+    primary_cta: dict[str, str]
+    secondary_cta: dict[str, str]
+    share_text: str
+    bridge: str

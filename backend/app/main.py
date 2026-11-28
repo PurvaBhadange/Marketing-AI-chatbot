@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from backend.app.core.config import settings
 from backend.app.api.endpoints import router as api_router
 from backend.app.api.redirects import router as redirects_router
+from backend.app.api.admin import admin_router
 
 app = FastAPI(
     title="Marketing AI Chatbot API",
@@ -30,6 +31,9 @@ app.include_router(api_router, prefix="/api")
 
 # Include Tracked Redirects Router (/r/{cta_id})
 app.include_router(redirects_router)
+
+# Include Admin Router (/admin and /api/admin/metrics)
+app.include_router(admin_router)
 
 @app.get("/")
 async def root():
