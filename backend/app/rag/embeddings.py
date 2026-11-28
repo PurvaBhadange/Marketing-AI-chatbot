@@ -31,3 +31,16 @@ class SentenceTransformerEmbeddingFunction(EmbeddingFunction):
     def __call__(self, input: Documents) -> Embeddings:
         embeddings = self.model.encode(list(input), convert_to_numpy=True, normalize_embeddings=True)
         return embeddings.tolist()
+
+class EmbeddingService:
+    """Wrapper providing direct text and query embedding helpers."""
+    def __init__(self):
+        self.model = get_sentence_transformer()
+
+    def embed_texts(self, texts: list[str]):
+        return self.model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
+
+    def embed_query(self, query: str):
+        return self.model.encode(query, convert_to_numpy=True, normalize_embeddings=True)
+
+embedding_service = EmbeddingService()

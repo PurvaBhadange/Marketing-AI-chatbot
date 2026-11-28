@@ -28,6 +28,8 @@ class ChatResponse(BaseModel):
     cta: dict[str, Any] | None = None
     buttons: list[dict[str, Any]] = Field(default_factory=list)
     cross_sell: dict[str, Any] | None = None
+    tier: str | None = Field(default=None, description="Answer Engine Tier used: tier_1_card, tier_2_rag, tier_3_career_advice, tier_4_unknown")
+    follow_up_chips: list[str] = Field(default_factory=list, description="Contextual follow-up suggestions from card")
 
 class FeedbackRequest(BaseModel):
     session_id: str

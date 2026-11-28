@@ -28,6 +28,7 @@ from backend.app.schemas.chat import (
 )
 from backend.app.llm.ollama import ollama_client
 from backend.app.rag.retriever import rag_retriever
+from backend.app.rag.answer_engine import answer_engine
 from backend.app.rag.store import get_or_create_collection
 from backend.app.marketing.playbook import playbook
 from backend.app.marketing.composer import compose_response
@@ -168,18 +169,28 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         path = "teacher"
         interest = "institution"
 
-    # RAG Retrieval & Generation
-    rag_result = await rag_retriever.answer_question(req.message)
+    # Answer Engine v2: 4-tier response pipeline
+    engine_result = await answer_engine.answer(req.message, session_id=session_id)
 
     # Compose response obeying the Reply Contract (Answer + Bridge + ONE CTA Button)
+    custom_cta_id = engine_result.get("cta_id") or "job_skills"
     composed = compose_response(
-        answer=rag_result["answer"],
+        answer=engine_result["answer"],
         path=path,
         interest=interest,
         session_id=session_id,
         declines_count=current_declines,
         offer_cross_sell=(path == "job")
     )
+    if custom_cta_id and custom_cta_id in playbook.ctas:
+        cta_info = playbook.get_cta_details(custom_cta_id)
+        if cta_info and composed.get("cta"):
+            composed["cta"]["id"] = custom_cta_id
+            composed["cta"]["label"] = cta_info["label"]
+            composed["cta"]["destination"] = cta_info["destination_url"]
+            composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
+    if engine_result.get("bridge") and composed.get("bridge"):
+        composed["bridge"] = engine_result["bridge"]
 
     if db is not None:
         user_msg = MessageModel(
@@ -193,9 +204,10 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
             role="assistant",
             content=composed["answer"],
             metadata_json={
-                "sources": rag_result["sources"],
-                "confidence": rag_result["confidence"],
-                "guardrail_triggered": rag_result.get("guardrail_triggered"),
+                "sources": engine_result.get("sources", []),
+                "confidence": engine_result.get("confidence", 0.0),
+                "guardrail_triggered": engine_result.get("guardrail_triggered"),
+                "tier": engine_result.get("tier"),
                 "bridge": composed["bridge"],
                 "cta": composed["cta"]
             }
@@ -203,7 +215,11 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         event = EventModel(
             session_id=session_id,
             event_type="query_answered",
-            payload_json={"confidence": rag_result["confidence"], "path": path}
+            payload_json={
+                "confidence": engine_result.get("confidence", 0.0),
+                "path": path,
+                "tier": engine_result.get("tier")
+            }
         )
         db.add(user_msg)
         db.add(asst_msg)
@@ -213,13 +229,15 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     return ChatResponse(
         session_id=session_id,
         answer=composed["answer"],
-        sources=rag_result["sources"],
-        confidence=rag_result["confidence"],
-        guardrail_triggered=rag_result.get("guardrail_triggered"),
+        sources=engine_result.get("sources", []),
+        confidence=engine_result.get("confidence", 0.0),
+        guardrail_triggered=engine_result.get("guardrail_triggered"),
         bridge=composed["bridge"],
         cta=composed["cta"],
         buttons=composed["buttons"],
-        cross_sell=composed["cross_sell"]
+        cross_sell=composed["cross_sell"],
+        tier=engine_result.get("tier"),
+        follow_up_chips=engine_result.get("follow_up_chips", [])
     )
 
 

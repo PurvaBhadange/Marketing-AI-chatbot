@@ -1,0 +1,23 @@
+id: smartcookie_hierarchy
+title: Smart Cookie Administrative Point Hierarchy
+product: Smart Cookie
+topic: point_hierarchy
+status: NEEDS_PRODUCT_TEAM_VALIDATION
+source_url: https://www.smartcookie.in
+cta_id: smart_cookie_rewards
+bridge: Recognizing everyday achievements supports student engagement and builds a
+  verifiable portfolio.
+follow_up_chips:
+- What are Green Points?
+- What are Blue Points?
+- How do schools upload data?
+questions:
+- How are points distributed in Smart Cookie?
+- smart cookie point hierarchy
+- who distributes points to teachers
+- cookie admin to group admin
+- point distribution flow smart cookie
+answer: 'According to Smart Cookie''s company materials, points flow through an administrative
+  hierarchy: Cookie Admin distributes points to Group Admin (multi-school clusters),
+  Group Admin allocates to School Admin, and School Admin distributes Green Points
+  to teachers and Blue Points to students. Verify active rules on smartcookie.in.'
