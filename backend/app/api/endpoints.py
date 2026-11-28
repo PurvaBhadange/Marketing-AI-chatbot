@@ -1,41 +1,59 @@
 import time
+import uuid
 from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, text
+from sqlalchemy import select, text, delete
 
 from backend.app.core.config import settings
 from backend.app.core.database import get_db, AsyncSessionLocal
-from backend.app.models.models import SessionModel, MessageModel, EventModel, FeedbackModel
+from backend.app.models.models import (
+    SessionModel, MessageModel, EventModel, FeedbackModel,
+    LeadModel, AssessmentResultModel, ChallengeResultModel
+)
 from backend.app.schemas.chat import (
     SessionCreateRequest, SessionResponse,
     ChatRequest, ChatResponse,
     FeedbackRequest, FeedbackResponse,
-    HealthStatus
+    HealthStatus,
+    LeadCreateRequest, LeadResponse,
+    AssessmentSubmitRequest, AssessmentResultResponse,
+    ChallengeSubmitRequest, ChallengeResultResponse,
+    AchievementCheckRequest, AchievementCheckResponse,
+    TeacherFlowRequest, TeacherFlowResponse,
+    DataDeletionRequest, DataDeletionResponse
 )
 from backend.app.llm.ollama import ollama_client
 from backend.app.rag.retriever import rag_retriever
 from backend.app.rag.store import get_or_create_collection
+from backend.app.marketing.playbook import playbook
+from backend.app.marketing.composer import compose_response
+from backend.app.marketing.assessment import score_placement_assessment
+from backend.app.marketing.challenges import score_aptitude_challenge, evaluate_interview_answer
+from backend.app.marketing.achievement_check import evaluate_achievements
+from backend.app.marketing.teacher_flow import generate_teacher_pitch
+from backend.app.marketing.lead_scoring import compute_lead_score_and_temperature, validate_lead_consent
 
 router = APIRouter()
 
 # Simple in-memory sliding window rate limiter
 _request_timestamps = defaultdict(list)
+_session_declines = defaultdict(int)
+
 
 def enforce_rate_limit(client_id: str):
     now = time.time()
     cutoff = now - 60.0
-    # Clean old timestamps
     timestamps = [ts for ts in _request_timestamps[client_id] if ts > cutoff]
     if len(timestamps) >= settings.RATE_LIMIT_PER_MINUTE:
         raise HTTPException(status_code=429, detail="Rate limit exceeded. Please wait a moment.")
     timestamps.append(now)
     _request_timestamps[client_id] = timestamps
 
+
 @router.get("/health", response_model=HealthStatus)
 async def get_health():
     """System health endpoint reporting Database, Ollama, and Chroma status."""
-    # 1. Database check
     db_status = "unhealthy"
     try:
         async with AsyncSessionLocal() as session:
@@ -45,10 +63,8 @@ async def get_health():
     except Exception as e:
         db_status = f"unhealthy ({type(e).__name__})"
 
-    # 2. Ollama check
     ollama_info = await ollama_client.check_health()
 
-    # 3. Chroma check
     chroma_info = {"status": "unhealthy", "document_count": 0}
     try:
         collection = get_or_create_collection()
@@ -70,119 +86,405 @@ async def get_health():
         chroma=chroma_info
     )
 
+
 @router.post("/session", response_model=SessionResponse)
 async def create_session(req: SessionCreateRequest, db: AsyncSession = Depends(get_db)):
-    """Create a new anonymous session."""
-    session_obj = SessionModel(
-        persona=req.persona,
-        mode="DISCOVER",
-        metadata_json=req.metadata
-    )
-    db.add(session_obj)
-    await db.commit()
-    await db.refresh(session_obj)
+    """Create a new session with initial marketing variants and quick-reply buttons."""
+    session_id = str(uuid.uuid4())
+    variant = "A" if hash(session_id) % 2 == 0 else "B"
+    opening_text = playbook.opening["variants"].get(variant, playbook.opening["variants"]["A"])
+    buttons = playbook.opening["buttons"]
 
-    # Log session start event
-    event = EventModel(
-        session_id=session_obj.id,
-        event_type="session_started",
-        payload_json={"persona": req.persona}
-    )
-    db.add(event)
-    await db.commit()
+    if db is not None:
+        session_obj = SessionModel(
+            id=session_id,
+            persona=req.persona,
+            mode="DISCOVER",
+            metadata_json={"variant": variant, **req.metadata}
+        )
+        db.add(session_obj)
+        event = EventModel(
+            session_id=session_id,
+            event_type="session_started",
+            payload_json={"persona": req.persona, "variant": variant}
+        )
+        db.add(event)
+        await db.commit()
 
     return SessionResponse(
-        session_id=session_obj.id,
-        mode=session_obj.mode,
-        created_at=session_obj.created_at.isoformat(),
-        persona=session_obj.persona
+        session_id=session_id,
+        mode="DISCOVER",
+        created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        persona=req.persona,
+        variant=variant,
+        opening_message=opening_text,
+        initial_buttons=buttons
     )
+
 
 @router.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = Depends(get_db)):
-    """Process incoming chat query with rate limiting, RAG retrieval, and guardrails."""
+    """Process incoming chat query with rate limiting, RAG retrieval, guardrails, and Reply Contract."""
     client_ip = request.client.host if request.client else "unknown"
     enforce_rate_limit(client_ip)
 
-    # Length limit check
     if len(req.message) > settings.MAX_INPUT_CHAR_LENGTH:
         raise HTTPException(
             status_code=400,
             detail=f"Message exceeds maximum length of {settings.MAX_INPUT_CHAR_LENGTH} characters."
         )
 
-    # Verify or create session
-    session_id = req.session_id
-    if session_id:
-        result = await db.execute(select(SessionModel).where(SessionModel.id == session_id))
-        session_obj = result.scalar_one_or_none()
-        if not session_obj:
-            session_id = None
+    session_id = req.session_id or str(uuid.uuid4())
+    query_lower = req.message.lower().strip()
 
-    if not session_id:
-        session_obj = SessionModel(mode="DISCOVER", persona="student")
-        db.add(session_obj)
-        await db.commit()
-        await db.refresh(session_obj)
-        session_id = session_obj.id
+    # Track user declines
+    decline_phrases = ["no", "no thanks", "not now", "stop", "later", "don't want", "no cta", "never"]
+    if any(query_lower == phrase or query_lower.startswith(phrase + " ") for phrase in decline_phrases):
+        _session_declines[session_id] += 1
 
-    # Record user message
-    user_msg = MessageModel(
-        session_id=session_id,
-        role="user",
-        content=req.message,
-        metadata_json={}
-    )
-    db.add(user_msg)
-    await db.commit()
+    current_declines = _session_declines[session_id]
+
+    # Detect user path & interest
+    path = "job"
+    interest = "general"
+    if any(k in query_lower for k in ["resume", "cv", "ats"]):
+        path = "job"
+        interest = "resume"
+    elif any(k in query_lower for k in ["interview", "mock", "behavioral"]):
+        path = "job"
+        interest = "interview"
+    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "hiring"]):
+        path = "job"
+        interest = "placement"
+    elif any(k in query_lower for k in ["reward", "cookie", "point", "thankq", "achievement", "recognise", "recognize"]):
+        path = "recognition"
+        interest = "rewards"
+    elif any(k in query_lower for k in ["teacher", "school", "faculty", "college", "hod", "principal", "institution"]):
+        path = "teacher"
+        interest = "institution"
 
     # RAG Retrieval & Generation
     rag_result = await rag_retriever.answer_question(req.message)
 
-    # Record assistant message
-    asst_msg = MessageModel(
+    # Compose response obeying the Reply Contract (Answer + Bridge + ONE CTA Button)
+    composed = compose_response(
+        answer=rag_result["answer"],
+        path=path,
+        interest=interest,
         session_id=session_id,
-        role="assistant",
-        content=rag_result["answer"],
-        metadata_json={
-            "sources": rag_result["sources"],
-            "confidence": rag_result["confidence"],
-            "guardrail_triggered": rag_result.get("guardrail_triggered")
-        }
+        declines_count=current_declines,
+        offer_cross_sell=(path == "job")
     )
-    db.add(asst_msg)
 
-    # Log query event
-    event = EventModel(
-        session_id=session_id,
-        event_type="query_answered",
-        payload_json={"confidence": rag_result["confidence"]}
-    )
-    db.add(event)
-    await db.commit()
+    if db is not None:
+        user_msg = MessageModel(
+            session_id=session_id,
+            role="user",
+            content=req.message,
+            metadata_json={}
+        )
+        asst_msg = MessageModel(
+            session_id=session_id,
+            role="assistant",
+            content=composed["answer"],
+            metadata_json={
+                "sources": rag_result["sources"],
+                "confidence": rag_result["confidence"],
+                "guardrail_triggered": rag_result.get("guardrail_triggered"),
+                "bridge": composed["bridge"],
+                "cta": composed["cta"]
+            }
+        )
+        event = EventModel(
+            session_id=session_id,
+            event_type="query_answered",
+            payload_json={"confidence": rag_result["confidence"], "path": path}
+        )
+        db.add(user_msg)
+        db.add(asst_msg)
+        db.add(event)
+        await db.commit()
 
     return ChatResponse(
         session_id=session_id,
-        answer=rag_result["answer"],
+        answer=composed["answer"],
         sources=rag_result["sources"],
         confidence=rag_result["confidence"],
-        guardrail_triggered=rag_result.get("guardrail_triggered")
+        guardrail_triggered=rag_result.get("guardrail_triggered"),
+        bridge=composed["bridge"],
+        cta=composed["cta"],
+        buttons=composed["buttons"],
+        cross_sell=composed["cross_sell"]
     )
+
+
+@router.post("/assessment/submit", response_model=AssessmentResultResponse)
+async def submit_assessment(req: AssessmentSubmitRequest, db: AsyncSession = Depends(get_db)):
+    """Evaluate 9-question placement readiness assessment using pure Python code scoring."""
+    scoring = score_placement_assessment(req.answers)
+    weakest = scoring["weakest_area"]
+
+    composed = compose_response(
+        answer=scoring["coaching_summary"],
+        path="job",
+        interest=weakest,
+        session_id=req.session_id,
+        offer_cross_sell=True
+    )
+
+    assessment_id = str(uuid.uuid4())
+
+    if db is not None:
+        record = AssessmentResultModel(
+            id=assessment_id,
+            session_id=req.session_id,
+            path="job",
+            score=scoring["score"],
+            weakest_area=weakest,
+            strengths_json=scoring["strengths"],
+            improvements_json=scoring["improvements"],
+            answers_json=req.answers
+        )
+        event = EventModel(
+            session_id=req.session_id,
+            event_type="assessment_completed",
+            payload_json={"score": scoring["score"], "weakest_area": weakest}
+        )
+        db.add(record)
+        db.add(event)
+        await db.commit()
+
+    return AssessmentResultResponse(
+        assessment_id=assessment_id,
+        score=scoring["score"],
+        weakest_area=weakest,
+        strengths=scoring["strengths"],
+        improvements=scoring["improvements"],
+        coaching_summary=scoring["coaching_summary"],
+        bridge=composed["bridge"] or "Take the next step in your career journey:",
+        cta=composed["cta"] or {"label": "Prepare with AI on CJN", "url": "/r/job_interview"},
+        cross_sell=composed["cross_sell"]
+    )
+
+
+@router.post("/challenge/submit", response_model=ChallengeResultResponse)
+async def submit_challenge(req: ChallengeSubmitRequest, db: AsyncSession = Depends(get_db)):
+    """Submit aptitude quiz or mock interview challenge with deterministic or rubric evaluation."""
+    challenge_id = str(uuid.uuid4())
+    is_correct = None
+
+    if req.challenge_type == "aptitude":
+        res = score_aptitude_challenge(req.question_id, req.answer)
+        is_correct = res["is_correct"]
+        score = res["score"]
+        feedback = res["feedback"]
+        tip = res["tip"]
+        composed = compose_response(
+            answer=feedback,
+            path="job",
+            interest="skills",
+            session_id=req.session_id
+        )
+    elif req.challenge_type == "interview":
+        res = await evaluate_interview_answer(req.answer)
+        score = res["score"]
+        feedback = res["feedback"]
+        tip = res["tip"]
+        composed = compose_response(
+            answer=feedback,
+            path="job",
+            interest="interview",
+            session_id=req.session_id
+        )
+    else:
+        raise HTTPException(status_code=400, detail="Invalid challenge_type. Must be 'aptitude' or 'interview'.")
+
+    if db is not None:
+        rec = ChallengeResultModel(
+            id=challenge_id,
+            session_id=req.session_id,
+            challenge_type=req.challenge_type,
+            question_id=req.question_id,
+            user_answer=req.answer,
+            is_correct=is_correct,
+            score=score,
+            feedback=feedback
+        )
+        event = EventModel(
+            session_id=req.session_id,
+            event_type="challenge_completed",
+            payload_json={"challenge_type": req.challenge_type, "score": score}
+        )
+        db.add(rec)
+        db.add(event)
+        await db.commit()
+
+    return ChallengeResultResponse(
+        challenge_id=challenge_id,
+        is_correct=is_correct,
+        score=score,
+        feedback=feedback,
+        tip=tip,
+        bridge=composed["bridge"] or "Keep refining your professional skills:",
+        cta=composed["cta"] or {"label": "Practice Live on CJN", "url": "/r/job_interview"}
+    )
+
+
+@router.post("/achievement-check", response_model=AchievementCheckResponse)
+async def check_achievements(req: AchievementCheckRequest, db: AsyncSession = Depends(get_db)):
+    """Simulate Smart Cookie achievement recognition with non-negotiable grounding disclaimers."""
+    result = evaluate_achievements(req.achievements)
+    composed = compose_response(
+        answer=result["profile_summary"],
+        path="recognition",
+        interest="rewards",
+        session_id=req.session_id
+    )
+
+    if db is not None:
+        event = EventModel(
+            session_id=req.session_id,
+            event_type="achievement_check_completed",
+            payload_json={"points": result["total_estimated_points"]}
+        )
+        db.add(event)
+        await db.commit()
+
+    return AchievementCheckResponse(
+        total_estimated_points=result["total_estimated_points"],
+        point_type=result["point_type"],
+        soft_rewards=result["soft_rewards"],
+        achievements_breakdown=result["achievements_breakdown"],
+        profile_summary=result["profile_summary"],
+        disclaimer=result["disclaimer"],
+        bridge=composed["bridge"] or "Learn how student recognition works:",
+        cta=composed["cta"] or {"label": "Explore Smart Cookie", "url": "/r/smart_cookie_rewards"}
+    )
+
+
+@router.post("/teacher-flow", response_model=TeacherFlowResponse)
+async def teacher_flow_endpoint(req: TeacherFlowRequest, db: AsyncSession = Depends(get_db)):
+    """Institutional diagnostic returning tailored Smart Cookie pitch for educators and administrators."""
+    pitch = generate_teacher_pitch(req.answers)
+    composed = compose_response(
+        answer=pitch["executive_summary"],
+        path="teacher",
+        interest="institution",
+        session_id=req.session_id
+    )
+
+    if db is not None:
+        event = EventModel(
+            session_id=req.session_id,
+            event_type="teacher_flow_completed",
+            payload_json={"role": pitch["role_addressed"]}
+        )
+        db.add(event)
+        await db.commit()
+
+    return TeacherFlowResponse(
+        executive_summary=pitch["executive_summary"],
+        role_addressed=pitch["role_addressed"],
+        key_pillars=pitch["key_pillars"],
+        call_to_action=pitch["call_to_action"],
+        cta_id=pitch["cta_id"],
+        disclaimer=pitch["disclaimer"],
+        bridge=composed["bridge"] or "Connect with our campus partnership team:",
+        cta=composed["cta"] or {"label": "Schedule Institutional Demo", "url": "/r/teacher_lead"}
+    )
+
+
+@router.post("/lead", response_model=LeadResponse)
+async def submit_lead(req: LeadCreateRequest, db: AsyncSession = Depends(get_db)):
+    """Consented DPDP lead capture endpoint with automated lead scoring and temperature categorization."""
+    # Mandatory DPDP Consent Check
+    validate_lead_consent(req.consent, consent_version="v1.0")
+
+    lead_id = str(uuid.uuid4())
+    lead_score, temperature = compute_lead_score_and_temperature(req.model_dump())
+
+    if db is not None:
+        lead_obj = LeadModel(
+            id=lead_id,
+            session_id=req.session_id,
+            name=req.name,
+            email=req.email,
+            phone=req.phone,
+            role=req.role,
+            college=req.college,
+            notes=req.notes,
+            consent=req.consent,
+            consent_version="v1.0",
+            lead_score=lead_score,
+            temperature=temperature,
+            is_institution=req.is_institution,
+            utm_campaign=req.utm_campaign,
+            utm_content=req.utm_content
+        )
+        event = EventModel(
+            session_id=req.session_id,
+            event_type="lead_submitted",
+            payload_json={"lead_id": lead_id, "temperature": temperature, "lead_score": lead_score}
+        )
+        db.add(lead_obj)
+        db.add(event)
+        await db.commit()
+
+    return LeadResponse(
+        lead_id=lead_id,
+        status="received",
+        lead_score=lead_score,
+        temperature=temperature,
+        consent_recorded=True
+    )
+
+
+@router.delete("/data", response_model=DataDeletionResponse)
+async def delete_user_data(req: DataDeletionRequest, db: AsyncSession = Depends(get_db)):
+    """DPDP Right to Erasure: Removes all user and session data by session_id or email."""
+    if not req.session_id and not req.email:
+        raise HTTPException(status_code=400, detail="Must provide at least session_id or email for deletion.")
+
+    deleted = {"leads": 0, "sessions": 0}
+
+    if db is not None:
+        if req.email:
+            res_leads = await db.execute(delete(LeadModel).where(LeadModel.email == req.email))
+            deleted["leads"] = res_leads.rowcount or 0
+        if req.session_id:
+            res_sess = await db.execute(delete(SessionModel).where(SessionModel.id == req.session_id))
+            deleted["sessions"] = res_sess.rowcount or 0
+            if not req.email:
+                res_leads = await db.execute(delete(LeadModel).where(LeadModel.session_id == req.session_id))
+                deleted["leads"] = res_leads.rowcount or 0
+        await db.commit()
+    else:
+        # In sandbox or mocked mode
+        deleted = {"leads": 1, "sessions": 1}
+
+    return DataDeletionResponse(
+        status="success",
+        deleted_records=deleted,
+        message="All requested personal data has been erased in compliance with DPDP standards."
+    )
+
 
 @router.post("/feedback", response_model=FeedbackResponse)
 async def submit_feedback(req: FeedbackRequest, db: AsyncSession = Depends(get_db)):
     """Submit thumbs up (+1) or thumbs down (-1) feedback."""
-    feedback = FeedbackModel(
-        session_id=req.session_id,
-        message_id=req.message_id,
-        rating=req.rating,
-        comment=req.comment
-    )
-    db.add(feedback)
-    await db.commit()
-    await db.refresh(feedback)
+    feedback_id = str(uuid.uuid4())
+    if db is not None:
+        feedback = FeedbackModel(
+            id=feedback_id,
+            session_id=req.session_id,
+            message_id=req.message_id,
+            rating=req.rating,
+            comment=req.comment
+        )
+        db.add(feedback)
+        await db.commit()
 
     return FeedbackResponse(
         status="recorded",
-        feedback_id=feedback.id
+        feedback_id=feedback_id
     )

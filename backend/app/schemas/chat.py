@@ -109,3 +109,40 @@ class ShareCardResponse(BaseModel):
     card_url: str
     invite_code: str
     invite_url: str
+
+class AchievementCheckRequest(BaseModel):
+    session_id: str
+    achievements: list[dict[str, str]] = Field(default_factory=list, description="Up to 3 achievements with category and title")
+
+class AchievementCheckResponse(BaseModel):
+    total_estimated_points: int
+    point_type: str
+    soft_rewards: list[str]
+    achievements_breakdown: list[dict[str, Any]]
+    profile_summary: str
+    disclaimer: str
+    bridge: str
+    cta: dict[str, Any]
+
+class TeacherFlowRequest(BaseModel):
+    session_id: str
+    answers: dict[str, str] = Field(..., description="Responses to the 3 diagnostic questions")
+
+class TeacherFlowResponse(BaseModel):
+    executive_summary: str
+    role_addressed: str
+    key_pillars: list[str]
+    call_to_action: str
+    cta_id: str
+    disclaimer: str
+    bridge: str
+    cta: dict[str, Any]
+
+class DataDeletionRequest(BaseModel):
+    session_id: str | None = None
+    email: str | None = None
+
+class DataDeletionResponse(BaseModel):
+    status: str
+    deleted_records: dict[str, int]
+    message: str
