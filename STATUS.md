@@ -26,6 +26,7 @@
 - [x] **Contact Details Sanitization**: Created `knowledge/restricted/contacts.md` and added to `.gitignore`. No personal phone numbers or emails will be ingested into Chroma.
 - [x] **Knowledge Conflict Log**: Created `docs/knowledge-conflicts.md` tracking vision vs. live site discrepancies.
 - [x] **Updated `.env.example`**: Granular database parameters (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`), rate limits, and Ollama timeout.
+- [x] **Local `.env` Initialized**: Created `.env` with safe defaults, random 32-byte `APP_SECRET_KEY`, and empty `DB_PASSWORD`. Verified git-ignore.
 - [x] **PostgreSQL Connectivity Check**: Attempted connection to `localhost:5432`. Server is not running. Attempted start revealed an orphaned lock file `C:\Program Files\PostgreSQL\18\data\postmaster.pid` and stopped Windows service `postgresql-x64-18`.
 
 ---

@@ -32,6 +32,11 @@ Welcome to the **Marketing AI Chatbot** repository. This project is developed by
 7. **No False Promises**: The chatbot must never promise employment, guaranteed interviews, salaries, or specific monetary rewards.
 8. **Small Commits**: Commit code incrementally with clean Conventional Commit messages.
 
+## 2.1 How to set up .env
+1. Copy `.env.example` to `.env`: `Copy-Item .env.example .env`
+2. Fill in `DB_PASSWORD` manually in `.env` (it is deliberately left empty for security).
+3. **Never commit `.env`** to Git — it is strictly git-ignored and contains private credentials.
+
 ## 3. How to Run and Test
 - **Backend**:
   ```powershell

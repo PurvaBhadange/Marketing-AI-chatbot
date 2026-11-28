@@ -106,3 +106,13 @@ This document records all significant technical, design, and architectural decis
 - **Reason**: Passwords containing special characters (such as `@`, `:`, `/`, or `%`) break raw connection string parsers if not URL-encoded. `URL.create` handles escaping automatically and safely.
 - **Consequences**: Updated `.env.example` to supply granular connection parameters. Ensures robust database credentials handling.
 
+---
+
+### DEC-011: Local .env File Creation with Strict Security & Empty DB_PASSWORD
+- **Date**: 2026-11-28
+- **Decision**: Initialized local `.env` from `.env.example` with random 32-byte hex `APP_SECRET_KEY`, safe non-secret defaults, empty `DB_PASSWORD`, and verified `.env` is ignored by Git.
+- **Options Considered**: Auto-generate fake DB password vs. leave empty for Purva to enter manually.
+- **Reason**: Security compliance; passwords must never be assumed, logged, or printed.
+- **Consequences**: `DB_PASSWORD` is left empty in `.env` awaiting Purva's input. `.env` is confirmed untracked and git-ignored.
+
+
