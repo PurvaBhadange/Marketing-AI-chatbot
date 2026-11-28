@@ -1,5 +1,6 @@
 import urllib.parse
 from typing import Any
+from backend.app.core.normalizer import normalize_text
 from backend.app.marketing.playbook import playbook
 
 def compose_response(
@@ -15,8 +16,9 @@ def compose_response(
     """
     Implements the Reply Contract: Answer + Bridge + ONE CTA Button.
     Enforces the Two-Declines-Stop Rule: If declines_count >= 2, no bridge or CTA is pushed.
+    Normalizes all text to guarantee ZERO markdown symbols.
     """
-    clean_answer = answer.strip()
+    clean_answer = normalize_text(answer.strip())
 
     # Rule: If user declines twice, stop pushing CTAs and just provide pure helpful assistance
     if declines_count >= 2:
@@ -29,11 +31,18 @@ def compose_response(
             "full_message": clean_answer
         }
 
-    # Map (path, interest) to appropriate CTA and Bridge
-    cta_id = "job_interview"
-    bridge_key = "faq_general"
-
-    if path == "job" or interest in ["interview", "resume", "skills", "placement"]:
+    # Map (path, interest) to appropriate CTA and Bridge using topic_to_cta mapping
+    topic_cta_map = getattr(playbook, "topic_to_cta", {})
+    if interest in topic_cta_map:
+        cta_id = topic_cta_map[interest]
+        bridge_key = interest if interest in playbook.bridges else (
+            "job_resume" if "resume" in cta_id else (
+                "job_interview" if "interview" in cta_id else (
+                    "recognition" if "cookie" in cta_id or "smart" in cta_id else "faq_general"
+                )
+            )
+        )
+    elif path == "job" or interest in ["interview", "resume", "skills", "placement"]:
         if interest == "resume":
             cta_id = "job_resume"
             bridge_key = "job_resume"
@@ -43,25 +52,28 @@ def compose_response(
         elif interest == "placement":
             cta_id = "job_placement"
             bridge_key = "job_placement"
-        else:
+        elif interest == "interview":
             cta_id = "job_interview"
             bridge_key = "job_interview"
-    elif path == "recognition" or interest in ["rewards", "points", "achievement"]:
+        else:
+            cta_id = "job_skills"
+            bridge_key = "job_skills"
+    elif path == "recognition" or interest in ["rewards", "points", "achievement", "cookie"]:
         cta_id = "smart_cookie_rewards"
         bridge_key = "recognition"
     elif path == "teacher" or interest in ["institution", "college", "admin"]:
         cta_id = "teacher_lead"
         bridge_key = "teacher"
     elif interest == "general_advice":
-        cta_id = "job_interview"
+        cta_id = "job_skills"
         bridge_key = "general_advice"
     else:
-        # Default for general FAQ
-        cta_id = "job_interview"
+        # Default for general FAQ: general career or exploration
+        cta_id = "job_skills"
         bridge_key = "faq_general"
 
     cta_info = playbook.get_cta_details(cta_id, variant=variant)
-    bridge_text = playbook.bridges.get(bridge_key, "")
+    bridge_text = normalize_text(playbook.bridges.get(bridge_key, ""))
 
     # Build tracked redirect URL
     params = {

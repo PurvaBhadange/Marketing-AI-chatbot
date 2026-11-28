@@ -1,6 +1,7 @@
 import json
 import logging
 from typing import Any
+from backend.app.core.normalizer import normalize_text
 from backend.app.llm.ollama import ollama_client
 
 logger = logging.getLogger(__name__)
@@ -159,8 +160,8 @@ async def evaluate_interview_answer(answer: str) -> dict[str, Any]:
         score = max(30, min(100, score))
         return {
             "score": score,
-            "feedback": str(data.get("feedback", "Good practical example showing collaborative effort.")),
-            "tip": str(data.get("tip", "Structure your answer explicitly using Situation, Task, Action, and Result."))
+            "feedback": normalize_text(str(data.get("feedback", "Good practical example showing collaborative effort."))),
+            "tip": normalize_text(str(data.get("tip", "Structure your answer explicitly using Situation, Task, Action, and Result.")))
         }
     except Exception as e:
         logger.warning("Ollama interview evaluation fallback triggered: %s", e)

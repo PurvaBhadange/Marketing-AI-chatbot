@@ -1,4 +1,5 @@
 from typing import Any
+from backend.app.core.normalizer import normalize_text
 
 TEACHER_QUESTIONS = [
     {
@@ -56,14 +57,14 @@ def generate_teacher_pitch(answers: dict[str, str]) -> dict[str, Any]:
     role_label = role_titles.get(role, "Educator")
 
     pitch_bullets = [
-        "**Reward Student Effort Instantly**: Teachers can award Green Points to recognize academic excellence, sports, positive behavior, and community initiatives.",
-        "**Receive Student Gratitude**: Students can thank faculty with Blue Points (ThankQ points) for dedication, mentorship, and guidance.",
-        "**Effortless Roster Management**: School Admins upload student, teacher, and subject master data directly via standard Excel spreadsheets into the platform.",
-        "**Hierarchical Multi-Campus Governance**: Supports multi-school clusters through Group Admin and School Admin access tiers.",
-        "**Verifiable Achievement Records**: All achievements and soft rewards can be permanently tracked and verified by employers using the student's Member ID."
+        "Reward Student Effort: Teachers can award Green Points to recognize academic excellence, sports, positive behavior, and community initiatives.",
+        "Receive Student Gratitude: Students can thank faculty with Blue Points (ThankQ points) for dedication, mentorship, and guidance.",
+        "Structured Roster Management: School Admins upload student, teacher, and subject master data directly via standard Excel spreadsheets into the platform.",
+        "Hierarchical Multi-Campus Governance: Supports multi-school clusters through Group Admin and School Admin access tiers.",
+        "Verifiable Achievement Records: All achievements and soft rewards can be permanently tracked and verified by employers using the student's Member ID."
     ]
 
-    executive_summary = (
+    executive_summary = normalize_text(
         f"Smart Cookie provides an end-to-end positive reinforcement ecosystem tailored for {role_label}s. "
         f"By introducing gamified reward points and peer gratitude into your campus of {student_count.replace('_', ' ')} students, "
         f"your institution can boost classroom engagement, celebrate faculty dedication, and provide students with verifiable career portfolios."
@@ -72,7 +73,7 @@ def generate_teacher_pitch(answers: dict[str, str]) -> dict[str, Any]:
     return {
         "executive_summary": executive_summary,
         "role_addressed": role_label,
-        "key_pillars": pitch_bullets,
+        "key_pillars": [normalize_text(p) for p in pitch_bullets],
         "call_to_action": "Request an Institutional Walkthrough & Demonstration",
         "cta_id": "teacher_lead",
         "disclaimer": "According to Smart Cookie's company materials, institutional deployments are configured via school administrative setup on https://smartcookie.in/."

@@ -1,6 +1,6 @@
 # ROADMAP.md: Implementation Roadmap & Milestones
 
-Following the successful completion of **Phase 0 (Governance & Environment)**, the remainder of the core build is consolidated into **exactly TWO focused phases**: **Phase 1 (The Brain)** and **Phase 2 (Engagement)**.
+Following the successful completion of **Phase 0 (Governance & Environment)**, **Phase 1 (The Brain)**, and **Phase 2 (The Marketing Engine)**, we conclude the system build with **Phase 3 (Quality and Conversion Upgrade)**, resolving real-world browser testing feedback, rectifying factual claims, and introducing Answer Engine v2 with enterprise conversion modules.
 
 ---
 
@@ -11,6 +11,7 @@ Following the successful completion of **Phase 0 (Governance & Environment)**, t
 | **Phase 0** | **Governance, Skills & Environment** | Scaffold, governance files, skills install, local models, source PDFs. | **DONE** |
 | **Phase 1** | **The Brain (Backend + RAG + Minimal Chat)** | Config, PostgreSQL database, Ollama client, Chroma RAG over curated knowledge, guardrails, API, pytest & eval set, minimal chat UI. | **DONE** |
 | **Phase 2** | **The Marketing Engine (Funnel, Quizzes, Playbook, Leads, Cards & Polish)** | 4 conversational paths, Answer+Bridge+CTA reply contract, editable marketing playbook, general career tips, tracked redirects with UTMs, consented DPDP lead capture, Pillow share cards, daily retention challenges, funnel report, and unslop UI. | **DONE** |
+| **Phase 3** | **Quality and Conversion Upgrade (Final Build Phase)** | Smart Cookie mobile app fact removal (web-only platform), B1-B10 browser fixes, Answer Engine v2 (4 tiers with 60+ cards), Intent Router + 6-turn memory, Model Benchmark CLI, Personal Guide, Ask the Team, Resume Quick Check, Insights Admin page, 120-Q real-user evaluation. | **IN PROGRESS** |
 
 ---
 
@@ -87,6 +88,45 @@ Ingestion runs cleanly; user can ask product questions in browser and receive gr
 - **4.8 Frontend Craft (Unslop) & Testing**:
   - Opening quick-reply buttons, quiz cards, progress bar, result screen, consent modal, and thumbs feedback.
   - Comprehensive unit and behavioral evaluations (`tests/marketing_eval.json`).
+
+---
+
+## Phase 3: Quality and Conversion Upgrade (Final Build Phase)
+*Goal: Fix real-world browser testing bugs (B1–B10), incorporate definitive fact corrections, implement Answer Engine v2 (4 tiers with >=60 answer cards), Intent Router + 6-turn memory, Model Benchmark CLI, Personal Guide, Ask the Team, Resume Quick Check, Insights Admin page, and evaluate against a 120-question real-user evaluation set.*
+
+- **5.1 Fact Rectification & Browser Bug Resolution (B1–B10)**:
+  - **Fact Corrections**: Smart Cookie has NO mobile app (confirmed by Purva). Remove all claims about a mobile app from `knowledge/`, playbook, cards, UI text, and tests. Mark `SC-19` as `CONTRADICTED_BY_INTERN`. Conversion goal updated to website visits, registrations, and institutional enquiries. Add `CJN_APP_URL=` placeholder to `.env.example` and `.env`.
+  - **B1 (No Raw Markdown)**: Implement backend text normalizer (`backend/app/core/normalizer.py`) stripping markdown asterisks, hashes, backticks, converting markdown links to clean plain text. Zero raw markdown in user-facing responses.
+  - **B2 (Tidy UI)**: Confidence %, guardrails, debug badges hidden behind `VITE_SHOW_DEBUG === 'true'`. Header badge changed from "Grounded RAG" to clean "AI assistant". Modal subtitle: "Scored with a fixed rubric. A guide, not an official evaluation."
+  - **B3 (Cross-Sell Polish)**: Remove empty green cross-sell container when `cross_sell` is null or empty.
+  - **B4 (Guardrail Reason Codes)**: Low-confidence answers tagged as `low_confidence`, not `policy_guardrail`.
+  - **B5 (Confidential PDF Source Masking)**: Hide internal PDF titles; render only official domains (`cjnnow.com`, `smartcookie.in`, `smartrewardsinc.com`) under "Learn more".
+  - **B6 (Modest Topic-Matched Bridges & CTAs)**: Add explicit `topic_to_cta` routing in `marketing/playbook.yaml`. Ban hype words ("fastest", "best", "guaranteed", "instantly", "proven").
+  - **B7 (Point Mechanics Grounding)**: Correct point issuance flow: School Admin issues Green to teachers and Blue to students; teachers give Green to students; students give Blue (ThankQ) to teachers. Never claim lists are exhaustive.
+  - **B8 (Answerable Chips)**: Quick context chips sourced exclusively from verified answer cards, guaranteed Tier 1 or Tier 2.
+  - **B10 (Test Data Segregation)**: Add `is_test` flag on database tables and provide `cleanup_test_data.py`.
+- **5.2 Answer Engine v2 & Knowledge Expansion**:
+  - **Tier 1 (Answer Cards)**: >=60 structured YAML cards in `knowledge/answer_cards/` with 5+ natural phrasing variants each (short queries, misspellings, Hinglish). Sentence Transformers matching with keyword boost.
+  - **Tier 2 (RAG)**: Hybrid dense/BM25 retrieval, query rewriter using conversation history, top 6 chunks, max 80 words.
+  - **Tier 3 (Career Advice)**: Generic career advice from `knowledge/career_tips/` without unvalidated product claims in the advice body.
+  - **Tier 4 (Honest Unknown)**: "I don't have confirmed details on that yet", with prefilled `[Ask the team]` action, official link, and related suggestions.
+- **5.3 Intent Router & Memory**:
+  - Intent classification across 12 intents with rule-first regex priority and LLM fallback.
+  - 6-turn sliding conversation memory and persistent user profile extraction (role, graduation year, target field, interest).
+- **5.4 Model Benchmark CLI**:
+  - Test candidate models (`llama3.2:3b`, cloud candidates) across 30 standard evaluation questions in `backend/app/llm/benchmark.py`.
+  - Document strict privacy boundary: chat metadata only, zero user contact data transmitted.
+- **5.5 New Conversion Modules**:
+  - **Module M-A (Ask the Team)**: Prefilled lead modal for unanswered questions, CLI report for product team.
+  - **Module M-B (Resume Quick Check)**: Client-side paste up to 4000 characters, deterministic code rubric evaluating sections, action verbs, and impact metrics. Zero text storage.
+  - **Module M-C (Insights Admin Page `/admin`)**: Localhost HTTP Basic auth dashboard tracking path volume, CTA conversions, A/B performance, lead scores (zero PII), top queries, response latency.
+  - **Module M-D (Context Follow-Up Chips)**: Dynamic follow-up chips derived from active answer cards.
+  - **Personal Guide Module**: Guided path recommendation generator producing customized 3-step action plans.
+- **5.6 Real-User Evaluation & Verification**:
+  - 120-question real-user evaluation suite (`tests/real_user_eval.json`) testing accuracy, tier selection, zero markdown symbols, latency, and absence of forbidden claims.
+  - `docs/test-reports/manual_review_sample.md` (30 random Q&A pairs).
+  - Top 20 Product Fact Sheet in `knowledge/product_fact_sheet.md`.
+  - Archify Answer-Tier architecture diagram in `docs/diagrams/answer-tiers.html`.
 
 ---
 

@@ -20,6 +20,7 @@ class SessionModel(Base):
     persona = Column(String(50), nullable=True)  # student, teacher, fresher, employer
     mode = Column(String(50), default="DISCOVER", nullable=False)  # DISCOVER, PLAY, EXPLORE
     metadata_json = Column(JSONB, default=dict, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
 
     messages = relationship("MessageModel", back_populates="session", cascade="all, delete-orphan")
     events = relationship("EventModel", back_populates="session", cascade="all, delete-orphan")
@@ -50,6 +51,7 @@ class EventModel(Base):
     event_type = Column(String(100), nullable=False, index=True)
     payload_json = Column(JSONB, default=dict, nullable=False)
     is_demo = Column(Boolean, default=False, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), default=get_utc_now, nullable=False)
 
     session = relationship("SessionModel", back_populates="events")
@@ -83,12 +85,14 @@ class LeadModel(Base):
     consent_version = Column(String(50), nullable=False)
     lead_score = Column(Integer, default=0, nullable=False)
     temperature = Column(String(20), default="cold", nullable=False)  # hot, warm, cold
+    lead_type = Column(String(50), default="standard", nullable=False)  # standard, question (Ask the Team)
     is_institution = Column(Boolean, default=False, nullable=False)
     utm_source = Column(String(100), default="chatbot", nullable=False)
     utm_medium = Column(String(100), default="widget", nullable=False)
     utm_campaign = Column(String(100), nullable=True)
     utm_content = Column(String(100), nullable=True)
     is_demo = Column(Boolean, default=False, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), default=get_utc_now, nullable=False)
 
 
@@ -104,6 +108,7 @@ class AssessmentResultModel(Base):
     improvements_json = Column(JSONB, default=list, nullable=False)
     answers_json = Column(JSONB, default=dict, nullable=False)
     is_demo = Column(Boolean, default=False, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), default=get_utc_now, nullable=False)
 
     session = relationship("SessionModel", back_populates="assessments")
@@ -121,6 +126,7 @@ class ChallengeResultModel(Base):
     score = Column(Integer, default=0, nullable=False)
     feedback = Column(Text, nullable=True)
     is_demo = Column(Boolean, default=False, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), default=get_utc_now, nullable=False)
 
     session = relationship("SessionModel", back_populates="challenges")
@@ -157,6 +163,7 @@ class RedirectClickModel(Base):
     utm_campaign = Column(String(100), nullable=True)
     utm_content = Column(String(100), nullable=True)
     is_demo = Column(Boolean, default=False, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), default=get_utc_now, nullable=False)
 
 
@@ -171,4 +178,5 @@ class ShareCardModel(Base):
     invite_code = Column(String(50), nullable=False, unique=True)
     card_path = Column(String(255), nullable=True)
     is_demo = Column(Boolean, default=False, nullable=False)
+    is_test = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime(timezone=True), default=get_utc_now, nullable=False)

@@ -1,4 +1,5 @@
 from typing import Any
+from backend.app.core.normalizer import normalize_text
 
 ASSESSMENT_QUESTIONS = [
     {
@@ -180,17 +181,17 @@ def score_placement_assessment(answers: dict[str, int]) -> dict[str, Any]:
     }
     next_step = next_step_map.get(weakest_area, next_step_map["interview"])
 
-    coaching_summary = (
-        f"You scored **{final_score}/100** on the Placement Readiness Assessment! "
-        f"Your strongest area is **{sorted_areas[0].title()}**, while your greatest opportunity for quick improvement is **{weakest_area.title()}**. "
+    coaching_summary = normalize_text(
+        f"You scored {final_score}/100 on the Placement Readiness Assessment. "
+        f"Your strongest area is {sorted_areas[0].title()}, while your greatest opportunity for quick improvement is {weakest_area.title()}. "
         f"{next_step}"
     )
 
     return {
         "score": final_score,
         "weakest_area": weakest_area,
-        "strengths": strengths,
-        "improvements": improvements,
-        "next_step": next_step,
+        "strengths": [normalize_text(s) for s in strengths],
+        "improvements": [normalize_text(i) for i in improvements],
+        "next_step": normalize_text(next_step),
         "coaching_summary": coaching_summary
     }

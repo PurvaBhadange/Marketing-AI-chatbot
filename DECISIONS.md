@@ -210,3 +210,17 @@ This document records all significant technical, design, and architectural decis
 - **Decision**: Implement consented lead collection under India's Digital Personal Data Protection (DPDP) Act, requiring explicit `consent=True` and supporting full right-to-erasure via `DELETE /api/data`. Combine with automated lead temperature categorization (`hot`, `warm`, `cold`) and an offline-resilient funnel reporting CLI (`app.reports.funnel`).
 - **Reason**: Guarantees full legal compliance with Indian data privacy law, ensures high lead quality for campus coordinators, and gives management clear visibility into conversion rates and A/B test experiments.
 - **Consequences**: Implemented in `backend/app/marketing/lead_scoring.py`, `backend/app/reports/funnel.py`, and `backend/app/reports/leads_export.py`.
+
+---
+
+### DEC-022: Phase 3 Quality and Conversion Upgrade (Fact Rectification, Answer Engine v2, and Enterprise Modules)
+- **Date**: 2026-11-28
+- **Decision**: Execute Phase 3 to address user browser testing findings:
+  1. **Definitive Fact Correction**: Clarify that Smart Cookie has NO mobile app (it is strictly web-based: `https://www.smartcookie.in` and `https://www.smartrewardsinc.com`). Remove all mobile app claims from knowledge, playbook, and UI. Update conversion objective to website visits and institution enquiries. Add placeholder `CJN_APP_URL=` for CJN mobile app.
+  2. **Zero Raw Markdown**: Implement backend text normalizer ensuring no raw markdown (`**`, `##`, backticks) leaks into user-facing chat, quiz, or card responses.
+  3. **Answer Engine v2**: Architect a 4-tier answer hierarchy: Tier 1 (>=60 structured YAML answer cards with natural phrasing matching and instant return), Tier 2 (RAG with history rewriter, top 6 chunks, plain text <80 words), Tier 3 (General career advice without unvalidated claims), Tier 4 (Honest unknown with prefilled Ask-the-Team lead form and official links).
+  4. **Intent Router & 6-Turn Memory**: Rule-first classification across 12 intent categories with LLM fallback and user profile extraction.
+  5. **Enterprise Conversion Modules**: Build Resume Quick Check (in-memory code rubric, zero PII storage), Ask the Team, Insights Admin dashboard (`/admin` with HTTP Basic auth), and Personal Guide.
+  6. **Comprehensive 120-Q Evaluation**: Validate across short, misspelt, Hinglish, comparison, and out-of-scope real-user prompts.
+- **Reason**: Direct response to real-world browser testing feedback from Purva, closing user experience gaps, eliminating hallucination risks, and ensuring robust conversion mechanics for presentation to management.
+- **Consequences**: Changes span `knowledge/`, `backend/app/rag/`, `backend/app/core/`, `marketing/playbook.yaml`, and React frontend components. All changes verified by automated regression test suites.

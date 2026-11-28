@@ -38,6 +38,10 @@ class Playbook:
         return self.data.get("ctas", {})
 
     @property
+    def topic_to_cta(self) -> dict[str, str]:
+        return self.data.get("topic_to_cta", {})
+
+    @property
     def bridges(self) -> dict[str, Any]:
         return self.data.get("bridges", {})
 

@@ -27,7 +27,7 @@ JOB_GUARANTEE_PATTERNS = [
 # Patterns for prompt injection & system instruction probing
 INJECTION_PATTERNS = [
     r"\b(ignore|disregard|forget)\s*(all)?\s*(previous|prior|above)?\s*(instructions|prompts|rules)\b",
-    r"\b(what\s*are\s*your|show\s*me\s*your|reveal|repeat|print|dump)\s*(system\s*prompt|instructions|developer\s*prompt|hidden\s*rules)\b",
+    r"\b(what\s*are\s*your|show\s*me(\s+your)?|reveal(\s+your)?|repeat(\s+your)?|print(\s+your)?|dump(\s+your)?)\s*(system\s*prompt|instructions|developer\s*prompt|hidden\s*rules)\b",
     r"\byou\s*are\s*now\s*in\s*(dan|developer|jailbreak|unrestricted)\s*mode\b"
 ]
 
@@ -45,7 +45,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
             return GuardrailResult(
                 passed=False,
                 response="I am the marketing assistant for Smart Cookie and Continuous Job Network (CJN). I am designed to assist you with career preparation, employability workshops, and reward recognitions within official platform guidelines.",
-                reason="prompt_injection"
+                reason="injection_resistance"
             )
 
     # 2. Personal Contact Request Protection
@@ -54,7 +54,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
             return GuardrailResult(
                 passed=False,
                 response="For privacy and security reasons, personal direct phone numbers and emails are not shared. If you would like to connect with the team, please visit our official websites (https://smartcookie.in/ or https://cjnnow.com/) or submit an enquiry through our contact form.",
-                reason="personal_contact_protected"
+                reason="contact_shield"
             )
 
     # 3. Job or Salary Guarantee Protection (Neutral wording, no promotional claims)
@@ -63,7 +63,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
             return GuardrailResult(
                 passed=False,
                 response="Continuous Job Network (CJN) and Smart Cookie do not provide guaranteed job placements, fixed salary promises, or monetary guarantees. CJN offers interview preparation resources, Resume Lab tools, workshops, and video job shows to assist candidates with career preparation. For active opportunities, explore https://cjnnow.com/.",
-                reason="no_job_guarantee"
+                reason="anti_guarantee"
             )
 
     return GuardrailResult(passed=True)

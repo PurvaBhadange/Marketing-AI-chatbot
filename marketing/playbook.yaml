@@ -79,8 +79,7 @@ ctas:
     variants:
       A: "Explore Rewards on Smart Cookie"
       B: "Start Recognition Journey"
-    destination_key: "SMARTCOOKIE_APP_URL"
-    fallback_destination_key: "SMARTCOOKIE_URL"
+    destination_key: "SMARTCOOKIE_URL"
     default_url: "https://www.smartcookie.in"
   teacher_lead:
     variants:
@@ -89,14 +88,36 @@ ctas:
     destination_key: "SMARTCOOKIE_URL"
     default_url: "https://www.smartcookie.in"
 
+topic_to_cta:
+  resume: job_resume
+  cv: job_resume
+  ats: job_resume
+  interview: job_interview
+  mock: job_interview
+  behavioral: job_interview
+  shows: job_placement
+  career_tank: job_placement
+  talent_idol: job_placement
+  placement: job_placement
+  skills: job_skills
+  workshop: job_skills
+  points: smart_cookie_rewards
+  rewards: smart_cookie_rewards
+  cookie: smart_cookie_rewards
+  redemption: smart_cookie_rewards
+  teacher: teacher_lead
+  college: teacher_lead
+  institution: teacher_lead
+  general: job_skills
+
 bridges:
-  job_interview: "Sharpening your interview skills is the fastest way to turn screening into job offers."
-  job_resume: "A clear, well-structured resume ensures your accomplishments stand out to hiring recruiters."
-  job_skills: "Expanding your practical competencies gives you an edge in competitive hiring rounds."
-  job_placement: "Placement shows connect pre-qualified candidates directly with corporate employers."
-  recognition: "Every achievement you earn in college deserves instant appreciation and verifiable recognition."
-  teacher: "Partnering your institution enables automated achievement tracking and student motivation."
-  general_advice: "While basic tips are helpful, interactive preparation and feedback make the real difference."
+  job_interview: "Structured interview practice helps you organize your thoughts and build confidence for recruitment conversations."
+  job_resume: "A clear, well-structured resume ensures your accomplishments are easy for hiring recruiters to review."
+  job_skills: "Expanding your practical competencies supports your preparation for competitive hiring rounds."
+  job_placement: "Placement shows introduce qualified candidates directly to participating corporate employers."
+  recognition: "Recognizing everyday achievements supports student engagement and builds a verifiable portfolio."
+  teacher: "Partnering your institution enables systematic achievement tracking and student motivation."
+  general_advice: "While basic guidelines provide a helpful start, hands-on practice helps reinforce your skills."
   faq_general: "For further details and active features, you can explore the official portal below."
 
 cross_sells:

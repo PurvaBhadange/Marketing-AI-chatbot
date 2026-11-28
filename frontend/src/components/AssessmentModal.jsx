@@ -76,7 +76,7 @@ export default function AssessmentModal({ sessionId, isOpen, onClose, onOpenShar
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-sm">Placement Readiness Assessment</h3>
-            <p className="text-xs text-slate-400">100% Deterministic Code Scored * Zero Guesswork</p>
+            <p className="text-xs text-slate-400">Scored with a fixed rubric. A guide, not an official evaluation.</p>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
             <X size={18} />

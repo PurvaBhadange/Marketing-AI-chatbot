@@ -24,42 +24,53 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
     );
   }
 
+  const showDebug = import.meta.env.VITE_SHOW_DEBUG === 'true';
   const confidencePct = message.confidence ? Math.round(message.confidence * 100) : null;
   const isLowConfidence = message.confidence && message.confidence < 0.42;
+
+  // Filter sources to ensure only official websites, never internal PDF names
+  const cleanSources = (message.sources || []).map(src => {
+    if (!src || src.toLowerCase().includes('.pdf')) {
+      return src && src.toLowerCase().includes('cjn') ? 'https://cjnnow.com' : 'https://smartcookie.in';
+    }
+    return src;
+  }).filter((v, i, a) => a.indexOf(v) === i);
 
   return (
     <div className="flex justify-start mb-6">
       <div className="max-w-[85%] sm:max-w-[75%] bg-white border border-slate-200 text-slate-900 p-4 rounded-2xl rounded-tl-sm text-xs shadow-xs space-y-3">
-        {/* Header metadata pill row */}
-        <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          {message.product && message.product !== 'unknown' && message.product !== 'both' && (
-            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium ${
-              message.product === 'Smart Cookie'
-                ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                : 'bg-blue-50 text-blue-800 border border-blue-200'
-            }`}>
-              {message.product === 'Smart Cookie' ? <Award size={12} /> : <Briefcase size={12} />}
-              {message.product}
-            </span>
-          )}
+        {/* Header metadata pill row (only shown when debug is enabled or for clean product tag) */}
+        {(showDebug || (message.product && message.product !== 'unknown' && message.product !== 'both')) && (
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            {message.product && message.product !== 'unknown' && message.product !== 'both' && (
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium ${
+                message.product === 'Smart Cookie'
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-blue-50 text-blue-800 border border-blue-200'
+              }`}>
+                {message.product === 'Smart Cookie' ? <Award size={12} /> : <Briefcase size={12} />}
+                {message.product}
+              </span>
+            )}
 
-          {confidencePct !== null && (
-            <span className={`px-2 py-0.5 rounded-md font-mono text-[11px] font-medium ${
-              isLowConfidence
-                ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                : 'bg-slate-100 text-slate-700 border border-slate-200'
-            }`}>
-              {confidencePct}% confidence
-            </span>
-          )}
+            {showDebug && confidencePct !== null && (
+              <span className={`px-2 py-0.5 rounded-md font-mono text-[11px] font-medium ${
+                isLowConfidence
+                  ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                  : 'bg-slate-100 text-slate-700 border border-slate-200'
+              }`}>
+                {confidencePct}% confidence
+              </span>
+            )}
 
-          {message.guardrail_triggered && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium bg-red-50 text-red-700 border border-red-200">
-              <ShieldAlert size={12} />
-              Policy Guardrail
-            </span>
-          )}
-        </div>
+            {showDebug && message.guardrail_triggered && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium bg-red-50 text-red-700 border border-red-200">
+                <ShieldAlert size={12} />
+                {message.guardrail_triggered}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Message body */}
         <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs">
@@ -94,8 +105,8 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
           </div>
         )}
 
-        {/* Optional Cross-Sell Banner */}
-        {message.cross_sell && (
+        {/* Optional Cross-Sell Banner (Only rendered if text is non-empty) */}
+        {message.cross_sell && message.cross_sell.text && message.cross_sell.text.trim() !== '' && (
           <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl flex items-center justify-between gap-2 text-[11px] text-emerald-900">
             <span className="leading-tight">{message.cross_sell.text}</span>
             <a
@@ -110,18 +121,21 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
         )}
 
         {/* Sources citation section */}
-        {message.sources && message.sources.length > 0 && (
+        {cleanSources.length > 0 && (
           <div className="pt-2 border-t border-slate-100">
-            <p className="text-[11px] font-semibold text-slate-500 mb-1">Referenced Knowledge:</p>
-            <div className="flex flex-wrap gap-1">
-              {message.sources.map((src, i) => (
-                <span
+            <p className="text-[11px] font-semibold text-slate-500 mb-1">Learn more:</p>
+            <div className="flex flex-wrap gap-1.5">
+              {cleanSources.map((src, i) => (
+                <a
                   key={i}
-                  className="inline-flex items-center gap-1 text-[10px] bg-slate-50 text-slate-600 px-2 py-0.5 rounded border border-slate-200"
+                  href={src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[10px] bg-slate-50 hover:bg-slate-100 text-blue-600 hover:text-blue-700 px-2 py-0.5 rounded border border-slate-200 transition-colors"
                 >
                   <ExternalLink size={10} className="text-slate-400" />
                   {src}
-                </span>
+                </a>
               ))}
             </div>
           </div>

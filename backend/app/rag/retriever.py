@@ -4,6 +4,7 @@ from backend.app.core.config import settings
 from backend.app.rag.store import get_or_create_collection
 from backend.app.llm.ollama import ollama_client
 from backend.app.core.guardrails import check_input_guardrails, sanitize_output
+from backend.app.core.normalizer import normalize_text
 
 logger = logging.getLogger(__name__)
 
@@ -161,10 +162,10 @@ class RAGRetriever:
         chunks = self.retrieve(query)
         if not chunks:
             return {
-                "answer": "I'm not sure about that. For accurate details, please visit our official websites at https://smartcookie.in/ or https://cjnnow.com/.",
+                "answer": "I don't have confirmed details on that yet. For accurate details, please visit our official websites at https://smartcookie.in/ or https://cjnnow.com/.",
                 "sources": [],
                 "confidence": 0.0,
-                "guardrail_triggered": "low_confidence_fallback"
+                "guardrail_triggered": "low_confidence"
             }
 
         best_similarity = max(c["similarity"] for c in chunks)
@@ -174,10 +175,10 @@ class RAGRetriever:
             detected = detect_product(query)
             link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
             return {
-                "answer": f"I'm not sure about that. For accurate and up-to-date information, please visit our official platforms at {link}.",
-                "sources": [],
+                "answer": f"I don't have confirmed details on that yet. For accurate and up-to-date information, please visit our official platforms at {link}.",
+                "sources": [link] if link else [],
                 "confidence": best_similarity,
-                "guardrail_triggered": "low_confidence_fallback"
+                "guardrail_triggered": "low_confidence"
             }
 
         # Filter chunks that meet the minimum relevance
@@ -188,6 +189,10 @@ class RAGRetriever:
         for idx, c in enumerate(relevant_chunks[:4], 1):
             prod = c["metadata"].get("product", "Platform")
             src_url = c["metadata"].get("source_url", "")
+            # Ensure only official URLs, never internal PDF names or write-up labels
+            if not src_url or ".pdf" in src_url.lower():
+                src_url = settings.SMARTCOOKIE_URL if "smart" in prod.lower() else settings.CJNNOW_URL
+
             status = c["metadata"].get("status", "VERIFIED")
             context_blocks.append(f"[Document {idx} | {prod} | Status: {status}]\n{c['text']}")
             if src_url and src_url not in sources:
@@ -220,7 +225,7 @@ Answer in short, simple English based strictly on the context:"""
                 system=system_prompt,
                 temperature=0.1
             )
-            clean_answer = sanitize_output(raw_answer.strip())
+            clean_answer = normalize_text(sanitize_output(raw_answer.strip()))
             return {
                 "answer": clean_answer,
                 "sources": sources,

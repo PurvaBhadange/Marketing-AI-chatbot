@@ -1,4 +1,5 @@
 from typing import Any
+from backend.app.core.normalizer import normalize_text
 
 ACHIEVEMENT_CATEGORIES = {
     "academics": {
@@ -85,10 +86,10 @@ def evaluate_achievements(achievements: list[dict[str, str]]) -> dict[str, Any]:
             "soft_reward": "Participation Star"
         })
 
-    profile_summary = (
+    profile_summary = normalize_text(
         f"Based on your {len(category_summary)} shared achievement(s), you have an estimated recognition "
-        f"potential of **{total_estimated_points} Green Points (Reward Points)** and qualification for "
-        f"{len(earned_badges)} Soft Rewards on Smart Cookie!"
+        f"potential of {total_estimated_points} Green Points (Reward Points) and qualification for "
+        f"{len(earned_badges)} Soft Rewards on Smart Cookie."
     )
 
     return {
@@ -97,5 +98,5 @@ def evaluate_achievements(achievements: list[dict[str, str]]) -> dict[str, Any]:
         "soft_rewards": earned_badges,
         "achievements_breakdown": category_summary,
         "profile_summary": profile_summary,
-        "disclaimer": VALIDATION_DISCLAIMER
+        "disclaimer": normalize_text(VALIDATION_DISCLAIMER)
     }
