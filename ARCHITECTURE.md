@@ -1,5 +1,9 @@
 # ARCHITECTURE.md: System Architecture & Technical Design
 
+> **Interactive Architecture Visualizations**:
+> - 📊 [Interactive System Architecture Diagram](file:///docs/diagrams/system-architecture.html) (Local-first standalone architecture, boundary isolation, data persistence)
+> - 🔄 [Interactive Chat Request Lifecycle Diagram](file:///docs/diagrams/chat-flow.html) (End-to-end sequence from user prompt through guardrails, Chroma RAG, Ollama synthesis, to UI render)
+
 ## 1. System Overview & Layered Architecture
 The **Marketing AI Chatbot** is built as a modular multi-tier application designed for standalone local execution and future embeddability.
 

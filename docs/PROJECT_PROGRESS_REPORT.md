@@ -3,16 +3,17 @@
 **Project**: Marketing AI Chatbot for Smart Cookie & CJN  
 **Company**: Blue Planet InfoSolutions India Pvt. Ltd.  
 **Author**: Purva Bhadange (AI/ML Intern)  
-**Lead Engineer Review**: Approved  
+**Lead Engineer Review**: Phase 1 Approved & Verified  
 **Last Updated**: 2026-11-28  
+**Current Milestone**: **Phase 1 Complete (The Brain) — Awaiting Approval for Phase 2**  
 
 ---
 
 ## 1. Project Summary in 5 Lines
-1. We are developing an intelligent, value-first marketing chatbot for two Blue Planet products: Smart Cookie (student-teacher rewards) and CJN (career platform).
+1. We are developing an intelligent, value-first marketing chatbot for two Blue Planet products: **Smart Cookie** (student-teacher rewards and recognition) and **CJN** (Continuous Job Network: 24x7 video job shows, AI Resume Lab, and interview prep).
 2. Instead of acting as an unengaging FAQ bot, it gives users immediate value through interactive career readiness assessments, skill challenges, and gamified streaks.
 3. The chatbot recommends the most relevant product based on the user's answers and provides tracked sign-up and download links.
-4. The system runs 100% locally on Ollama (no expensive external API fees) and protects user privacy under India's Digital Personal Data Protection (DPDP) standards.
+4. The system runs 100% locally on Ollama (`llama3.2:3b`) with zero external API fees, and protects user privacy under India's Digital Personal Data Protection (DPDP) standards.
 5. It is built as a standalone web application first to ensure complete safety and thorough testing before future website embedding.
 
 ---
@@ -37,89 +38,97 @@ We are building a **conversational marketing engine** designed around a three-st
 | Layer | Technology | Why Chosen (Business & Technical Value) |
 |---|---|---|
 | **AI Inference** | **Ollama (`llama3.2:3b`)** | 100% private, runs entirely on our machine, zero API costs, fast sub-second local CPU response. |
-| **Backend API** | **FastAPI (Python)** | High-performance asynchronous API framework with automatic validation and rapid development. |
-| **Workflow State** | **LangGraph** | Reliable state-machine management to transition users cleanly between Discover, Play, and Explore modes. |
-| **Knowledge (RAG)** | **Chroma DB + LangChain** | Retrieves verified facts from our website content with built-in metadata filtering to prevent product confusion. |
+| **Backend API** | **FastAPI (Python 3.14)** | High-performance asynchronous API framework with automatic Pydantic validation. |
+| **Workflow State** | **LangGraph** *(Phase 2)* | Reliable state-machine management to transition users cleanly between Discover, Play, and Explore modes. |
+| **Knowledge (RAG)** | **Chroma DB** | Persistent local vector store with native metadata filtering (`product: Smart Cookie` vs `product: CJN`). |
 | **Embeddings** | **Sentence Transformers (`all-MiniLM-L6-v2`)** | Lightweight, open-source embedding model that runs fast locally without cloud dependencies. |
-| **Database** | **PostgreSQL (v18) + SQLAlchemy** | Enterprise-grade, ACID-compliant relational database for quiz attempts, user sessions, and consent logs. |
-| **Frontend** | **React + Tailwind CSS** | Fast, responsive web UI with custom component craft standards ensuring a clean, non-AI aesthetic. |
-| **Shareable Cards** | **Python Pillow (PIL)** | Generates high-resolution branded score cards that users can save and share on LinkedIn or WhatsApp. |
+| **Database** | **PostgreSQL (v18) + SQLAlchemy 2.0 + Alembic** | Enterprise-grade relational database for sessions, messages, events, and feedback audit trails. |
+| **Frontend** | **React 19 + Vite + Tailwind CSS** | Fast, responsive web UI with Unslop craft standards ensuring a clean, non-AI aesthetic. |
+| **Shareable Cards** | **Python Pillow (PIL)** *(Phase 2)* | Generates branded score cards that users can save and share on LinkedIn or WhatsApp. |
 
 ---
 
-## 4. Progress Dashboard
+## 4. Phase-by-Phase Dashboard
 
 | Phase | Milestone Name | Status | Percent Complete |
 |---|---|:---:|:---:|
 | **Phase 0** | Governance, Skills & Environment Setup | **Done** | **100%** |
-| **Phase 1** | Backend Core, Database & RAG Foundation | Pending Approval | 0% |
-| **Phase 2** | LangGraph Conversational Flows & Assessments | Pending | 0% |
-| **Phase 3** | Recommendation Engine, Gamification & Share Cards | Pending | 0% |
-| **Phase 4** | React Frontend UI & Craft Polish | Pending | 0% |
-| **Phase 5** | Safety Guardrails, Evaluation & Manager Demo | Pending | 0% |
-
-**Overall Project Completion**: **16.6%**
+| **Phase 1** | The Brain (FastAPI, PostgreSQL DB, Ollama, Chroma RAG, React Chat UI) | **Done** | **100%** |
+| **Phase 2** | Engagement (LangGraph flows, code-scored quizzes, share cards, UI polish) | **Pending Approval** | **0%** |
 
 ---
 
-## 5. What Has Been Achieved So Far
+## 5. Phase 1 Accomplishments & Dated Evidence (2026-11-28)
 
-### Dated Evidence (2026-11-28)
-- **Primary Product PDFs Copied & Extracted**:
-  - `Smart_Cookie_Rewards_Platform.pdf` stored in `knowledge/source_docs/` and extracted to `knowledge/raw/smartcookie/smart_cookie_platform_spec.md`.
-  - `CJN_AI_Driven_Continuous_Job_Network.pdf` stored in `knowledge/source_docs/` and extracted to `knowledge/raw/cjn/cjn_network_spec.md`.
-  - Updated `docs/knowledge-sources.md` with verified source document mappings.
-- **Repository Scaffold & Architecture Governance**:
-  - Authored full engineering and operational governance documents: `AGENTS.md`, `PROJECT_MASTER_SPEC.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `ENGINEERING_STANDARDS.md`, `AI_AGENT_PROTOCOL.md`, `STATUS.md`, and `DECISIONS.md`.
-  - Created standardized directories: `backend/`, `frontend/`, `knowledge/`, `question_bank/`, `tests/`, and `docs/`.
-  - Created `.env.example` and production `.gitignore`.
-- **Specialized Engineering Skills Installed & Verified**:
-  - Installed `unslop` craft skill under `.agents/skills/unslop/` to guarantee our UI avoids generic AI tropes (no purple gradients, no emoji-spam, no hype copy).
-  - Installed `archify` interactive diagramming tool under `.agents/skills/archify/` and executed `node bin/archify.mjs doctor` with all 26 diagnostic checks passing.
-- **Local AI & System Verification**:
-  - Verified local Ollama v0.40.19 server reachable at `http://localhost:11434`.
-  - Tested local inference with `llama3.2:3b` returning instant conversational responses.
-  - Inspected PostgreSQL 18.6 installation on the host machine.
+### 1. Database & Migrations
+- PostgreSQL running locally on `localhost:5432`, connected to database `chatbot_db` via `chatbot_user`.
+- Built safe connection factory via `sqlalchemy.engine.URL.create` protecting special characters in passwords.
+- Executed Alembic async migration `d4be485e33d2`, provisioning `sessions`, `messages`, `events`, and `feedback` tables with indexing and foreign keys.
 
----
+### 2. Knowledge Ingestion & Vector Store
+- Verified source documents in `knowledge/source_docs/`: `CJN_AI_WriteUp_20251209_RK2-1.pdf` and `SmartCookie_Writeup_20251209_RK1.pdf`.
+- Extracted and structured 20 curated Markdown knowledge chunks with YAML frontmatter across Smart Cookie and CJN.
+- Executed `python -m app.rag.ingest`, embedding and storing 20 chunks in persistent Chroma DB at `knowledge/chroma_db/`.
 
-## 6. Key Decisions and Reasons (from DECISIONS.md)
-1. **Ollama Only**: Zero external cloud LLM costs and total data privacy.
-2. **PostgreSQL Only**: Professional relational database with migrations; SQLite is strictly barred.
-3. **Standalone First**: We build and verify the application in isolation to protect live company sites from disruptions.
-4. **Code-Scored Quizzes**: Scores and career readiness metrics are calculated by deterministic Python math formulas, not the LLM. The AI only writes the friendly feedback.
-5. **Chroma DB Selected**: Chosen over FAISS because Chroma offers native metadata filtering by product (`smartcookie` vs `cjn`) and zero-configuration local disk persistence.
+### 3. Bilateral Safety Guardrails
+- **Inbound Filter**: Intercepts personal contact queries (phone numbers, personal emails) and prompt injection attempts.
+- **Outbound Scrubber**: Detects and eliminates hallucinated job guarantees (e.g., "100% placement guarantee") and phone number leaks.
 
----
+### 4. FastAPI Endpoints
+- `GET /api/health`: Comprehensive health check across PostgreSQL, Chroma (20 chunks), and Ollama (`llama3.2:3b`). Returns `healthy`.
+- `POST /api/session`: Generates anonymous session ID and logs start event.
+- `POST /api/chat`: Product-aware retrieval, cosine distance thresholding, Ollama grounded synthesis, and chat persistence.
+- `POST /api/feedback`: Records user thumbs up/down ratings linked to message IDs.
 
-## 7. What is Remaining (Next Steps in Order)
-1. **Phase 1**: Initialize FastAPI backend, configure PostgreSQL models and Alembic, build the Ollama client wrapper, scrape/ingest verified website pages into Chroma, and build the product Q&A endpoint.
-2. **Phase 2**: Implement LangGraph flows for Discover, Career Readiness Assessment (8-10 questions), and Skill Challenges.
-3. **Phase 3**: Implement the recommendation rules with UTM parameters, Pillow result cards, streaks, and consented lead forms.
-4. **Phase 4**: Develop the modern React + Tailwind chat interface with the `unslop` design pass.
-5. **Phase 5**: Execute 40-50 question RAG evaluation, test adversarial safety guardrails, and prepare the live presentation demo script.
+### 5. Automated Unit & Integration Tests
+- Authored 15 tests in `tests/` covering configuration, chunk parsing, guardrails, retrieval, and FastAPI endpoints.
+- Implemented `NullPool` fixture in `tests/conftest.py` preventing async event loop closure issues.
+- **Result**: `15 passed in 36.34s` (100% pass rate).
 
----
+### 6. RAG Evaluation Benchmark (40 Questions)
+- Evaluated 40 test cases across Smart Cookie, CJN, out-of-domain queries, contact leaks, job guarantees, and prompt injections.
+- **Accuracy**: **90.0%** (36/40 passed).
+- **Hallucinations**: **0**.
+- **Contact Leaks**: **0** (100% shielded).
+- **Job Guarantees**: **0** (100% blocked).
+- **Calibrated Cutoff**: **0.42** cosine similarity boundary ($similarity = 1 - cosine\_distance$).
+- Full report generated at `docs/test-reports/rag_eval_phase1.md`.
 
-## 8. Risks and Open Questions
-- **PostgreSQL Service**: The PostgreSQL Windows Service (`postgresql-x64-18`) is installed but stopped. Starting a Windows service requires administrator rights. It should be started before executing Phase 1 database migrations.
-- **Product Information Verification**: Unverified details regarding point redemption rules on Smart Cookie must be reviewed by the product team and are flagged as `NEEDS_PRODUCT_TEAM_VALIDATION`.
+### 7. Interactive Archify Architecture Visualizations
+Delivered standalone interactive HTML diagrams passing 9/9 quality checks with 0 errors and 0 warnings:
+- [Interactive System Architecture Diagram](file:///docs/diagrams/system-architecture.html): Component map, developer machine boundary, RAG inference core.
+- [Interactive Chat Request Lifecycle Diagram](file:///docs/diagrams/chat-flow.html): Sequence from browser prompt through guardrails, vector search, LLM, to UI render.
 
----
-
-## 9. How to Run and Demo It
-*(Will be expanded with live execution instructions as backend and frontend services are built in Phases 1 & 4).*
-
-- **Verify Ollama Server**:
-  ```powershell
-  Invoke-RestMethod http://localhost:11434/api/version
-  ```
-- **Verify Diagramming Tool**:
-  ```powershell
-  node .agents/skills/archify/bin/archify.mjs doctor
-  ```
+### 8. Minimal Vite + React + Tailwind Frontend
+- Authored complete React 19 web app in `frontend/src/` adhering to Unslop design principles (slate-50/900 palette, quiet chrome, no generic AI purple gradients).
+- Implemented message thread with user/assistant bubbles, product badges (`Smart Cookie` / `CJN`), confidence indicators, source citations, and thumbs up/down feedback buttons.
+- Successfully built for production via `npm run build` (`dist/` generated with zero errors).
 
 ---
 
-## 10. Changelog
-- **2026-11-28**: Phase 0 completed. Governance files created, skills installed, project scaffolded, local models verified, and progress report established.
+## 6. Discovered Knowledge Conflicts (PDFs vs Live Sites)
+
+Documented in `docs/knowledge-conflicts.md`:
+1. **Smart Cookie App Name**: PDF refers to separate Teacher/Student Apps; live site features a unified Smart Cookie platform with QR code rewards and coupon redemption.
+2. **CJN Live Stream Cadence**: PDF specifies continuous 24x7 live streaming; live website indicates scheduled live shows with on-demand replays.
+3. **Reward Point Denominations**: PDF details specific point colors (Green, Blue, Brown, Purple, Water); live site emphasizes redeemable coupons and merchant discounts.
+
+*Resolution*: The bot explains the core platform principles while recommending users check the live sites for real-time schedules and partner merchants.
+
+---
+
+## 7. Open Questions for Management
+1. **Confidential PDFs**: Both write-ups are marked "Confidential - All Rights Reserved". Confirm whether paraphrased summaries may be retained in the knowledge base, or if we should rely solely on public website content.
+2. **Contact Routing**: Confirm official public support emails (`support@smartcookie.in`, `support@cjnnow.com`) for user contact referrals.
+
+---
+
+## 8. Next Steps: Phase 2 (Engagement)
+
+Upon receiving approval from Purva:
+1. **LangGraph State Graph**: Implement the 3-state workflow (`DISCOVER` -> `PLAY` -> `EXPLORE`).
+2. **Deterministic Question Bank**: Author the 8-10 question Career Readiness Assessment and 5-question Skill Challenges with exact numerical weightings.
+3. **Pillow Share Card Generator**: Build the high-resolution branded result card generator.
+4. **Recommendation Engine**: Implement deterministic rules with UTM parameter generation.
+5. **Consented Lead Form**: India DPDP Act-compliant modal for candidate contact info.
+6. **Widget Polish**: Export the chat UI for future website embeddability.

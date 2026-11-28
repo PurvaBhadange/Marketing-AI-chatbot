@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d5fcb97e-affb-425b-8352-14a925b1dcbb",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\purva\\OneDrive\\Desktop\\PROJECTS\\AI CHATBOT\\Marketing-AI-chatbot\\docs\\diagrams\\system-architecture.candidate.json",
+  "output": "C:\\Users\\purva\\OneDrive\\Desktop\\PROJECTS\\AI CHATBOT\\Marketing-AI-chatbot\\docs\\diagrams\\system-architecture.html",
+  "specification": {
+    "sha256": "419f19e006c14726218f6a3131473ee30423fc62ddc55963cf95774130746194",
+    "bytes": 3950
+  },
+  "artifact": {
+    "sha256": "164485867c1d807b25aee2cef1970260b627172f84b0d129a181bae2473b4c90",
+    "bytes": 846489
+  }
+}

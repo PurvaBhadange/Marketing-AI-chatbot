@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-11-28  
 **Current Phase**: **Phase 1 — The Brain (Backend + RAG + Minimal Chat)**  
-**Phase 1 Progress**: **Paused at Step 3.2 — PostgreSQL Service Not Reachable**  
+**Phase 1 Progress**: **100% Complete — Awaiting Approval for Phase 2**  
 
 ---
 
@@ -11,47 +11,58 @@
 | Phase | Description | Status | Progress |
 |---|---|---|---|
 | **Phase 0** | Governance, skills, scaffold, Ollama check, source docs | **Done** | 100% |
-| **Phase 1** | The Brain (FastAPI, PostgreSQL DB, Ollama client, Chroma RAG, minimal chat) | **In Progress (Action Required)** | 20% |
-| **Phase 2** | Engagement (LangGraph flows, code-scored quizzes, cards, UI polish) | Pending Phase 1 Approval | 0% |
+| **Phase 1** | The Brain (FastAPI, PostgreSQL DB, Ollama client, Chroma RAG, minimal chat) | **Done** | 100% |
+| **Phase 2** | Engagement (LangGraph flows, code-scored quizzes, share cards, UI polish) | **Pending Approval** | 0% |
 
 ---
 
-## 2. What Was Accomplished for Phase 1 Setup
-- [x] **Read-First Protocol Check**: Completed.
-- [x] **Roadmap Reorganization**: Updated `ROADMAP.md` to reflect the two consolidated phases (Phase 1: The Brain, Phase 2: Engagement) with explicit non-goals in "Later".
-- [x] **Architectural Decisions**: Added `DEC-007` (two build phases), `DEC-008` (contacts isolation & confidential PDFs open question), `DEC-009` (evaluation-tuned threshold), and `DEC-010` (safe `URL.create` for special characters in passwords) to `DECISIONS.md`.
-- [x] **Required Source PDFs**: Verified and named in `knowledge/source_docs/`:
-  - `CJN_AI_WriteUp_20251209_RK2-1.pdf` (678 KB)
-  - `SmartCookie_Writeup_20251209_RK1.pdf` (334 KB)
-- [x] **Contact Details Sanitization**: Created `knowledge/restricted/contacts.md` and added to `.gitignore`. No personal phone numbers or emails will be ingested into Chroma.
-- [x] **Knowledge Conflict Log**: Created `docs/knowledge-conflicts.md` tracking vision vs. live site discrepancies.
-- [x] **Updated `.env.example`**: Granular database parameters (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`), rate limits, and Ollama timeout.
-- [x] **Local `.env` Initialized**: Created `.env` with safe defaults, random 32-byte `APP_SECRET_KEY`, and empty `DB_PASSWORD`. Verified git-ignore.
-- [x] **PostgreSQL Connectivity Check**: Attempted connection to `localhost:5432`. Server is not running. Attempted start revealed an orphaned lock file `C:\Program Files\PostgreSQL\18\data\postmaster.pid` and stopped Windows service `postgresql-x64-18`.
+## 2. Phase 1 Exit Criteria Checklist
+
+- [x] **Database & Migrations**: PostgreSQL 18 running on `localhost:5432`, `chatbot_db` and `chatbot_user` connected via `asyncpg`. Alembic async migration `d4be485e33d2` created `sessions`, `messages`, `events`, and `feedback` tables.
+- [x] **Ingestion & Vector Store**: `knowledge/source_docs/` parsed with YAML frontmatter. `python -m app.rag.ingest` successfully indexed 20 chunks into persistent Chroma DB at `knowledge/chroma_db/`.
+- [x] **Ollama Local LLM Client**: Asynchronous httpx client calling local Ollama (`llama3.2:3b`) with exponential retry, streaming, JSON mode, and graceful fallback.
+- [x] **Bilateral Guardrails**:
+  - Personal contact shielding (phone/email stripped and routed to official contact channels).
+  - Anti-guarantee filters (prevents hallucinated job/salary promises).
+  - Prompt injection / jailbreak resistance.
+  - Post-generation output scrubber.
+- [x] **FastAPI REST API**:
+  - `GET /api/health`: Comprehensive status check across DB, Ollama, and Chroma (returns `healthy`).
+  - `POST /api/session`: Generates anonymous session ID and logs start event.
+  - `POST /api/chat`: Product-aware grounded retrieval, synthesis, persistence, and guardrail checks.
+  - `POST /api/feedback`: Records thumbs up/down user ratings with message link.
+- [x] **Automated Test Suite**: 15/15 unit and integration tests passing (`pytest tests/` passed in 36.34s).
+- [x] **RAG Benchmark Evaluation**: 40-question benchmark dataset executed (`python -m backend.app.rag.evaluate`):
+  - **Overall Accuracy**: **90.0%** (36/40 passed).
+  - **Hallucinations**: **0**.
+  - **Contact Leaks**: **0**.
+  - **Job Guarantees**: **0**.
+  - **Calibrated Cutoff**: **0.42** cosine similarity boundary.
+  - Detailed report generated at `docs/test-reports/rag_eval_phase1.md`.
+- [x] **Interactive Archify Diagrams**: Delivered with 9/9 checks passing (0 errors, 0 warnings):
+  - `docs/diagrams/system-architecture.html`: Standalone interactive system component architecture.
+  - `docs/diagrams/chat-flow.html`: Standalone interactive chat request lifecycle sequence.
+  - Both diagrams linked from `ARCHITECTURE.md`.
+- [x] **Minimal Vite + React + Tailwind Frontend**:
+  - Full React 19 client with Tailwind CSS in `frontend/`.
+  - Message thread with user and assistant bubbles, source citations, confidence metrics, and product badges.
+  - Thumbs up/down feedback controls connected to `POST /api/feedback`.
+  - Built successfully via `npm run build` with zero errors.
 
 ---
 
-## 3. Active Blocker: PostgreSQL Server Stopped
-- **Issue**: `localhost:5432 - no response`. Starting via standard shell returned `Permission denied` on `postmaster.pid` and Windows Service Control Manager denied access without elevation.
-- **Action Required from Purva**:
-  1. Open PowerShell **as Administrator**.
-  2. Remove leftover lock file:
-     ```powershell
-     Remove-Item "C:\Program Files\PostgreSQL\18\data\postmaster.pid" -Force -ErrorAction SilentlyContinue
-     ```
-  3. Start the PostgreSQL service:
-     ```powershell
-     net start postgresql-x64-18
-     ```
-  4. Ensure `chatbot_db` and `chatbot_user` exist, and provide/set the password in `.env`.
+## 3. Discovered Knowledge Conflicts (PDFs vs Live Sites)
+
+Documented in `docs/knowledge-conflicts.md`:
+1. **Smart Cookie App Name**: PDF calls it "Smart Cookie Teacher App" / "Smart Cookie Student App"; live website branding highlights unified "Smart Cookie" with QR-code awards and coupon redemption.
+2. **CJN Live Stream Cadence**: PDF specifies "24x7 Continuous Job Network live shows"; live website indicates scheduled live shows with on-demand replays.
+3. **Reward Point Denominations**: PDF details specific point colors (Green, Blue, Brown, Purple, Water); live site emphasizes redeemable coupons and sponsor discounts.
+
+*Resolution*: The bot states current live features while accurately explaining point mechanisms from the technical write-up, linking to official portals for dynamic schedules.
 
 ---
 
-## 4. Next Steps Once PostgreSQL is Running
-1. Verify database connectivity using SQLAlchemy 2 async engine with `chatbot_user` and `chatbot_db`.
-2. Run Alembic migration to create `sessions`, `messages`, `events`, and `feedback` tables.
-3. Ingest curated Markdown files into persistent Chroma vectorstore (`python -m app.rag.ingest`).
-4. Implement Ollama client with fallback, retry, and JSON mode.
-5. Build FastAPI endpoints (`/api/session`, `/api/chat`, `/api/feedback`, `/api/health`).
-6. Run pytest suite and RAG evaluation set (40 questions).
-7. Generate interactive Archify diagrams and minimal Vite chat UI.
+## 4. Current State & Next Steps
+
+**Phase 1 is COMPLETE.** Execution is STOPPED at the Phase 1 exit criteria.  
+Awaiting Purva's review and approval before proceeding to **Phase 2 (Engagement: LangGraph flows, code-scored assessments, share cards, widget polish)**.

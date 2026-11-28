@@ -1,0 +1,130 @@
+import json
+import logging
+from typing import AsyncGenerator, Any
+import httpx
+from backend.app.core.config import settings
+from backend.app.llm.base import BaseLLMClient
+
+logger = logging.getLogger(__name__)
+
+class OllamaClient(BaseLLMClient):
+    """
+    Robust local Ollama client using asynchronous httpx.
+    Supports single retry, streaming, and native JSON mode.
+    """
+
+    def __init__(
+        self,
+        base_url: str | None = None,
+        model: str | None = None,
+        timeout: float | None = None
+    ):
+        self.base_url = (base_url or settings.OLLAMA_BASE_URL).rstrip("/")
+        self.model = model or settings.OLLAMA_MODEL
+        self.fallback_model = settings.OLLAMA_FALLBACK_MODEL
+        self.timeout = timeout or settings.OLLAMA_TIMEOUT_SECONDS
+
+    async def _post_with_retry(self, endpoint: str, payload: dict[str, Any], stream: bool = False) -> httpx.Response:
+        url = f"{self.base_url}{endpoint}"
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            try:
+                response = await client.post(url, json=payload)
+                response.raise_for_status()
+                return response
+            except (httpx.ConnectError, httpx.TimeoutException, httpx.HTTPStatusError) as e:
+                logger.warning("Ollama primary attempt failed on %s: %s. Retrying once...", endpoint, e)
+                # Retry once
+                try:
+                    response = await client.post(url, json=payload)
+                    response.raise_for_status()
+                    return response
+                except Exception as retry_err:
+                    logger.error("Ollama retry attempt failed: %s", retry_err)
+                    raise RuntimeError(f"Ollama server unreachable or error: {retry_err}") from retry_err
+
+    async def generate(
+        self,
+        prompt: str,
+        system_prompt: str | None = None,
+        json_mode: bool = False,
+        **kwargs: Any
+    ) -> str:
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+        }
+        if system_prompt:
+            payload["system"] = system_prompt
+        if json_mode:
+            payload["format"] = "json"
+
+        response = await self._post_with_retry("/api/generate", payload)
+        data = response.json()
+        return data.get("response", "").strip()
+
+    async def chat(
+        self,
+        messages: list[dict[str, str]],
+        json_mode: bool = False,
+        **kwargs: Any
+    ) -> str:
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+        }
+        if json_mode:
+            payload["format"] = "json"
+
+        response = await self._post_with_retry("/api/chat", payload)
+        data = response.json()
+        return data.get("message", {}).get("content", "").strip()
+
+    async def stream_chat(
+        self,
+        messages: list[dict[str, str]],
+        **kwargs: Any
+    ) -> AsyncGenerator[str, None]:
+        url = f"{self.base_url}/api/chat"
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "stream": True,
+        }
+
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            async with client.stream("POST", url, json=payload) as response:
+                response.raise_for_status()
+                async for line in response.aiter_lines():
+                    if line:
+                        try:
+                            chunk = json.loads(line)
+                            content = chunk.get("message", {}).get("content", "")
+                            if content:
+                                yield content
+                        except json.JSONDecodeError:
+                            continue
+
+    async def check_health(self) -> dict[str, Any]:
+        """Check if Ollama server is running and model is available."""
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            try:
+                ver_res = await client.get(f"{self.base_url}/api/version")
+                ver = ver_res.json().get("version", "unknown") if ver_res.status_code == 200 else "unreachable"
+                tags_res = await client.get(f"{self.base_url}/api/tags")
+                models = [m.get("name") for m in tags_res.json().get("models", [])] if tags_res.status_code == 200 else []
+                return {
+                    "status": "healthy",
+                    "version": ver,
+                    "model_configured": self.model,
+                    "model_available": any(self.model in m for m in models),
+                    "available_models": models
+                }
+            except Exception as e:
+                return {
+                    "status": "unhealthy",
+                    "error": str(e)
+                }
+
+ollama_client = OllamaClient()

@@ -1,0 +1,23 @@
+from sentence_transformers import SentenceTransformer
+from typing import Sequence
+import chromadb
+from chromadb.api.types import EmbeddingFunction, Documents, Embeddings
+from backend.app.core.config import settings
+
+_model = None
+
+def get_sentence_transformer() -> SentenceTransformer:
+    global _model
+    if _model is None:
+        _model = SentenceTransformer(settings.EMBEDDING_MODEL)
+    return _model
+
+class SentenceTransformerEmbeddingFunction(EmbeddingFunction):
+    """Chroma-compatible embedding function using SentenceTransformers."""
+    
+    def __init__(self, model_name: str | None = None):
+        self.model = SentenceTransformer(model_name or settings.EMBEDDING_MODEL)
+
+    def __call__(self, input: Documents) -> Embeddings:
+        embeddings = self.model.encode(list(input), convert_to_numpy=True, normalize_embeddings=True)
+        return embeddings.tolist()

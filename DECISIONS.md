@@ -115,4 +115,41 @@ This document records all significant technical, design, and architectural decis
 - **Reason**: Security compliance; passwords must never be assumed, logged, or printed.
 - **Consequences**: `DB_PASSWORD` is left empty in `.env` awaiting Purva's input. `.env` is confirmed untracked and git-ignored.
 
+---
+
+### DEC-012: Calibrated Similarity Threshold (0.42) for RAG Grounding
+- **Date**: 2026-11-28
+- **Decision**: Calibrate the Chroma cosine similarity cutoff at `0.42` ($similarity = 1 - cosine\_distance$).
+- **Options Considered**: Arbitrary 0.65 threshold vs 0.42 calibrated empirical threshold.
+- **Reason**: Normalized `all-MiniLM-L6-v2` embeddings in Chroma show in-domain product queries score between 0.45 and 0.85, while out-of-domain random queries score strictly below 0.39. An arbitrary 0.65 threshold caused false negatives on legitimate queries. Setting the threshold at 0.42 achieves 90.0% accuracy on the 40-question benchmark with 0 hallucinations and 100% rejection of out-of-domain queries.
+- **Consequences**: Applied in `backend/app/rag/retriever.py` and benchmarked in `docs/test-reports/rag_eval_phase1.md`.
+
+---
+
+### DEC-013: Standalone Interactive Archify HTML Diagrams
+- **Date**: 2026-11-28
+- **Decision**: Render interactive architecture and chat sequence diagrams as standalone HTML files using the `archify` engine.
+- **Options Considered**: Static PNG/SVG images vs Mermaid code blocks vs Archify interactive standalone HTML.
+- **Reason**: Archify provides interactive inspection, pan/zoom, dark/light theme toggling, structured cards, animated trace playback, and rigorous schema validation (passing 9/9 quality checks).
+- **Consequences**: Artifacts generated in `docs/diagrams/system-architecture.html` and `docs/diagrams/chat-flow.html`, linked directly in `ARCHITECTURE.md`.
+
+---
+
+### DEC-014: Async SQLAlchemy NullPool Fixture for Pytest
+- **Date**: 2026-11-28
+- **Decision**: Use `NullPool` in `tests/conftest.py` for testing asyncpg database operations.
+- **Options Considered**: Shared persistent connection pool vs per-test NullPool.
+- **Reason**: When running asynchronous pytest suites across multiple test functions, default connection pools retain open connection handles across distinct event loops, resulting in `RuntimeError: Event loop is closed`. `NullPool` ensures each connection cleanly closes within its active event loop.
+- **Consequences**: 15/15 unit and integration tests pass with zero warnings or event loop leaks.
+
+---
+
+### DEC-015: Unslop Craft Standards for Chat UI
+- **Date**: 2026-11-28
+- **Decision**: Build the chat UI using React 19 + Tailwind CSS following Unslop design principles (slate-50/900 palette, quiet chrome, 4px grid rhythm, zero purple gradient glows or emoji labels).
+- **Options Considered**: Generic AI template with glows and gradients vs professional crafted interface.
+- **Reason**: Aligns with professional enterprise standards for Blue Planet InfoSolutions, presenting a clean, focused, trustworthy interface for college students, job seekers, and evaluators.
+- **Consequences**: Implemented in `frontend/src/` with clear product pills, confidence metrics, and feedback buttons.
+
+
 

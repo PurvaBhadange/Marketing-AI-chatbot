@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Marketing AI Chatbot - Chat Request Lifecycle",
+    "output": "chat-flow.html",
+    "column_fit": "spread",
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "Browser Client" },
+    { "id": "ui", "type": "frontend", "label": "React UI", "sublabel": "Vite Client" },
+    { "id": "api", "type": "backend", "label": "FastAPI", "sublabel": "API Gateway" },
+    { "id": "guard", "type": "security", "label": "Guardrails", "sublabel": "Pre/Post Filters" },
+    { "id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Audit DB" },
+    { "id": "chroma", "type": "database", "label": "ChromaDB", "sublabel": "Vector Index" },
+    { "id": "llm", "type": "backend", "label": "Ollama", "sublabel": "llama3.2:3b" }
+  ],
+  "segments": [
+    { "from": 150, "to": 275, "label": "Input Validation & Storage" },
+    { "from": 285, "to": 445, "label": "Grounded Retrieval & Synthesis" },
+    { "from": 455, "to": 615, "label": "Sanitization & Delivery" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "user", "to": "ui", "y": 165, "label": "submit question", "variant": "default" },
+    { "id": "m2", "from": "ui", "to": "api", "y": 195, "label": "POST /api/chat", "variant": "emphasis" },
+    { "id": "m3", "from": "api", "to": "db", "y": 225, "label": "persist user message", "variant": "dashed" },
+    { "id": "m4", "from": "api", "to": "guard", "y": 255, "label": "check input (contacts / injection)", "variant": "security" },
+    { "id": "m5", "from": "guard", "to": "api", "y": 295, "label": "validation clean", "variant": "return" },
+    { "id": "m6", "from": "api", "to": "chroma", "y": 325, "label": "query vector index (detect product)", "variant": "default" },
+    { "id": "m7", "from": "chroma", "to": "api", "y": 355, "label": "top chunks (similarity >= 0.42)", "variant": "return" },
+    { "id": "m8", "from": "api", "to": "llm", "y": 385, "label": "prompt with grounded context", "variant": "emphasis" },
+    { "id": "m9", "from": "llm", "to": "api", "y": 415, "label": "generated response", "variant": "return" },
+    { "id": "m10", "from": "api", "to": "guard", "y": 465, "label": "sanitize output (job promises)", "variant": "security" },
+    { "id": "m11", "from": "guard", "to": "api", "y": 495, "label": "scrubbed response", "variant": "return" },
+    { "id": "m12", "from": "api", "to": "db", "y": 525, "label": "store assistant reply & event", "variant": "dashed" },
+    { "id": "m13", "from": "api", "to": "ui", "y": 555, "label": "200 OK (answer, sources, confidence)", "variant": "return" },
+    { "id": "m14", "from": "ui", "to": "user", "y": 585, "label": "render message + source badges", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "ui", "from": 165, "to": 590, "type": "frontend" },
+    { "participant": "api", "from": 195, "to": 560, "type": "backend" },
+    { "participant": "db", "from": 225, "to": 240, "type": "database" },
+    { "participant": "guard", "from": 255, "to": 295, "type": "security" },
+    { "participant": "chroma", "from": 325, "to": 355, "type": "database" },
+    { "participant": "llm", "from": 385, "to": 415, "type": "backend" },
+    { "participant": "guard", "from": 465, "to": 495, "type": "security" },
+    { "participant": "db", "from": 525, "to": 540, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Grounded Retrieval Flow",
+      "items": [
+        "Incoming requests trigger asynchronous session audit logging into PostgreSQL",
+        "Product detection applies metadata filters (Smart Cookie vs CJN) before vector search",
+        "Chunks with cosine similarity >= 0.42 are synthesized into concise, factual answers"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bilateral Guardrails",
+      "items": [
+        "Inbound inspection intercepts personal contact requests and prompt injection patterns",
+        "Outbound scrubbing ensures no hallucinated job guarantees or phone numbers slip through",
+        "Low confidence queries (< 0.42) trigger polite fallback with official website links"
+      ]
+    }
+  ]
+}

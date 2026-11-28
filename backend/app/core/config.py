@@ -1,0 +1,95 @@
+import os
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+ENV_PATH = REPO_ROOT / ".env"
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=str(ENV_PATH) if ENV_PATH.exists() else ".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
+
+    # Core Security
+    APP_SECRET_KEY: str = "default_secret_key_change_in_production"
+    APP_ENV: str = "development"
+    APP_PORT: int = 8000
+    APP_HOST: str = "0.0.0.0"
+    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
+
+    # Ollama LLM
+    OLLAMA_BASE_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "llama3.2:3b"
+    OLLAMA_FALLBACK_MODEL: str = "llama3.2:latest"
+    OLLAMA_TIMEOUT_SECONDS: float = 60.0
+
+    # PostgreSQL Database
+    DB_HOST: str = "localhost"
+    DB_PORT: int = 5432
+    DB_NAME: str = "chatbot_db"
+    DB_USER: str = "chatbot_user"
+    DB_PASSWORD: str = ""
+
+    # Vector Storage & Embeddings
+    EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
+    CHROMA_PERSIST_DIRECTORY: str = "./knowledge/chroma_db"
+    RETRIEVAL_TOP_K: int = 4
+
+    @property
+    def chroma_persist_path(self) -> str:
+        """Resolve CHROMA_PERSIST_DIRECTORY relative to REPO_ROOT if relative."""
+        p = Path(self.CHROMA_PERSIST_DIRECTORY)
+        if not p.is_absolute():
+            return str((REPO_ROOT / p).resolve())
+        return str(p.resolve())
+
+    # Rate Limiting & Validation
+    RATE_LIMIT_PER_MINUTE: int = 30
+    MAX_INPUT_CHAR_LENGTH: int = 1000
+
+    # Product URLs & UTM Defaults
+    SMARTCOOKIE_URL: str = "https://smartcookie.in/"
+    CJNNOW_URL: str = "https://cjnnow.com/"
+    UTM_SOURCE: str = "chatbot"
+    UTM_MEDIUM: str = "widget"
+    UTM_CAMPAIGN: str = "default"
+
+    # Privacy & Consent
+    CONSENT_VERSION: str = "v1.0-2026"
+    DATA_RETENTION_DAYS: int = 90
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+
+    def get_database_url(self) -> URL:
+        """
+        Dynamically constructs the database URL using sqlalchemy.engine.URL.create.
+        Handles special characters (e.g. '@', ':', '/') in the password safely.
+        """
+        return URL.create(
+            drivername="postgresql+asyncpg",
+            username=self.DB_USER,
+            password=self.DB_PASSWORD,
+            host=self.DB_HOST,
+            port=self.DB_PORT,
+            database=self.DB_NAME,
+        )
+
+    def get_sync_database_url(self) -> URL:
+        """
+        Constructs sync URL for Alembic migrations using psycopg or psycopg2.
+        """
+        return URL.create(
+            drivername="postgresql+psycopg",
+            username=self.DB_USER,
+            password=self.DB_PASSWORD,
+            host=self.DB_HOST,
+            port=self.DB_PORT,
+            database=self.DB_NAME,
+        )
+
+settings = Settings()

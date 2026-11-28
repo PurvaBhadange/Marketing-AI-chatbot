@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Marketing AI Chatbot - System Architecture",
+    "output": "system-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "Browser / Mobile Client", "pos": [40, 240], "size": [130, 60] },
+    { "id": "frontend", "type": "frontend", "label": "Vite + React UI", "sublabel": "Tailwind CSS :5173", "pos": [220, 240], "size": [140, 60] },
+    { "id": "guardrails", "type": "security", "label": "Guardrails Engine", "sublabel": "Regex & Heuristics", "pos": [430, 100], "size": [140, 60], "tag": "Zero Leaks" },
+    { "id": "api", "type": "backend", "label": "FastAPI Gateway", "sublabel": "Python Server :8000", "pos": [430, 240], "size": [140, 60] },
+    { "id": "postgres", "type": "database", "label": "PostgreSQL", "sublabel": "Sessions & Chat :5432", "pos": [430, 380], "size": [140, 60], "tag": "Alembic Migrated" },
+    { "id": "rag", "type": "backend", "label": "RAG Retriever", "sublabel": "Product Filter & Prompt", "pos": [660, 240], "size": [140, 60] },
+    { "id": "chroma", "type": "database", "label": "ChromaDB", "sublabel": "Vector Store (MiniLM-L6)", "pos": [880, 150], "size": [140, 60], "tag": "Threshold >= 0.42" },
+    { "id": "ollama", "type": "backend", "label": "Ollama LLM", "sublabel": "llama3.2:3b :11434", "pos": [880, 330], "size": [140, 60], "tag": "Local Only" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Local Developer Workstation (No Cloud APIs)", "wraps": ["frontend", "guardrails", "api", "postgres", "rag", "chroma", "ollama"] },
+    { "kind": "security-group", "label": "Backend Application Services", "wraps": ["guardrails", "api", "postgres"] },
+    { "kind": "security-group", "label": "RAG & AI Inference", "wraps": ["rag", "chroma", "ollama"] }
+  ],
+  "connections": [
+    { "id": "c-user-front", "from": "user", "to": "frontend", "label": "HTTP :5173", "variant": "emphasis" },
+    { "id": "c-front-api", "from": "frontend", "to": "api", "label": "REST API", "variant": "emphasis" },
+    { "id": "c-api-guard", "from": "api", "to": "guardrails", "label": "pre-check", "variant": "security", "fromSide": "top", "toSide": "bottom" },
+    { "id": "c-api-db", "from": "api", "to": "postgres", "label": "SQL persist", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "c-api-rag", "from": "api", "to": "rag", "label": "grounded query", "variant": "emphasis" },
+    { "id": "c-rag-chroma", "from": "rag", "to": "chroma", "label": "vector search", "variant": "default", "fromSide": "top", "toSide": "left" },
+    { "id": "c-rag-ollama", "from": "rag", "to": "ollama", "label": "synthesize", "variant": "emphasis", "fromSide": "bottom", "toSide": "left" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Local-First Architecture",
+      "items": [
+        "100% self-hosted on developer workstation without external LLM API costs or token limits",
+        "React + Tailwind UI communicates via CORS-secured REST endpoints to FastAPI backend",
+        "PostgreSQL maintains full session, message, event and feedback audit trails"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Strict Safety Guardrails",
+      "items": [
+        "Shields personal email addresses and phone numbers; redirects to official contact channels",
+        "Anti-guarantee filters prevent misleading employment or salary promises",
+        "Rejects prompt injections and system instruction overrides cleanly"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Calibrated RAG Pipeline",
+      "items": [
+        "Chroma vector store with normalized sentence-transformers embeddings",
+        "Calibrated similarity cutoff at 0.42 separates valid knowledge from irrelevant queries",
+        "Ollama llama3.2:3b model generates concise, truthful answers grounded in official docs"
+      ]
+    }
+  ]
+}

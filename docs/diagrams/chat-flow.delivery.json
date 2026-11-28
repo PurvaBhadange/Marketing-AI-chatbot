@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "dded14ed-0ddc-4c2c-88c2-db040db7a14d",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\purva\\OneDrive\\Desktop\\PROJECTS\\AI CHATBOT\\Marketing-AI-chatbot\\docs\\diagrams\\chat-flow.candidate.json",
+  "output": "C:\\Users\\purva\\OneDrive\\Desktop\\PROJECTS\\AI CHATBOT\\Marketing-AI-chatbot\\docs\\diagrams\\chat-flow.html",
+  "specification": {
+    "sha256": "8af405eab7a34f00b0a376c450b7d162c1e2e1f62f078700aaede9a1dae66490",
+    "bytes": 4231
+  },
+  "artifact": {
+    "sha256": "754fa239e8fdca409bd6619511dcdb6ccf2b74b02d409b1d543bb11a3d50d47e",
+    "bytes": 843524
+  }
+}
