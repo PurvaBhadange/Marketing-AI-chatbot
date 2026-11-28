@@ -1,22 +1,21 @@
 id: cjn_salary_policy
-title: CJN Salary and Package Policy
+title: Salary and Job Guarantees
 product: CJN
 topic: compliance
-status: LIVE_SITE
+type: BOT_POLICY
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: CJN provides preparation tools to help you present yourself well to employers.
 follow_up_chips:
-- How to prepare for interviews?
-- What is Resume Lab?
-- Explore CJN tools
+- What preparation tools does CJN offer?
+- CJN overview
+- Resume Lab
 questions:
 - Does CJN guarantee a minimum salary package?
 - cjn salary guarantee
 - fixed package on cjn
 - highest salary on cjn
 - salary promise cjn
-answer: CJN does not make fixed salary package promises or earnings guarantees. Compensation
-  depends solely on employer hiring criteria, candidate performance, and independent
-  employment agreements between candidate and recruiter.
+- will cjn get me a job
+answer: I can't promise any specific salary, job placement, or earnings from using CJN. CJN provides career preparation tools,
+  but employment outcomes depend on individual effort, employer requirements, and market conditions.

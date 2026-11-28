@@ -1,22 +1,21 @@
 id: resume_ats_tips
-title: ATS Resume Optimization Tips
-product: CJN
+title: ATS-Friendly Resume Tips
+product: general
 topic: career_advice
-status: LIVE_SITE
-source_url: https://cjnnow.com/candidate-login
+type: ADVICE
+source_url: ''
 cta_id: job_resume
-bridge: A clear, well-structured resume ensures your accomplishments are easy for
-  hiring recruiters to review.
+bridge: A well-structured resume is the first step in any job search.
 follow_up_chips:
-- What is Resume Lab?
-- Resume Quick Check
-- STAR method guide
+- STAR method
+- Resume metrics
+- CJN Resume Lab
 questions:
-- How can I optimize my resume for ATS scanners?
+- How to make my resume ATS friendly?
 - ats resume tips
-- how to beat applicant tracking systems
-- ats friendly resume format
-- ats resume checker
-answer: 'To optimize for ATS scanners: use a single-column layout without tables or
-  graphics, include exact job description keywords in your skills section, use standard
-  headings like Experience and Education, and export in clean PDF format.'
+- resume keywords
+- how to pass ats screening
+- applicant tracking system resume
+answer: 'To make your resume ATS-friendly: use standard section headers (Education, Experience, Skills), include keywords
+  from the job description, use a clean single-column layout, avoid images or tables, and save as PDF. Focus on measurable
+  achievements.'

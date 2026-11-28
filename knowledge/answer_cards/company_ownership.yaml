@@ -1,22 +1,25 @@
 id: company_ownership
-title: Blue Planet InfoSolutions Corporate Ownership
+title: Company Behind Smart Cookie and CJN
 product: both
 topic: company
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://www.smartrewardsinc.com
-cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+cta_id: smart_cookie_rewards
+bridge: Both products are part of the Smart Rewards family.
 follow_up_chips:
-- About CJN
-- About Smart Cookie
-- Contact support
+- Smart Cookie overview
+- CJN overview
+- Contact the team
 questions:
-- Who owns Smart Cookie and Continuous Job Network?
-- who owns cjn
-- who owns smart cookie
+- Who owns Smart Cookie?
+- who made CJN
+- company behind smart cookie and cjn
 - blue planet infosolutions
-- company behind cjn and smart cookie
-answer: Both Smart Cookie and Continuous Job Network (CJN) are platforms developed
-  and operated by Blue Planet InfoSolutions India Pvt. Ltd. and Smart Cookie Rewards
-  Inc., supporting education, student recognition, and career placement.
+- smart rewards inc
+answer: According to company materials, Smart Cookie is by Smart Cookie Rewards Pvt. Ltd. (India) / Smart Rewards Inc. (USA),
+  with offices in Livingston NJ, Fremont CA, and Pune Maharashtra. Visit smartrewardsinc.com for details.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: Smart Cookie Rewards Pvt. Ltd. / Smart Rewards Inc.
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: Livingston, New Jersey

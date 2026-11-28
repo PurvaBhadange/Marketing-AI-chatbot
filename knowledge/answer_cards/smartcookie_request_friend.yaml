@@ -1,22 +1,24 @@
 id: smartcookie_request_friend
-title: Requesting Points from a Friend
+title: Request Points from a Friend on Smart Cookie
 product: Smart Cookie
-topic: peer_gifting
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: points
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Understanding the point system helps you make the most of the platform.
 follow_up_chips:
+- How to redeem points?
 - What are Green Points?
-- How to redeem coupons?
-- Explore Smart Cookie
+- Smart Cookie overview
 questions:
 - Can I request points from a friend on Smart Cookie?
-- request points from friend
-- gift points to friend smart cookie
-- transfer points between students
-- borrow points smart cookie
-answer: According to Smart Cookie's company materials, if a member lacks enough points
-  to generate a desired coupon, they can request the needed points from a fellow friend
-  on the platform. Verify peer transfer rules on smartcookie.in.
+- smart cookie point request
+- ask friend for points
+- can i ask a classmate for smartcookie points?
+- friend point transfer smart cookie
+answer: According to company materials, if a member lacks sufficient points to generate
+  a coupon, they can request the necessary points from a friend. Check smartcookie.in
+  for current availability.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: request the necessary points from a friend

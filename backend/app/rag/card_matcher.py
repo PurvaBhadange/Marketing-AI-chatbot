@@ -1,4 +1,5 @@
 import logging
+import hashlib
 import yaml
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,7 @@ logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 CARDS_DIR = REPO_ROOT / "knowledge" / "answer_cards"
+CACHE_PATH = CARDS_DIR / ".cache_embeddings.npz"
 
 class AnswerCardMatcher:
     """
@@ -59,13 +61,30 @@ class AnswerCardMatcher:
 
         if all_questions:
             try:
-                raw_embeddings = embedding_service.embed_texts(all_questions)
-                self.question_embeddings = np.array(raw_embeddings, dtype=np.float32)
-                # Normalize embeddings for cosine distance
-                norms = np.linalg.norm(self.question_embeddings, axis=1, keepdims=True)
-                norms[norms == 0] = 1e-9
-                self.question_embeddings = self.question_embeddings / norms
-                logger.info("Indexed %d questions across %d answer cards.", len(all_questions), len(self.cards))
+                # Cache lookup by MD5 hash of questions
+                q_hash = hashlib.md5("||".join(all_questions).encode("utf-8")).hexdigest()
+                cached_valid = False
+                if CACHE_PATH.exists():
+                    try:
+                        data = np.load(str(CACHE_PATH), allow_pickle=True)
+                        if str(data.get("hash", "")) == q_hash:
+                            self.question_embeddings = data["embeddings"]
+                            cached_valid = True
+                            logger.info("Loaded cached embeddings for %d questions across %d cards.", len(all_questions), len(self.cards))
+                    except Exception as ce:
+                        logger.warning("Failed to load cached embeddings: %s", ce)
+
+                if not cached_valid:
+                    raw_embeddings = embedding_service.embed_texts(all_questions)
+                    self.question_embeddings = np.array(raw_embeddings, dtype=np.float32)
+                    norms = np.linalg.norm(self.question_embeddings, axis=1, keepdims=True)
+                    norms[norms == 0] = 1e-9
+                    self.question_embeddings = self.question_embeddings / norms
+                    try:
+                        np.savez_compressed(str(CACHE_PATH), embeddings=self.question_embeddings, hash=q_hash)
+                    except Exception as se:
+                        logger.warning("Failed to save embeddings cache: %s", se)
+                    logger.info("Indexed %d questions across %d answer cards.", len(all_questions), len(self.cards))
             except Exception as e:
                 logger.error("Failed to precompute card embeddings: %s", e)
                 self.question_embeddings = None

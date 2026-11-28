@@ -1,24 +1,28 @@
 id: smartcookie_web_platform
-title: Smart Cookie Web Platform (No Mobile App)
+title: How to Access Smart Cookie
 product: Smart Cookie
-topic: platform_access
-status: LIVE_SITE
+topic: access
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: You can explore Smart Cookie directly on the website.
 follow_up_chips:
-- How do I access Smart Cookie?
-- What are Green Points?
+- What are reward points?
 - How do schools register?
+- Smart Cookie overview
 questions:
-- Does Smart Cookie have a mobile app?
-- smart cookie android app
-- download smart cookie app
-- smart cookie play store link
-- smart cookie app kaise download kare
-- is smart cookie on mobile
-answer: Smart Cookie has NO mobile application. It is strictly a responsive web-based
-  platform accessible through modern desktop and mobile browsers at https://www.smartcookie.in
-  and company site https://www.smartrewardsinc.com. Statements in older write-ups
-  regarding separate Android apps are outdated.
+- How do I access Smart Cookie?
+- smart cookie website
+- smart cookie login
+- where is smart cookie
+- smart cookie link
+- smart cookie url
+answer: According to company materials, Smart Cookie is accessible through its website at https://www.smartcookie.in and company
+  site https://www.smartrewardsinc.com. Internal verification confirms it is operated as a web platform with no mobile app.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: Smart Cookie is accessible not only through its website
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 3
+  quote: https://www.smartcookie.in
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 3
+  quote: https://www.smartrewardsinc.com

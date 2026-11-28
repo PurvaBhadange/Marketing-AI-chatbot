@@ -1,22 +1,24 @@
 id: cjn_talent_idol
-title: 'CJN Video Show: Talent Idol'
+title: CJN Talent Idol Show
 product: CJN
 topic: shows
-status: VISION
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- What is Career Tank?
-- What is Talent Parade?
-- Explore CJN shows
+- Other CJN shows
+- CJN overview
+- Resume Lab
 questions:
 - What is Talent Idol?
-- talent idol show
-- talent idol cjn
-- talent idol kya hai
-- talent idol screening show
-answer: According to CJN's company write-up, Talent Idol is a planned video show format
-  dedicated to screening and spotlighting standout student talent for prospective
-  recruiters.
+- talent idol show cjn
+- cjn talent idol
+- what is talent idol on cjn?
+- screening talent show on cjn
+answer: According to company materials, Talent Idol is envisioned as a show for screening
+  talent. This is described as a concept in the company write-up. Visit cjnnow.com
+  for what is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Talent Idol: A show for screening talent'

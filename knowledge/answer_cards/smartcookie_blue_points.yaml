@@ -2,21 +2,22 @@ id: smartcookie_blue_points
 title: Smart Cookie Blue Points (ThankQ Points)
 product: Smart Cookie
 topic: points
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Understanding the point system helps you see how achievements are tracked.
 follow_up_chips:
 - What are Green Points?
-- What are Parent Blue Points?
-- Explore Smart Cookie
+- What are Brown Points?
+- Smart Cookie overview
 questions:
-- What are Blue Points in Smart Cookie?
+- What are Blue Points?
+- smart cookie blue points
+- thankq points
 - blue points kya hai
-- thankq points smart cookie
-- how do students thank teachers
-- who gives blue points
-answer: According to Smart Cookie's company materials, Blue Points are ThankQ Points
-  that students award to their teachers to express gratitude for dedication, mentorship,
-  guidance, and support. Verify active platform rules on smartcookie.in.
+- thank you points smart cookie
+answer: According to company materials, Blue Points are 'ThankQ' points awarded for special efforts in mentoring and motivation.
+  Check smartcookie.in for current availability.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: 'Blue Points: "ThankQ" points awarded for special efforts'

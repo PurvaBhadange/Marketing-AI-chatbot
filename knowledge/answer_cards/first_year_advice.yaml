@@ -1,22 +1,21 @@
 id: first_year_advice
-title: Early College Guidance (Years 1 and 2)
-product: both
-topic: early_career
-status: LIVE_SITE
-source_url: https://www.smartcookie.in
-cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+title: Career Advice for First-Year Students
+product: general
+topic: career_advice
+type: ADVICE
+source_url: ''
+cta_id: job_skills
+bridge: Starting early gives you more time to build a strong profile.
 follow_up_chips:
-- What is Smart Cookie?
-- What are Green Points?
-- Final year advice
+- Resume tips
+- STAR method
+- Smart Cookie overview
 questions:
-- What should a first or second year college student focus on?
-- first year engineering advice
-- early college career guidance
-- what to do in 1st and 2nd year
-- fresher student advice
-answer: In your first two years, focus on building strong core subject fundamentals,
-  participating in college clubs, earning teacher recognition points on Smart Cookie,
-  and experimenting with hands-on beginner projects.
+- What should a first year student do for placement?
+- career advice first year
+- first year college career tips
+- placement preparation first year
+- how should first year students prepare for careers?
+answer: 'In your first year: focus on academics, start one small project or activity
+  you are genuinely interested in, learn basic tools in your field, and begin documenting
+  achievements. Building skills early compounds over time.'

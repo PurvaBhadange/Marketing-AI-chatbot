@@ -1,22 +1,36 @@
 id: cjn_shows_concept_status
-title: CJN Shows Production Status
+title: CJN Video Shows Status
 product: CJN
-topic: shows_status
-status: VISION
+topic: shows
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- Where can I watch shows?
-- How to participate in Career Tank?
-- Explore CJN tools
+- Talent Idol
+- Career Tank
+- CJN overview
 questions:
-- Are CJN video shows currently on TV?
-- cjn broadcast schedule
-- where can i watch cjn shows
-- are cjn shows live on cable
-- cjn television broadcast
-answer: The continuous 24x7 television broadcast is a conceptual format defined in
-  CJN's vision materials. Active video content, workshop recordings, and platform
-  features are accessible digitally through the official web portal at cjnnow.com.
+- What shows does CJN have?
+- cjn video shows
+- cjn tv shows list
+- what programs are on cjn
+- are cjn video shows already live?
+answer: 'According to company materials, CJN envisions several shows: Talent Idol
+  (screening talent), Career Tank (placement), New Millionaire (talent to success),
+  Talent Parade (recruiter scouting), Group Discussion (finding talent), and Day in
+  the Life of (real routines). These are described as concepts in the company write-up.
+  Visit cjnnow.com for what is currently available.'
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Talent Idol: A show for screening talent'
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Career Tank: A show for placement'
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'New Millionaire: How to convert your talent'
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Talent Parade: A Recruiters Paradise for scouting talent'
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Group Discussion: Find the best talent'
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Day in the Life of: See real people'

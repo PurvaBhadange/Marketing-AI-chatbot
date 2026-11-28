@@ -1,22 +1,24 @@
 id: cjn_new_millionaire
-title: 'CJN Video Show: New Millionaire'
+title: CJN New Millionaire Show
 product: CJN
 topic: shows
-status: VISION
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- What is Talent Parade?
-- What is Career Tank?
-- Explore CJN shows
+- Other CJN shows
+- CJN overview
+- Resume Lab
 questions:
 - What is New Millionaire?
-- new millionaire show
-- new millionaire cjn
-- new millionaire kya hai
-- how to convert talent to millionaire show
-answer: According to CJN's company write-up, New Millionaire is a concept show centered
-  on illustrating how individuals can convert their specialized skills and talent
-  into significant professional and economic success.
+- new millionaire show cjn
+- cjn new millionaire
+- convert talent to millionaire show
+- cjn millionaire show for talent
+answer: According to company materials, New Millionaire is envisioned as a show about
+  how to convert your talent to become a millionaire. This is described as a concept
+  in the company write-up. Visit cjnnow.com for what is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: How to convert your talent to become a millionaire

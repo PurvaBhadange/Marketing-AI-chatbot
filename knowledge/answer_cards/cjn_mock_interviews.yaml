@@ -1,22 +1,23 @@
 id: cjn_mock_interviews
-title: CJN AI Mock Interviews
+title: CJN AI Interview Preparation
 product: CJN
-topic: interview_prep
-status: LIVE_SITE
-source_url: https://cjnnow.com/candidate-login
+topic: interviews
+type: PDF_STATED
+source_url: https://cjnnow.com/
 cta_id: job_interview
-bridge: Structured interview practice helps you organize your thoughts and build confidence
-  for recruitment conversations.
+bridge: Interview practice helps build confidence for real conversations.
 follow_up_chips:
-- How does AI evaluate answers?
-- What is the STAR method?
-- Try a practice question
+- STAR method for interviews
+- Resume Lab
+- CJN candidate signup
 questions:
-- How does AI interview prep work on CJN?
+- Does CJN have mock interviews?
+- cjn interview practice
+- ai interview prep cjn
 - cjn mock interview
-- ai interview preparation cjn
-- interview practice cjn
-- cjn interview prep kya hai
-answer: CJN offers interactive AI interview simulations where candidates can practice
-  behavioral and domain-specific questions, receive guidance on structured communication
-  frameworks, and build articulation confidence before facing real hiring panels.
+- interview simulation cjn
+answer: According to company materials, CJN offers interview preparation and workshops to build candidate confidence. Visit
+  cjnnow.com for current availability.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: resume building, interview preparation, and soft skills development

@@ -1,22 +1,23 @@
 id: cjn_employer_benefits
-title: CJN for Corporate Employers and Recruiters
+title: CJN for Employers
 product: CJN
 topic: employers
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+bridge: CJN aims to connect employers with prepared candidates.
 follow_up_chips:
-- How do employers post jobs?
+- CJN overview
 - What is Talent Parade?
-- Contact corporate team
+- Contact the team
 questions:
 - How do employers use CJN?
 - cjn for recruiters
 - hiring through cjn
 - corporate branding on cjn
 - how companies recruit on cjn
-answer: Employers can use CJN to highlight their corporate culture, publish open opportunities,
-  and evaluate pre-screened campus talent through video shows and organized candidate
-  portfolios on cjnnow.com.
+answer: According to company materials, employers can showcase their organizations, company culture, and job openings to scout
+  prospective candidates. Visit cjnnow.com for current employer features.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: Employers will have the opportunity to showcase their organizations

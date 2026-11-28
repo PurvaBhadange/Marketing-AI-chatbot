@@ -2,15 +2,14 @@ id: cjn_candidate_signup
 title: How to Register on CJN
 product: CJN
 topic: onboarding
-status: LIVE_SITE
+type: NO_CONFIRMED_INFO
 source_url: https://cjnnow.com/candidate-login
 cta_id: job_resume
-bridge: A clear, well-structured resume ensures your accomplishments are easy for
-  hiring recruiters to review.
+bridge: Registration is the first step toward using CJN's career tools.
 follow_up_chips:
 - What is Resume Lab?
-- How to practice mock interviews?
-- Is CJN free?
+- Mock interview prep
+- CJN overview
 questions:
 - How do I sign up for CJN?
 - cjn candidate registration
@@ -18,6 +17,5 @@ questions:
 - cjn login kaise kare
 - cjn registration link
 - join continuous job network
-answer: You can sign up as a candidate directly at https://cjnnow.com/candidate-login
-  by entering your details, uploading your resume draft, and exploring active career
-  preparation resources.
+answer: I don't have confirmed details on step-by-step registration in the write-up. You can visit the CJN candidate page
+  at https://cjnnow.com/candidate-login where registration steps are shown, or ask the team.

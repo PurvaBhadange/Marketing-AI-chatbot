@@ -1,22 +1,26 @@
 id: smartcookie_for_colleges
-title: Smart Cookie Institutional Value for Colleges
+title: Smart Cookie for Colleges and Schools
 product: Smart Cookie
-topic: colleges
-status: LIVE_SITE
+topic: institutions
+type: PDF_STATED
 source_url: https://www.smartcookie.in
-cta_id: teacher_lead
-bridge: Partnering your institution enables systematic achievement tracking and student
-  motivation.
+cta_id: smart_cookie_rewards
+bridge: Institutions interested in Smart Cookie can explore options at the website.
 follow_up_chips:
-- Book an institutional walkthrough
-- How does Excel upload work?
-- What are Green Points?
+- Point distribution hierarchy?
+- How is data uploaded?
+- Smart Cookie overview
 questions:
-- Why should our college partner with Smart Cookie?
-- smart cookie for colleges
-- college benefits smart cookie
-- institutional value smart cookie
-- accreditation achievement records smart cookie
-answer: For colleges, Smart Cookie provides automated achievement portfolios, boosts
-  student motivation, facilitates structured student-teacher appreciation, and maintains
-  verifiable extracurricular records useful for academic accreditation.
+- Can colleges join Smart Cookie?
+- smart cookie for schools
+- institutional registration smart cookie
+- college smart cookie setup
+- smart cookie benefits for degree colleges
+answer: According to company materials, Smart Cookie supports schools and colleges
+  through a Group Admin and School Admin structure. Schools can upload student, teacher,
+  and subject data via Excel files. Visit smartcookie.in for registration inquiries.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: Group Admin, which represents an organization comprising multiple colleges
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: uploads an Excel file containing all school data

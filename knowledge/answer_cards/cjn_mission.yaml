@@ -1,22 +1,24 @@
 id: cjn_mission
-title: CJN Mission and Purpose
+title: CJN Mission and Vision
 product: CJN
 topic: mission
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: CJN's ecosystem aims to connect students, educators, and employers.
 follow_up_chips:
-- How do I register for CJN?
-- What tools does CJN offer?
-- Is CJN free?
+- CJN overview
+- What is Resume Lab?
+- CJN candidate signup
 questions:
-- What is the mission of CJN?
-- Why was CJN created?
-- cjn purpose
-- What is the goal of Continuous Job Network?
-- cjn mission kya hai
-answer: CJN's mission is to remove geographic barriers for students and job seekers,
-  providing 24/7 access to hiring insights, practical resume optimization, interview
-  preparation, and direct employer showcases to support career readiness.
+- What is CJN's mission?
+- cjn vision
+- cjn goal
+- what does cjn want to achieve
+- what is the vision and mission of cjn?
+answer: According to company materials, CJN's vision is to create an ecosystem where
+  students excel, educators thrive, and employers find the talent they need, facilitating
+  seamless interaction and career growth. Visit cjnnow.com for details.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: students excel, educators thrive and employers find the talent

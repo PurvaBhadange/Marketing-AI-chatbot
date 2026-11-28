@@ -1,22 +1,24 @@
 id: cjn_group_discussion_show
-title: 'CJN Video Show: Group Discussion'
+title: CJN Group Discussion Show
 product: CJN
 topic: shows
-status: VISION
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- What is Day in the Life?
-- What is Career Tank?
-- Explore CJN shows
+- Other CJN shows
+- CJN overview
+- Resume Lab
 questions:
 - What is the Group Discussion show on CJN?
 - cjn group discussion show
 - gd show cjn
-- cjn group discussion format
-- group discussion show kya hai
-answer: According to CJN's company write-up, the Group Discussion show is designed
-  to evaluate and identify candidates with strong collaborative reasoning, articulation,
-  and problem-solving abilities.
+- group discussion show on cjn
+- cjn gd show for scouting talent
+answer: According to company materials, Group Discussion is envisioned as a show to
+  find the best talent. This is described as a concept in the company write-up. Visit
+  cjnnow.com for what is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Group Discussion: Find the best talent'

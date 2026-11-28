@@ -1,22 +1,20 @@
 id: group_discussion_tips
-title: Group Discussion Strategy for Campus Hiring
-product: CJN
+title: Group Discussion Tips for Job Interviews
+product: general
 topic: career_advice
-status: LIVE_SITE
-source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+type: ADVICE
+source_url: ''
+cta_id: job_interview
+bridge: Group discussions test both your ideas and your ability to collaborate.
 follow_up_chips:
-- What is Group Discussion show?
-- Interview practice
-- Placement roadmap
+- STAR method
+- Interview intro tips
+- Resume tips
 questions:
-- How should I participate in a placement group discussion?
-- group discussion tips for campus drives
-- how to speak in a gd round
-- campus placement gd tips
+- How to do well in a group discussion?
+- gd tips placement
+- group discussion tips for freshers
+- how to perform in GD
 - group discussion strategy
-answer: Focus on quality of contribution over speaking volume. Listen actively, acknowledge
-  peer viewpoints before presenting your perspective, structure arguments with clear
-  logic, and help maintain constructive team consensus.
+answer: 'In a group discussion: listen before speaking, make your first point clear and concise, acknowledge others'' views
+  before adding yours, avoid interrupting, and summarize the discussion if you can. Quality of points matters more than quantity.'

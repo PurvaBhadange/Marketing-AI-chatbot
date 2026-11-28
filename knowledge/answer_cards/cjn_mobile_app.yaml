@@ -1,22 +1,20 @@
 id: cjn_mobile_app
-title: CJN Mobile Application Availability
+title: CJN Mobile Application Status
 product: CJN
 topic: app_availability
-status: LIVE_SITE
+type: NO_CONFIRMED_INFO
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: CJN's web platform is available at cjnnow.com.
 follow_up_chips:
-- How to access CJN on mobile?
 - CJN candidate signup
-- Explore CJN features
+- CJN overview
+- Contact the team
 questions:
 - Does CJN have a mobile application?
 - cjn mobile app
 - download cjn app
 - cjn android app link
 - is cjn on play store
-answer: CJN is fully accessible through mobile and desktop web browsers at https://cjnnow.com/.
-  If a dedicated mobile app release is announced by the product team, official store
-  download links will be posted on the website.
+answer: I don't have confirmed information about whether CJN has a dedicated mobile app. The company write-up does not mention
+  a mobile application. CJN's website is at https://cjnnow.com/. For the latest on mobile availability, please check the website or ask the team.

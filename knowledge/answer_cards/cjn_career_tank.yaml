@@ -1,22 +1,24 @@
 id: cjn_career_tank
-title: 'CJN Video Show: Career Tank'
+title: CJN Career Tank Show
 product: CJN
 topic: shows
-status: VISION
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- What is Talent Idol?
-- What is New Millionaire?
-- Explore CJN shows
+- Other CJN shows
+- CJN overview
+- Resume Lab
 questions:
 - What is Career Tank?
-- career tank show
-- career tank cjn
-- career tank kya hai
-- pitch to employers on career tank
-answer: According to CJN's company write-up, Career Tank is a video show format focused
-  on student placement, enabling candidates to present their skills directly to hiring
-  organizations.
+- career tank show cjn
+- cjn career tank
+- career tank show on cjn
+- what is career tank placement show?
+answer: According to company materials, Career Tank is envisioned as a show for placement.
+  This is described as a concept in the company write-up. Visit cjnnow.com for what
+  is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Career Tank: A show for placement'

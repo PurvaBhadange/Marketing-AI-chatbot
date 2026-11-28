@@ -2,15 +2,14 @@ id: cjn_overview
 title: Continuous Job Network (CJN) Overview
 product: CJN
 topic: platform_overview
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: CJN offers structured preparation to help you present yourself to employers.
 follow_up_chips:
 - What is Resume Lab?
 - How do mock interviews work?
-- What are CJN video shows?
+- CJN video shows
 questions:
 - What is Continuous Job Network (CJN)?
 - What is CJN?
@@ -18,7 +17,10 @@ questions:
 - Tell me about CJN
 - cjn overview
 - What does Continuous Job Network do?
-answer: Continuous Job Network (CJN) is an AI-driven career and hiring platform. It
-  supports students and job seekers through practical career preparation, AI interview
-  simulations, Resume Lab tools, employability workshops, and dedicated video job
-  shows connecting talent with corporate employers.
+answer: According to company materials, CJN is an AI-driven platform dedicated to jobs, employability, corporate branding,
+  and career development. It aims to serve job seekers and employers. Visit cjnnow.com for current features.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: dedicated AI Driven 24x7 channel powered by Jobs
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: dedicated to job seekers, employers

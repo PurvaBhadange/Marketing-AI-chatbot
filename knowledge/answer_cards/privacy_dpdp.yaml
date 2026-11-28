@@ -1,22 +1,22 @@
 id: privacy_dpdp
-title: Privacy and DPDP Compliance
+title: Data Privacy and DPDP Compliance
 product: both
 topic: privacy
-status: LIVE_SITE
-source_url: https://cjnnow.com/
-cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+type: BOT_POLICY
+source_url: ''
+cta_id: smart_cookie_rewards
+bridge: Your privacy is important. We follow Indian data protection standards.
 follow_up_chips:
-- How to delete my data?
-- Start anonymous chat
-- Explore career tools
+- Smart Cookie overview
+- CJN overview
+- Contact the team
 questions:
-- How does the chatbot handle user privacy and data?
-- dpdp compliance chatbot
-- is my chat private
-- data privacy policy
-- how do i delete my data
-answer: Chat sessions are anonymous by default. User contact information is collected
-  only with explicit consent under India's Digital Personal Data Protection standards.
-  You can request deletion of your session data at any time.
+- How is my data handled?
+- privacy policy chatbot
+- dpdp compliance
+- data protection
+- is my data safe
+- delete my data
+answer: This chatbot follows India's Digital Personal Data Protection (DPDP) standards. Your chat session is anonymous by
+  default. If you submit contact details through a lead form, you must give explicit consent. You can request data deletion
+  at any time.

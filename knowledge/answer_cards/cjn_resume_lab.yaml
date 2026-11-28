@@ -1,23 +1,23 @@
 id: cjn_resume_lab
 title: CJN Resume Lab
 product: CJN
-topic: resume_lab
-status: LIVE_SITE
-source_url: https://cjnnow.com/candidate-login
+topic: resume
+type: PDF_STATED
+source_url: https://cjnnow.com/
 cta_id: job_resume
-bridge: A clear, well-structured resume ensures your accomplishments are easy for
-  hiring recruiters to review.
+bridge: A well-structured resume is a key step in job preparation.
 follow_up_chips:
-- Is Resume Lab free?
-- How to pass ATS screening?
-- Resume Quick Check
+- How do I sign up for CJN?
+- Mock interview prep
+- CJN overview
 questions:
 - What is Resume Lab?
 - cjn resume lab
-- How does Resume Lab work?
-- cjn resume kaise check kare
-- resume upload on cjn
-- cjn cv builder
-answer: CJN's Resume Lab enables job seekers to upload, structure, and organize their
-  resumes. It helps candidates refine their format and alignment so their technical
-  competencies and project achievements stand out clearly to prospective recruiters.
+- resume upload cjn
+- how to upload resume on cjn
+- cjn resume service
+answer: According to company materials, Resume Lab allows job seekers to upload and update their resumes, making them accessible
+  to potential employers. Visit cjnnow.com for current features.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: Job seekers can upload and update their resumes

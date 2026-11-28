@@ -1,22 +1,23 @@
 id: smartcookie_redeem_coupons
-title: Redeeming Points for Coupons and Discounts
+title: Redeeming Smart Cookie Points for Coupons
 product: Smart Cookie
 topic: redemption
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Understanding redemption options helps you plan how to use your points.
 follow_up_chips:
-- Which merchants are active?
-- What are Soft Rewards?
-- How to check points?
+- What are soft rewards?
+- Point validity?
+- Smart Cookie overview
 questions:
-- How can I redeem Smart Cookie points?
+- How do I redeem Smart Cookie points?
+- smart cookie coupon
 - redeem points smart cookie
-- smart cookie coupon redemption
-- where can i use my points
-- convert green points to coupons
-answer: According to Smart Cookie's company materials, students and teachers can redeem
-  earned points for discount coupons at registered cafes, movie theaters, book shops,
-  sports equipment outlets, and eating joints, or redeem for Soft Rewards on smartcookie.in.
+- where to use smart cookie points
+- smart cookie discount
+answer: According to company materials, points can be redeemed for coupons and discounts at registered cafes, eating joints,
+  movie theaters, beauty parlors, book shops, and sport equipment shops. Check smartcookie.in for currently active merchants.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: Redeem points for free products or discounts at registered cafes

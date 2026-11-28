@@ -1,22 +1,26 @@
 id: smartcookie_rewards_types
-title: Smart Cookie Reward Categories and Privileges
+title: Types of Rewards on Smart Cookie
 product: Smart Cookie
-topic: rewards_catalog
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: redemption
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Knowing the reward types helps you plan your points usage.
 follow_up_chips:
-- How to redeem points?
-- What are Soft Rewards?
-- Explore Smart Cookie
+- How to redeem coupons?
+- What are soft rewards?
+- Point validity?
 questions:
-- What kind of rewards can I get on Smart Cookie?
-- smart cookie rewards catalog
-- what can i win on smart cookie
-- types of coupons smart cookie
-- discount categories smart cookie
-answer: According to Smart Cookie's company materials, rewards include coupons and
-  discounts at registered food outlets, movie theaters, bookshops, and fitness stores,
-  as well as digital trophies and soft reward badges for student portfolios.
+- What types of rewards does Smart Cookie offer?
+- smart cookie reward types
+- how can I use my points
+- types of rewards on smart cookie platform
+- coupons vs soft rewards in smart cookie
+answer: 'According to company materials, there are two main redemption paths: (1)
+  Coupons and discounts at registered merchants, and (2) Soft rewards such as trophies,
+  medals, crowns, or stars for your resume. Check smartcookie.in for current options.'
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: 'Coupons and Discounts: Redeem points for free products'
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: 'Soft Rewards: Use points to earn trophies, medals, crowns'

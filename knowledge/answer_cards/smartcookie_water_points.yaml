@@ -2,21 +2,22 @@ id: smartcookie_water_points
 title: Smart Cookie Water Points
 product: Smart Cookie
 topic: points
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Understanding the point system helps you see how achievements are tracked.
 follow_up_chips:
 - What are Green Points?
 - How to redeem points?
-- Explore Smart Cookie
+- Smart Cookie overview
 questions:
-- What are Water Points in Smart Cookie?
-- water points kya hai
-- can i buy points in smart cookie
-- purchasable points smart cookie
-- water points cost
-answer: According to Smart Cookie's company materials, Water Points are points that
-  can be purchased directly within the platform's rule engine for distribution. Current
-  purchasing policies should be confirmed on smartcookie.in.
+- What are Water Points?
+- smart cookie water points
+- can I buy points on smart cookie
+- purchase points
+- can smart cookie points be purchased directly?
+answer: According to company materials, Water Points are points that can be purchased.
+  Check smartcookie.in for current availability and pricing.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: 'Water Points: Points that can be purchased'

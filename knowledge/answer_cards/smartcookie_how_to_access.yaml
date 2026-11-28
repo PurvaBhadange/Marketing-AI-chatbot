@@ -1,21 +1,26 @@
 id: smartcookie_how_to_access
-title: Accessing Smart Cookie Portal
+title: Smart Cookie Platform Access
 product: Smart Cookie
 topic: access
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: You can explore Smart Cookie directly on the website.
 follow_up_chips:
 - What are Green Points?
-- How do teachers give points?
-- Explore rewards
+- Smart Cookie overview
+- Contact the team
 questions:
-- How do I access Smart Cookie?
-- smart cookie official website
-- smart cookie portal link
-- smart cookie login page
-- where is smart cookie hosted
-answer: You can access Smart Cookie directly via its official web portal at https://www.smartcookie.in/
-  or the corporate portal at https://www.smartrewardsinc.com/ on any web browser.
+- Is Smart Cookie a website or app?
+- smart cookie app download
+- smart cookie app
+- is there a smart cookie app
+- is smart cookie available as an app?
+answer: According to company materials, Smart Cookie is accessible through its website
+  at https://www.smartcookie.in. Internal verification confirms Smart Cookie has no
+  mobile app and is operated as a web platform.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: Smart Cookie is accessible not only through its website
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 3
+  quote: https://www.smartcookie.in

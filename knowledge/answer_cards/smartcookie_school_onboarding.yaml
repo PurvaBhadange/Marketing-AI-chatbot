@@ -1,22 +1,26 @@
 id: smartcookie_school_onboarding
-title: School and College Onboarding on Smart Cookie
+title: Smart Cookie School Onboarding Process
 product: Smart Cookie
-topic: institution_onboarding
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: admin
+type: PDF_STATED
 source_url: https://www.smartcookie.in
-cta_id: teacher_lead
-bridge: Partnering your institution enables systematic achievement tracking and student
-  motivation.
+cta_id: smart_cookie_rewards
+bridge: Understanding the onboarding process helps schools prepare.
 follow_up_chips:
-- How does Excel upload work?
-- What are teacher benefits?
-- Request a demo
+- Point distribution hierarchy?
+- Excel data upload?
+- Smart Cookie overview
 questions:
-- How does a school or college register on Smart Cookie?
+- How do schools register for Smart Cookie?
+- smart cookie school registration
 - school onboarding smart cookie
-- register college on smart cookie
-- school admin setup smart cookie
-- how institutions join smart cookie
-answer: Schools and colleges register through an administrative setup on smartcookie.in.
-  School Admins configure academic rules, define teacher and student rosters, and
-  allocate point budgets to classroom faculty.
+- how to start smart cookie in my school
+- how to register a school on smart cookie
+answer: According to company materials, the School Admin maintains school information
+  including teacher count, student count, subjects, and uploads this data via Excel.
+  For current registration steps, visit smartcookie.in.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: school admin maintains detailed information about the school
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: uploads an Excel file containing all school data

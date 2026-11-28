@@ -64,6 +64,7 @@ Each fact is mapped to its exact source (PDF write-up page or active live-site U
 | **CJN-12** | **Group Discussion**: Find the best talent. | `CJN_AI_WriteUp_20251209_RK2-1.pdf`, Page 3 | `VISION` | Are group discussion episodes moderated by company evaluators or peer-led? |
 | **CJN-13** | **Day in the Life of**: See real people with their real routine. | `CJN_AI_WriteUp_20251209_RK2-1.pdf`, Page 3 | `VISION` | Which employer partners have participated in Day in the Life of documentary segments? |
 | **CJN-14** | Global accessibility: Designed to remove geographic barriers connecting Indian and global students with employers. | `CJN_AI_WriteUp_20251209_RK2-1.pdf`, Page 1 | `LIVE_SITE` | What international regions or candidate pools are currently targeted? |
+| **CJN-15** | Mobile app status: The company write-up does not mention a mobile application. (Note: An App Store listing named CJN was seen in a web search, but production availability is unconfirmed; bot states no confirmed info). | Web search; write-up silence | `NEEDS_PRODUCT_TEAM_VALIDATION` | Is there an official iOS or Android app for CJN currently released or planned? |
 
 ---
 

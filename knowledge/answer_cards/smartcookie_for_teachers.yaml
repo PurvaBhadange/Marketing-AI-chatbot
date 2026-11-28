@@ -1,22 +1,26 @@
 id: smartcookie_for_teachers
-title: Smart Cookie Benefits for Teachers and Faculty
+title: Smart Cookie for Teachers
 product: Smart Cookie
 topic: teachers
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://www.smartcookie.in
-cta_id: teacher_lead
-bridge: Partnering your institution enables systematic achievement tracking and student
-  motivation.
+cta_id: smart_cookie_rewards
+bridge: Teachers play a central role in the Smart Cookie recognition system.
 follow_up_chips:
+- What are Green Points?
 - What are Blue Points?
-- How does School Admin allocate points?
-- Connect with institution team
+- School onboarding
 questions:
 - How does Smart Cookie help teachers?
 - smart cookie for teachers
 - teacher benefits smart cookie
-- why should teachers use smart cookie
-- how faculty uses smart cookie
-answer: Smart Cookie gives teachers a structured mechanism to recognize classroom
-  effort with Green Points while receiving genuine appreciation from students via
-  ThankQ Blue Points, strengthening teacher-student relationships.
+- teachers kaise use kare
+- how do teachers give points to students?
+answer: According to company materials, teachers recognize and reward students for
+  achievements in academics, sports, arts, and community service. Students can also
+  thank teachers with ThankQ (Blue) points. Visit smartcookie.in for details.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: reward students for their achievements
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: students can thank their teachers for their

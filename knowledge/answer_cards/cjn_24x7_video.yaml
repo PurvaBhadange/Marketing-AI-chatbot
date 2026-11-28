@@ -1,23 +1,26 @@
 id: cjn_24x7_video
-title: CJN 24x7 Video Broadcast Concept
+title: CJN 24x7 Video Channel Concept
 product: CJN
-topic: video_broadcast
-status: VISION
+topic: video
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN aims to bring career content in a continuous broadcast format.
 follow_up_chips:
-- What is Career Tank?
-- What is Talent Idol?
-- Where can I watch shows?
+- What are CJN shows?
+- CJN overview
+- Resume Lab
 questions:
-- What is the 24x7 video broadcast in CJN?
-- Does CJN have a 24x7 TV channel?
+- Does CJN have a TV channel?
+- cjn 24x7 channel
 - cjn video channel
-- cjn broadcast concept
-- cjn 24 7 video shows kya hai
-answer: According to company vision documents, the CJN concept is inspired by 24x7
-  continuous broadcast programming dedicated entirely to careers and hiring, featuring
-  structured video shows, employer spotlights, and educational segments accessible
-  around the clock on cjnnow.com.
+- continuous job network tv
+- is cjn on tv
+answer: According to company materials, CJN is conceptualized as a continuous 24x7 platform inspired by channels like CNN
+  and QVC, but dedicated to jobs and career development. The write-up uses future-tense language ('CJN will be'). Visit cjnnow.com
+  for what is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: CJN will be nonstop, AI curated platform
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: continuous programming in various domains, such as 24 -hour news channels

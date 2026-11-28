@@ -1,22 +1,24 @@
 id: cjn_day_in_the_life
-title: 'CJN Video Show: Day in the Life of'
+title: CJN Day in the Life of Show
 product: CJN
 topic: shows
-status: VISION
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- What is Talent Idol?
-- What is Career Tank?
-- Explore CJN shows
+- Other CJN shows
+- CJN overview
+- Resume Lab
 questions:
-- What is Day in the Life of show?
-- day in the life cjn
-- day in the life show kya hai
-- real people real routine show
-- workplace routine show cjn
-answer: According to CJN's company write-up, Day in the Life of is a show format that
-  showcases professionals in their everyday workplace environments, illustrating real
-  routines and job responsibilities.
+- What is Day in the Life of on CJN?
+- cjn day in the life show
+- cjn real routine show
+- day in the life of show
+- cjn day in the life real routines
+answer: According to company materials, Day in the Life of is envisioned as a show
+  to see real people with their real routine. This is described as a concept in the
+  company write-up. Visit cjnnow.com for what is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Day in the Life of: See real people with their real routine'

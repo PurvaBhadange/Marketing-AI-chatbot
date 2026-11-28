@@ -2,21 +2,22 @@ id: cjn_fresher_jobs
 title: CJN for Freshers and College Graduates
 product: CJN
 topic: freshers
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: CJN aims to provide structured career preparation for students and freshers.
 follow_up_chips:
-- How does Resume Lab help freshers?
+- Resume Lab
 - STAR method for freshers
-- Placement roadmap
+- CJN candidate signup
 questions:
 - Can freshers find opportunities on CJN?
 - is cjn good for freshers
 - entry level jobs on cjn
 - fresher placement preparation cjn
 - cjn for college students
-answer: Yes, CJN is specifically designed for college students and fresh graduates.
-  It provides structured preparation tools, resume diagnostics, and video showcases
-  to help entry-level candidates stand out to corporate recruiters.
+answer: According to company materials, CJN focuses on students and individuals looking to enhance their career prospects,
+  providing tools for resume building, interview preparation, and soft skills development. Visit cjnnow.com for current opportunities.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: dedicated to job seekers, employers and individuals

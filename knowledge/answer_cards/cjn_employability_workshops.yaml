@@ -2,21 +2,23 @@ id: cjn_employability_workshops
 title: CJN Employability Workshops
 product: CJN
 topic: workshops
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: Workshops can help build practical skills for the job market.
 follow_up_chips:
-- How to attend workshops?
 - What is Resume Lab?
-- Watch CJN video shows
+- Mock interview prep
+- CJN overview
 questions:
-- What are CJN employability workshops?
-- cjn workshops
+- Does CJN offer workshops?
+- cjn employability workshop
 - career workshops cjn
-- employability training on cjn
-- cjn workshop kya hai
-answer: CJN organizes structured employability workshops designed to help students
-  master resume writing, professional interview presence, industry communication,
-  and domain competencies required by modern employers.
+- cjn training programs
+- cjn soft skills workshops and training
+answer: According to company materials, CJN offers workshops and advice covering resume
+  building, interview preparation, and soft skills development. Visit cjnnow.com for
+  the current schedule.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: workshops, and expert advice to enhance employability skills

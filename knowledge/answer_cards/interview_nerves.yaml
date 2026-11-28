@@ -1,22 +1,20 @@
 id: interview_nerves
-title: Managing Interview Anxiety and Building Calm
-product: CJN
+title: Managing Interview Anxiety
+product: general
 topic: career_advice
-status: LIVE_SITE
-source_url: https://cjnnow.com/candidate-login
+type: ADVICE
+source_url: ''
 cta_id: job_interview
-bridge: Structured interview practice helps you organize your thoughts and build confidence
-  for recruitment conversations.
+bridge: Feeling nervous is normal and manageable with preparation.
 follow_up_chips:
-- Practice AI mock interview
 - Interview intro tips
-- Placement roadmap
+- STAR method
+- Mock interview prep
 questions:
-- How can I reduce anxiety before a placement interview?
-- interview anxiety tips
+- How to handle interview nerves?
+- interview anxiety
 - nervous before interview
-- how to stay calm in campus drive
-- interview confidence tips
-answer: Practice your opening introduction out loud, prepare 2-3 adaptable project
-  stories using the STAR method, take slow diaphragmatic breaths before the round
-  begins, and view the conversation as a mutual discussion.
+- interview stress management
+- how to calm down before interview
+answer: Interview nerves are normal. Prepare by practicing answers aloud, researching the company, arriving early, and doing
+  slow breathing before you enter. Remember that the interviewer wants to see your potential, not perfection.

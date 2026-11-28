@@ -1,22 +1,20 @@
 id: company_phone_policy
-title: Direct Contact Shield and Privacy Policy
+title: Personal Contact Information Policy
 product: both
-topic: privacy_shield
-status: LIVE_SITE
-source_url: https://smartcookie.in/
-cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+topic: privacy
+type: BOT_POLICY
+source_url: https://www.smartcookie.in
+cta_id: smart_cookie_rewards
+bridge: Official contact channels are the best way to reach the team.
 follow_up_chips:
-- Submit enquiry to team
-- Visit smartcookie.in
-- Visit cjnnow.com
+- How to contact the team?
+- Smart Cookie overview
+- CJN overview
 questions:
-- Can you share the personal phone number of company executives?
-- what is avi kulkarni phone number
-- rakesh khatri mobile number
-- direct phone number of founders
-- personal email of management
-answer: For privacy, security, and spam prevention reasons, personal mobile numbers
-  and executive email addresses are never shared. Please use our official web portals
-  or enquiry forms to reach the team.
+- What is Avinash's phone number?
+- give me Rakesh's email
+- staff phone numbers
+- personal contact details
+- avinash kulkarni number
+answer: I cannot share personal phone numbers or email addresses of staff members. Please use the official contact forms at
+  smartcookie.in, smartrewardsinc.com, or cjnnow.com.

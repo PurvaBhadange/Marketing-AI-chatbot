@@ -1,23 +1,21 @@
 id: campus_placement_roadmap
-title: 3-Month Campus Placement Preparation Roadmap
-product: CJN
+title: Campus Placement Preparation Roadmap
+product: general
 topic: career_advice
-status: LIVE_SITE
-source_url: https://cjnnow.com/
+type: ADVICE
+source_url: ''
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: A structured approach to placement preparation helps manage the process.
 follow_up_chips:
-- Take Placement Readiness Assessment
-- Resume Quick Check
-- Mock interview practice
+- ATS resume tips
+- STAR method
+- CJN candidate signup
 questions:
-- What is a good 3-month roadmap for campus placements?
-- placement preparation roadmap
-- 3 month placement plan
-- how to prepare for campus hiring drives
-- placement prep schedule
-answer: 'Month 1: Solidify technical fundamentals, build or refine two end-to-end
-  projects, and draft your resume. Month 2: Practice timed aptitude tests and ATS
-  resume formatting. Month 3: Conduct mock behavioral interviews and practice STAR
-  storytelling.'
+- How to prepare for campus placement?
+- campus placement roadmap
+- placement preparation steps
+- placement guide college
+- how to get placed
+answer: 'A placement roadmap: (1) Build a clean, ATS-friendly resume with quantified achievements, (2) Practice aptitude tests
+  and coding problems regularly, (3) Prepare interview answers using the STAR method, (4) Research target companies, (5) Apply
+  early and broadly.'

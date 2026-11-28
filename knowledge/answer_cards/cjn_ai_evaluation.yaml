@@ -1,22 +1,20 @@
 id: cjn_ai_evaluation
-title: How CJN AI Evaluates Mock Responses
+title: CJN AI Evaluation Criteria
 product: CJN
 topic: ai_evaluation
-status: LIVE_SITE
-source_url: https://cjnnow.com/candidate-login
+type: NO_CONFIRMED_INFO
+source_url: https://cjnnow.com/
 cta_id: job_interview
-bridge: Structured interview practice helps you organize your thoughts and build confidence
-  for recruitment conversations.
+bridge: Interview practice helps build confidence for real conversations.
 follow_up_chips:
 - Practice mock interview
-- STAR framework guide
-- Explore Resume Lab
+- What is Resume Lab?
+- CJN overview
 questions:
 - How does the AI evaluate my mock interview answers?
 - ai interview evaluation criteria
 - how does cjn score interview answers
 - interview rubric cjn
 - interview feedback breakdown
-answer: 'CJN evaluates mock responses against explicit rubrics: structured STAR storytelling,
-  clarity of personal contribution, technical problem-solving logic, and articulate
-  communication without arbitrary bias.'
+answer: I don't have confirmed details about CJN's specific AI evaluation criteria or scoring rubric. The company write-up
+  mentions AI interview preparation but does not detail the scoring method. Visit cjnnow.com for current information or ask the team.

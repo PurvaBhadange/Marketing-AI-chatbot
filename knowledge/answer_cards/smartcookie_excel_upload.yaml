@@ -1,22 +1,23 @@
 id: smartcookie_excel_upload
-title: School Roster Data Upload via Excel
+title: Smart Cookie School Data Upload
 product: Smart Cookie
-topic: roster_management
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: admin
+type: PDF_STATED
 source_url: https://www.smartcookie.in
-cta_id: teacher_lead
-bridge: Partnering your institution enables systematic achievement tracking and student
-  motivation.
+cta_id: smart_cookie_rewards
+bridge: Understanding the setup process helps schools prepare for onboarding.
 follow_up_chips:
-- How does school onboarding work?
-- What are Green Points?
-- Request a walkthrough
+- Point distribution hierarchy
+- How do schools register?
+- Smart Cookie overview
 questions:
-- How do school admins upload student and teacher data?
-- excel upload smart cookie
-- bulk upload students smart cookie
-- upload school roster excel
-- how school admin adds teachers and students
-answer: According to Smart Cookie's company materials, School Admins maintain institutional
-  data including teacher counts, student lists, subjects, and semesters, and upload
-  this information via Excel spreadsheets into the platform.
+- How does a school upload data to Smart Cookie?
+- smart cookie excel upload
+- school data upload
+- how to add students to smart cookie
+- how does school admin upload student excel list?
+answer: According to company materials, the school admin uploads an Excel file containing
+  all school data to the system. Check smartcookie.in for the current process.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: school admin uploads an Excel file containing all school data

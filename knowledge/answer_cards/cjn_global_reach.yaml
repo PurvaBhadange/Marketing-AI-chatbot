@@ -1,22 +1,24 @@
 id: cjn_global_reach
 title: CJN Global Accessibility
 product: CJN
-topic: global
-status: LIVE_SITE
+topic: accessibility
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_skills
-bridge: Expanding your practical competencies supports your preparation for competitive
-  hiring rounds.
+bridge: CJN aims to serve students and job seekers globally.
 follow_up_chips:
-- How do international students join?
-- Explore CJN shows
+- CJN overview
 - What is Resume Lab?
+- CJN candidate signup
 questions:
-- Is CJN available outside India?
-- cjn global
-- can international students use cjn
-- cjn worldwide
-- is cjn open to global candidates
-answer: Yes, CJN is designed to connect both Indian and international students with
-  employers worldwide, bridging geographical distance through online digital workshops,
-  resume tools, and video showcases on cjnnow.com.
+- Is CJN available globally?
+- cjn international
+- can I use cjn from outside India
+- cjn global reach
+- is cjn available outside india?
+answer: According to company materials, CJN is designed to be accessible to a global
+  audience, breaking down geographical barriers in job searching and recruitment.
+  Visit cjnnow.com for current coverage.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: accessible to a global audience, breaking down geographical barriers

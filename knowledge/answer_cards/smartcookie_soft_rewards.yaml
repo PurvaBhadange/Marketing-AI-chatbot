@@ -1,22 +1,23 @@
 id: smartcookie_soft_rewards
-title: Smart Cookie Soft Rewards (Trophies & Badges)
+title: Smart Cookie Soft Rewards
 product: Smart Cookie
-topic: soft_rewards
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: redemption
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Digital achievements can complement your academic portfolio.
 follow_up_chips:
-- How does Member ID verification work?
-- Can soft rewards go on resume?
-- Explore Smart Cookie
+- How to redeem coupons?
+- Achievement record?
+- Smart Cookie overview
 questions:
-- What are Soft Rewards in Smart Cookie?
-- soft rewards smart cookie
-- digital trophies medals smart cookie
-- smart cookie badges
-- stars and crowns smart cookie
-answer: According to Smart Cookie's company materials, Soft Rewards are digital achievement
-  recognitions such as trophies, medals, crowns, and stars. These recognitions can
-  be highlighted on student resumes as verified proof of campus accomplishments.
+- What are soft rewards on Smart Cookie?
+- smart cookie trophies medals
+- digital rewards smart cookie
+- soft rewards kya hai
+- what digital medals can students earn on smart cookie?
+answer: According to company materials, soft rewards include trophies, medals, crowns,
+  or stars that can be included in a resume. Check smartcookie.in for current availability.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: trophies, medals, crowns or stars

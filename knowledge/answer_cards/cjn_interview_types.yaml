@@ -1,22 +1,24 @@
 id: cjn_interview_types
-title: Interview Question Types Covered by CJN
+title: CJN Interview Preparation Topics
 product: CJN
-topic: interview_types
-status: LIVE_SITE
+topic: interviews
+type: PDF_STATED
 source_url: https://cjnnow.com/
 cta_id: job_interview
-bridge: Structured interview practice helps you organize your thoughts and build confidence
-  for recruitment conversations.
+bridge: Understanding different interview formats helps you prepare broadly.
 follow_up_chips:
-- How to answer STAR questions?
-- Handling interview anxiety
-- Explore CJN workshops
+- Mock interview prep
+- STAR method
+- Resume tips
 questions:
-- What types of interviews does CJN prepare for?
-- cjn technical interview questions
-- behavioral interview prep on cjn
-- hr interview prep cjn
-- what interview rounds are covered
-answer: CJN covers essential placement rounds including behavioral questions structured
-  around the STAR method, fundamental technical problem-solving discussions, personal
-  introductions, and group communication dynamics.
+- What interview types does CJN cover?
+- cjn interview preparation topics
+- behavioral interview cjn
+- technical interview cjn
+- types of interview preparation on cjn
+answer: According to company materials, CJN covers interview preparation and soft
+  skills development. The write-up mentions employability skills broadly. Visit cjnnow.com
+  for specific interview preparation features available now.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1
+  quote: resume building, interview preparation, and soft skills development

@@ -1,22 +1,21 @@
 id: resume_metrics
-title: Quantifying Achievements with Measurable Metrics
-product: CJN
+title: Using Metrics in Your Resume
+product: general
 topic: career_advice
-status: LIVE_SITE
-source_url: https://cjnnow.com/candidate-login
+type: ADVICE
+source_url: ''
 cta_id: job_resume
-bridge: A clear, well-structured resume ensures your accomplishments are easy for
-  hiring recruiters to review.
+bridge: Quantified achievements make your resume more compelling.
 follow_up_chips:
-- Resume Quick Check
-- Upload to Resume Lab
-- Interview prep
+- STAR method
+- ATS resume tips
+- Interview intro tips
 questions:
-- How do I add measurable impact to my resume?
-- quantify resume achievements
-- numbers on resume
-- how to show impact in project bullets
-- measurable outcomes resume
-answer: Quantify your achievements by showing scale, speed, or quality. For example,
-  mention user counts, percentage improvements in performance, reduced processing
-  latency, or team size rather than describing responsibilities in the abstract.
+- How to add numbers to my resume?
+- resume metrics examples
+- quantify achievements resume
+- resume impact numbers
+- how to add numbers to resume bullet points
+answer: 'Use specific numbers wherever possible: ''Managed a team of 5'', ''Improved
+  test coverage from 40% to 85%'', ''Reduced response time by 30%''. Numbers give
+  recruiters a clear picture of your contributions.'

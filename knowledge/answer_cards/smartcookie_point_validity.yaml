@@ -1,22 +1,23 @@
 id: smartcookie_point_validity
-title: Smart Cookie Point Validity and Expiry
+title: Smart Cookie Point Validity Period
 product: Smart Cookie
-topic: redemption
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: points
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Understanding point validity helps plan your redemptions.
 follow_up_chips:
 - How to redeem points?
-- What are Soft Rewards?
-- Explore coupon options
+- What are soft rewards?
+- Smart Cookie overview
 questions:
 - How long are Smart Cookie points valid?
+- smart cookie point expiry
 - do smart cookie points expire
-- point validity period smart cookie
-- smart cookie point expiration
-- when do green points expire
-answer: According to Smart Cookie's company materials, earned reward points are valid
-  for redemption within one year from issuance. Members should verify current active
-  rollover rules on smartcookie.in.
+- point validity period
+- do smart cookie points expire in a year?
+answer: According to company materials, Smart Cookie points can be redeemed within
+  a year of issuance. Check smartcookie.in for current terms.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: redeemed by students and teachers in various ways within a year

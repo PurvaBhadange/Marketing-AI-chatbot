@@ -1,22 +1,23 @@
 id: smartcookie_coupon_sharing
-title: Sharing Coupons on Social Media
+title: Smart Cookie Coupon Sharing on Social Media
 product: Smart Cookie
-topic: social_sharing
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: social
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Sharing achievements can inspire peers.
 follow_up_chips:
-- How to redeem points?
-- What are Soft Rewards?
-- Explore Smart Cookie
+- What are soft rewards?
+- Achievement record?
+- Smart Cookie overview
 questions:
-- Can I share my reward coupons on social media?
-- share coupon on facebook
-- post smart cookie coupons
-- social sharing coupons
-- smart cookie share coupon
-answer: According to Smart Cookie's company materials, generated reward coupons can
-  be posted directly to social media platforms such as Facebook for easy access and
-  personal celebration.
+- Can I share Smart Cookie coupons on social media?
+- share coupon facebook smart cookie
+- post smart cookie reward
+- can i post smart cookie coupons online?
+- sharing discount coupons from smart cookie
+answer: According to company materials, generated coupons can be posted to social
+  media platforms. Check smartcookie.in for which platforms are currently supported.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: directly posted on social media platforms

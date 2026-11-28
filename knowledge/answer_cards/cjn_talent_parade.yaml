@@ -1,21 +1,24 @@
 id: cjn_talent_parade
-title: 'CJN Video Show: Talent Parade'
+title: CJN Talent Parade Show
 product: CJN
 topic: shows
-status: VISION
+type: PDF_VISION
 source_url: https://cjnnow.com/
-cta_id: job_placement
-bridge: Placement shows introduce qualified candidates directly to participating corporate
-  employers.
+cta_id: job_skills
+bridge: CJN envisions dedicated career-focused video shows.
 follow_up_chips:
-- What is Group Discussion show?
-- What is Day in the Life?
-- Explore CJN shows
+- Other CJN shows
+- CJN overview
+- Resume Lab
 questions:
 - What is Talent Parade?
-- talent parade show
-- talent parade cjn
-- talent parade kya hai
+- talent parade show cjn
+- cjn talent parade
+- scouting talent show cjn
 - recruiters paradise talent parade
-answer: According to CJN's company write-up, Talent Parade is a video show envisioned
-  as a recruiters' showcase for scouting pre-qualified campus talent across colleges.
+answer: According to company materials, Talent Parade is envisioned as a recruiters'
+  paradise for scouting talent. This is described as a concept in the company write-up.
+  Visit cjnnow.com for what is currently available.
+evidence:
+- source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3
+  quote: 'Talent Parade: A Recruiters Paradise for scouting talent'

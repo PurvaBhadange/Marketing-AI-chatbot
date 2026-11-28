@@ -1,22 +1,21 @@
 id: ask_the_team_help
-title: Submitting Inquiries to the Platform Team
+title: Ask the Team Feature
 product: both
 topic: support
-status: LIVE_SITE
-source_url: https://smartcookie.in/
-cta_id: teacher_lead
-bridge: Partnering your institution enables systematic achievement tracking and student
-  motivation.
+type: BOT_POLICY
+source_url: ''
+cta_id: smart_cookie_rewards
+bridge: If I can't answer something, the product team may be able to help.
 follow_up_chips:
-- Ask the team a question
-- Visit smartcookie.in
-- Visit cjnnow.com
+- Smart Cookie overview
+- CJN overview
+- Contact the team
 questions:
-- How do I ask the company team a question?
+- What happens when you don't know the answer?
 - ask the team
-- submit question to team
-- unanswered question help
-- contact official team
-answer: If you have an inquiry not covered in our active knowledge base, you can click
-  Ask the Team to send your specific question to our coordinators, or visit smartcookie.in
-  and cjnnow.com directly.
+- unanswered question
+- can you escalate my question
+- how can i contact someone from the team?
+answer: When I don't have confirmed information about something, I can help you send
+  your question to the product team through the Ask the Team form. They can follow
+  up directly with you.

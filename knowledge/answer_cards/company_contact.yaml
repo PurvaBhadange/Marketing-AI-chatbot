@@ -1,22 +1,20 @@
 id: company_contact
-title: Official Inbound Contact Routes
+title: How to Contact the Team
 product: both
 topic: contact
-status: LIVE_SITE
-source_url: https://smartcookie.in/
-cta_id: teacher_lead
-bridge: Partnering your institution enables systematic achievement tracking and student
-  motivation.
+type: BOT_POLICY
+source_url: https://www.smartcookie.in
+cta_id: smart_cookie_rewards
+bridge: The official websites have contact forms and information.
 follow_up_chips:
-- Ask the team a question
-- Visit smartcookie.in
-- Visit cjnnow.com
+- Smart Cookie overview
+- CJN overview
+- Ask the team
 questions:
-- How can I contact the support team?
-- customer support email
+- How do I contact Smart Cookie?
 - contact cjn team
-- contact smart cookie team
-- official support form
-answer: You can connect with the team through official web forms on https://smartcookie.in/
-  and https://cjnnow.com/, or click Ask the Team here in the chat to submit an enquiry
-  directly to our campus coordinators.
+- phone number smart cookie
+- email address cjn
+- customer support
+answer: For Smart Cookie inquiries, please use the contact options at https://www.smartcookie.in or https://www.smartrewardsinc.com.
+  For CJN, visit https://cjnnow.com/. I cannot share individual staff phone numbers or personal email addresses.

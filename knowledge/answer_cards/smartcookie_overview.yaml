@@ -2,11 +2,10 @@ id: smartcookie_overview
 title: Smart Cookie Rewards Overview
 product: Smart Cookie
 topic: platform_overview
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Recognizing everyday achievements supports student engagement and builds a verifiable portfolio.
 follow_up_chips:
 - What are Green Points?
 - What are Blue Points?
@@ -17,7 +16,11 @@ questions:
 - about smart cookie
 - smart cookie rewards platform
 - tell me about smart cookie
-answer: Smart Cookie is a teacher-student reward and recognition platform designed
-  for schools and colleges. It enables teachers to recognize student effort with reward
-  points, allows students to thank faculty with ThankQ points, and builds a permanent
-  record of student achievements.
+answer: According to company materials, Smart Cookie is a teacher-student reward program designed to foster motivation in
+  schools and colleges. Teachers recognize students for achievements, and students can thank teachers with ThankQ points.
+  Visit smartcookie.in for current details.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: teacher-student reward program designed to foster
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: students can thank their teachers

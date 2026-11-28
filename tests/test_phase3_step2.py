@@ -21,7 +21,7 @@ def test_answer_cards_count_and_schema():
         assert "answer" in card
         assert "**" not in card["answer"], f"Card {card['id']} answer has raw markdown bold"
         assert "###" not in card["answer"], f"Card {card['id']} answer has raw markdown header"
-        assert card.get("status") in ["LIVE_SITE", "VISION", "NEEDS_PRODUCT_TEAM_VALIDATION"]
+        assert card.get("type") in ["PDF_STATED", "PDF_VISION", "LIVE_SITE", "NO_CONFIRMED_INFO", "ADVICE", "BOT_POLICY"]
 
 def test_card_matcher_exact_and_hinglish():
     # Exact match

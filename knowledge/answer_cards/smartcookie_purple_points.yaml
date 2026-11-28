@@ -2,21 +2,22 @@ id: smartcookie_purple_points
 title: Smart Cookie Purple Points
 product: Smart Cookie
 topic: points
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Understanding the point system helps you see how achievements are tracked.
 follow_up_chips:
-- What are Brown Points?
-- What are Green Points?
-- Explore Smart Cookie
+- What are Blue Points?
+- What are Water Points?
+- Smart Cookie overview
 questions:
-- What are Purple Points in Smart Cookie?
-- purple points kya hai
-- parent reward points smart cookie
-- who uses purple points
-- purple points for children
-answer: According to Smart Cookie's company materials, Purple Points are designated
-  for parents to reward their children at home for positive habits, study milestones,
-  and personal achievements. Active availability should be verified on smartcookie.in.
+- What are Purple Points?
+- smart cookie purple points
+- parent points smart cookie
+- who gives purple points in smart cookie?
+- parent rewards purple points
+answer: According to company materials, Purple Points are used by parents to reward
+  their children. Check smartcookie.in for current availability.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: 'Purple Points: Used by parents to reward their children'

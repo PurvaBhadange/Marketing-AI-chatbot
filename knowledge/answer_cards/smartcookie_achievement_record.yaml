@@ -1,23 +1,24 @@
 id: smartcookie_achievement_record
-title: Smart Cookie Permanent Achievement Record
+title: Smart Cookie Achievement Record
 product: Smart Cookie
-topic: achievement_record
-status: NEEDS_PRODUCT_TEAM_VALIDATION
+topic: portfolio
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: A verifiable achievement record adds credibility to your portfolio.
 follow_up_chips:
-- How do employers verify achievements?
-- What are Soft Rewards?
-- Explore Smart Cookie
+- What are soft rewards?
+- How to redeem points?
+- Smart Cookie overview
 questions:
-- How does Smart Cookie maintain an achievement record?
-- member id verification smart cookie
-- permanent achievement portfolio
-- can employers check smart cookie points
-- verifiable student achievement record
-answer: According to Smart Cookie's company materials, all redeemed points and accomplishments
-  are recorded permanently. Employers or academic institutions can verify a student's
-  portfolio using their registered Member ID. Current lookup features are hosted on
-  smartcookie.in.
+- Can achievements be verified on Smart Cookie?
+- smart cookie achievement verification
+- member id smart cookie
+- permanent achievement record
+- are smart cookie records permanent for employers?
+answer: According to company materials, all redeemed points are recorded in the system.
+  When a record of achievement is demanded, the points can be produced using the member
+  ID. Check smartcookie.in for current process.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
+  quote: points can be instantly produced using the member ID

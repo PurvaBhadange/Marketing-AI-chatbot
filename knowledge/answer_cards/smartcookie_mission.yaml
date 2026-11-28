@@ -2,11 +2,10 @@ id: smartcookie_mission
 title: Smart Cookie Mission and Purpose
 product: Smart Cookie
 topic: mission
-status: LIVE_SITE
+type: PDF_STATED
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
-bridge: Recognizing everyday achievements supports student engagement and builds a
-  verifiable portfolio.
+bridge: Recognizing everyday achievements supports student engagement and builds a verifiable portfolio.
 follow_up_chips:
 - How are points awarded?
 - Can colleges join Smart Cookie?
@@ -17,6 +16,10 @@ questions:
 - smart cookie purpose
 - smart cookie goal kya hai
 - smart cookie vision
-answer: Smart Cookie's mission is to motivate students through timely positive reinforcement,
-  celebrate teacher mentorship, and create transparent, verifiable achievement records
-  that support academic growth and career readiness.
+answer: According to company materials, Smart Cookie aims to provide timely recognition for student and teacher achievements.
+  The program addresses the gap where outstanding performances go unacknowledged, using points as tokens of appreciation.
+evidence:
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: students' outstanding performances go unacknowledged
+- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1
+  quote: points as a token of appreciation
