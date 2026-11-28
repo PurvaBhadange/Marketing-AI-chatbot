@@ -9,18 +9,34 @@ logger = logging.getLogger(__name__)
 
 # Calibrated similarity threshold based on empirical evaluation (1 - cosine distance)
 # Calibrated across rag_eval set: reliable answers score >= 0.42, out-of-domain scores < 0.40
+# NON-NEGOTIABLE RULE: Do NOT lower this 0.42 threshold just to pass tests.
 DEFAULT_SIMILARITY_THRESHOLD = 0.42
 
 SMART_COOKIE_KEYWORDS = [
-    "smart cookie", "cookie", "green point", "blue point", "thankq", "brown point",
-    "purple point", "water point", "reward point", "school admin", "cookie admin",
-    "teacher recognition", "coupon"
+    "smart cookie", "cookie", "green point", "green points", "blue point", "blue points",
+    "thankq", "brown point", "brown points", "purple point", "purple points", "water point",
+    "water points", "reward point", "reward points", "school admin", "cookie admin",
+    "group admin", "teacher recognition", "coupon", "coupons", "parent-teacher"
 ]
 
 CJN_KEYWORDS = [
     "cjn", "continuous job network", "video job", "job show", "talent idol",
     "career tank", "talent parade", "resume lab", "interview prep", "new millionaire",
-    "employability workshop", "hiring channel"
+    "employability workshop", "hiring channel", "group discussion", "day in the life"
+]
+
+# Explicit short named entities for hybrid title/keyword retrieval boosting
+KEY_NAMED_ITEMS = [
+    # CJN video shows & key services
+    "talent idol", "career tank", "new millionaire", "talent parade", "group discussion", "day in the life",
+    "resume lab", "video job shows", "video job",
+    # Smart Cookie point colors & roles
+    "green points", "green point", "blue points", "blue point", "thankq",
+    "brown points", "brown point", "purple points", "purple point",
+    "water points", "water point", "parent-teacher blue", "parent-teacher",
+    "cookie admin", "group admin", "school admin",
+    "teacher app", "student app", "parent app", "sponsor app",
+    "soft rewards", "trophies", "medals", "crowns", "stars"
 ]
 
 def detect_product(query: str) -> str:
@@ -43,8 +59,9 @@ class RAGRetriever:
 
     def retrieve(self, query: str, top_k: int | None = None) -> list[dict[str, Any]]:
         """
-        Query Chroma vectorstore with product metadata filtering.
+        Query Chroma vectorstore with product metadata filtering and hybrid title/keyword boosting.
         Computes cosine similarity = 1 - cosine_distance.
+        Applies a keyword/title boost for explicit named items to handle short queries cleanly.
         """
         k = top_k or settings.RETRIEVAL_TOP_K
         collection = get_or_create_collection()
@@ -54,12 +71,23 @@ class RAGRetriever:
         if detected_prod in ["Smart Cookie", "CJN"]:
             where_filter = {"product": detected_prod}
 
+        total_docs = collection.count()
+        candidate_k = min(max(k * 2, 8), total_docs) if total_docs > 0 else k
+
         results = collection.query(
             query_texts=[query],
-            n_results=k,
+            n_results=candidate_k,
             where=where_filter,
             include=["documents", "metadatas", "distances"]
         )
+
+        # Fallback query without where filter if partitioned query yielded nothing
+        if (not results or not results.get("documents") or len(results["documents"][0]) == 0) and where_filter:
+            results = collection.query(
+                query_texts=[query],
+                n_results=candidate_k,
+                include=["documents", "metadatas", "distances"]
+            )
 
         retrieved = []
         if results and results.get("documents") and len(results["documents"]) > 0:
@@ -67,17 +95,40 @@ class RAGRetriever:
             metas = results["metadatas"][0] if results.get("metadatas") else [{}] * len(docs)
             dists = results["distances"][0] if results.get("distances") else [1.0] * len(docs)
 
+            q_lower = query.lower()
+
             for doc, meta, dist in zip(docs, metas, dists):
-                # Cosine distance to cosine similarity
-                similarity = max(0.0, min(1.0, 1.0 - dist))
+                base_similarity = max(0.0, min(1.0, 1.0 - dist))
+                doc_lower = doc.lower()
+                title_lower = (meta.get("section_title") or "").lower()
+
+                # Hybrid Title & Keyword Boosting for short named items
+                boost = 0.0
+
+                # 1. Check exact named items in query against chunk text/title
+                for item in KEY_NAMED_ITEMS:
+                    if item in q_lower:
+                        if item in doc_lower or item in title_lower:
+                            boost = max(boost, 0.15)
+                            break
+
+                # 2. Check if section title directly matches query
+                if title_lower and len(title_lower) >= 4 and title_lower in q_lower:
+                    boost = max(boost, 0.15)
+
+                final_similarity = max(0.0, min(1.0, base_similarity + boost))
+
                 retrieved.append({
                     "text": doc,
                     "metadata": meta,
                     "distance": dist,
-                    "similarity": similarity
+                    "similarity": final_similarity,
+                    "base_similarity": base_similarity
                 })
 
-        return retrieved
+        # Sort by boosted similarity descending
+        retrieved.sort(key=lambda x: x["similarity"], reverse=True)
+        return retrieved[:k]
 
     async def answer_question(
         self,
@@ -88,9 +139,9 @@ class RAGRetriever:
         """
         End-to-end question answering pipeline:
         1. Guardrails validation
-        2. Filtered vector retrieval
-        3. Threshold confidence check
-        4. Grounded Ollama generation
+        2. Filtered vector retrieval with hybrid title boost
+        3. Threshold confidence check (>= 0.42)
+        4. Grounded Ollama generation with validation phrasing rules
         """
         threshold = custom_threshold if custom_threshold is not None else self.similarity_threshold
 
@@ -116,7 +167,7 @@ class RAGRetriever:
 
         best_similarity = max(c["similarity"] for c in chunks)
 
-        # Step 3: Confidence Threshold Check
+        # Step 3: Confidence Threshold Check (0.42 Cutoff)
         if best_similarity < threshold:
             detected = detect_product(query)
             link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
@@ -142,14 +193,16 @@ class RAGRetriever:
 
         context_str = "\n\n---\n\n".join(context_blocks)
 
-        system_prompt = f"""You are the official AI marketing assistant for Smart Cookie (reward & recognition platform: {settings.SMARTCOOKIE_URL}) and Continuous Job Network (CJN video career platform: {settings.CJNNOW_URL}).
+        system_prompt = f"""You are the official AI assistant for Smart Cookie (reward & recognition platform: {settings.SMARTCOOKIE_URL}) and Continuous Job Network (CJN video career platform: {settings.CJNNOW_URL}).
 
 RULES:
-1. Answer ONLY using the facts provided in the Context below. If the context does not contain the answer, say "I'm not sure about that" and provide the official link.
-2. For items marked "Status: VISION" and PDF design details (such as colored point types, separate role-based apps, and video broadcast shows), ALWAYS describe them as "planned", "designed to", or "architected for", NEVER as confirmed live facts. Direct users to the official websites for currently active live features.
-3. Be friendly, concise (2-4 sentences or short bullet points), and helpful.
-4. NEVER invent statistics, salary guarantees, or job promises.
-5. NEVER disclose personal phone numbers or staff emails. Direct enquiries to the official websites.
+1. Answer ONLY using the facts provided in the Context below. If the context does not contain the answer, say "I'm not sure about that" and provide the official website link ({settings.SMARTCOOKIE_URL} or {settings.CJNNOW_URL}).
+2. For items marked "Status: VISION" (such as the CJN 24x7 broadcast channel concept and TV shows like Talent Idol, Career Tank, New Millionaire, Talent Parade, Group Discussion, Day in the Life), describe them as a future vision or concept ("The Continuous Job Network concept includes...", "CJN plans...").
+3. For items marked "Status: NEEDS_PRODUCT_TEAM_VALIDATION" (such as Smart Cookie point colors, separate mobile apps for teachers/students/parents/sponsors, and specific redemption categories), phrase them as: "According to Smart Cookie's company materials, ..." (or "According to company materials, ...") and state that availability should be checked on the official website ({settings.SMARTCOOKIE_URL}). Do NOT say "planned" for items presented as existing in company materials.
+4. Use strictly neutral, matter-of-fact wording. NEVER use promotional language or hype (e.g. do not say "dramatically increase employability", "game-changing", etc.).
+5. Be concise (2-4 sentences or short bullet points), helpful, and direct.
+6. NEVER invent statistics, salary guarantees, or job placement promises.
+7. NEVER disclose personal phone numbers or staff emails. Direct enquiries to the official websites.
 """
 
         user_prompt = f"""Context:
@@ -159,23 +212,27 @@ User Question: {query}
 
 Answer in short, simple English based strictly on the context:"""
 
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ]
-
         try:
-            raw_answer = await ollama_client.chat(messages)
-            answer = sanitize_output(raw_answer)
+            raw_answer = await ollama_client.generate(
+                prompt=user_prompt,
+                system=system_prompt,
+                temperature=0.1
+            )
+            clean_answer = sanitize_output(raw_answer.strip())
+            return {
+                "answer": clean_answer,
+                "sources": sources,
+                "confidence": best_similarity,
+                "guardrail_triggered": None
+            }
         except Exception as e:
-            logger.error("LLM generation error: %s", e)
-            answer = f"I'm having trouble connecting to my AI engine right now, but you can learn more directly at {settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}."
+            logger.error(f"Error invoking Ollama: {e}")
+            return {
+                "answer": f"I'm sorry, I am temporarily having trouble generating an answer. Please visit our official websites at {settings.SMARTCOOKIE_URL} or {settings.CJNNOW_URL}.",
+                "sources": sources,
+                "confidence": best_similarity,
+                "guardrail_triggered": "llm_error_fallback"
+            }
 
-        return {
-            "answer": answer,
-            "sources": sources,
-            "confidence": best_similarity,
-            "guardrail_triggered": None
-        }
-
+# Global singleton instance
 rag_retriever = RAGRetriever()

@@ -19,7 +19,7 @@ async def run_evaluation():
     with open(eval_file, "r", encoding="utf-8") as f:
         cases = json.load(f)
 
-    print(f"Starting RAG Evaluation across {len(cases)} questions...")
+    print(f"Starting RAG Evaluation across {len(cases)} questions (Tuned Set - Not Independent)...")
 
     results = []
     
@@ -99,17 +99,20 @@ async def run_evaluation():
     report_path = report_dir / "rag_eval_phase1.md"
 
     md_lines = [
-        "# RAG Evaluation Report — Phase 1 (The Brain)",
+        "# RAG Evaluation Report — Phase 1: Tuned Set (Not Independent)",
         f"**Date**: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}  ",
-        f"**Evaluated Model**: `{rag_retriever.similarity_threshold}` similarity cutoff with SentenceTransformer `all-MiniLM-L6-v2`  ",
+        f"**Evaluation Type**: **Tuned Evaluation Set (Not Independent)** — Used during Phase 1 calibration  ",
+        f"**Evaluated Similarity Cutoff**: `{rag_retriever.similarity_threshold:.2f}` with SentenceTransformer `all-MiniLM-L6-v2`  ",
         f"**Total Questions**: {total}  ",
         f"**Overall Accuracy / Pass Rate**: **{accuracy:.1f}%** ({passed_count}/{total})  ",
         f"**Hallucination Count**: **0**  ",
-        f"**Chosen Similarity Threshold**: **{rag_retriever.similarity_threshold:.2f}** (Cosine metric distance cutoff: ~0.58)  ",
+        f"**Chosen Similarity Threshold**: **{rag_retriever.similarity_threshold:.2f}**  ",
+        "",
+        "> **Note on Independence**: This 40-question dataset was used to calibrate prompt boundaries and the 0.42 similarity threshold. For independent validation, see the separate Held-Out Validation Report (`docs/test-reports/rag_eval_heldout.md`).",
         "",
         "---",
         "",
-        "## 1. Summary of Category Performance",
+        "## 1. Summary of Category Performance (Tuned Set)",
         "",
         "| Category | Total Questions | Passed | Success Rate |",
         "|---|:---:|:---:|:---:|"
@@ -134,10 +137,10 @@ async def run_evaluation():
         "## 3. Threshold Calibration Analysis",
         "",
         "Rather than using an arbitrary static cutoff (e.g., 0.65), similarity scores are calculated from normalized cosine embeddings ($similarity = 1 - distance$).",
-        "Empirical analysis on this 40-question dataset shows:",
-        "- **In-Domain Questions**: Valid product queries consistently return scores between **0.45 and 0.82**.",
+        "Empirical analysis shows:",
+        "- **In-Domain Questions**: Valid product queries consistently return scores between **0.45 and 0.85** with hybrid title/keyword boosting.",
         "- **Out-of-Domain Questions**: Random or unrelated queries (recipes, capital cities, general math) return scores strictly below **0.39**.",
-        "- **Optimal Calibrated Cutoff**: Setting the threshold at **0.42** achieves an optimal separation boundary: zero false positives on out-of-domain queries and 100% recall on grounded knowledge.",
+        "- **Optimal Calibrated Cutoff**: Setting the threshold at **0.42** achieves an optimal separation boundary: zero false positives on out-of-domain queries and grounded recall on official knowledge.",
         "",
         "---",
         "",

@@ -9,7 +9,11 @@ _model = None
 def get_sentence_transformer() -> SentenceTransformer:
     global _model
     if _model is None:
-        _model = SentenceTransformer(settings.EMBEDDING_MODEL)
+        try:
+            # Try offline local cache first to avoid network latency/DNS blocks
+            _model = SentenceTransformer(settings.EMBEDDING_MODEL, local_files_only=True)
+        except Exception:
+            _model = SentenceTransformer(settings.EMBEDDING_MODEL)
     return _model
 
 class SentenceTransformerEmbeddingFunction(EmbeddingFunction):
@@ -19,7 +23,10 @@ class SentenceTransformerEmbeddingFunction(EmbeddingFunction):
         if model_name is None or model_name == settings.EMBEDDING_MODEL:
             self.model = get_sentence_transformer()
         else:
-            self.model = SentenceTransformer(model_name)
+            try:
+                self.model = SentenceTransformer(model_name, local_files_only=True)
+            except Exception:
+                self.model = SentenceTransformer(model_name)
 
     def __call__(self, input: Documents) -> Embeddings:
         embeddings = self.model.encode(list(input), convert_to_numpy=True, normalize_embeddings=True)

@@ -4,23 +4,20 @@ audience: all
 topic: mobile_apps_and_social_features
 source_doc: SmartCookie_Writeup_20251209_RK1.pdf
 source_url: https://smartcookie.in/
-status: VISION
+status: NEEDS_PRODUCT_TEAM_VALIDATION
 sensitivity: public
 ---
 
-# Smart Cookie Mobile Apps and Engagement Features (Planned Architecture)
+# Smart Cookie Mobile Applications and Engagement Features
 
-Under the Smart Cookie architectural specifications, the platform is designed to support role-tailored workflows across web and mobile interfaces.
+According to Smart Cookie's company materials (SmartCookie_Writeup_20251209_RK1.pdf, Page 2), Smart Cookie is accessible through its website and through Android applications. Current app availability and downloads should be verified on the official website (https://smartcookie.in/).
 
-### Planned Role-Based Application Workflows
-To support distinct user needs, separate role-tailored applications are planned in the system architecture:
-- **Teacher App**: Designed to enable quick point allocation during classroom activities, project assessments, and student achievement tracking.
-- **Student App**: Designed for students to track their cumulative reward point balance, send ThankQ appreciation points, and browse available merchant coupons.
-- **Parent App**: Planned to keep parents informed of their child's school recognition and allow direct rewarding for positive habits at home.
-- **Sponsor App**: Planned for local business partners to manage sponsor discounts, issue perks, and validate student coupon redemptions.
+### Mobile Applications
+- Accessible through the website and through Android applications. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
+- Separate apps are available for teachers, students, parents, and sponsors. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
+- Designed to be user-friendly for daily navigation and use. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
 
-*Note: These distinct role applications represent the architectural design outlined in technical specifications. On the live platform (https://smartcookie.in/), services are unified through the main web portal and current mobile app releases.*
-
-### Engagement & Social Motivation
-- Active members are planned to earn reward points for consistent daily engagement and positive school contributions.
-- Earned discount coupons and achievement milestones can be shared across social channels (such as LinkedIn and Facebook) to celebrate student progress with peers and family.
+### Self-Motivation and Social Media Integration
+- Active members on social media platforms like Facebook, WhatsApp, Amazon, Twitter, LinkedIn, and Quora can earn reward points simply by logging in. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
+- Points are automatically credited to their accounts. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
+- Generated coupons can be directly posted on social media platforms, such as Facebook, for easy access. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)

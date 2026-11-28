@@ -3,24 +3,18 @@ product: Smart Cookie
 audience: student, teacher
 topic: reward_redemption
 source_doc: SmartCookie_Writeup_20251209_RK1.pdf
-source_url: https://smartcookie.in/rewards/
+source_url: https://smartcookie.in/
 status: NEEDS_PRODUCT_TEAM_VALIDATION
 sensitivity: public
 ---
 
 # Redeeming Points on Smart Cookie
 
-Points accumulated on Smart Cookie are valid for one year from the date of issuance and can be redeemed in two primary ways:
+According to Smart Cookie's company materials (SmartCookie_Writeup_20251209_RK1.pdf, Page 2), Smart Cookie points can be redeemed by students and teachers in various ways within one year of issuance. Active redemption options should be checked on the official website (https://smartcookie.in/).
 
-### 1. Commercial Coupons and Discounts
-Points can be exchanged for discount vouchers and coupons valid at registered partner outlets, including:
-- Cafes and eateries
-- Movie theaters and entertainment hubs
-- Bookstores and stationery outlets
-- Sports equipment stores and wellness centers
+### Redemption Methods
+1. **Coupons and Discounts**: Redeem points for free products or discounts at registered cafes, eating joints, movie theaters, beauty parlors, book shops, and sport equipment shops. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
+2. **Soft Rewards**: Use points to earn trophies, medals, crowns, or stars. These soft rewards can be included in resumes, serving as a recognition of achievements within the college and among family and friends. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)
 
-### 2. Soft Rewards for Resumes and Recognition
-Members can redeem points for digital trophies, medals, crowns, and star badges:
-- These soft rewards serve as verifiable recognition of personal and academic milestones.
-- Students can add these accomplishments to their CVs and resumes to demonstrate proactive engagement and excellence.
-- Every redemption is permanently logged; individuals can verify their achievement records using their unique Member ID.
+### Record of Achievement
+- All redeemed points are recorded in the system. Whenever a record of achievement is requested by an organization or individual, points can be produced using the member ID of the person. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)

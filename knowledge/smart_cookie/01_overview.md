@@ -10,11 +10,10 @@ sensitivity: public
 
 # Smart Cookie Rewards Platform Overview
 
-Smart Cookie is a reward and recognition ecosystem connecting students, teachers, parents, and educational institutions. The platform makes learning fun and competitive by providing instant appreciation and reward points for positive behaviors and achievements.
+Smart Cookie is a teacher-student reward and recognition platform designed to foster an interactive and motivating environment (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 1; https://smartcookie.in/).
 
-### Key Objectives
-- **Encourage Academic Excellence**: Acknowledge students for achievements in academics, sports, drawing, arts, and community service.
-- **Teacher Appreciation**: Enable students and parents to express gratitude to dedicated teachers for guidance, mentorship, and support.
-- **Extensibility**: Designed primarily for schools and colleges, with future extensions for player-coach rewards and employee-manager recognitions.
-
-Students and teachers register on the platform to earn reward points that can later be converted into coupons, discounts, or digital achievement badges.
+### Key Features
+- **Student Recognition**: Teachers recognize and reward students for achievements in various activities such as academics, sports, drawing, class tests, arts, and community service.
+- **Teacher Appreciation**: Students can thank teachers for their dedication, guidance, mentorship, humor, and cooperation.
+- **Instant Appreciation**: Points are offered as tokens of appreciation to encourage good work and promote student motivation.
+- **Platform Scope**: Designed for schools and colleges, with stated adaptability to Player-Coach Rewards and Employee-Manager Rewards.

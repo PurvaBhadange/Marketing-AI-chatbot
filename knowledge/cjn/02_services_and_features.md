@@ -10,19 +10,17 @@ sensitivity: public
 
 # CJN Career Acceleration Services
 
-CJN offers core modules designed to take a candidate from initial preparation to successful placement.
+Continuous Job Network (CJN) provides employability services and resources for job seekers and employers (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1; https://cjnnow.com/).
 
 ### 1. Resume Lab
-- Job seekers can upload and organize their resumes.
-- Practical guidance on modern resume standards, keyword optimization, and showcasing projects effectively to recruiters.
+- Job seekers can upload and update their resumes, making them accessible to potential employers. (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1)
 
-### 2. AI Interview Preparation
-- Realistic interview simulations and personalized feedback on responses.
-- Helps freshers build confidence in answering behavioral, situational, and domain-specific questions.
+### 2. AI Interview Preparation and Employability
+- Provides insights, workshops, and advice to enhance employability skills, including resume building, interview preparation, and soft skills development. (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1)
 
-### 3. Industry Mentorship & Workshops
-- Interactive workshops conducted by industry professionals on in-demand technical skills and professional workplace etiquette.
-- 1-on-1 and group mentorship sessions providing actionable career advice.
+### 3. Corporate Branding and Job Listings
+- Hub for job listings from various industries, updated to provide current opportunities to job seekers. (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1)
+- Enables employers to showcase their organizations, company culture, and job openings. (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1)
 
 ### 4. Searchable Video Archive
-- Recorded episodes and educational segments are archived and searchable, giving candidates 24/7 access to hiring insights and expert tips.
+- Video content is archived and searchable, allowing users to access career information and advice at any time. (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1)

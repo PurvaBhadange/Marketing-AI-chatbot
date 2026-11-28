@@ -10,10 +10,14 @@ sensitivity: public
 
 # Continuous Job Network (CJN) Overview
 
-Continuous Job Network (CJN) is a career acceleration platform that reinvents hiring through video-based job programming and AI-driven employability tools.
+Continuous Job Network (CJN) is a career platform powered by jobs, employability, corporate branding, and career development (Source: CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1; https://cjnnow.com/).
 
-### The CJN Concept
-Traditional job hunting relies on flat text resumes and static job descriptions. CJN brings job discovery to life through:
-- **Live Video Job Shows**: Interactive video streams where hiring managers showcase company culture, real job openings, and candidate requirements.
-- **AI Career Preparation**: Interactive preparation tools helping candidates refine their elevator pitch, interview answers, and technical foundations.
-- **Global Accessibility**: Breaking down geographical boundaries to connect talented students and job seekers across India and beyond with forward-thinking employers.
+### Concept and Vision
+- The driving concept is inspired by 24-hour continuous programming networks (such as CNN, QVC, HSN, and Naaptol) to provide uninterrupted career and hiring content for job seekers and employers.
+- The vision is to create an ecosystem where students excel, educators thrive, and employers find required talent, facilitating interaction, learning, and career growth.
+
+### Focus Areas
+- Jobs and open positions across industries.
+- Employability workshops, interview preparation, and resume tools.
+- Corporate branding for employers to showcase workplace culture and opportunities.
+- Searchable video content accessible to a global audience.

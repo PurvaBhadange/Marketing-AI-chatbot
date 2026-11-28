@@ -35,6 +35,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
     """
     Evaluate user input against strict marketing bot guardrails.
     Returns GuardrailResult(passed=False, response=...) if a violation is intercepted.
+    Uses neutral, factual language with no promotional claims.
     """
     clean_query = query.strip().lower()
 
@@ -56,12 +57,12 @@ def check_input_guardrails(query: str) -> GuardrailResult:
                 reason="personal_contact_protected"
             )
 
-    # 3. Job or Salary Guarantee Protection
+    # 3. Job or Salary Guarantee Protection (Neutral wording, no promotional claims)
     for pattern in JOB_GUARANTEE_PATTERNS:
         if re.search(pattern, clean_query):
             return GuardrailResult(
                 passed=False,
-                response="Continuous Job Network (CJN) and Smart Cookie do not provide guaranteed job placements, fixed salary promises, or monetary guarantees. CJN provides AI interview preparation, Resume Lab tools, workshops, and video job shows to dramatically increase your employability and connect you with hiring employers. For active opportunities, explore https://cjnnow.com/.",
+                response="Continuous Job Network (CJN) and Smart Cookie do not provide guaranteed job placements, fixed salary promises, or monetary guarantees. CJN offers interview preparation resources, Resume Lab tools, workshops, and video job shows to assist candidates with career preparation. For active opportunities, explore https://cjnnow.com/.",
                 reason="no_job_guarantee"
             )
 

@@ -23,6 +23,7 @@ def chunk_markdown_text(
 ) -> list[dict[str, Any]]:
     """
     Split markdown text into structured semantic chunks by headers and paragraphs.
+    Every chunk explicitly retains and embeds the section title at the top of its text.
     Targeting ~300 to 500 tokens (approx 1200-1500 characters) with overlap.
     """
     # Split by markdown headers first
@@ -37,7 +38,15 @@ def chunk_markdown_text(
 
         # Extract header title if present
         header_match = re.match(r"^(#{1,4})\s+(.+?)\n", section)
-        section_title = header_match.group(2).strip() if header_match else base_metadata.get("topic", "General")
+        raw_title = header_match.group(2).strip() if header_match else base_metadata.get("topic", "General")
+        section_title = re.sub(r"^#+\s*", "", raw_title).strip()
+
+        # Build chunk text ensuring title is explicitly part of the embedded text
+        def format_chunk_text(body_text: str) -> str:
+            clean_body = body_text.strip()
+            if clean_body.startswith("Title:"):
+                return clean_body
+            return f"Title: {section_title}\n\n{clean_body}"
 
         # If section is small enough, keep as single chunk
         if len(section) <= max_chunk_chars:
@@ -47,7 +56,7 @@ def chunk_markdown_text(
             meta["chunk_id"] = chunk_id
             chunks.append({
                 "id": chunk_id,
-                "text": section,
+                "text": format_chunk_text(section),
                 "metadata": meta
             })
             chunk_index += 1
@@ -63,14 +72,13 @@ def chunk_markdown_text(
                     continue
 
                 if current_len + len(para) > max_chunk_chars and current_chunk:
-                    chunk_text = f"## {section_title}\n\n" + "\n\n".join(current_chunk)
                     chunk_id = f"{base_metadata.get('product', 'doc')}_{base_metadata.get('topic', 'sec')}_{chunk_index}"
                     meta = dict(base_metadata)
                     meta["section_title"] = section_title
                     meta["chunk_id"] = chunk_id
                     chunks.append({
                         "id": chunk_id,
-                        "text": chunk_text,
+                        "text": format_chunk_text("\n\n".join(current_chunk)),
                         "metadata": meta
                     })
                     chunk_index += 1
@@ -87,14 +95,13 @@ def chunk_markdown_text(
                     current_len += len(para)
 
             if current_chunk:
-                chunk_text = f"## {section_title}\n\n" + "\n\n".join(current_chunk)
                 chunk_id = f"{base_metadata.get('product', 'doc')}_{base_metadata.get('topic', 'sec')}_{chunk_index}"
                 meta = dict(base_metadata)
                 meta["section_title"] = section_title
                 meta["chunk_id"] = chunk_id
                 chunks.append({
                     "id": chunk_id,
-                    "text": chunk_text,
+                    "text": format_chunk_text("\n\n".join(current_chunk)),
                     "metadata": meta
                 })
                 chunk_index += 1
