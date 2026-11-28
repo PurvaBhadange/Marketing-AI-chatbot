@@ -46,6 +46,7 @@ frontend/build/
 
 # Vector database & Local stores
 knowledge/chroma_db/
+knowledge/restricted/
 faiss_index/
 .chroma/
 

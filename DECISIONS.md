@@ -69,3 +69,40 @@ This document records all significant technical, design, and architectural decis
 - **Options Considered**: Global user skills vs. repository-scoped skills.
 - **Reason**: Keeps repository dependencies self-contained, reproducible across developer environments, and portable.
 - **Consequences**: Installed paths: `.agents/skills/unslop` and `.agents/skills/archify`. Archify verified with `bin/archify.mjs doctor`.
+
+---
+
+### DEC-007: Consolidation into Two Concrete Build Phases
+- **Date**: 2026-11-28
+- **Decision**: Reorganize remaining project build into exactly two core phases: Phase 1 (The Brain: backend + RAG + minimal chat) and Phase 2 (Engagement: flows + quizzes + share cards + polished UI). Non-core features (achievement explorer, external social channels, direct internal API links) moved to "Later".
+- **Options Considered**: 6 fine-grained sequential phases vs 2 consolidated phases.
+- **Reason**: Accelerates time-to-value for the internship demonstration, creates a clear delivery checkpoint at Phase 1, and simplifies tracking for Purva's presentation to management.
+- **Consequences**: Updated `ROADMAP.md` and `STATUS.md`. Phase 1 must deliver a fully testable backend, RAG pipeline, and minimal chat interface before Phase 2 begins.
+
+---
+
+### DEC-008: Isolation of Personal Contacts & Open Question on Confidential PDFs
+- **Date**: 2026-11-28
+- **Decision**: Named individuals' phone numbers and email addresses extracted from source PDFs are isolated in `knowledge/restricted/contacts.md` (git-ignored, excluded from Chroma). The bot will never expose personal contact info and must direct users to official web forms.
+- **Options Considered**: Ingest all PDF content including contact pages vs. sanitize contact info.
+- **Reason**: Data privacy, anti-spam, and professional boundary rules. Furthermore, both PDFs carry "Confidential - All Rights Reserved" notices.
+- **Consequences**: Manager approval to use the confidential PDFs remains an explicit **Open Question**. Added `knowledge/restricted/` to `.gitignore`.
+
+---
+
+### DEC-009: Evaluation-Tuned Distance Metric Thresholding
+- **Date**: 2026-11-28
+- **Decision**: Avoid hardcoding an arbitrary similarity cutoff (e.g., 0.65). Instead, dynamically compute distance scores according to Chroma's metric (L2 / cosine) and calibrate the decision boundary using the 40-question evaluation dataset.
+- **Options Considered**: Hardcoded 0.65 threshold vs data-driven threshold calibration.
+- **Reason**: Distance scores depend directly on the embedding space (`all-MiniLM-L6-v2`) and the distance function. Calibrating against an empirical test suite prevents false positives and reduces hallucinated answers.
+- **Consequences**: Evaluation script in `tests/` logs test performance across varying threshold levels and records the optimal cut-off in `docs/test-reports/rag_eval_phase1.md`.
+
+---
+
+### DEC-010: Safe Database URL Construction for Special Characters
+- **Date**: 2026-11-28
+- **Decision**: Build database connection URLs using `sqlalchemy.engine.URL.create("postgresql+asyncpg", ...)` from separate environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`), rather than raw string concatenation.
+- **Options Considered**: Raw connection string in `.env` vs structured URL factory.
+- **Reason**: Passwords containing special characters (such as `@`, `:`, `/`, or `%`) break raw connection string parsers if not URL-encoded. `URL.create` handles escaping automatically and safely.
+- **Consequences**: Updated `.env.example` to supply granular connection parameters. Ensures robust database credentials handling.
+

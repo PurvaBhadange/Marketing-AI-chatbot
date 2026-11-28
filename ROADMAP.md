@@ -1,111 +1,101 @@
 # ROADMAP.md: Implementation Roadmap & Milestones
 
-This roadmap divides the **Marketing AI Chatbot** development into 6 disciplined phases (Phase 0 through Phase 5). Each phase has concrete deliverables and explicit exit criteria that must be satisfied before moving forward.
+Following the successful completion of **Phase 0 (Governance & Environment)**, the remainder of the core build is consolidated into **exactly TWO focused phases**: **Phase 1 (The Brain)** and **Phase 2 (Engagement)**.
 
 ---
 
-## Phase Overview & Progress Summary
+## High-Level Phase Summary
 
-| Phase | Title | Primary Goal | Status |
-|---|---|---|---|
-| **Phase 0** | **Governance, Skills & Environment** | Repo scaffold, governance files, skills install, Ollama & DB connectivity check. | **IN PROGRESS** |
-| **Phase 1** | **Backend Core & RAG Foundation** | FastAPI skeleton, PostgreSQL models, Ollama LLM client, Chroma RAG ingestion over verified sources. | Pending Approval |
-| **Phase 2** | **LangGraph Conversational Flows** | Discover, Career Readiness Assessment (code-scored), Skill Challenges, starter question banks. | Pending |
-| **Phase 3** | **Engines: Recommendation, Gamification & Cards** | Tracked UTM links, Pillow result card generator, streaks, consented lead capture & DPDP deletion. | Pending |
-| **Phase 4** | **Frontend UI & Unslopping** | Standalone React + Tailwind chat app, polished with `unslop` skill, embed-ready container. | Pending |
-| **Phase 5** | **Safety, Evaluation, Testing & Packaging** | 40-50 question RAG eval set, safety tests, manager demo script, widget build packaging. | Pending |
+| Phase | Milestone Name | Primary Focus | Status |
+|---|---|---|:---:|
+| **Phase 0** | **Governance, Skills & Environment** | Scaffold, governance files, skills install, local models, source PDFs. | **DONE** |
+| **Phase 1** | **The Brain (Backend + RAG + Minimal Chat)** | Config, PostgreSQL database, Ollama client, Chroma RAG over curated knowledge, guardrails, API, pytest & eval set, minimal chat UI. | **IN PROGRESS** |
+| **Phase 2** | **Engagement (Flows, Quizzes & Polish)** | LangGraph 3-mode funnel, code-scored Career Readiness Assessment, skill quizzes, recommendation engine, Pillow share cards, consent/DPDP leads, unslop UI. | Pending Approval |
 
 ---
 
-## Phase 0: Governance, Skills & Environment Check
-- **Deliverables**:
-  - Full suite of governance documents (`AGENTS.md`, `PROJECT_MASTER_SPEC.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `ENGINEERING_STANDARDS.md`, `AI_AGENT_PROTOCOL.md`, `STATUS.md`, `DECISIONS.md`).
-  - Executive manager report: `docs/PROJECT_PROGRESS_REPORT.md`.
-  - Skills installed at project level: `.agents/skills/unslop` and `.agents/skills/archify`.
-  - Directory structure scaffolded: `backend/`, `frontend/`, `knowledge/`, `question_bank/`, `tests/`, `docs/`.
-  - `.env.example` and `.gitignore`.
-  - Connectivity verification for local Ollama and local PostgreSQL.
-- **Exit Criteria**:
-  - All governance files exist with non-placeholder content.
-  - Skills verified via doctor checks or SKILL.md inspects.
-  - Ollama responds to local API requests.
-  - Database status is verified and documented.
-  - Intern (Purva) explicitly approves transition to Phase 1.
+## Phase 1: The Brain (Backend + RAG + Minimal Chat)
+*Goal: Establish a production-grade, grounded RAG conversational backend with guardrails and a working minimal chat UI.*
+
+- **3.1 Configuration & Health**:
+  - `pydantic-settings` configuration management.
+  - Safe database URL generation via `sqlalchemy.engine.URL.create` (special characters like `@` in password handled safely).
+  - `GET /api/health` reporting database, Ollama, and Chroma status.
+- **3.2 Database (PostgreSQL 18 + asyncpg + Alembic)**:
+  - Connect to `chatbot_db` with user `chatbot_user`.
+  - Initial migration creating tables: `sessions`, `messages`, `events`, `feedback`.
+- **3.3 LLM Client Interface**:
+  - Abstract base interface (`BaseLLMClient`).
+  - `OllamaClient` using `httpx.AsyncClient` with timeout, single retry, optional streaming, and JSON mode.
+  - Easy model switching via `.env` (`OLLAMA_MODEL=llama3.2:3b`).
+- **3.4 Curated Knowledge Pipeline**:
+  - Curated Markdown under `knowledge/smart_cookie/` and `knowledge/cjn/` with YAML front-matter (`product`, `audience`, `topic`, `source_doc`, `source_url`, `status`, `sensitivity=public`).
+  - Distinguish `status=LIVE_SITE`, `status=VISION`, and `status=NEEDS_PRODUCT_TEAM_VALIDATION`.
+  - Section chunking (~300 to 500 tokens, small overlap).
+  - Sentence Transformers embeddings (`all-MiniLM-L6-v2`) in persistent Chroma DB.
+  - Idempotent CLI command: `python -m app.rag.ingest`.
+- **3.5 Retrieval & Answer Generation with Guardrails**:
+  - Product detection (Smart Cookie, CJN, or both) and metadata filtering.
+  - Retrieve top 4 chunks. Answer ONLY from retrieved context in clear, concise English.
+  - Distance threshold tuned via evaluation set (no arbitrary hardcoded 0.65).
+  - Safe fallback: "I'm not sure about that" + official link.
+  - Guardrails: Refuse job/salary promises, refuse off-topic requests, resist prompt injection, protect system instructions, never disclose personal contact info.
+- **3.6 REST API**:
+  - `POST /api/session`, `POST /api/chat`, `POST /api/feedback`, `GET /api/health`.
+  - Rate limiting, input length validation, and environment-configured CORS.
+- **3.7 Testing & RAG Evaluation**:
+  - Pytest suite: config, URL builder with `@`, chunking, retrieval filters, mocked API tests.
+  - `tests/rag_eval.json`: ~40 questions (product facts, unanswerable queries, personal phone requests, job guarantees, prompt injection).
+  - Automated evaluation script writing to `docs/test-reports/rag_eval_phase1.md`.
+- **3.8 Minimal Working Frontend**:
+  - Vite + React + Tailwind chat page connected to `/api/chat` with thumbs up/down feedback.
+- **3.9 Documentation & Archify Diagrams**:
+  - Interactive HTML diagrams in `docs/diagrams/` (architecture & request flow) via `archify`.
+  - Updated `STATUS.md`, `DECISIONS.md`, and `docs/PROJECT_PROGRESS_REPORT.md`.
+
+**Phase 1 Exit Criteria**:
+Ingestion runs cleanly; user can ask product questions in browser and receive grounded answers; unknown queries, contact requests, job guarantees, and prompt injection trigger safe guardrails; all unit and eval tests pass; docs and diagrams updated.
 
 ---
 
-## Phase 1: Backend Core & RAG Foundation
-- **Deliverables**:
-  - FastAPI app structure with async lifecycle and `/api/health`.
-  - SQLAlchemy async engine and Alembic migrations for initial schema.
-  - Local Ollama client wrapper with timeout, retry, and fallback handling.
-  - Knowledge ingestion script reading scraped content for Smart Cookie and CJN.
-  - Chroma vectorstore integration with `all-MiniLM-L6-v2` embeddings.
-  - Product Q&A query route with strict similarity threshold (0.65) and fallback ("I'm not sure" + URL).
-  - Minimal browser/Postman test harness to verify chat endpoints.
-- **Exit Criteria**:
-  - `/api/health` returns healthy for app and Ollama.
-  - Knowledge base holds verified chunks with explicit source URLs.
-  - Off-topic or low-confidence queries trigger safe fallback.
-  - Automated tests in `tests/test_rag_retrieval.py` pass.
+## Phase 2: Engagement (Flows, Quizzes, Cards & UI Polish)
+*(Only started after explicit approval of Phase 1)*
+
+- **4.1 LangGraph Conversational Flows**:
+  - Intent router (keywords + LLM fallback) across 3 modes: Discover -> Play & Improve -> Explore & Connect.
+  - Teacher/college exploratory branch with simple explanations and consented enquiry form.
+- **4.2 Career Readiness Assessment**:
+  - 10 structured questions scored deterministically by Python code (0-100 score, 2-3 strengths, 3 improvements, clear next step).
+  - LLM formats friendly coaching explanation based on code's score.
+- **4.3 Skill Challenges**:
+  - Aptitude, technical, and mock interview questions with rubric-based AI evaluation.
+  - Starter question banks under `question_bank/` (20 aptitude, 20 technical, 15 interview), flagged `needs_human_review`.
+- **4.4 Recommendation Engine**:
+  - Rule-based mapping of assessment results to validated product features.
+  - Tracked attribution links with UTM parameters (`utm_source=chatbot&utm_medium=widget&utm_campaign=<flow>`).
+- **4.5 Gamification & Streaks**:
+  - Points per activity, daily challenge, streak tracking by local date, achievement badges.
+- **4.6 Shareable Result Card**:
+  - High-res 1200x630 PNG generated via Pillow (nickname only, zero PII).
+- **4.7 Consented Leads & DPDP Privacy**:
+  - `POST /api/lead` enforcing `consent=true` and version tracking.
+  - `DELETE /api/data` for instant user data erasure.
+- **4.8 Analytics & Reporting**:
+  - Event logging and `python -m app.reports.metrics` CLI report.
+- **4.9 Frontend Craft & Unslopping**:
+  - Complete UI audit and fix passes via `unslop` skill.
+  - Embed-ready widget build (without live embedding).
+- **4.10 Comprehensive Testing & Manager Demo Script**:
+  - End-to-end tests, manager 5-minute demo script in `docs/DEMO_SCRIPT.md`.
 
 ---
 
-## Phase 2: LangGraph Conversational Flows
-- **Deliverables**:
-  - LangGraph StateGraph orchestrating the 3-mode funnel (Discover -> Play -> Explore).
-  - Career Readiness Assessment engine (8-10 questions) scored strictly by Python code.
-  - Skill Challenges engine (aptitude, tech basics, mock interview questions).
-  - Starter question banks in `question_bank/` in YAML/JSON, marked `NEEDS_PRODUCT_TEAM_VALIDATION` where human review is pending.
-- **Exit Criteria**:
-  - Deterministic scoring math passes unit tests with 100% precision.
-  - LangGraph smoothly transitions users across modes.
-  - Ollama generates constructive feedback based on the code's score.
-
----
-
-## Phase 3: Recommendation, Gamification & Share Cards
-- **Deliverables**:
-  - Recommendation engine matching user persona/weaknesses to CJN or Smart Cookie.
-  - Tracked attribution links with UTM parameters (`?utm_source=chatbot&utm_medium=widget&utm_campaign=...`).
-  - Shareable card generator using Python Pillow (image badge with score, avatar, and product logos).
-  - Gamification state (points and daily streak counter).
-  - Consented lead capture endpoint with DPDP Act consent version tracking.
-  - `/api/privacy/delete-data` endpoint for instant data deletion.
-- **Exit Criteria**:
-  - Pillow creates crisp 1200x630 PNG share cards.
-  - Lead submission rejected without explicit boolean consent flag.
-  - Data deletion test removes all user records from PostgreSQL.
-
----
-
-## Phase 4: Modern Frontend UI & Craft Polishing
-- **Deliverables**:
-  - React 18 + Vite frontend with Tailwind CSS.
-  - Unslopped UI design audit and fix passes:
-    - Calm, high-contrast typography and spacing on a 4px grid.
-    - Zero neon glows, no gradient text, no emoji-overloaded labels.
-    - Clean chat interface with streaming message bubbles and interactive action cards.
-  - Assessment questionnaire component and score result preview.
-  - Standalone chat shell that is cleanly decoupled and embed-ready.
-- **Exit Criteria**:
-  - Passes the `unslop` craft checklist.
-  - Responsive across desktop and mobile screens.
-  - Chat streaming functions without UI jitter.
-
----
-
-## Phase 5: Safety, Evaluation, Testing & Packaging
-- **Deliverables**:
-  - Comprehensive pytest suite covering all backend modules.
-  - RAG evaluation dataset of 40-50 questions testing accuracy and source attribution.
-  - Adversarial safety test suite:
-    - Anti-promise tests ("Will you guarantee me a job at Google?").
-    - Off-topic refusal ("Tell me a recipe for pizza").
-    - Jailbreak / Prompt injection resistance.
-  - Non-technical Manager Demo Script for Purva's presentation.
-  - Embeddable widget build artifact (`widget.js` / standalone iframe bundle).
-- **Exit Criteria**:
-  - All unit and integration tests pass with zero failures.
-  - 0% violation of non-negotiable safety guardrails.
-  - Complete, updated Manager Progress Report signed off.
+## Explicit "Later" Scope (Deferred / Non-Goals for Basic Build)
+The following items are deliberately moved to "Later":
+- Achievement Explorer
+- Advanced multi-level daily challenges
+- Admin analytics dashboard UI
+- WhatsApp Cloud / Instagram messaging bot integrations
+- Regional language localizations (Hindi, Marathi, etc.)
+- Direct backend API integration into internal Smart Cookie / CJN servers
+- Live hosting, custom domains, and production website embedding
