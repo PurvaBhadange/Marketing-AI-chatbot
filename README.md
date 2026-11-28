@@ -24,11 +24,9 @@ Value-first conversational marketing platform for **Smart Cookie** (student-teac
 
 ### 2. Run Backend
 ```powershell
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+# From repository root
+$env:PYTHONPATH = (Get-Location).Path
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 ### 3. Run Frontend

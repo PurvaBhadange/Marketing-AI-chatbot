@@ -16,7 +16,10 @@ class SentenceTransformerEmbeddingFunction(EmbeddingFunction):
     """Chroma-compatible embedding function using SentenceTransformers."""
     
     def __init__(self, model_name: str | None = None):
-        self.model = SentenceTransformer(model_name or settings.EMBEDDING_MODEL)
+        if model_name is None or model_name == settings.EMBEDDING_MODEL:
+            self.model = get_sentence_transformer()
+        else:
+            self.model = SentenceTransformer(model_name)
 
     def __call__(self, input: Documents) -> Embeddings:
         embeddings = self.model.encode(list(input), convert_to_numpy=True, normalize_embeddings=True)

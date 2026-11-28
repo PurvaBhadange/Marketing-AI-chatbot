@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     APP_SECRET_KEY: str = "default_secret_key_change_in_production"
     APP_ENV: str = "development"
     APP_PORT: int = 8000
-    APP_HOST: str = "0.0.0.0"
+    APP_HOST: str = "127.0.0.1"
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
 
     # Ollama LLM

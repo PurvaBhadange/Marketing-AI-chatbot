@@ -44,7 +44,7 @@ Welcome to the **Marketing AI Chatbot** repository. This project is developed by
   python -m venv venv
   .\venv\Scripts\Activate.ps1
   pip install -r requirements.txt
-  uvicorn app.main:app --reload --port 8000
+  uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
   ```
 - **Frontend**:
   ```powershell

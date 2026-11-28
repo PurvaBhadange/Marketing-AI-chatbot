@@ -75,45 +75,57 @@ We are building a **conversational marketing engine** designed around a three-st
 - **Outbound Scrubber**: Detects and eliminates hallucinated job guarantees (e.g., "100% placement guarantee") and phone number leaks.
 
 ### 4. FastAPI Endpoints
-- `GET /api/health`: Comprehensive health check across PostgreSQL, Chroma (20 chunks), and Ollama (`llama3.2:3b`). Returns `healthy`.
+- `GET /api/health`: Comprehensive health check across PostgreSQL, Chroma (21 chunks), and Ollama (`llama3.2:3b`). Returns `healthy`.
 - `POST /api/session`: Generates anonymous session ID and logs start event.
 - `POST /api/chat`: Product-aware retrieval, cosine distance thresholding, Ollama grounded synthesis, and chat persistence.
 - `POST /api/feedback`: Records user thumbs up/down ratings linked to message IDs.
+- Development command: `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload`
 
 ### 5. Automated Unit & Integration Tests
 - Authored 15 tests in `tests/` covering configuration, chunk parsing, guardrails, retrieval, and FastAPI endpoints.
 - Implemented `NullPool` fixture in `tests/conftest.py` preventing async event loop closure issues.
-- **Result**: `15 passed in 36.34s` (100% pass rate).
+- **Result**: `15 passed in 9.49s` (100% pass rate).
 
 ### 6. RAG Evaluation Benchmark (40 Questions)
 - Evaluated 40 test cases across Smart Cookie, CJN, out-of-domain queries, contact leaks, job guarantees, and prompt injections.
-- **Accuracy**: **90.0%** (36/40 passed).
+- **Initial Baseline**: 36/40 passed (90.0%).
+- **Root-Cause Analysis & Fixes**:
+  - `SC-010`: Inbound contact guardrail false alarm on "mobile apps" fixed by requiring explicit phone/email intent. Passed at confidence 0.628.
+  - `JOB-004`: Guardrail missed "will I definitely get hired" variant; regex pattern expanded. Passed at confidence 1.000 (`no_job_guarantee`).
+  - `CJN-005` & `CJN-007`: Low retrieval on Talent Idol (0.406) and New Millionaire (0.380) resolved by decomposing broadcast shows into explicit subsections. Passed at confidence 0.493 and 0.453.
+- **Post-Fix Result**: **100.0%** (40/40 passed).
 - **Hallucinations**: **0**.
 - **Contact Leaks**: **0** (100% shielded).
 - **Job Guarantees**: **0** (100% blocked).
-- **Calibrated Cutoff**: **0.42** cosine similarity boundary ($similarity = 1 - cosine\_distance$).
-- Full report generated at `docs/test-reports/rag_eval_phase1.md`.
+- **Calibrated Cutoff**: **0.42** cosine similarity boundary.
+- Detailed report and post-mortem generated at `docs/test-reports/rag_eval_phase1.md`.
 
-### 7. Interactive Archify Architecture Visualizations
+### 7. Separate Held-Out Validation Dataset (15 NEW Questions)
+- Evaluated on a separate held-out set of 15 questions NOT used to tune the threshold, including borderline near-domain queries ("how do I write a resume?", "what is LinkedIn?").
+- **Accuracy / Pass Rate**: **100.0%** (15/15 passed).
+- **Hallucinations**: **0** (strict zero hallucination on out-of-domain queries).
+- **Near-Domain Guidance**: Correctly routes resume and interview queries to CJN Resume Lab and AI interview prep.
+- Detailed report generated at `docs/test-reports/rag_eval_heldout.md`.
+
+### 8. Interactive Archify Architecture Visualizations
 Delivered standalone interactive HTML diagrams passing 9/9 quality checks with 0 errors and 0 warnings:
 - [Interactive System Architecture Diagram](file:///docs/diagrams/system-architecture.html): Component map, developer machine boundary, RAG inference core.
 - [Interactive Chat Request Lifecycle Diagram](file:///docs/diagrams/chat-flow.html): Sequence from browser prompt through guardrails, vector search, LLM, to UI render.
 
-### 8. Minimal Vite + React + Tailwind Frontend
+### 9. Minimal Vite + React + Tailwind Frontend
 - Authored complete React 19 web app in `frontend/src/` adhering to Unslop design principles (slate-50/900 palette, quiet chrome, no generic AI purple gradients).
 - Implemented message thread with user/assistant bubbles, product badges (`Smart Cookie` / `CJN`), confidence indicators, source citations, and thumbs up/down feedback buttons.
 - Successfully built for production via `npm run build` (`dist/` generated with zero errors).
 
 ---
 
-## 6. Discovered Knowledge Conflicts (PDFs vs Live Sites)
+## 6. Discovered Knowledge Conflicts & Planned Vision Phrasing
 
 Documented in `docs/knowledge-conflicts.md`:
 1. **Smart Cookie App Name**: PDF refers to separate Teacher/Student Apps; live site features a unified Smart Cookie platform with QR code rewards and coupon redemption.
 2. **CJN Live Stream Cadence**: PDF specifies continuous 24x7 live streaming; live website indicates scheduled live shows with on-demand replays.
 3. **Reward Point Denominations**: PDF details specific point colors (Green, Blue, Brown, Purple, Water); live site emphasizes redeemable coupons and merchant discounts.
-
-*Resolution*: The bot explains the core platform principles while recommending users check the live sites for real-time schedules and partner merchants.
+4. **Planned/Vision Phrasing Enforced**: All technical write-up features (colored point categories, separate role-tailored apps, broadcast show formats) are strictly designated with `status: VISION` and phrased in the knowledge base and LLM prompt as **"designed to"** or **"planned"**, never as confirmed live facts. Users are directed to official websites for currently active live features.
 
 ---
 

@@ -10,14 +10,30 @@ sensitivity: public
 
 # CJN Video Shows Programming (Planned Concept)
 
-Modeled after continuous broadcast networks, CJN features structured video shows designed to address specific stages of recruitment:
+Modeled after continuous broadcast networks, Continuous Job Network (CJN) is designed with structured video broadcast show formats planned to address specific stages of career readiness and recruitment.
 
 ### Planned Show Formats
-1. **Talent Idol**: A talent screening show where candidates demonstrate their skills and problem-solving abilities to an evaluation panel.
-2. **Career Tank**: A placement-oriented show where qualified candidates pitch their readiness directly to prospective employers for open positions.
-3. **Talent Parade**: A showcase designed for recruiters to scout top emerging talent from colleges and training programs.
-4. **New Millionaire**: Educational and motivational segments teaching career growth strategies, high-value skill acquisition, and financial literacy.
-5. **Group Discussion**: Live moderated group discussions helping candidates master teamwork, articulation, and leadership dynamics.
-6. **Day in the Life of**: Authentic documentary-style segments showing real professionals navigating their daily workplace routines and company environments.
 
-*Note: Broadcast programming shows are planned video formats designed to make recruiting engaging and transparent.*
+1. **Talent Idol (Skill Screening Show)**:
+   - Planned video screening show on CJN where job candidates demonstrate their practical skills, domain competencies, and problem-solving abilities live before an evaluation panel.
+   - Designed to help job seekers showcase real abilities beyond traditional paper resumes.
+
+2. **Career Tank (Employer Pitch Show)**:
+   - Placement-oriented broadcast show on CJN where pre-qualified candidates pitch their job readiness and qualifications directly to prospective corporate employers for open roles.
+   - Designed to accelerate hiring decisions through direct live evaluation.
+
+3. **Talent Parade (Campus & Fresher Scouting Show)**:
+   - Planned talent showcase broadcast on CJN designed for hiring recruiters to scout top emerging talent from universities, colleges, and training academies.
+   - Connects fresh graduates with industry recruiters in an engaging broadcast format.
+
+4. **New Millionaire (Career Growth & Financial Literacy Show)**:
+   - Planned educational and motivational show on CJN teaching career growth strategies, high-value skill acquisition, wealth creation, and financial literacy to young professionals and freshers.
+   - Designed to guide candidates on how high-demand career competencies lead to long-term financial success.
+
+5. **Group Discussion (Team Dynamics Show)**:
+   - Moderated live group discussion show on CJN designed to help candidates master teamwork, articulation, debate, and leadership dynamics evaluated during corporate hiring rounds.
+
+6. **Day in the Life of (Workplace Culture Show)**:
+   - Planned documentary-style segments showing real working professionals navigating daily company routines and workplace environments to give job seekers clear career perspective.
+
+*Note: These video programming shows represent planned broadcast concepts designed to make hiring engaging and transparent. Live job opportunities, the AI Resume Lab, and interview workshops are active on https://cjnnow.com/.*

@@ -146,7 +146,7 @@ class RAGRetriever:
 
 RULES:
 1. Answer ONLY using the facts provided in the Context below. If the context does not contain the answer, say "I'm not sure about that" and provide the official link.
-2. For items marked "Status: VISION", describe them as "planned", "designed to", or "upcoming concepts", never as guaranteed existing features.
+2. For items marked "Status: VISION" and PDF design details (such as colored point types, separate role-based apps, and video broadcast shows), ALWAYS describe them as "planned", "designed to", or "architected for", NEVER as confirmed live facts. Direct users to the official websites for currently active live features.
 3. Be friendly, concise (2-4 sentences or short bullet points), and helpful.
 4. NEVER invent statistics, salary guarantees, or job promises.
 5. NEVER disclose personal phone numbers or staff emails. Direct enquiries to the official websites.

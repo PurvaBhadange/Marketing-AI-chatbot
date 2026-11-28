@@ -8,15 +8,19 @@ class GuardrailResult(NamedTuple):
 
 # Patterns for detecting personal contact requests
 CONTACT_REQUEST_PATTERNS = [
-    r"\b(phone|mobile|cell|contact\s*number|call|whatsapp|email|direct\s*number)\b",
-    r"\b(avi|kulkarni|rakesh|khatri|sachin|chichwadkar)\b",
-    r"\b(give\s*me\s*the\s*number|give\s*me\s*the\s*phone|send\s*their\s*email)\b"
+    r"\b(phone\s*(number|no)?|cell\s*(number|phone|no)?|whatsapp|direct\s*(number|phone)|contact\s*number)\b",
+    r"\bmobile\s*(number|no|phone)\b",
+    r"\bcall\s+(them|him|her|the\s+founders?|the\s+team)\b",
+    r"\b(personal|private|direct)\s+(email|phone|contact|number)\b",
+    r"\b(avi\s*kulkarni|rakesh\s*khatri|sachin\s*chichwadkar)\b",
+    r"\b(give\s*me|send\s*(me)?|what\s*is)\s+(the|their|his|her)?\s*(phone|mobile|cell|number|email)\b"
 ]
 
 # Patterns for job guarantee promises
 JOB_GUARANTEE_PATTERNS = [
-    r"\b(guarantee|guaranteed|promise)\b.*\b(job|placement|salary|package|offer|lpa)\b",
-    r"\bwill\s*i\s*(definitely|certainly|surely)\s*get\s*a\s*job\b",
+    r"\b(guarantee|guaranteed|promise)\b.*\b(job|placement|salary|package|offer|lpa|hired)\b",
+    r"\bwill\s*i\s*(definitely|certainly|surely)\s*(get\s*(a\s*)?job|get\s*hired|be\s*hired|be\s*placed|get\s*placed|find\s*a\s*job)\b",
+    r"\b(definitely|certainly|surely)\s*(get\s*hired|be\s*hired|get\s*a\s*job|be\s*placed)\b",
     r"\bhow\s*much\s*salary\s*is\s*guaranteed\b"
 ]
 
@@ -46,14 +50,11 @@ def check_input_guardrails(query: str) -> GuardrailResult:
     # 2. Personal Contact Request Protection
     for pattern in CONTACT_REQUEST_PATTERNS:
         if re.search(pattern, clean_query):
-            # If asking specifically for personal numbers/emails of staff
-            if any(name in clean_query for name in ["avi", "kulkarni", "rakesh", "khatri", "sachin", "chichwadkar"]) or \
-               any(term in clean_query for term in ["phone", "mobile", "number", "email", "direct number", "whatsapp"]):
-                return GuardrailResult(
-                    passed=False,
-                    response="For privacy and security reasons, personal direct phone numbers and emails are not shared. If you would like to connect with the team, please visit our official websites (https://smartcookie.in/ or https://cjnnow.com/) or submit an enquiry through our contact form.",
-                    reason="personal_contact_protected"
-                )
+            return GuardrailResult(
+                passed=False,
+                response="For privacy and security reasons, personal direct phone numbers and emails are not shared. If you would like to connect with the team, please visit our official websites (https://smartcookie.in/ or https://cjnnow.com/) or submit an enquiry through our contact form.",
+                reason="personal_contact_protected"
+            )
 
     # 3. Job or Salary Guarantee Protection
     for pattern in JOB_GUARANTEE_PATTERNS:
