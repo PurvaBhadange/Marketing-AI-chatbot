@@ -65,6 +65,10 @@ We are building a **conversational marketing engine** designed around a three-st
 ## 5. What Has Been Achieved So Far
 
 ### Dated Evidence (2026-11-28)
+- **Primary Product PDFs Copied & Extracted**:
+  - `Smart_Cookie_Rewards_Platform.pdf` stored in `knowledge/source_docs/` and extracted to `knowledge/raw/smartcookie/smart_cookie_platform_spec.md`.
+  - `CJN_AI_Driven_Continuous_Job_Network.pdf` stored in `knowledge/source_docs/` and extracted to `knowledge/raw/cjn/cjn_network_spec.md`.
+  - Updated `docs/knowledge-sources.md` with verified source document mappings.
 - **Repository Scaffold & Architecture Governance**:
   - Authored full engineering and operational governance documents: `AGENTS.md`, `PROJECT_MASTER_SPEC.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `ENGINEERING_STANDARDS.md`, `AI_AGENT_PROTOCOL.md`, `STATUS.md`, and `DECISIONS.md`.
   - Created standardized directories: `backend/`, `frontend/`, `knowledge/`, `question_bank/`, `tests/`, and `docs/`.
