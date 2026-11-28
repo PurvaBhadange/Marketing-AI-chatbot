@@ -173,3 +173,23 @@ This document records all significant technical, design, and architectural decis
 - **Options Considered**: Lowering the threshold to 0.35 vs inventing padded synthetic text in knowledge chunks vs title-boosted hybrid retrieval.
 - **Reason**: Short 1-2 word queries suffer from lower dense vector similarity against multi-paragraph chunks. Lowering the threshold allows out-of-domain queries to leak through; inventing synthetic text violates source grounding. Embedding the title and applying a bounded boost when exact named items match provides 100% precision on short entity queries while keeping out-of-domain queries strictly rejected (<0.39).
 - **Consequences**: Implemented in `chunker.py` and `retriever.py`, verified with 40/40 pass rate on tuned evaluation set.
+
+
+---
+
+### DEC-018: Manager Approval of Source PDFs as Sole Grounded Knowledge Base
+- **Date**: 2026-11-28
+- **Decision**: Formal approval received from Engineering Management to utilize `SmartCookie_Writeup_20251209_RK1.pdf` and `CJN_AI_WriteUp_20251209_RK2-1.pdf` as the primary, authoritative source documents for the RAG knowledge base.
+- **Reason**: The write-ups define the authorized platform vision, point mechanics, and video broadcast shows for Smart Cookie and CJN.
+- **Consequences**: Recorded in `docs/knowledge-sources.md`. All knowledge in `knowledge/` remains strictly tethered to these documents and live site URLs.
+
+---
+
+### DEC-019: Phase 2 Marketing Engine Architecture & Reply Contract
+- **Date**: 2026-11-28
+- **Decision**: Transition Phase 2 from generic chat to a high-converting, honest **Marketing Engine** maximizing CJN candidate sign-ups and Smart Cookie engagement.
+  - **Opening**: Never a blank box. Four explicit buttons (`[Get a job or internship]`, `[Get recognised for my achievements]`, `[I'm a teacher or college]`, `[Just exploring]`).
+  - **Reply Contract**: Every bot message strictly follows `Answer + Bridge + ONE CTA (button)`. Bridges and CTAs are loaded deterministically from `marketing/playbook.yaml` by `(path, interest, stage)` and appended by a `ResponseComposer`. The LLM writes only the answer and coaching feedback; it never generates CTAs or links directly.
+  - **Never Dead-End**: Low-confidence replies offer `knowledge/career_tips/` advice and bridge to a validated product feature.
+  - **Tracked Links & Redirects**: Every outbound CTA routes through `GET /r/{cta_id}` with allow-listed destinations only, adding UTM tags and logging click events.
+  - **Deterministic Scoring & Share Loop**: Placement Readiness (0-100) and Aptitude/Interview quizzes are scored in pure Python code. Pillow generates 1200x630 share cards with user's score/badge and invite link without rank/percentiles.

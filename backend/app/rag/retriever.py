@@ -36,7 +36,9 @@ KEY_NAMED_ITEMS = [
     "water points", "water point", "parent-teacher blue", "parent-teacher",
     "cookie admin", "group admin", "school admin",
     "teacher app", "student app", "parent app", "sponsor app",
-    "soft rewards", "trophies", "medals", "crowns", "stars"
+    "soft rewards", "trophies", "medals", "crowns", "stars",
+    # Career Tips & Guidance (Never dead-end)
+    "behavioral interview", "star method", "cover letter", "freshers resume", "describing achievements"
 ]
 
 def detect_product(query: str) -> str:

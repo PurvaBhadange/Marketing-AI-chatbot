@@ -50,9 +50,13 @@ class Settings(BaseSettings):
     RATE_LIMIT_PER_MINUTE: int = 30
     MAX_INPUT_CHAR_LENGTH: int = 1000
 
-    # Product URLs & UTM Defaults
-    SMARTCOOKIE_URL: str = "https://smartcookie.in/"
-    CJNNOW_URL: str = "https://cjnnow.com/"
+    # Product URLs & Destination Links
+    CJN_URL: str = "https://cjnnow.com/"
+    CJN_SIGNUP_URL: str = "https://cjnnow.com/candidate-login"
+    SMARTCOOKIE_URL: str = "https://www.smartcookie.in"
+    SMARTREWARDS_URL: str = "https://www.smartrewardsinc.com"
+    SMARTCOOKIE_APP_URL: str = ""
+    CJNNOW_URL: str = "https://cjnnow.com/"  # backward compat alias
     UTM_SOURCE: str = "chatbot"
     UTM_MEDIUM: str = "widget"
     UTM_CAMPAIGN: str = "default"

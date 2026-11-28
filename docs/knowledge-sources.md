@@ -60,3 +60,17 @@ This document catalogs all official sources used to construct the RAG knowledge 
    - Chunk size: 400 - 600 characters.
    - Overlap: 50 characters.
    - Metadata: `{"product": "<name>", "source_url": "<url_or_pdf>", "status": "<flag>", "page": <number>}`.
+
+
+---
+
+## 5. Management Approval & Source Authority Record (Phase 1 Exit)
+- **Approval Date**: 2026-11-28
+- **Approved by**: Engineering Manager, Blue Planet InfoSolutions India Pvt. Ltd.
+- **Approved Sources**:
+  1. `knowledge/source_docs/SmartCookie_Writeup_20251209_RK1.pdf` (Smart Cookie Rewards Platform write-up)
+  2. `knowledge/source_docs/CJN_AI_WriteUp_20251209_RK2-1.pdf` (Continuous Job Network write-up)
+  3. Official Production Websites:
+     - Smart Cookie: `https://www.smartcookie.in` and `https://www.smartrewardsinc.com`
+     - Continuous Job Network (CJN): `https://cjnnow.com/` and Candidate Login `https://cjnnow.com/candidate-login`
+- **Application Note**: There is currently no active standalone mobile app in app stores for Smart Cookie; the official access routes are the live responsive websites. When `SMARTCOOKIE_APP_URL` is unconfigured, all Smart Cookie calls-to-action route to `https://www.smartcookie.in`.

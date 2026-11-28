@@ -9,13 +9,13 @@ Following the successful completion of **Phase 0 (Governance & Environment)**, t
 | Phase | Milestone Name | Primary Focus | Status |
 |---|---|---|:---:|
 | **Phase 0** | **Governance, Skills & Environment** | Scaffold, governance files, skills install, local models, source PDFs. | **DONE** |
-| **Phase 1** | **The Brain (Backend + RAG + Minimal Chat)** | Config, PostgreSQL database, Ollama client, Chroma RAG over curated knowledge, guardrails, API, pytest & eval set, minimal chat UI. | **IN PROGRESS** |
-| **Phase 2** | **Engagement (Flows, Quizzes & Polish)** | LangGraph 3-mode funnel, code-scored Career Readiness Assessment, skill quizzes, recommendation engine, Pillow share cards, consent/DPDP leads, unslop UI. | Pending Approval |
+| **Phase 1** | **The Brain (Backend + RAG + Minimal Chat)** | Config, PostgreSQL database, Ollama client, Chroma RAG over curated knowledge, guardrails, API, pytest & eval set, minimal chat UI. | **DONE** |
+| **Phase 2** | **The Marketing Engine (Funnel, Quizzes, Playbook, Leads, Cards & Polish)** | 4 conversational paths, Answer+Bridge+CTA reply contract, editable marketing playbook, general career tips, tracked redirects with UTMs, consented DPDP lead capture, Pillow share cards, daily retention challenges, funnel report, and unslop UI. | **IN PROGRESS** |
 
 ---
 
 ## Phase 1: The Brain (Backend + RAG + Minimal Chat)
-*Goal: Establish a production-grade, grounded RAG conversational backend with guardrails and a working minimal chat UI.*
+*Status: 100% Complete & Hardened (Approved by Management).*
 
 - **3.1 Configuration & Health**:
   - `pydantic-settings` configuration management.
@@ -58,35 +58,35 @@ Ingestion runs cleanly; user can ask product questions in browser and receive gr
 
 ---
 
-## Phase 2: Engagement (Flows, Quizzes, Cards & UI Polish)
-*(Only started after explicit approval of Phase 1)*
+## Phase 2: The Marketing Engine (Dual-Goal Conversion & Value-First Engine)
+*Goal: Maximize CJN candidate sign-ups and Smart Cookie engagement through measurable, value-first interactive funnels.*
 
-- **4.1 LangGraph Conversational Flows**:
-  - Intent router (keywords + LLM fallback) across 3 modes: Discover -> Play & Improve -> Explore & Connect.
-  - Teacher/college exploratory branch with simple explanations and consented enquiry form.
-- **4.2 Career Readiness Assessment**:
-  - 10 structured questions scored deterministically by Python code (0-100 score, 2-3 strengths, 3 improvements, clear next step).
-  - LLM formats friendly coaching explanation based on code's score.
-- **4.3 Skill Challenges**:
-  - Aptitude, technical, and mock interview questions with rubric-based AI evaluation.
-  - Starter question banks under `question_bank/` (20 aptitude, 20 technical, 15 interview), flagged `needs_human_review`.
-- **4.4 Recommendation Engine**:
-  - Rule-based mapping of assessment results to validated product features.
-  - Tracked attribution links with UTM parameters (`utm_source=chatbot&utm_medium=widget&utm_campaign=<flow>`).
-- **4.5 Gamification & Streaks**:
-  - Points per activity, daily challenge, streak tracking by local date, achievement badges.
-- **4.6 Shareable Result Card**:
-  - High-res 1200x630 PNG generated via Pillow (nickname only, zero PII).
-- **4.7 Consented Leads & DPDP Privacy**:
-  - `POST /api/lead` enforcing `consent=true` and version tracking.
-  - `DELETE /api/data` for instant user data erasure.
-- **4.8 Analytics & Reporting**:
-  - Event logging and `python -m app.reports.metrics` CLI report.
-- **4.9 Frontend Craft & Unslopping**:
-  - Complete UI audit and fix passes via `unslop` skill.
-  - Embed-ready widget build (without live embedding).
-- **4.10 Comprehensive Testing & Manager Demo Script**:
-  - End-to-end tests, manager 5-minute demo script in `docs/DEMO_SCRIPT.md`.
+- **4.1 Editable Marketing Playbook (`marketing/playbook.yaml` & `docs/MARKETING_PLAYBOOK.md`)**:
+  - Personas: Final-year student, fresher/job seeker, active student, teacher, college admin.
+  - Opening prompts, path hooks, CTA variants A/B, objection handlers, cross-sell lines, and forbidden claims list.
+- **4.2 Four Directed Conversation Paths (LangGraph / State Engine)**:
+  - **Job Path** (CJN sign-ups): Placement Readiness Assessment (8-10 questions, 0-100 score, 2 strengths, 3 improvements, matched next-step CTA to weakest area) + 2 skill challenges (aptitude quiz & interview question with rubric feedback).
+  - **Recognition Path** (Smart Cookie): Achievement Check (up to 3 achievements, achievement profile, points/soft rewards preview, clear disclaimer that bot does not award real points).
+  - **Teacher & College Path** (Institution leads): 3 diagnostic questions, institutional pitch, consented enquiry form.
+  - **Exploring Path**: 30-second taste of both products, followed by intent-based routing.
+- **4.3 Reply Contract & Response Composer**:
+  - Every bot reply = `Answer + Bridge + ONE CTA Button`.
+  - Non-dead-ending low-confidence handling with `knowledge/career_tips/` library for near-domain advice.
+- **4.4 Tracked Links, Redirects & Event Analytics**:
+  - Allow-listed destination redirects via `GET /r/{cta_id}` with UTM parameters (`utm_source=chatbot&utm_medium=widget&utm_campaign=<path>&utm_content=<variant>`).
+  - Granular lifecycle event logging: `session_started`, `path_selected`, `assessment_started`, `assessment_completed`, `cta_shown`, `cta_clicked`, `lead_submitted`, etc.
+- **4.5 Consented Leads & Temperature Scoring**:
+  - `POST /api/lead` enforcing `consent=true` and version tracking; `DELETE /api/data` for deletion.
+  - Lead scoring: Hot (>=60), Warm (30-59), Cold (<30).
+  - Export CLI: `python -m app.reports.leads_export`.
+- **4.6 Pillow Share Cards & Retention**:
+  - High-res 1200x630 branded score cards (zero rank/percentiles, pure user score/badge, invite link).
+  - Daily challenge with streaks and badges.
+- **4.7 Funnel Reporting CLI**:
+  - `python -m app.reports.funnel` generating markdown and JSON metrics, plus `--demo-seed` for synthetic demo data.
+- **4.8 Frontend Craft (Unslop) & Testing**:
+  - Opening quick-reply buttons, quiz cards, progress bar, result screen, consent modal, and thumbs feedback.
+  - Comprehensive unit and behavioral evaluations (`tests/marketing_eval.json`).
 
 ---
 

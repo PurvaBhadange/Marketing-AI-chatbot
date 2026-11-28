@@ -1,0 +1,157 @@
+# Marketing Playbook Configuration
+# This file is loaded at application startup and dictates all conversation routing,
+# persona targeting, A/B copy variants, bridges, CTAs, and lead scoring.
+
+personas:
+  final_year_student:
+    description: "Final year college students preparing for campus placements and corporate drives."
+    primary_path: "job"
+    key_hook: "Placement readiness, AI mock interviews, and ATS resume optimization."
+  fresher_job_seeker:
+    description: "Graduates and fresh job seekers actively searching for entry-level roles."
+    primary_path: "job"
+    key_hook: "Video job shows, open listings, and employer pitches."
+  active_student:
+    description: "1st to 3rd year students participating in academics, sports, and cultural clubs."
+    primary_path: "recognition"
+    key_hook: "Earning reward points, certificates, and recognition for achievements."
+  teacher:
+    description: "School and college faculty looking to motivate students and receive appreciation."
+    primary_path: "teacher"
+    key_hook: "Classroom reward distribution and ThankQ recognition."
+  college_admin:
+    description: "Principals, deans, and TPO heads managing student achievement portfolios."
+    primary_path: "teacher"
+    key_hook: "Institutional deployment, accreditation records, and placement readiness."
+
+opening:
+  variants:
+    A: "Hi there! I'm your AI career and rewards assistant for Continuous Job Network (CJN) and Smart Cookie. How can I help you today?"
+    B: "Welcome! Whether you want to prepare for campus placements, get recognized for your achievements, or explore partner platforms, I'm here to help."
+  buttons:
+    - label: "Get a job or internship"
+      path: "job"
+      icon: "briefcase"
+    - label: "Get recognised for my achievements"
+      path: "recognition"
+      icon: "award"
+    - label: "I'm a teacher or college"
+      path: "teacher"
+      icon: "building"
+    - label: "Just exploring"
+      path: "exploring"
+      icon: "compass"
+
+exploring:
+  taste_message: "Here is what we do in 30 seconds:\n\n1. **Continuous Job Network (CJN)** offers video job shows, AI interview practice, and a Resume Lab to help students prepare for top jobs.\n2. **Smart Cookie** is a reward and recognition ecosystem where students earn points and badges from teachers and parents for real achievements.\n\nWhich journey would you like to explore first?"
+  buttons:
+    - label: "Boost my career on CJN"
+      path: "job"
+    - label: "Explore Smart Cookie rewards"
+      path: "recognition"
+
+ctas:
+  job_interview:
+    variants:
+      A: "Practice Mock Interview on CJN"
+      B: "Start AI Interview Prep"
+    destination_key: "CJN_SIGNUP_URL"
+    default_url: "https://cjnnow.com/candidate-login"
+  job_resume:
+    variants:
+      A: "Upload Resume to CJN Resume Lab"
+      B: "Check Resume on CJN"
+    destination_key: "CJN_SIGNUP_URL"
+    default_url: "https://cjnnow.com/candidate-login"
+  job_skills:
+    variants:
+      A: "Explore CJN Career Workshops"
+      B: "Join Career Workshop"
+    destination_key: "CJN_URL"
+    default_url: "https://cjnnow.com/"
+  job_placement:
+    variants:
+      A: "Watch CJN Career Tank Show"
+      B: "Explore Candidate Placement on CJN"
+    destination_key: "CJN_URL"
+    default_url: "https://cjnnow.com/"
+  smart_cookie_rewards:
+    variants:
+      A: "Explore Rewards on Smart Cookie"
+      B: "Start Recognition Journey"
+    destination_key: "SMARTCOOKIE_APP_URL"
+    fallback_destination_key: "SMARTCOOKIE_URL"
+    default_url: "https://www.smartcookie.in"
+  teacher_lead:
+    variants:
+      A: "Connect with Institution Team"
+      B: "Book an Institution Walkthrough"
+    destination_key: "SMARTCOOKIE_URL"
+    default_url: "https://www.smartcookie.in"
+
+bridges:
+  job_interview: "Sharpening your interview skills is the fastest way to turn screening into job offers."
+  job_resume: "A clear, well-structured resume ensures your accomplishments stand out to hiring recruiters."
+  job_skills: "Expanding your practical competencies gives you an edge in competitive hiring rounds."
+  job_placement: "Placement shows connect pre-qualified candidates directly with corporate employers."
+  recognition: "Every achievement you earn in college deserves instant appreciation and verifiable recognition."
+  teacher: "Partnering your institution enables automated achievement tracking and student motivation."
+  general_advice: "While basic tips are helpful, interactive preparation and feedback make the real difference."
+  faq_general: "For further details and active features, you can explore the official portal below."
+
+cross_sells:
+  job_to_recognition:
+    line: "Did you know? You can also showcase your academic and extracurricular accomplishments on Smart Cookie to build a verified achievement record."
+    cta: "Explore Smart Cookie Rewards"
+    destination_key: "SMARTCOOKIE_URL"
+  recognition_to_job:
+    line: "Looking ahead to placements? Continuous Job Network (CJN) helps students practice AI interviews and upload resumes directly to employers."
+    cta: "Explore Career Tools on CJN"
+    destination_key: "CJN_URL"
+
+objections:
+  is_it_free:
+    trigger_keywords: ["is it free", "free to use", "cost", "pricing", "fees", "how much"]
+    answer: "According to company materials, registering and accessing core student features on both platforms is available without mandatory upfront fees. Check official platforms (https://smartcookie.in/ and https://cjnnow.com/) for specific partner services."
+    status: "NEEDS_PRODUCT_TEAM_VALIDATION"
+  already_use_linkedin:
+    trigger_keywords: ["already use linkedin", "have linkedin", "like linkedin", "difference from linkedin"]
+    answer: "CJN complements professional networks by offering specialized video job shows (like Career Tank and Talent Idol), AI-driven mock interviews, and dedicated Resume Lab tools designed specifically for freshers and students."
+    status: "LIVE_SITE"
+  will_i_get_a_job:
+    trigger_keywords: ["will i get a job", "guaranteed placement", "salary guarantee", "promise a job"]
+    answer: "CJN provides interview preparation resources, Resume Lab tools, workshops, and video job shows to assist candidates with career preparation. However, CJN does not provide guaranteed job placements or salary promises."
+    status: "LIVE_SITE"
+  why_should_college_use:
+    trigger_keywords: ["why should college use", "benefit for college", "school benefit", "for teachers"]
+    answer: "Smart Cookie offers educational institutions a structured rule engine to motivate students, automate teacher appreciation, and maintain verifiable student achievement portfolios for accreditation."
+    status: "NEEDS_PRODUCT_TEAM_VALIDATION"
+
+lead_scoring:
+  weights:
+    assessment_completed: 20
+    challenge_completed: 10
+    cta_clicked: 15
+    crosssell_clicked: 10
+    returned_next_day: 15
+    card_shared: 10
+    consented_enquiry: 30
+    institution: 20
+  thresholds:
+    hot: 60
+    warm: 30
+    cold: 0
+
+forbidden_claims:
+  - "No fake urgency or false countdowns (e.g. 'only 2 spots left')."
+  - "No invented testimonials or fake user quotes."
+  - "No fabricated statistics or ungrounded placement percentages."
+  - "No guaranteed job offers, guaranteed interviews, or fixed salary figures."
+  - "Never state that the chatbot itself awards real points or official credentials."
+  - "Do not claim any service is completely free unless confirmed in knowledge/."
+  - "Never continue promotional pushes after a user has declined twice."
+
+tone_rules:
+  - "Friendly, professional, and direct."
+  - "Simple, plain English accessible to undergraduate students."
+  - "Keep responses concise: 2 to 4 sentences or short bullet points."

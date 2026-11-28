@@ -41,3 +41,11 @@ def test_database_url_builder_with_special_characters():
     rendered = url.render_as_string(hide_password=False)
     assert "postgresql+asyncpg://chatbot_user:" in rendered
     assert "@localhost:5432/chatbot_db" in rendered
+
+def test_destination_links():
+    settings = Settings()
+    assert settings.CJN_URL == "https://cjnnow.com/"
+    assert settings.CJN_SIGNUP_URL == "https://cjnnow.com/candidate-login"
+    assert settings.SMARTCOOKIE_URL == "https://www.smartcookie.in"
+    assert settings.SMARTREWARDS_URL == "https://www.smartrewardsinc.com"
+    assert settings.SMARTCOOKIE_APP_URL == ""

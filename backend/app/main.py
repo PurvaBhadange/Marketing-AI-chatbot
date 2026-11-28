@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.core.config import settings
 from backend.app.api.endpoints import router as api_router
+from backend.app.api.redirects import router as redirects_router
 
 app = FastAPI(
     title="Marketing AI Chatbot API",
@@ -20,6 +21,9 @@ app.add_middleware(
 
 # Include API Router
 app.include_router(api_router, prefix="/api")
+
+# Include Tracked Redirects Router (/r/{cta_id})
+app.include_router(redirects_router)
 
 @app.get("/")
 async def root():

@@ -50,7 +50,8 @@ def ingest_knowledge_base():
 
     knowledge_dirs = [
         REPO_ROOT / "knowledge" / "smart_cookie",
-        REPO_ROOT / "knowledge" / "cjn"
+        REPO_ROOT / "knowledge" / "cjn",
+        REPO_ROOT / "knowledge" / "career_tips"
     ]
 
     all_chunks = []

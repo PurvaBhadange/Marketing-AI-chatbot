@@ -10,6 +10,9 @@ class SessionResponse(BaseModel):
     mode: str
     created_at: str
     persona: str | None
+    variant: str = "A"
+    opening_message: str | None = None
+    initial_buttons: list[dict[str, Any]] = Field(default_factory=list)
 
 class ChatRequest(BaseModel):
     session_id: str | None = Field(default=None, description="Active session UUID")
@@ -21,6 +24,10 @@ class ChatResponse(BaseModel):
     sources: list[str] = Field(default_factory=list)
     confidence: float = 0.0
     guardrail_triggered: str | None = None
+    bridge: str | None = None
+    cta: dict[str, Any] | None = None
+    buttons: list[dict[str, Any]] = Field(default_factory=list)
+    cross_sell: dict[str, Any] | None = None
 
 class FeedbackRequest(BaseModel):
     session_id: str
@@ -37,3 +44,68 @@ class HealthStatus(BaseModel):
     database: str
     ollama: dict[str, Any]
     chroma: dict[str, Any]
+
+# Phase 2 Marketing Engine Schemas
+class LeadCreateRequest(BaseModel):
+    session_id: str | None = None
+    name: str = Field(..., min_length=2, max_length=100)
+    email: str = Field(..., min_length=5, max_length=255)
+    phone: str | None = Field(default=None, max_length=50)
+    role: str | None = Field(default=None, max_length=50)
+    college: str | None = Field(default=None, max_length=255)
+    notes: str | None = Field(default=None, max_length=1000)
+    consent: bool = Field(..., description="Must explicitly be True under DPDP standards")
+    is_institution: bool = Field(default=False)
+    utm_campaign: str | None = None
+    utm_content: str | None = None
+
+class LeadResponse(BaseModel):
+    lead_id: str
+    status: str
+    lead_score: int
+    temperature: str
+    consent_recorded: bool
+
+class AssessmentSubmitRequest(BaseModel):
+    session_id: str
+    path: str = Field(default="job")
+    answers: dict[str, Any] = Field(..., description="Map of question IDs to answer values")
+
+class AssessmentResultResponse(BaseModel):
+    assessment_id: str
+    score: int
+    weakest_area: str
+    strengths: list[str]
+    improvements: list[str]
+    coaching_summary: str
+    bridge: str
+    cta: dict[str, Any]
+    cross_sell: dict[str, Any] | None = None
+
+class ChallengeSubmitRequest(BaseModel):
+    session_id: str
+    challenge_type: str = Field(..., description="'aptitude' or 'interview'")
+    question_id: str
+    answer: str
+
+class ChallengeResultResponse(BaseModel):
+    challenge_id: str
+    is_correct: bool | None = None
+    score: int
+    feedback: str
+    tip: str
+    bridge: str
+    cta: dict[str, Any]
+
+class ShareCardRequest(BaseModel):
+    session_id: str
+    nickname: str = Field(..., min_length=2, max_length=50)
+
+class ShareCardResponse(BaseModel):
+    card_id: str
+    nickname: str
+    score: int | None = None
+    badge: str | None = None
+    card_url: str
+    invite_code: str
+    invite_url: str
