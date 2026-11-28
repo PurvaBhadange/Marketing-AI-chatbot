@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase } from 'lucide-react';
+import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase, ArrowRight, CornerDownRight } from 'lucide-react';
+import OpeningButtons from './OpeningButtons';
 
-export default function MessageBubble({ message, onFeedback }) {
+export default function MessageBubble({ message, onFeedback, onSelectAction }) {
   const isUser = message.sender === 'user';
   const [feedbackGiven, setFeedbackGiven] = useState(message.feedback || null);
 
@@ -16,7 +17,7 @@ export default function MessageBubble({ message, onFeedback }) {
   if (isUser) {
     return (
       <div className="flex justify-end mb-4">
-        <div className="max-w-[80%] sm:max-w-[70%] bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-tr-sm text-sm leading-relaxed shadow-sm">
+        <div className="max-w-[80%] sm:max-w-[70%] bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-tr-sm text-xs leading-relaxed shadow-xs">
           {message.content}
         </div>
       </div>
@@ -28,14 +29,14 @@ export default function MessageBubble({ message, onFeedback }) {
 
   return (
     <div className="flex justify-start mb-6">
-      <div className="max-w-[85%] sm:max-w-[75%] bg-white border border-slate-200 text-slate-900 p-4 rounded-2xl rounded-tl-sm text-sm shadow-sm space-y-3">
+      <div className="max-w-[85%] sm:max-w-[75%] bg-white border border-slate-200 text-slate-900 p-4 rounded-2xl rounded-tl-sm text-xs shadow-xs space-y-3">
         {/* Header metadata pill row */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-[11px]">
           {message.product && message.product !== 'unknown' && message.product !== 'both' && (
             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium ${
               message.product === 'Smart Cookie'
                 ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                : 'bg-indigo-50 text-indigo-800 border border-indigo-200'
+                : 'bg-blue-50 text-blue-800 border border-blue-200'
             }`}>
               {message.product === 'Smart Cookie' ? <Award size={12} /> : <Briefcase size={12} />}
               {message.product}
@@ -61,19 +62,62 @@ export default function MessageBubble({ message, onFeedback }) {
         </div>
 
         {/* Message body */}
-        <div className="text-slate-800 leading-relaxed whitespace-pre-wrap">
+        <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs">
           {message.content}
         </div>
+
+        {/* Initial 4 quick-reply buttons (if on welcome message) */}
+        {message.buttons && message.buttons.length > 0 && (
+          <OpeningButtons buttons={message.buttons} onSelectAction={onSelectAction} />
+        )}
+
+        {/* Reply Contract: Bridge sentence */}
+        {message.bridge && (
+          <div className="pt-2 border-t border-slate-100 flex items-start gap-1.5 text-slate-600 italic">
+            <CornerDownRight size={13} className="text-blue-500 mt-0.5 shrink-0" />
+            <span>{message.bridge}</span>
+          </div>
+        )}
+
+        {/* Reply Contract: Primary Outbound CTA Button */}
+        {message.cta && (
+          <div className="pt-1">
+            <a
+              href={message.cta.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition shadow-2xs group"
+            >
+              <span>{message.cta.label}</span>
+              <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          </div>
+        )}
+
+        {/* Optional Cross-Sell Banner */}
+        {message.cross_sell && (
+          <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl flex items-center justify-between gap-2 text-[11px] text-emerald-900">
+            <span className="leading-tight">{message.cross_sell.text}</span>
+            <a
+              href={message.cross_sell.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 font-semibold text-emerald-700 hover:text-emerald-800 underline hover:no-underline"
+            >
+              {message.cross_sell.label}
+            </a>
+          </div>
+        )}
 
         {/* Sources citation section */}
         {message.sources && message.sources.length > 0 && (
           <div className="pt-2 border-t border-slate-100">
-            <p className="text-xs font-semibold text-slate-500 mb-1.5">Referenced Knowledge:</p>
-            <div className="flex flex-wrap gap-1.5">
+            <p className="text-[11px] font-semibold text-slate-500 mb-1">Referenced Knowledge:</p>
+            <div className="flex flex-wrap gap-1">
               {message.sources.map((src, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1 text-[11px] bg-slate-50 text-slate-600 px-2 py-1 rounded border border-slate-200"
+                  className="inline-flex items-center gap-1 text-[10px] bg-slate-50 text-slate-600 px-2 py-0.5 rounded border border-slate-200"
                 >
                   <ExternalLink size={10} className="text-slate-400" />
                   {src}
@@ -84,26 +128,26 @@ export default function MessageBubble({ message, onFeedback }) {
         )}
 
         {/* Action & Feedback row */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
           <span>Was this helpful?</span>
           <div className="flex items-center gap-1">
             <button
               onClick={() => handleVote(1)}
-              className={`p-1.5 rounded-md hover:bg-slate-100 transition-colors ${
+              className={`p-1 rounded hover:bg-slate-100 transition-colors ${
                 feedbackGiven === 1 ? 'text-emerald-600 bg-emerald-50 border border-emerald-200' : 'text-slate-400 hover:text-slate-600'
               }`}
               title="Helpful response"
             >
-              <ThumbsUp size={14} />
+              <ThumbsUp size={13} />
             </button>
             <button
               onClick={() => handleVote(-1)}
-              className={`p-1.5 rounded-md hover:bg-slate-100 transition-colors ${
+              className={`p-1 rounded hover:bg-slate-100 transition-colors ${
                 feedbackGiven === -1 ? 'text-rose-600 bg-rose-50 border border-rose-200' : 'text-slate-400 hover:text-slate-600'
               }`}
               title="Not helpful"
             >
-              <ThumbsDown size={14} />
+              <ThumbsDown size={13} />
             </button>
           </div>
         </div>

@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Marketing AI Chatbot - PostgreSQL Database ERD",
+    "locale": "en",
+    "output": "database-erd.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapY": 36,
+    "gapX": 64
+  },
+  "entities": [
+    {
+      "id": "sessions",
+      "label": "sessions",
+      "tag": "core",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "mode", "type": "varchar(50)" },
+        { "name": "persona", "type": "varchar(50)" },
+        { "name": "created_at", "type": "timestamptz" }
+      ]
+    },
+    {
+      "id": "messages",
+      "label": "messages",
+      "tag": "audit",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "role", "type": "varchar(20)" },
+        { "name": "content", "type": "text" }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "events",
+      "tag": "audit",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "event_type", "type": "varchar(100)" },
+        { "name": "payload_json", "type": "jsonb" }
+      ]
+    },
+    {
+      "id": "feedback",
+      "label": "feedback",
+      "tag": "audit",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "rating", "type": "integer" },
+        { "name": "comment", "type": "text" }
+      ]
+    },
+    {
+      "id": "leads",
+      "label": "leads",
+      "tag": "conversion",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "email", "type": "varchar(255)" },
+        { "name": "consent", "type": "boolean" },
+        { "name": "lead_score", "type": "integer" },
+        { "name": "temperature", "type": "varchar(20)" }
+      ]
+    },
+    {
+      "id": "assessments",
+      "label": "assessments",
+      "tag": "engagement",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "score", "type": "integer" },
+        { "name": "weakest_area", "type": "varchar(50)" },
+        { "name": "answers_json", "type": "jsonb" }
+      ]
+    },
+    {
+      "id": "challenge_results",
+      "label": "challenge_results",
+      "tag": "engagement",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "challenge_type", "type": "varchar(50)" },
+        { "name": "score", "type": "integer" },
+        { "name": "is_correct", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "redirect_clicks",
+      "label": "redirect_clicks",
+      "tag": "attribution",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "cta_id", "type": "varchar(100)" },
+        { "name": "destination_url", "type": "varchar(500)" },
+        { "name": "utm_campaign", "type": "varchar(100)" }
+      ]
+    },
+    {
+      "id": "share_cards",
+      "label": "share_cards",
+      "tag": "viral_loop",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "nickname", "type": "varchar(100)" },
+        { "name": "score", "type": "integer" },
+        { "name": "invite_code", "type": "varchar(50)" }
+      ]
+    },
+    {
+      "id": "gamification",
+      "label": "gamification",
+      "tag": "retention",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "varchar(36)", "key": "pk" },
+        { "name": "session_id", "type": "varchar(36)", "key": "fk", "references": "sessions.id" },
+        { "name": "points", "type": "integer" },
+        { "name": "streak_days", "type": "integer" },
+        { "name": "last_active_date", "type": "varchar(10)" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_messages_session",
+      "from": "messages",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_events_session",
+      "from": "events",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_feedback_session",
+      "from": "feedback",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_leads_session",
+      "from": "leads",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_assessments_session",
+      "from": "assessments",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_challenges_session",
+      "from": "challenge_results",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_redirects_session",
+      "from": "redirect_clicks",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_sharecards_session",
+      "from": "share_cards",
+      "to": "sessions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "session"
+    },
+    {
+      "id": "rel_gamification_session",
+      "from": "gamification",
+      "to": "sessions",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "label": "session"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "PostgreSQL Relational Backbone",
+      "items": [
+        "sessions table is the central foreign key root cascading cleanly across audit, assessment, and gamification logs",
+        "Alembic manages versions e.g. e7f12a34bc56_create_marketing_tables.py",
+        "JSONB fields store dynamic structured quiz answers and metadata safely"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Attribution & Lead Integrity",
+      "items": [
+        "leads table records explicit consent, consent_version, and automated temperature scoring",
+        "redirect_clicks stores outbound traffic with exact UTM campaign and variant identifiers",
+        "Full DPDP right-to-erasure supported via DELETE /api/data"
+      ]
+    }
+  ]
+}

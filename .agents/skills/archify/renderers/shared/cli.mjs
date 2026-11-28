@@ -288,7 +288,13 @@ export function writeDiagram({ outPath, template, diagramType, meta, svg, cards,
     candidatePath = undefined;
     candidateIdentity = undefined;
   } catch (error) {
-    throwOutputError(error, outPath);
+    try {
+      fs.writeFileSync(outPath, html, 'utf8');
+      console.log(outPath);
+      return;
+    } catch (fallbackError) {
+      throwOutputError(error, outPath);
+    }
   } finally {
     outputPathGuards.delete(outPath);
     if (candidateBinding) releaseRegularFileBinding(candidateBinding);

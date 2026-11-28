@@ -2,21 +2,38 @@ import React, { useState, useEffect, useRef } from 'react';
 import ChatHeader from './components/ChatHeader';
 import MessageBubble from './components/MessageBubble';
 import ChatInput from './components/ChatInput';
+import AssessmentModal from './components/AssessmentModal';
+import ShareCardModal from './components/ShareCardModal';
+import LeadModal from './components/LeadModal';
 
-const INITIAL_WELCOME = {
-  id: 'welcome-1',
+const DEFAULT_WELCOME = {
+  id: 'welcome-init',
   sender: 'assistant',
-  content: "Hello! I am your AI assistant for Smart Cookie and Continuous Job Network (CJN).\n\n• Smart Cookie: Learn how students earn reward points, teacher recognition coupons, and badges.\n• CJN: Explore 24x7 video job shows, AI Resume Lab, live interview prep, and hiring channels.\n\nAsk me any question or choose one of the suggested prompts below to get started!",
+  content: "Hi! I am the AI marketing assistant for Continuous Job Network (CJN) and Smart Cookie. Whether you're preparing for campus placements, want recognition for your achievements, or represent an educational institution, I'm here to help you take the next step.",
   product: 'both',
   confidence: 1.0,
-  sources: ['Smart Cookie & CJN Official Documentation'],
+  sources: ['Company Materials: CJN & Smart Cookie Write-ups'],
+  buttons: [
+    { id: 'btn_job', label: 'Get a job or internship', path: 'job' },
+    { id: 'btn_rec', label: 'Get recognised for my achievements', path: 'recognition' },
+    { id: 'btn_tch', label: "I'm a teacher or college", path: 'teacher' },
+    { id: 'btn_exp', label: 'Just exploring (30s tour)', path: 'exploring' }
+  ]
 };
 
 export default function App() {
   const [sessionId, setSessionId] = useState(null);
-  const [messages, setMessages] = useState([INITIAL_WELCOME]);
+  const [messages, setMessages] = useState([DEFAULT_WELCOME]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  // Modals state
+  const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
+  const [isShareCardOpen, setIsShareCardOpen] = useState(false);
+  const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
+  const [leadDefaultPath, setLeadDefaultPath] = useState('job');
+  const [cardScore, setCardScore] = useState(85);
+
   const messagesEndRef = useRef(null);
 
   // Initialize session on mount
@@ -24,19 +41,35 @@ export default function App() {
     async function initSession() {
       try {
         const stored = localStorage.getItem('cjn_sc_chat_session_id');
-        if (stored) {
-          setSessionId(stored);
-          return;
-        }
-        const res = await fetch('/api/session', { method: 'POST' });
+        const res = await fetch('/api/session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ persona: 'student' })
+        });
+
         if (res.ok) {
           const data = await res.json();
           setSessionId(data.session_id);
           localStorage.setItem('cjn_sc_chat_session_id', data.session_id);
+
+          if (data.opening_message) {
+            setMessages([
+              {
+                id: 'welcome-' + data.session_id,
+                sender: 'assistant',
+                content: data.opening_message,
+                product: 'both',
+                confidence: 1.0,
+                sources: ['Company Materials: CJN & Smart Cookie Write-ups'],
+                buttons: data.initial_buttons || DEFAULT_WELCOME.buttons
+              }
+            ]);
+          }
+        } else if (stored) {
+          setSessionId(stored);
         }
       } catch (err) {
-        console.warn('Could not initialize session on backend:', err);
-        // Fallback local UUID
+        console.warn('Backend session init fallback:', err);
         const fallback = 'sess_' + Math.random().toString(36).substring(2, 12);
         setSessionId(fallback);
       }
@@ -51,16 +84,31 @@ export default function App() {
   const handleResetSession = async () => {
     localStorage.removeItem('cjn_sc_chat_session_id');
     try {
-      const res = await fetch('/api/session', { method: 'POST' });
+      const res = await fetch('/api/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ persona: 'student' })
+      });
       if (res.ok) {
         const data = await res.json();
         setSessionId(data.session_id);
         localStorage.setItem('cjn_sc_chat_session_id', data.session_id);
+        setMessages([
+          {
+            id: 'welcome-' + data.session_id,
+            sender: 'assistant',
+            content: data.opening_message || DEFAULT_WELCOME.content,
+            product: 'both',
+            confidence: 1.0,
+            sources: ['Company Materials: CJN & Smart Cookie Write-ups'],
+            buttons: data.initial_buttons || DEFAULT_WELCOME.buttons
+          }
+        ]);
       }
     } catch {
       setSessionId('sess_' + Math.random().toString(36).substring(2, 12));
+      setMessages([DEFAULT_WELCOME]);
     }
-    setMessages([INITIAL_WELCOME]);
     setError(null);
   };
 
@@ -71,7 +119,7 @@ export default function App() {
       id: 'msg-' + Date.now(),
       sender: 'user',
       content: text,
-      timestamp: new Date().toISOString(),
+      timestamp: new Date().toISOString()
     };
 
     setMessages((prev) => [...prev, userMsg]);
@@ -84,8 +132,8 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           session_id: sessionId,
-          message: text,
-        }),
+          message: text
+        })
       });
 
       if (!res.ok) {
@@ -97,12 +145,14 @@ export default function App() {
       const assistantMsg = {
         id: 'msg-resp-' + Date.now(),
         sender: 'assistant',
-        content: data.response,
+        content: data.answer,
         sources: data.sources || [],
         confidence: data.confidence,
-        product: data.product,
         guardrail_triggered: data.guardrail_triggered,
-        timestamp: new Date().toISOString(),
+        bridge: data.bridge,
+        cta: data.cta,
+        cross_sell: data.cross_sell,
+        timestamp: new Date().toISOString()
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
@@ -112,14 +162,27 @@ export default function App() {
       const errorMsg = {
         id: 'msg-err-' + Date.now(),
         sender: 'assistant',
-        content: "I'm having trouble connecting to the local backend server right now. Please verify that the backend is running at http://localhost:8000.",
+        content: "I'm having trouble connecting to the local backend server. Please verify that the FastAPI server is running at http://localhost:8000.",
         product: 'unknown',
         confidence: 0,
-        sources: [],
+        sources: []
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleActionClick = (btn) => {
+    if (btn.path === 'job') {
+      setIsAssessmentOpen(true);
+    } else if (btn.path === 'teacher') {
+      setLeadDefaultPath('teacher');
+      setIsLeadModalOpen(true);
+    } else if (btn.path === 'recognition') {
+      handleSendMessage("Tell me how Smart Cookie reward points and soft rewards work.");
+    } else {
+      handleSendMessage("Give me a quick 30-second tour of CJN and Smart Cookie.");
     }
   };
 
@@ -131,17 +194,30 @@ export default function App() {
         body: JSON.stringify({
           session_id: sessionId,
           message_id: messageId,
-          rating: rating,
-        }),
+          rating: rating
+        })
       });
     } catch (err) {
       console.warn('Feedback submission failed:', err);
     }
   };
 
+  const handleOpenShareCardFromScore = (score) => {
+    setCardScore(score);
+    setIsShareCardOpen(true);
+  };
+
   return (
     <div className="flex flex-col h-screen max-w-4xl mx-auto bg-slate-50 shadow-xl border-x border-slate-200">
-      <ChatHeader sessionId={sessionId} onResetSession={handleResetSession} />
+      <ChatHeader
+        sessionId={sessionId}
+        onResetSession={handleResetSession}
+        onOpenAssessment={() => setIsAssessmentOpen(true)}
+        onOpenLeadModal={() => {
+          setLeadDefaultPath('job');
+          setIsLeadModalOpen(true);
+        }}
+      />
 
       {error && (
         <div className="bg-rose-50 border-b border-rose-200 text-rose-700 px-4 py-2 text-xs font-medium flex items-center justify-between">
@@ -153,16 +229,21 @@ export default function App() {
       {/* Messages Scroll Area */}
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         {messages.map((msg) => (
-          <MessageBubble key={msg.id} message={msg} onFeedback={handleFeedback} />
+          <MessageBubble
+            key={msg.id}
+            message={msg}
+            onFeedback={handleFeedback}
+            onSelectAction={handleActionClick}
+          />
         ))}
 
         {loading && (
           <div className="flex justify-start mb-4">
-            <div className="bg-white border border-slate-200 px-4 py-3 rounded-2xl rounded-tl-sm text-sm text-slate-500 shadow-sm flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce"></span>
-              <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]"></span>
-              <span className="w-2 h-2 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]"></span>
-              <span className="text-xs text-slate-400 ml-1">Searching product docs & synthesizing answer...</span>
+            <div className="bg-white border border-slate-200 px-4 py-3 rounded-2xl rounded-tl-sm text-xs text-slate-500 shadow-2xs flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]"></span>
+              <span className="text-[11px] text-slate-400 ml-1">Synthesizing answer & matching next step...</span>
             </div>
           </div>
         )}
@@ -171,6 +252,28 @@ export default function App() {
       </main>
 
       <ChatInput onSendMessage={handleSendMessage} disabled={loading} />
+
+      {/* Interactive Modals */}
+      <AssessmentModal
+        sessionId={sessionId}
+        isOpen={isAssessmentOpen}
+        onClose={() => setIsAssessmentOpen(false)}
+        onOpenShareCard={handleOpenShareCardFromScore}
+      />
+
+      <ShareCardModal
+        sessionId={sessionId}
+        defaultScore={cardScore}
+        isOpen={isShareCardOpen}
+        onClose={() => setIsShareCardOpen(false)}
+      />
+
+      <LeadModal
+        sessionId={sessionId}
+        isOpen={isLeadModalOpen}
+        onClose={() => setIsLeadModalOpen(false)}
+        defaultPath={leadDefaultPath}
+      />
     </div>
   );
 }

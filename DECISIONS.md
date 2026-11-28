@@ -193,3 +193,20 @@ This document records all significant technical, design, and architectural decis
   - **Never Dead-End**: Low-confidence replies offer `knowledge/career_tips/` advice and bridge to a validated product feature.
   - **Tracked Links & Redirects**: Every outbound CTA routes through `GET /r/{cta_id}` with allow-listed destinations only, adding UTM tags and logging click events.
   - **Deterministic Scoring & Share Loop**: Placement Readiness (0-100) and Aptitude/Interview quizzes are scored in pure Python code. Pillow generates 1200x630 share cards with user's score/badge and invite link without rank/percentiles.
+
+
+---
+
+### DEC-020: High-Resolution Branded Share Cards with Zero Toxic Competition
+- **Date**: 2026-11-28
+- **Decision**: Use Python Pillow (PIL) to generate 1200x630 OpenGraph-standard branded PNG cards featuring user nickname, placement score, earned badges, invite code, and tracked invite URL, while strictly omitting all peer ranks or percentiles.
+- **Reason**: Encourages viral peer referral and professional portfolio sharing on LinkedIn/WhatsApp while avoiding demotivating or toxic comparison. Aligns with Blue Planet's supportive education mission.
+- **Consequences**: Endpoint `POST /api/card/generate` writes images to `static/cards/`, which is mounted as a static asset route in FastAPI.
+
+---
+
+### DEC-021: DPDP-Consented Lead Scoring & Funnel Attribution Analytics
+- **Date**: 2026-11-28
+- **Decision**: Implement consented lead collection under India's Digital Personal Data Protection (DPDP) Act, requiring explicit `consent=True` and supporting full right-to-erasure via `DELETE /api/data`. Combine with automated lead temperature categorization (`hot`, `warm`, `cold`) and an offline-resilient funnel reporting CLI (`app.reports.funnel`).
+- **Reason**: Guarantees full legal compliance with Indian data privacy law, ensures high lead quality for campus coordinators, and gives management clear visibility into conversion rates and A/B test experiments.
+- **Consequences**: Implemented in `backend/app/marketing/lead_scoring.py`, `backend/app/reports/funnel.py`, and `backend/app/reports/leads_export.py`.

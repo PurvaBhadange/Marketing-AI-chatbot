@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-28T17:03:51.179258+00:00",
+  "is_demo": true,
+  "total_sessions": 240,
+  "cjn_funnel": {
+    "sessions": 145,
+    "assessments_started": 112,
+    "assessments_completed": 96,
+    "cta_shown": 96,
+    "cta_clicks": 38,
+    "conversion_rate_pct": 39.6
+  },
+  "smartcookie_funnel": {
+    "sessions": 70,
+    "achievement_checks": 52,
+    "cta_shown": 52,
+    "cta_clicks": 21,
+    "conversion_rate_pct": 40.4
+  },
+  "teacher_leads": {
+    "sessions": 25,
+    "teacher_flow_completed": 19,
+    "leads_submitted": 12,
+    "conversion_rate_pct": 63.2
+  },
+  "cross_sell": {
+    "job_to_recognition_offered": 96,
+    "job_to_recognition_clicked": 14,
+    "cross_sell_rate_pct": 14.6
+  },
+  "ab_testing": {
+    "variant_a": {
+      "sessions": 122,
+      "clicks": 31,
+      "leads": 9,
+      "click_through_pct": 25.4,
+      "sample_size_warning": "Notice: Sample size < 100. Results not yet statistically significant."
+    },
+    "variant_b": {
+      "sessions": 118,
+      "clicks": 36,
+      "leads": 12,
+      "click_through_pct": 30.5,
+      "sample_size_warning": "Notice: Sample size < 100. Results not yet statistically significant."
+    }
+  },
+  "leads_by_temperature": {
+    "hot": 18,
+    "warm": 22,
+    "cold": 7,
+    "total_leads": 47
+  }
+}

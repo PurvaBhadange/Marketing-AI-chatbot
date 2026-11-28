@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Marketing AI Chatbot - Four Directed Conversation Paths",
+    "output": "conversation-paths.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "entry", "type": "frontend", "label": "Opening Buttons", "sublabel": "4 Intent Choices", "pos": [40, 240], "size": [140, 60] },
+    { "id": "job", "type": "backend", "label": "Job / Placement Path", "sublabel": "9-Q Assessment & Quizzes", "pos": [260, 80], "size": [160, 60], "tag": "CJN Focus" },
+    { "id": "rec", "type": "backend", "label": "Recognition Path", "sublabel": "Achievements Check", "pos": [260, 180], "size": [160, 60], "tag": "Smart Cookie" },
+    { "id": "tch", "type": "backend", "label": "Teacher / College Path", "sublabel": "Institutional Diagnostics", "pos": [260, 300], "size": [160, 60], "tag": "B2B Leads" },
+    { "id": "exp", "type": "backend", "label": "Exploring Path", "sublabel": "30-Second Dual Tour", "pos": [260, 400], "size": [160, 60], "tag": "Intent Routing" },
+    { "id": "composer", "type": "backend", "label": "Response Composer", "sublabel": "Answer + Bridge + CTA", "pos": [500, 160], "size": [150, 220], "tag": "Two-Declines Rule" },
+    { "id": "redirect", "type": "backend", "label": "Tracked Redirect", "sublabel": "GET /r/{cta_id} + UTM", "pos": [720, 150], "size": [150, 60], "tag": "Allow-List Only" },
+    { "id": "lead", "type": "database", "label": "DPDP Lead Engine", "sublabel": "Scoring (Hot/Warm/Cold)", "pos": [720, 310], "size": [150, 60], "tag": "Consent=True" },
+    { "id": "cjn", "type": "external", "label": "Continuous Job Network", "sublabel": "cjnnow.com", "pos": [940, 120], "size": [160, 60] },
+    { "id": "sc", "type": "external", "label": "Smart Cookie Rewards", "sublabel": "smartcookie.in", "pos": [940, 240], "size": [160, 60] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Conversational Marketing Engine", "wraps": ["entry", "job", "rec", "tch", "exp", "composer", "redirect", "lead"] },
+    { "kind": "security-group", "label": "Four Directed Conversational Tracks", "wraps": ["job", "rec", "tch", "exp"] },
+    { "kind": "security-group", "label": "Conversion & Outbound Attribution", "wraps": ["composer", "redirect", "lead"] }
+  ],
+  "connections": [
+    { "id": "c1", "from": "entry", "to": "job", "label": "Get Job", "variant": "emphasis", "fromSide": "top", "toSide": "left" },
+    { "id": "c2", "from": "entry", "to": "rec", "label": "Get Recognised", "variant": "default", "fromSide": "top", "toSide": "left" },
+    { "id": "c3", "from": "entry", "to": "tch", "label": "Educator", "variant": "default", "fromSide": "bottom", "toSide": "left" },
+    { "id": "c4", "from": "entry", "to": "exp", "label": "Explore", "variant": "dashed", "fromSide": "bottom", "toSide": "left" },
+    { "id": "c5", "from": "job", "to": "composer", "label": "score & tips", "variant": "emphasis", "fromSide": "right", "toSide": "top" },
+    { "id": "c6", "from": "rec", "to": "composer", "label": "points profile", "variant": "default", "fromSide": "right", "toSide": "left" },
+    { "id": "c7", "from": "tch", "to": "composer", "label": "admin pitch", "variant": "default", "fromSide": "right", "toSide": "left" },
+    { "id": "c8", "from": "exp", "to": "composer", "label": "dual overview", "variant": "dashed", "fromSide": "right", "toSide": "bottom" },
+    { "id": "c9", "from": "composer", "to": "redirect", "label": "ONE CTA button", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "c10", "from": "composer", "to": "lead", "label": "consented form", "variant": "security", "fromSide": "right", "toSide": "left" },
+    { "id": "c11", "from": "redirect", "to": "cjn", "label": "candidate login", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "c12", "from": "redirect", "to": "sc", "label": "rewards login", "variant": "default", "fromSide": "right", "toSide": "left" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Placement Readiness Track",
+      "items": [
+        "9-question diagnostic evaluates technical skills, projects, resume, and interview prep",
+        "Deterministic Python code calculates strengths, weakest areas, and targeted improvements",
+        "Pillow generates branded 1200x630 share card with zero toxic ranks or percentiles"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Smart Cookie Recognition Track",
+      "items": [
+        "Simulates recognition for up to 3 student achievements across academic, sports, and arts categories",
+        "Maps achievements to Green Points and soft rewards with strict grounding validation disclaimers",
+        "Bridges to Smart Cookie platform sign-up"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Institutional B2B Track",
+      "items": [
+        "Tailored diagnostic for teachers, HODs, principals, and university administrators",
+        "Highlights multi-tier admin hierarchy (Cookie Admin -> Group Admin -> School Admin) and ThankQ points",
+        "Consented lead generation with automated lead scoring and temperature categorization"
+      ]
+    }
+  ]
+}

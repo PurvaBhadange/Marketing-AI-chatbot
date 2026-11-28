@@ -100,6 +100,13 @@ class ChallengeResultResponse(BaseModel):
 class ShareCardRequest(BaseModel):
     session_id: str
     nickname: str = Field(..., min_length=2, max_length=50)
+    score: int | None = None
+    badge: str | None = None
+
+class GamificationActivityRequest(BaseModel):
+    session_id: str
+    user_date: str = Field(..., description="Local user date in YYYY-MM-DD")
+    activity_type: str = Field(default="daily_drill")
 
 class ShareCardResponse(BaseModel):
     card_id: str

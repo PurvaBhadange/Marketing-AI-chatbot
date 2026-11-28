@@ -9,7 +9,8 @@ from backend.app.core.config import settings
 from backend.app.core.database import get_db, AsyncSessionLocal
 from backend.app.models.models import (
     SessionModel, MessageModel, EventModel, FeedbackModel,
-    LeadModel, AssessmentResultModel, ChallengeResultModel
+    LeadModel, AssessmentResultModel, ChallengeResultModel,
+    ShareCardModel
 )
 from backend.app.schemas.chat import (
     SessionCreateRequest, SessionResponse,
@@ -21,7 +22,9 @@ from backend.app.schemas.chat import (
     ChallengeSubmitRequest, ChallengeResultResponse,
     AchievementCheckRequest, AchievementCheckResponse,
     TeacherFlowRequest, TeacherFlowResponse,
-    DataDeletionRequest, DataDeletionResponse
+    DataDeletionRequest, DataDeletionResponse,
+    ShareCardRequest, ShareCardResponse,
+    GamificationActivityRequest
 )
 from backend.app.llm.ollama import ollama_client
 from backend.app.rag.retriever import rag_retriever
@@ -33,6 +36,8 @@ from backend.app.marketing.challenges import score_aptitude_challenge, evaluate_
 from backend.app.marketing.achievement_check import evaluate_achievements
 from backend.app.marketing.teacher_flow import generate_teacher_pitch
 from backend.app.marketing.lead_scoring import compute_lead_score_and_temperature, validate_lead_consent
+from backend.app.marketing.share_card import generate_share_card
+from backend.app.marketing.gamification import get_daily_challenge, record_user_activity
 
 router = APIRouter()
 
@@ -487,4 +492,60 @@ async def submit_feedback(req: FeedbackRequest, db: AsyncSession = Depends(get_d
     return FeedbackResponse(
         status="recorded",
         feedback_id=feedback_id
+    )
+
+
+@router.post("/card/generate", response_model=ShareCardResponse)
+async def create_share_card(req: ShareCardRequest, db: AsyncSession = Depends(get_db)):
+    """Generate high-resolution 1200x630 branded share card with Pillow."""
+    card_info = generate_share_card(
+        nickname=req.nickname,
+        score=req.score,
+        badge=req.badge
+    )
+
+    if db is not None:
+        card_obj = ShareCardModel(
+            id=card_info["card_id"],
+            session_id=req.session_id,
+            nickname=card_info["nickname"],
+            score=card_info["score"],
+            badge=card_info["badge"],
+            invite_code=card_info["invite_code"],
+            card_path=card_info["card_path"]
+        )
+        event = EventModel(
+            session_id=req.session_id,
+            event_type="share_card_generated",
+            payload_json={"card_id": card_info["card_id"], "invite_code": card_info["invite_code"]}
+        )
+        db.add(card_obj)
+        db.add(event)
+        await db.commit()
+
+    return ShareCardResponse(
+        card_id=card_info["card_id"],
+        nickname=card_info["nickname"],
+        score=card_info["score"],
+        badge=card_info["badge"],
+        card_url=card_info["card_url"],
+        invite_code=card_info["invite_code"],
+        invite_url=card_info["invite_url"]
+    )
+
+
+@router.get("/gamification/daily")
+async def get_daily_gamification(date: str | None = None):
+    """Fetch daily challenge drill question and retention prompt."""
+    return get_daily_challenge(date)
+
+
+@router.post("/gamification/activity")
+async def log_gamification_activity(req: GamificationActivityRequest, db: AsyncSession = Depends(get_db)):
+    """Record daily user drill activity and calculate streaks and milestone badges."""
+    return await record_user_activity(
+        session_id=req.session_id,
+        user_date=req.user_date,
+        activity_type=req.activity_type,
+        db=db
     )
