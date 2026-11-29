@@ -169,6 +169,63 @@ class AnswerCardMatcher:
 
         return None
 
+    def match_top_k(self, query: str, k: int = 3) -> list[tuple[dict[str, Any], float]]:
+        """
+        Return top-k distinct matching cards with their confidence scores.
+        """
+        if not self.question_entries or self.question_embeddings is None:
+            return []
+
+        clean_q = query.lower().strip()
+        if not clean_q:
+            return []
+
+        exact_cards: list[tuple[dict[str, Any], float]] = []
+        for entry in self.question_entries:
+            target_q = entry["question"]
+            if clean_q == target_q or clean_q == target_q.rstrip("?").strip():
+                exact_cards.append((entry["card"], 1.0))
+
+        try:
+            q_emb = np.array(embedding_service.embed_query(clean_q), dtype=np.float32)
+            q_norm = np.linalg.norm(q_emb)
+            if q_norm > 0:
+                q_emb = q_emb / q_norm
+            similarities = np.dot(self.question_embeddings, q_emb)
+        except Exception as e:
+            logger.error("Error computing query embedding: %s", e)
+            return []
+
+        card_max_scores: dict[str, tuple[dict[str, Any], float]] = {}
+        for sim, entry in zip(similarities, self.question_entries):
+            score = float(sim)
+            card = entry["card"]
+            cid = card.get("id", "")
+            q_text = entry["question"]
+            card_title = card.get("title", "").lower()
+
+            if len(clean_q) >= 4:
+                if clean_q in q_text or q_text in clean_q:
+                    score += 0.20
+                elif clean_q in card_title or card_title in clean_q:
+                    score += 0.20
+
+            for kw in [
+                "talent idol", "career tank", "green point", "blue point", "thankq",
+                "water point", "purple point", "brown point", "resume lab", "star method",
+                "ats", "mobile app", "smart student app", "smart teacher app", "smart corporate app",
+                "scan to apply", "video resume", "ecosystem", "just in time"
+            ]:
+                if kw in clean_q and (kw in q_text or kw in card_title):
+                    score += 0.25
+
+            score = min(1.0, score)
+            if cid not in card_max_scores or score > card_max_scores[cid][1]:
+                card_max_scores[cid] = (card, score)
+
+        sorted_cards = sorted(card_max_scores.values(), key=lambda x: x[1], reverse=True)
+        return sorted_cards[:k]
+
     def _build_card_response(self, card: dict[str, Any], confidence: float, user_profile: dict[str, Any] | None) -> dict[str, Any]:
         answer_text = normalize_text(card.get("answer", ""))
         bridge_text = normalize_text(card.get("bridge", ""))

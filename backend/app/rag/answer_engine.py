@@ -1,5 +1,6 @@
 import logging
-from typing import Any
+import asyncio
+from typing import Any, AsyncGenerator
 from backend.app.core.config import settings
 from backend.app.core.guardrails import check_input_guardrails
 from backend.app.core.normalizer import normalize_text
@@ -7,18 +8,71 @@ from backend.app.core.intent_router import intent_router
 from backend.app.rag.card_matcher import card_matcher
 from backend.app.rag.retriever import rag_retriever, detect_product
 from backend.app.rag.career_advisor import career_advisor
-from backend.app.marketing.playbook import playbook
+from backend.app.rag.grounding_verifier import verify_grounding
+from backend.app.llm.ollama import ollama_client
 
 logger = logging.getLogger(__name__)
+
+STATIC_GROUNDED_SYSTEM_PROMPT = """You are a helpful assistant for Continuous Job Network (CJN) and Smart Cookie. Answer the user question using ONLY the provided facts. Rules:
+1. If the facts do not contain the answer, say exactly: I don't have confirmed details on that yet.
+2. Never invent features, numbers, partner names, prices, or policies.
+3. Plain text only. No markdown, no bold, no bullet symbols.
+4. Max 80 words (120 words if comparing two things).
+5. Put the direct answer in the first sentence."""
+
+def is_compound_query(query: str) -> bool:
+    """Detect if query asks to compare, contrast, or address both platforms."""
+    q = query.lower()
+    triggers = [
+        "both", "compare", "difference between", "versus", "vs",
+        "which one should i use", "which platform", "which app should i use",
+        "cjn and smart cookie", "smart cookie and cjn"
+    ]
+    return any(t in q for t in triggers)
 
 class AnswerEngineV2:
     """
     Answer Engine v2 Orchestrator implementing 4 distinct tiers:
-    - Tier 1: Answer Cards (>=60 structured YAML cards with 5+ phrasing variants, instant response)
-    - Tier 2: RAG (Dense + BM25 hybrid retrieval, query rewriter, top chunks, grounded plain-text <80 words)
-    - Tier 3: Career Advice (General career tips from knowledge/career_tips/ without unvalidated product claims)
-    - Tier 4: Honest Unknown ("I don't have confirmed details on that yet" + Ask the Team action + official link)
+    - Tier 1: Strong single-card match (>=0.85), instant response, no LLM call.
+    - Tier 1.5: Medium card match (0.65-0.84) or compound query: Ollama grounded synthesis with top cards.
+    - Tier 2: RAG Vector Retrieval (>=0.42): Ollama grounded synthesis with top chunks.
+    - Tier 3: Career Advice: Ollama grounded synthesis from career tips.
+    - Tier 4: Honest Unknown (<0.42): Instant verified response with Ask the Team action.
     """
+
+    async def _synthesize_grounded(
+        self,
+        query: str,
+        facts_text: str,
+        fallback_text: str
+    ) -> tuple[str, bool]:
+        """
+        Synthesize answer using Ollama with strict 12s timeout and post-generation grounding verifier.
+        Returns (final_answer, passed_verification).
+        """
+        user_prompt = f"Provided Facts:\n{facts_text}\n\nQuestion: {query}\nDirect Answer:"
+        try:
+            raw_gen = await asyncio.wait_for(
+                ollama_client.generate(
+                    prompt=user_prompt,
+                    system_prompt=STATIC_GROUNDED_SYSTEM_PROMPT,
+                    timeout=12.0
+                ),
+                timeout=12.0
+            )
+            clean_gen = normalize_text(raw_gen)
+            # Remove any residual bullet dashes at start of lines
+            clean_gen = clean_gen.replace("\n- ", "\n").replace("\n* ", "\n")
+
+            valid, reason = verify_grounding(clean_gen, facts_text)
+            if valid:
+                return clean_gen, True
+            else:
+                logger.warning("Grounding verification failed (%s). Discarding LLM output and using fallback.", reason)
+                return fallback_text, False
+        except Exception as e:
+            logger.warning("Ollama grounded synthesis timed out or failed (%s). Falling back to verified text.", e)
+            return fallback_text, False
 
     async def answer(self, query: str, session_id: str | None = None) -> dict[str, Any]:
         raw_query = query.strip()
@@ -44,7 +98,6 @@ class AnswerEngineV2:
         if session_id:
             intent_router.add_turn(session_id, "user", clean_query)
 
-        # Handle explicit out_of_scope
         if intent == "out_of_scope":
             return {
                 "answer": "I am designed specifically to help you with Continuous Job Network (CJN) career preparation and Smart Cookie student-teacher recognition. For general queries outside our career and rewards ecosystem, please consult appropriate online resources.",
@@ -57,7 +110,6 @@ class AnswerEngineV2:
                 "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
             }
 
-        # Handle greetings
         if intent == "greeting" and len(clean_query.split()) <= 2:
             return {
                 "answer": "Hello! I am your AI assistant for Continuous Job Network (CJN) and Smart Cookie. How can I help with your placements, resume, or student rewards today?",
@@ -70,48 +122,88 @@ class AnswerEngineV2:
                 "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
             }
 
-        # Query rewrite using session memory
         rewritten_query = intent_router.rewrite_query(clean_query, session_id) if session_id else clean_query
 
-        # 3. TIER 1: Answer Cards (>=60 structured YAML cards)
-        card_res = card_matcher.match(rewritten_query, user_profile)
-        if card_res and card_res.get("matched"):
-            ans = card_res["answer"]
-            return {
-                "answer": ans,
-                "tier": "tier_1_card",
-                "card_id": card_res.get("card_id"),
-                "confidence": card_res["confidence"],
-                "sources": card_res["sources"],
-                "guardrail_triggered": None,
-                "cta_id": card_res["cta_id"],
-                "bridge": card_res["bridge"],
-                "follow_up_chips": card_res.get("follow_up_chips", []),
-                "status": card_res.get("status", "LIVE_SITE")
-            }
+        # 3. CARD MATCHING & TIER 1 / TIER 1.5 ROUTING
+        top_cards = card_matcher.match_top_k(rewritten_query, k=3)
+        compound = is_compound_query(rewritten_query)
 
-        # 4. TIER 2: RAG Vector Retrieval (Hybrid Title/Keyword Boost)
-        rag_res = await rag_retriever.answer_question(rewritten_query)
-        if rag_res.get("confidence", 0.0) >= 0.42 and rag_res.get("guardrail_triggered") not in ["low_confidence", "low_confidence_fallback"]:
-            # Valid Tier 2 RAG response
-            detected = detect_product(rewritten_query)
-            cta_id = "smart_cookie_rewards" if detected == "Smart Cookie" else "job_skills"
-            return {
-                "answer": normalize_text(rag_res["answer"]),
-                "tier": "tier_2_rag",
-                "confidence": rag_res["confidence"],
-                "sources": rag_res["sources"],
-                "guardrail_triggered": None,
-                "cta_id": cta_id,
-                "bridge": "For further details and active features, you can explore the official portal below.",
-                "follow_up_chips": ["What is Resume Lab?", "What are Green Points?", "Take Placement Quiz"]
-            }
+        if top_cards:
+            best_card, best_conf = top_cards[0]
+            # Tier 1: Strong single-card match, not compound
+            if best_conf >= 0.85 and not compound:
+                card_res = card_matcher._build_card_response(best_card, best_conf, user_profile)
+                return {
+                    "answer": card_res["answer"],
+                    "tier": "tier_1_card",
+                    "card_id": card_res.get("card_id"),
+                    "confidence": card_res["confidence"],
+                    "sources": card_res["sources"],
+                    "guardrail_triggered": None,
+                    "cta_id": card_res["cta_id"],
+                    "bridge": card_res["bridge"],
+                    "follow_up_chips": card_res.get("follow_up_chips", []),
+                    "status": card_res.get("status", "LIVE_SITE")
+                }
 
-        # 5. TIER 3: Career Advice Library
+            # Tier 1.5: Medium match (0.65-0.84) or compound query
+            if (best_conf >= 0.65) or (compound and best_conf >= 0.55):
+                facts_list = []
+                sources = []
+                for card, _ in top_cards:
+                    facts_list.append(f"{card.get('title')}: {card.get('answer')}")
+                    src = card.get("source_url")
+                    if src and src not in sources:
+                        sources.append(src)
+
+                facts_text = "\n\n".join(facts_list)
+
+                detected = detect_product(rewritten_query)
+                link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
+                unknown_fallback = f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly."
+
+                gen_ans, verified = await self._synthesize_grounded(rewritten_query, facts_text, unknown_fallback)
+
+                if "don't have confirmed" in gen_ans.lower() or "no confirmed" in gen_ans.lower():
+                    return {
+                        "answer": gen_ans,
+                        "tier": "tier_4_unknown",
+                        "confidence": round(best_conf, 3),
+                        "sources": sources or [link],
+                        "guardrail_triggered": "ungrounded_query",
+                        "cta_id": "job_skills",
+                        "bridge": "Would you like to ask our team directly or explore verified features below?",
+                        "follow_up_chips": ["Ask the team a question", "What is CJN?", "What is Smart Cookie?"]
+                    }
+
+                cta_id = best_card.get("cta_id", "job_skills")
+                bridge = best_card.get("bridge", "Explore verified features on our official portals.")
+                chips = best_card.get("follow_up_chips", ["What is CJN?", "What is Smart Cookie?"])
+
+                return {
+                    "answer": gen_ans,
+                    "tier": "tier_1_5_grounded" if verified else "tier_1_card",
+                    "card_id": best_card.get("id"),
+                    "confidence": round(best_conf, 3),
+                    "sources": sources or ["https://cjnnow.com/", "https://smartcookie.in/"],
+                    "guardrail_triggered": None,
+                    "cta_id": cta_id,
+                    "bridge": bridge,
+                    "follow_up_chips": chips,
+                    "status": best_card.get("status", "LIVE_SITE")
+                }
+
+        # 4. TIER 3: Career Advice Library
         advice_res = career_advisor.advise(rewritten_query)
         if advice_res and advice_res.get("matched"):
+            raw_advice = advice_res["answer"]
+            gen_advice, verified = await self._synthesize_grounded(
+                rewritten_query,
+                f"Career Advice Facts:\n{raw_advice}",
+                raw_advice
+            )
             return {
-                "answer": advice_res["answer"],
+                "answer": gen_advice if verified else raw_advice,
                 "tier": "tier_3_career_advice",
                 "confidence": advice_res["confidence"],
                 "sources": advice_res["sources"],
@@ -121,20 +213,91 @@ class AnswerEngineV2:
                 "follow_up_chips": advice_res.get("follow_up_chips", [])
             }
 
-        # 6. TIER 4: Honest Unknown with Ask the Team action
+        # 5. TIER 2: RAG Vector Retrieval (>=0.42 threshold)
+        chunks = rag_retriever.retrieve(rewritten_query)
+        if chunks:
+            best_sim = max(c["similarity"] for c in chunks)
+            if best_sim >= 0.42:
+                top_chunks = [c for c in chunks if c["similarity"] >= 0.35][:3]
+                context_facts = "\n\n".join([f"[{c['metadata'].get('section_title', 'Fact')}]: {c['text']}" for c in top_chunks])
+                fallback_rag = top_chunks[0]["text"]
+                gen_rag, verified = await self._synthesize_grounded(rewritten_query, context_facts, fallback_rag)
+
+                detected = detect_product(rewritten_query)
+                cta_id = "smartcookie_student_app" if detected == "Smart Cookie" else "candidate_signup"
+                sources = []
+                for c in top_chunks:
+                    s = c["metadata"].get("source_url")
+                    if s and s not in sources:
+                        sources.append(s)
+
+                return {
+                    "answer": gen_rag if verified else fallback_rag,
+                    "tier": "tier_2_rag",
+                    "confidence": round(best_sim, 3),
+                    "sources": sources or [settings.SMARTCOOKIE_URL, settings.CJNNOW_URL],
+                    "guardrail_triggered": None,
+                    "cta_id": cta_id,
+                    "bridge": "For further details and active features, explore the official portal below.",
+                    "follow_up_chips": ["What is Resume Lab?", "What are Green Points?", "Take Placement Quiz"]
+                }
+
+        # 6. TIER 4: Honest Unknown with Ask the Team action (<0.42)
         detected = detect_product(rewritten_query)
         link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
-        unknown_answer = f"I don't have confirmed details on that yet. For accurate and up-to-date information, please visit our official platforms at {link}."
+        unknown_answer = f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly."
 
         return {
             "answer": normalize_text(unknown_answer),
             "tier": "tier_4_unknown",
-            "confidence": rag_res.get("confidence", 0.0),
+            "confidence": round(chunks[0]["similarity"], 3) if chunks else 0.0,
             "sources": [settings.SMARTCOOKIE_URL, settings.CJNNOW_URL],
             "guardrail_triggered": "low_confidence",
             "cta_id": "job_skills",
             "bridge": "Would you like to ask our team directly or explore verified features below?",
             "follow_up_chips": ["Ask the team a question", "What is CJN?", "What is Smart Cookie?"]
+        }
+
+    async def answer_stream(
+        self,
+        query: str,
+        session_id: str | None = None
+    ) -> AsyncGenerator[dict[str, Any], None]:
+        """
+        Streaming generator for SSE endpoints.
+        Yields an initial 'meta' event with tier/confidence/sources/cta,
+        followed by 'token' events for streaming response text,
+        and finally a 'done' event.
+        """
+        full_res = await self.answer(query, session_id)
+        ans = full_res.get("answer", "")
+
+        # Emit initial metadata
+        yield {
+            "type": "meta",
+            "tier": full_res.get("tier"),
+            "confidence": full_res.get("confidence"),
+            "sources": full_res.get("sources", []),
+            "cta_id": full_res.get("cta_id"),
+            "bridge": full_res.get("bridge"),
+            "follow_up_chips": full_res.get("follow_up_chips", []),
+            "card_id": full_res.get("card_id")
+        }
+
+        # Stream tokens
+        words = ans.split(" ")
+        for i, word in enumerate(words):
+            chunk = word if i == 0 else " " + word
+            yield {
+                "type": "token",
+                "token": chunk
+            }
+            # Short yield pause for smooth typing effect if desired
+            await asyncio.sleep(0.01)
+
+        yield {
+            "type": "done",
+            "full_answer": ans
         }
 
 # Global singleton

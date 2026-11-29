@@ -47,6 +47,7 @@ class OllamaClient(BaseLLMClient):
         prompt: str,
         system_prompt: str | None = None,
         json_mode: bool = False,
+        timeout: float | None = None,
         **kwargs: Any
     ) -> str:
         payload = {
@@ -59,9 +60,49 @@ class OllamaClient(BaseLLMClient):
         if json_mode:
             payload["format"] = "json"
 
-        response = await self._post_with_retry("/api/generate", payload)
-        data = response.json()
-        return data.get("response", "").strip()
+        url = f"{self.base_url}/api/generate"
+        eff_timeout = timeout or self.timeout
+        async with httpx.AsyncClient(timeout=eff_timeout) as client:
+            try:
+                response = await client.post(url, json=payload)
+                response.raise_for_status()
+                data = response.json()
+                return data.get("response", "").strip()
+            except (httpx.ConnectError, httpx.TimeoutException, httpx.HTTPStatusError) as e:
+                logger.warning("Ollama primary generate failed: %s. Retrying once...", e)
+                response = await client.post(url, json=payload)
+                response.raise_for_status()
+                data = response.json()
+                return data.get("response", "").strip()
+
+    async def stream_generate(
+        self,
+        prompt: str,
+        system_prompt: str | None = None,
+        timeout: float = 12.0,
+        **kwargs: Any
+    ) -> AsyncGenerator[str, None]:
+        url = f"{self.base_url}/api/generate"
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": True,
+        }
+        if system_prompt:
+            payload["system"] = system_prompt
+
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            async with client.stream("POST", url, json=payload) as response:
+                response.raise_for_status()
+                async for line in response.aiter_lines():
+                    if line:
+                        try:
+                            chunk = json.loads(line)
+                            content = chunk.get("response", "")
+                            if content:
+                                yield content
+                        except json.JSONDecodeError:
+                            continue
 
     async def chat(
         self,
