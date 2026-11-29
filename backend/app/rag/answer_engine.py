@@ -1,5 +1,6 @@
 import logging
 import asyncio
+import time
 from typing import Any, AsyncGenerator
 from backend.app.core.config import settings
 from backend.app.core.guardrails import check_input_guardrails
@@ -19,6 +20,9 @@ STATIC_GROUNDED_SYSTEM_PROMPT = """You are a helpful assistant for Continuous Jo
 3. Plain text only. No markdown, no bold, no bullet symbols.
 4. Max 80 words (120 words if comparing two things).
 5. Put the direct answer in the first sentence."""
+
+# In-memory query cache for 10-minute instant repeat responses
+_query_cache: dict[str, tuple[float, dict[str, Any]]] = {}
 
 def is_compound_query(query: str) -> bool:
     """Detect if query asks to compare, contrast, or address both platforms."""
@@ -77,6 +81,13 @@ class AnswerEngineV2:
     async def answer(self, query: str, session_id: str | None = None) -> dict[str, Any]:
         raw_query = query.strip()
         clean_query = normalize_text(raw_query)
+        cache_key = clean_query.lower().strip()
+        now_ts = time.time()
+
+        if cache_key in _query_cache:
+            cached_ts, cached_val = _query_cache[cache_key]
+            if now_ts - cached_ts < 600:
+                return dict(cached_val)
 
         # 1. Guardrail validation
         guard = check_input_guardrails(clean_query)

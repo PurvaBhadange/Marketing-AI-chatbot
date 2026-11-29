@@ -1,4 +1,6 @@
 import os
+import asyncio
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -6,11 +8,24 @@ from backend.app.core.config import settings
 from backend.app.api.endpoints import router as api_router
 from backend.app.api.redirects import router as redirects_router
 from backend.app.api.admin import admin_router
+from backend.app.llm.ollama import ollama_client
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Model warm-up on startup: 1-token warmup prompt with keep_alive
+    async def _warmup():
+        try:
+            await ollama_client.generate("hi", timeout=10.0)
+        except Exception:
+            pass
+    asyncio.create_task(_warmup())
+    yield
 
 app = FastAPI(
     title="Marketing AI Chatbot API",
     description="Value-first Conversational Marketing Assistant for Smart Cookie & CJN",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 # Ensure static directories exist and mount static route

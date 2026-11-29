@@ -9,10 +9,10 @@ import LeadModal from './components/LeadModal';
 const DEFAULT_WELCOME = {
   id: 'welcome-init',
   sender: 'assistant',
-  content: "Hi! I am the AI marketing assistant for Continuous Job Network (CJN) and Smart Cookie. Whether you're preparing for campus placements, want recognition for your achievements, or represent an educational institution, I'm here to help you take the next step.",
+  content: "Hi! I am the AI assistant for Continuous Job Network (CJN) and Smart Cookie. Whether you're preparing for campus placements, want recognition for your achievements, or represent an educational institution, I'm here to help you take the next step.",
   product: 'both',
   confidence: 1.0,
-  sources: ['Company Materials: CJN & Smart Cookie Write-ups'],
+  sources: ['https://cjnnow.com/', 'https://smartcookie.in/'],
   buttons: [
     { id: 'btn_job', label: 'Get a job or internship', path: 'job' },
     { id: 'btn_rec', label: 'Get recognised for my achievements', path: 'recognition' },
@@ -122,12 +122,22 @@ export default function App() {
       timestamp: new Date().toISOString()
     };
 
-    setMessages((prev) => [...prev, userMsg]);
+    const asstMsgId = 'msg-resp-' + Date.now();
+    const assistantPlaceholder = {
+      id: asstMsgId,
+      sender: 'assistant',
+      content: '',
+      sources: [],
+      confidence: 1.0,
+      timestamp: new Date().toISOString()
+    };
+
+    setMessages((prev) => [...prev, userMsg, assistantPlaceholder]);
     setLoading(true);
     setError(null);
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch('/api/chat/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -137,37 +147,100 @@ export default function App() {
       });
 
       if (!res.ok) {
-        throw new Error(`Server returned HTTP ${res.status}`);
+        // Graceful fallback to synchronous /api/chat
+        const fallbackRes = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId, message: text })
+        });
+        if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
+        const data = await fallbackRes.json();
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === asstMsgId
+              ? {
+                  ...m,
+                  content: data.answer,
+                  sources: data.sources || [],
+                  confidence: data.confidence,
+                  bridge: data.bridge,
+                  cta: data.cta,
+                  cross_sell: data.cross_sell,
+                  follow_up_chips: data.follow_up_chips || []
+                }
+              : m
+          )
+        );
+        return;
       }
 
-      const data = await res.json();
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let accumulatedText = '';
+      let buffer = '';
 
-      const assistantMsg = {
-        id: 'msg-resp-' + Date.now(),
-        sender: 'assistant',
-        content: data.answer,
-        sources: data.sources || [],
-        confidence: data.confidence,
-        guardrail_triggered: data.guardrail_triggered,
-        bridge: data.bridge,
-        cta: data.cta,
-        cross_sell: data.cross_sell,
-        timestamp: new Date().toISOString()
-      };
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
 
-      setMessages((prev) => [...prev, assistantMsg]);
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (trimmed.startsWith('data: ')) {
+            try {
+              const ev = JSON.parse(trimmed.slice(6));
+              if (ev.type === 'meta') {
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === asstMsgId
+                      ? {
+                          ...m,
+                          sources: ev.sources || [],
+                          confidence: ev.confidence,
+                          bridge: ev.bridge,
+                          cta: ev.cta,
+                          follow_up_chips: ev.follow_up_chips || []
+                        }
+                      : m
+                  )
+                );
+              } else if (ev.type === 'token') {
+                setLoading(false);
+                accumulatedText += ev.token;
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === asstMsgId ? { ...m, content: accumulatedText } : m
+                  )
+                );
+              } else if (ev.type === 'done') {
+                setLoading(false);
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === asstMsgId ? { ...m, content: ev.full_answer || accumulatedText } : m
+                  )
+                );
+              }
+            } catch {
+              // Ignore partial JSON chunks
+            }
+          }
+        }
+      }
     } catch (err) {
       console.error('Chat error:', err);
-      setError('Failed to contact backend API. Ensure FastAPI server is running on :8000.');
-      const errorMsg = {
-        id: 'msg-err-' + Date.now(),
-        sender: 'assistant',
-        content: "I'm having trouble connecting to the local backend server. Please verify that the FastAPI server is running at http://localhost:8000.",
-        product: 'unknown',
-        confidence: 0,
-        sources: []
-      };
-      setMessages((prev) => [...prev, errorMsg]);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === asstMsgId
+            ? {
+                ...m,
+                content: "I'm having trouble connecting to the local backend server. Please verify that the FastAPI server is running at http://127.0.0.1:8000.",
+                sources: []
+              }
+            : m
+        )
+      );
     } finally {
       setLoading(false);
     }
@@ -234,6 +307,7 @@ export default function App() {
             message={msg}
             onFeedback={handleFeedback}
             onSelectAction={handleActionClick}
+            onSendMessage={handleSendMessage}
           />
         ))}
 

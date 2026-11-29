@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase, ArrowRight, CornerDownRight } from 'lucide-react';
 import OpeningButtons from './OpeningButtons';
 
-export default function MessageBubble({ message, onFeedback, onSelectAction }) {
+export default function MessageBubble({ message, onFeedback, onSelectAction, onSendMessage }) {
   const isUser = message.sender === 'user';
   const [feedbackGiven, setFeedbackGiven] = useState(message.feedback || null);
 
@@ -28,10 +28,10 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
   const confidencePct = message.confidence ? Math.round(message.confidence * 100) : null;
   const isLowConfidence = message.confidence && message.confidence < 0.42;
 
-  // Filter sources to ensure only official websites, never internal PDF names
+  // Filter sources to ensure only official websites, never internal PDF names or file paths
   const cleanSources = (message.sources || []).map(src => {
-    if (!src || src.toLowerCase().includes('.pdf')) {
-      return src && src.toLowerCase().includes('cjn') ? 'https://cjnnow.com' : 'https://smartcookie.in';
+    if (!src || !src.startsWith('http')) {
+      return src && src.toLowerCase().includes('cjn') ? 'https://cjnnow.com/' : 'https://smartcookie.in/';
     }
     return src;
   }).filter((v, i, a) => a.indexOf(v) === i);
@@ -91,8 +91,8 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
         )}
 
         {/* Reply Contract: Primary Outbound CTA Button */}
-        {message.cta && (
-          <div className="pt-1">
+        {message.cta && message.cta.label && (
+          <div className="pt-1 flex flex-col items-start gap-1">
             <a
               href={message.cta.url}
               target="_blank"
@@ -102,11 +102,32 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
               <span>{message.cta.label}</span>
               <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
             </a>
+            {message.cta.note && (
+              <span className="text-[10px] text-slate-400 italic">
+                {message.cta.note}
+              </span>
+            )}
           </div>
         )}
 
-        {/* Optional Cross-Sell Banner (Only rendered if text is non-empty) */}
-        {message.cross_sell && message.cross_sell.text && message.cross_sell.text.trim() !== '' && (
+        {/* Follow-up Chips */}
+        {message.follow_up_chips && message.follow_up_chips.length > 0 && (
+          <div className="pt-2 flex flex-wrap gap-1.5">
+            {message.follow_up_chips.map((chip, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => onSendMessage && onSendMessage(chip)}
+                className="text-[11px] bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Optional Cross-Sell Banner (Only rendered if text and url are present and non-empty) */}
+        {message.cross_sell && message.cross_sell.text && message.cross_sell.text.trim().length > 0 && message.cross_sell.url && (
           <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl flex items-center justify-between gap-2 text-[11px] text-emerald-900">
             <span className="leading-tight">{message.cross_sell.text}</span>
             <a
@@ -115,7 +136,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction }) {
               rel="noopener noreferrer"
               className="shrink-0 font-semibold text-emerald-700 hover:text-emerald-800 underline hover:no-underline"
             >
-              {message.cross_sell.label}
+              {message.cross_sell.label || "Learn More"}
             </a>
           </div>
         )}

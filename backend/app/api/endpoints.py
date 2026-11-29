@@ -1,7 +1,9 @@
 import time
 import uuid
+import json
 from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, text, delete
 
@@ -242,6 +244,102 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         cross_sell=composed["cross_sell"],
         tier=engine_result.get("tier"),
         follow_up_chips=engine_result.get("follow_up_chips", [])
+    )
+
+
+@router.post("/chat/stream")
+async def chat_stream_endpoint(req: ChatRequest, request: Request, db: AsyncSession = Depends(get_db)):
+    """
+    Stream chat responses via Server-Sent Events (SSE).
+    Emits 'meta' event with tier/confidence/bridge/cta, followed by 'token' events, and 'done'.
+    """
+    client_ip = request.client.host if request.client else "unknown"
+    enforce_rate_limit(client_ip)
+
+    if len(req.message) > settings.MAX_INPUT_CHAR_LENGTH:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Message exceeds maximum length of {settings.MAX_INPUT_CHAR_LENGTH} characters."
+        )
+
+    session_id = req.session_id or str(uuid.uuid4())
+    query_lower = req.message.lower().strip()
+
+    # Track user declines
+    decline_phrases = ["no", "no thanks", "not now", "stop", "later", "don't want", "no cta", "never"]
+    if any(query_lower == phrase or query_lower.startswith(phrase + " ") for phrase in decline_phrases):
+        _session_declines[session_id] += 1
+
+    current_declines = _session_declines[session_id]
+
+    path = "job"
+    interest = "general"
+    if any(k in query_lower for k in ["resume", "cv", "ats"]):
+        path = "job"
+        interest = "resume"
+    elif any(k in query_lower for k in ["interview", "mock", "behavioral"]):
+        path = "job"
+        interest = "interview"
+    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "hiring"]):
+        path = "job"
+        interest = "placement"
+    elif any(k in query_lower for k in ["reward", "cookie", "point", "thankq", "achievement", "recognise", "recognize"]):
+        path = "recognition"
+        interest = "rewards"
+    elif any(k in query_lower for k in ["teacher", "school", "faculty", "college", "hod", "principal", "institution"]):
+        path = "teacher"
+        interest = "institution"
+
+    async def event_generator():
+        # Get composed structure
+        engine_result = await answer_engine.answer(req.message, session_id=session_id)
+        custom_cta_id = engine_result.get("cta_id") or "job_skills"
+        composed = compose_response(
+            answer=engine_result["answer"],
+            path=path,
+            interest=interest,
+            session_id=session_id,
+            declines_count=current_declines,
+            offer_cross_sell=(path == "job")
+        )
+        if custom_cta_id and custom_cta_id in playbook.ctas:
+            cta_info = playbook.get_cta_details(custom_cta_id)
+            if cta_info and composed.get("cta"):
+                composed["cta"]["id"] = custom_cta_id
+                composed["cta"]["label"] = cta_info["label"]
+                composed["cta"]["destination"] = cta_info["destination_url"]
+                composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
+        if engine_result.get("bridge") and composed.get("bridge"):
+            composed["bridge"] = engine_result["bridge"]
+
+        # 1. Meta event
+        meta_payload = {
+            "type": "meta",
+            "session_id": session_id,
+            "tier": engine_result.get("tier"),
+            "confidence": engine_result.get("confidence", 0.0),
+            "sources": engine_result.get("sources", []),
+            "bridge": composed.get("bridge"),
+            "cta": composed.get("cta"),
+            "follow_up_chips": engine_result.get("follow_up_chips", []),
+            "guardrail_triggered": engine_result.get("guardrail_triggered")
+        }
+        yield f"data: {json.dumps(meta_payload)}\n\n"
+
+        # 2. Token events
+        full_ans = composed["answer"]
+        words = full_ans.split(" ")
+        for i, word in enumerate(words):
+            chunk = word if i == 0 else " " + word
+            yield f"data: {json.dumps({'type': 'token', 'token': chunk})}\n\n"
+
+        # 3. Done event
+        yield f"data: {json.dumps({'type': 'done', 'full_answer': full_ans})}\n\n"
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "Connection": "keep-alive"}
     )
 
 
