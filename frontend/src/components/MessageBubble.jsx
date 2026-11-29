@@ -72,10 +72,19 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
           </div>
         )}
 
-        {/* Message body */}
-        <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs">
-          {message.content}
-        </div>
+        {/* Message body or Thinking State */}
+        {!message.content ? (
+          <div className="flex items-center gap-2 text-slate-400 py-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]"></span>
+            <span className="text-[11px] text-slate-400 ml-1">Synthesizing answer & matching next step...</span>
+          </div>
+        ) : (
+          <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs">
+            {message.content}
+          </div>
+        )}
 
         {/* Initial 4 quick-reply buttons (if on welcome message) */}
         {message.buttons && message.buttons.length > 0 && (
@@ -162,30 +171,32 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
           </div>
         )}
 
-        {/* Action & Feedback row */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Was this helpful?</span>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => handleVote(1)}
-              className={`p-1 rounded hover:bg-slate-100 transition-colors ${
-                feedbackGiven === 1 ? 'text-emerald-600 bg-emerald-50 border border-emerald-200' : 'text-slate-400 hover:text-slate-600'
-              }`}
-              title="Helpful response"
-            >
-              <ThumbsUp size={13} />
-            </button>
-            <button
-              onClick={() => handleVote(-1)}
-              className={`p-1 rounded hover:bg-slate-100 transition-colors ${
-                feedbackGiven === -1 ? 'text-rose-600 bg-rose-50 border border-rose-200' : 'text-slate-400 hover:text-slate-600'
-              }`}
-              title="Not helpful"
-            >
-              <ThumbsDown size={13} />
-            </button>
+        {/* Action & Feedback row (only shown once response has arrived) */}
+        {message.content && message.content.trim().length > 0 && (
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Was this helpful?</span>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => handleVote(1)}
+                className={`p-1 rounded hover:bg-slate-100 transition-colors ${
+                  feedbackGiven === 1 ? 'text-emerald-600 bg-emerald-50 border border-emerald-200' : 'text-slate-400 hover:text-slate-600'
+                }`}
+                title="Helpful response"
+              >
+                <ThumbsUp size={13} />
+              </button>
+              <button
+                onClick={() => handleVote(-1)}
+                className={`p-1 rounded hover:bg-slate-100 transition-colors ${
+                  feedbackGiven === -1 ? 'text-rose-600 bg-rose-50 border border-rose-200' : 'text-slate-400 hover:text-slate-600'
+                }`}
+                title="Not helpful"
+              >
+                <ThumbsDown size={13} />
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

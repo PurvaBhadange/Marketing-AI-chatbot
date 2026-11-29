@@ -1,5 +1,6 @@
 import json
 import logging
+import time
 from typing import AsyncGenerator, Any
 import httpx
 from backend.app.core.config import settings
@@ -12,6 +13,7 @@ class OllamaClient(BaseLLMClient):
     Robust local Ollama client using asynchronous httpx.
     Supports single retry, streaming, and native JSON mode.
     """
+    _availability_cache: tuple[float, bool] | None = None
 
     def __init__(
         self,
@@ -23,6 +25,23 @@ class OllamaClient(BaseLLMClient):
         self.model = model or settings.OLLAMA_MODEL
         self.fallback_model = settings.OLLAMA_FALLBACK_MODEL
         self.timeout = timeout or settings.OLLAMA_TIMEOUT_SECONDS
+
+    async def is_available(self, cache_ttl: float = 10.0) -> bool:
+        now = time.time()
+        if OllamaClient._availability_cache is not None:
+            ts, status = OllamaClient._availability_cache
+            if now - ts < cache_ttl:
+                return status
+
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(1.0, connect=0.3)) as client:
+                res = await client.get(f"{self.base_url}/api/tags")
+                available = (res.status_code == 200)
+        except Exception:
+            available = False
+
+        OllamaClient._availability_cache = (now, available)
+        return available
 
     async def _post_with_retry(self, endpoint: str, payload: dict[str, Any], stream: bool = False) -> httpx.Response:
         url = f"{self.base_url}{endpoint}"
@@ -50,6 +69,9 @@ class OllamaClient(BaseLLMClient):
         timeout: float | None = None,
         **kwargs: Any
     ) -> str:
+        if not await self.is_available():
+            raise RuntimeError("Ollama server is offline or unreachable")
+
         payload = {
             "model": self.model,
             "prompt": prompt,

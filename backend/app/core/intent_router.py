@@ -102,6 +102,9 @@ class IntentRouter:
     def get_session_memory(self, session_id: str) -> list[dict[str, str]]:
         return list(self.session_memory[session_id])
 
+    def get_history(self, session_id: str) -> list[dict[str, str]]:
+        return list(self.session_memory[session_id])
+
     def get_profile(self, session_id: str) -> dict[str, Any]:
         return dict(self.session_profiles[session_id])
 

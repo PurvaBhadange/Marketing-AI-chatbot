@@ -326,7 +326,32 @@ class AnswerEngineV2:
         link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
         unknown_fallback = f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly."
 
-        gen_ans, verified = await self._synthesize_grounded(rewritten_query, context_pack, unknown_fallback)
+        # Construct verified fallback from matched cards or chunks if Ollama is offline or unverified
+        verified_card_texts = []
+        if top_cards:
+            for c, score in top_cards:
+                if score >= 0.65 and c.get("answer"):
+                    ans_text = c["answer"].strip()
+                    if ans_text not in verified_card_texts:
+                        verified_card_texts.append(ans_text)
+
+        if verified_card_texts:
+            combo_text = " ".join(verified_card_texts[:2])
+            bridge_text = top_cards[0][0].get("bridge") or "Check the official website for current availability."
+            parts = [combo_text]
+            if role_vp_sentence:
+                parts.append(role_vp_sentence)
+            if bridge_text:
+                parts.append(bridge_text)
+            grounded_fallback = "\n\n".join(parts)
+        elif chunks and best_chunk_sim >= 0.45:
+            grounded_fallback = chunks[0]["text"]
+            if role_vp_sentence:
+                grounded_fallback = f"{grounded_fallback}\n\n{role_vp_sentence}"
+        else:
+            grounded_fallback = unknown_fallback
+
+        gen_ans, verified = await self._synthesize_grounded(rewritten_query, context_pack, grounded_fallback)
 
         if "don't have confirmed" in gen_ans.lower() or "no confirmed" in gen_ans.lower():
             return {

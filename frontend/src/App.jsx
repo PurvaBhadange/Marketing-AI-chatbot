@@ -311,7 +311,7 @@ export default function App() {
           />
         ))}
 
-        {loading && (
+        {loading && !messages.some(m => m.sender === 'assistant' && !m.content) && (
           <div className="flex justify-start mb-4">
             <div className="bg-white border border-slate-200 px-4 py-3 rounded-2xl rounded-tl-sm text-xs text-slate-500 shadow-2xs flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>
