@@ -223,8 +223,10 @@ class IntentRouter:
     def rewrite_query(self, query: str, session_id: str) -> str:
         """
         Incorporates recent context if query is short, anaphoric, or ambiguous.
+        Never rewrites standalone definitions, tech queries, or direct questions.
         """
-        words = query.strip().split()
+        clean_q = query.strip()
+        words = clean_q.split()
         if len(words) >= 6:
             return query
 
@@ -232,10 +234,16 @@ class IntentRouter:
         if not history:
             return query
 
-        # Anaphoric pronouns or follow-up markers
-        anaphoric = any(w in query.lower() for w in ["it", "they", "this", "that", "them", "these", "cost", "free", "how", "why", "where", "points", "join"])
-        if len(words) <= 3 or anaphoric:
-            # Find last assistant message or user message for topic
+        low_q = clean_q.lower()
+        # Never rewrite standalone questions, definitions, or general queries
+        if any(low_q.startswith(p) for p in ["what is ", "what are ", "who is ", "who are ", "how does ", "why is ", "explain ", "define ", "tell me about "]):
+            return query
+
+        # Only rewrite if true anaphoric pronouns or follow-up markers exist
+        anaphoric = any(re.search(rf"\b{re.escape(w)}\b", low_q) for w in ["it", "they", "this", "that", "them", "these"])
+        follow_up = any(p in low_q for p in ["how much", "is it free", "tell me more", "how so", "why so", "points"])
+
+        if anaphoric or follow_up:
             for turn in reversed(history):
                 last_content = turn.get("content", "")
                 if "smart cookie" in last_content.lower() or "green point" in last_content.lower():

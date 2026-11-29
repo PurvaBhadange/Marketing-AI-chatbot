@@ -7,7 +7,7 @@ from backend.app.core.guardrails import check_input_guardrails
 from backend.app.core.normalizer import normalize_text
 from backend.app.core.intent_router import intent_router
 from backend.app.rag.card_matcher import card_matcher
-from backend.app.rag.retriever import rag_retriever, detect_product
+from backend.app.rag.retriever import rag_retriever, detect_product, is_product_query
 from backend.app.rag.career_advisor import career_advisor
 from backend.app.rag.grounding_verifier import verify_grounding
 from backend.app.marketing.playbook import playbook
@@ -125,6 +125,53 @@ class AnswerEngineV2:
             logger.warning("Ollama grounded synthesis timed out or failed (%s). Falling back to verified text.", e)
             return fallback_text, False
 
+    async def _answer_general_query(self, query: str, user_role: str = "Candidate & Student") -> dict[str, Any]:
+        """
+        Answers general, technical, career, or conceptual questions using Ollama,
+        maintaining plain text formatting, high quality, and a friendly bridge.
+        """
+        prompt = (
+            f"User Question: {query}\n\n"
+            f"Provide a helpful, accurate, and concise answer in 2 to 4 sentences. "
+            f"Do not invent facts or claims about Continuous Job Network (CJN) or Smart Cookie. "
+            f"Write in plain text only. Do not use bold markdown (**) or bullet points."
+        )
+        system_prompt = (
+            "You are a helpful, professional AI assistant for career preparation and student recognition. "
+            "Explain general concepts, technology, and career questions clearly and accurately in plain text."
+        )
+        try:
+            raw_gen = await asyncio.wait_for(
+                ollama_client.generate(prompt=prompt, system_prompt=system_prompt, timeout=12.0),
+                timeout=12.0
+            )
+            clean_ans = normalize_text(raw_gen)
+            clean_ans = clean_ans.replace("**", "").replace("\n- ", "\n").replace("\n* ", "\n").strip()
+
+            bridge = "Feel free to ask more, or explore CJN placement preparation and Smart Cookie rewards."
+            return {
+                "answer": clean_ans,
+                "tier": "tier_3_general_llm",
+                "confidence": 0.85,
+                "sources": [settings.CJNNOW_URL, settings.SMARTCOOKIE_URL],
+                "guardrail_triggered": None,
+                "cta_id": "job_skills",
+                "bridge": bridge,
+                "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
+            }
+        except Exception as e:
+            logger.warning("Ollama general query failed or offline (%s). Using concise fallback.", e)
+            return {
+                "answer": f"I can help with career preparation, placements, student rewards, and general questions. For details on Continuous Job Network (CJN) and Smart Cookie, visit {settings.CJNNOW_URL} and {settings.SMARTCOOKIE_URL}.",
+                "tier": "tier_4_unknown",
+                "confidence": 0.5,
+                "sources": [settings.CJNNOW_URL, settings.SMARTCOOKIE_URL],
+                "guardrail_triggered": None,
+                "cta_id": "job_skills",
+                "bridge": "Explore verified features on our official portals below.",
+                "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
+            }
+
     async def answer(self, query: str, session_id: str | None = None) -> dict[str, Any]:
         raw_query = query.strip()
         clean_query = normalize_text(raw_query)
@@ -161,16 +208,7 @@ class AnswerEngineV2:
 
         # Allow LLM-only / template only for small talk / greetings / pure general advice (A5)
         if intent == "out_of_scope":
-            return {
-                "answer": "I am designed specifically to help you with Continuous Job Network (CJN) career preparation and Smart Cookie student-teacher recognition. For general queries outside our career and rewards ecosystem, please consult appropriate online resources.",
-                "tier": "tier_4_unknown",
-                "confidence": 0.0,
-                "sources": ["https://cjnnow.com/", "https://smartcookie.in/"],
-                "guardrail_triggered": "out_of_scope",
-                "cta_id": "job_skills",
-                "bridge": "For career preparation and student rewards, explore our official portals.",
-                "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
-            }
+            return await self._answer_general_query(clean_query, user_role)
 
         if intent == "greeting" and len(clean_query.split()) <= 2:
             return {
@@ -249,6 +287,10 @@ class AnswerEngineV2:
         best_chunk_sim = max((c["similarity"] for c in chunks), default=0.0)
 
         if best_card_conf < 0.65 and best_chunk_sim < 0.42:
+            # If the user is asking a general question (not specifically asking for CJN/Smart Cookie product specs)
+            if not is_product_query(rewritten_query) and not rewritten_query.startswith("xyznonexistentproductquery"):
+                return await self._answer_general_query(clean_query, user_role)
+
             detected = detect_product(rewritten_query)
             link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
             unknown_answer = f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly."

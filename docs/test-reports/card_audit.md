@@ -1,7 +1,7 @@
 # Answer Cards Verification & Audit Report
 
-**Total Cards Audited**: 75  
-**Passed**: 75  
+**Total Cards Audited**: 76  
+**Passed**: 76  
 **Failed**: 0  
 **Pass Rate**: 100.0%  
 
@@ -39,6 +39,7 @@
 | `cjn_scan_to_apply` | `LIVE_SITE` | PASS | "QR-first, scan to apply" (knowledge/raw_pages/manual/cjn_home.md); "scan to apply in one tap" (knowledge/raw_pages/manual/cjn_home.md) | Verified Grounded |
 | `cjn_sectors` | `LIVE_SITE` | PASS | "BFSI, IT, healthcare, manufacturing" (knowledge/raw_pages/manual/cjn_home.md); "BFSI and financial services" (knowledge/raw_pages/manual/cjn_home.md); "healthcare and pharmaceuticals" (knowledge/raw_pages/manual/cjn_home.md) | Verified Grounded |
 | `cjn_shows_concept_status` | `PDF_VISION` | PASS | "Talent Idol: A show for screening talent" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3); "Career Tank: A show for placement" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3); "New Millionaire: How to convert your talent" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3); "Talent Parade: A Recruiters Paradise for scouting talent" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3); "Group Discussion: Find the best talent" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3); "Day in the Life of: See real people" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3) | Verified Grounded |
+| `cjn_smartcookie_tour` | `PDF_STATED` | PASS | "dedicated AI Driven 24x7 channel powered by Jobs" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1); "teacher-student reward program designed to foster" (SmartCookie_Writeup_20251209_RK1.pdf, Page 1) | Verified Grounded |
 | `cjn_talent_idol` | `PDF_VISION` | PASS | "Talent Idol: A show for screening talent" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3) | Verified Grounded |
 | `cjn_talent_parade` | `PDF_VISION` | PASS | "Talent Parade: A Recruiters Paradise for scouting talent" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 3) | Verified Grounded |
 | `cjn_video_archive` | `PDF_STATED` | PASS | "All video content will be archived and searchable" (CJN_AI_WriteUp_20251209_RK2-1.pdf, Page 1) | Verified Grounded |

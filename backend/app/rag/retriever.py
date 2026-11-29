@@ -54,6 +54,11 @@ def detect_product(query: str) -> str:
         return "CJN"
     return "both"
 
+def is_product_query(query: str) -> bool:
+    """Detect whether query specifically targets CJN or Smart Cookie products or features."""
+    q = query.lower()
+    return any(k in q for k in SMART_COOKIE_KEYWORDS) or any(k in q for k in CJN_KEYWORDS)
+
 class RAGRetriever:
     """Manages metadata-filtered vector search, score thresholding, and grounded synthesis."""
 
