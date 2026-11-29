@@ -90,7 +90,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Purva Bhadange"
+                  placeholder="e.g. Alex Johnson"
                   required
                   className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"
                 />
@@ -102,7 +102,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="purva@college.edu or name@example.com"
+                  placeholder="student@college.edu or name@example.com"
                   required
                   className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"
                 />

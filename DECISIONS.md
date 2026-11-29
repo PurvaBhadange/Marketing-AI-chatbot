@@ -76,7 +76,7 @@ This document records all significant technical, design, and architectural decis
 - **Date**: 2026-11-28
 - **Decision**: Reorganize remaining project build into exactly two core phases: Phase 1 (The Brain: backend + RAG + minimal chat) and Phase 2 (Engagement: flows + quizzes + share cards + polished UI). Non-core features (achievement explorer, external social channels, direct internal API links) moved to "Later".
 - **Options Considered**: 6 fine-grained sequential phases vs 2 consolidated phases.
-- **Reason**: Accelerates time-to-value for the internship demonstration, creates a clear delivery checkpoint at Phase 1, and simplifies tracking for Purva's presentation to management.
+- **Reason**: Accelerates delivery of a clear checkpoint at Phase 1 and establishes measurable milestone tracking.
 - **Consequences**: Updated `ROADMAP.md` and `STATUS.md`. Phase 1 must deliver a fully testable backend, RAG pipeline, and minimal chat interface before Phase 2 begins.
 
 ---
@@ -111,9 +111,9 @@ This document records all significant technical, design, and architectural decis
 ### DEC-011: Local .env File Creation with Strict Security & Empty DB_PASSWORD
 - **Date**: 2026-11-28
 - **Decision**: Initialized local `.env` from `.env.example` with random 32-byte hex `APP_SECRET_KEY`, safe non-secret defaults, empty `DB_PASSWORD`, and verified `.env` is ignored by Git.
-- **Options Considered**: Auto-generate fake DB password vs. leave empty for Purva to enter manually.
+- **Options Considered**: Auto-generate fake DB password vs. leave empty for manual configuration.
 - **Reason**: Security compliance; passwords must never be assumed, logged, or printed.
-- **Consequences**: `DB_PASSWORD` is left empty in `.env` awaiting Purva's input. `.env` is confirmed untracked and git-ignored.
+- **Consequences**: `DB_PASSWORD` is left empty in `.env` awaiting manual configuration. `.env` is confirmed untracked and git-ignored.
 
 ---
 
@@ -222,7 +222,7 @@ This document records all significant technical, design, and architectural decis
   4. **Intent Router & 6-Turn Memory**: Rule-first classification across 12 intent categories with LLM fallback and user profile extraction.
   5. **Enterprise Conversion Modules**: Build Resume Quick Check (in-memory code rubric, zero PII storage), Ask the Team, Insights Admin dashboard (`/admin` with HTTP Basic auth), and Personal Guide.
   6. **Comprehensive 120-Q Evaluation**: Validate across short, misspelt, Hinglish, comparison, and out-of-scope real-user prompts.
-- **Reason**: Direct response to real-world browser testing feedback from Purva, closing user experience gaps, eliminating hallucination risks, and ensuring robust conversion mechanics for presentation to management.
+- **Reason**: Direct response to browser verification testing, closing user experience gaps, eliminating hallucination risks, and ensuring robust conversion mechanics.
 - **Consequences**: Changes span `knowledge/`, `backend/app/rag/`, `backend/app/core/`, `marketing/playbook.yaml`, and React frontend components. All changes verified by automated regression test suites.
 
 ---

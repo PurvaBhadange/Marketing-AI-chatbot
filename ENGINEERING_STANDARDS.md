@@ -75,7 +75,7 @@ This document establishes the engineering rules, formatting conventions, and tes
 - Follow **Conventional Commits**:
   - `feat: add career readiness scoring engine`
   - `fix: correct cosine similarity threshold calculation`
-  - `docs: update roadmap and manager progress report`
+  - `docs: update roadmap and project overview`
   - `test: add safety guardrail pytest cases`
   - `chore: scaffold phase 0 directories and configs`
 - **Small Commits**: Make logical, incremental commits. Never bundle unrelated changes.

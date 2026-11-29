@@ -160,14 +160,12 @@ Marketing-AI-chatbot/
 │   ├── diagrams/                 # Archify-generated interactive HTML diagrams
 │   ├── knowledge-sources.md      # URL inventory and verification status
 │   ├── test-reports/             # Test execution receipts
-│   └── PROJECT_PROGRESS_REPORT.md# Executive manager report
+│   └── PROJECT_OVERVIEW.md       # Project overview
 ├── AGENTS.md
-├── PROJECT_MASTER_SPEC.md
 ├── ARCHITECTURE.md
 ├── ROADMAP.md
 ├── ENGINEERING_STANDARDS.md
-├── AI_AGENT_PROTOCOL.md
-├── STATUS.md
+├── CHANGELOG.md
 ├── DECISIONS.md
 ├── .env.example
 └── .gitignore
@@ -176,8 +174,8 @@ Marketing-AI-chatbot/
 ---
 
 ## 6. Architecture Diagrams
-Interactive HTML diagrams generated with Archify:
-- **System Architecture Diagram**: [docs/diagrams/system-architecture.html](file:///c:/Users/purva/OneDrive/Desktop/PROJECTS/AI%20CHATBOT/Marketing-AI-chatbot/docs/diagrams/system-architecture.html)
-- **Request Flow Sequence Diagram**: [docs/diagrams/chat-flow.html](file:///c:/Users/purva/OneDrive/Desktop/PROJECTS/AI%20CHATBOT/Marketing-AI-chatbot/docs/diagrams/chat-flow.html)
-- **Database ERD**: [docs/diagrams/database-erd.html](file:///c:/Users/purva/OneDrive/Desktop/PROJECTS/AI%20CHATBOT/Marketing-AI-chatbot/docs/diagrams/database-erd.html)
+Interactive HTML diagrams:
+- **System Architecture Diagram**: [System Architecture](docs/diagrams/system-architecture.html)
+- **Request Flow Sequence Diagram**: [Chat Flow](docs/diagrams/chat-flow.html)
+- **Database ERD**: [Database ERD](docs/diagrams/database-erd.html)
 *(Diagram files are created and maintained during respective implementation phases).*

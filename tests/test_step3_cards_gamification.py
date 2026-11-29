@@ -13,16 +13,16 @@ from backend.app.reports.funnel import generate_funnel_report
 
 def test_share_card_generation(tmp_path):
     res = generate_share_card(
-        nickname="Purva Bhadange",
+        nickname="Candidate Alex",
         score=92,
         badge="Placement Star Scholar",
         output_dir=str(tmp_path)
     )
 
     assert "card_id" in res
-    assert res["nickname"] == "Purva Bhadange"
+    assert res["nickname"] == "Candidate Alex"
     assert res["score"] == 92
-    assert "CJN-PURVA-BH-92" in res["invite_code"] or "CJN-" in res["invite_code"]
+    assert "CJN-CANDIDATE-92" in res["invite_code"] or "CJN-" in res["invite_code"]
     assert "utm_source=chatbot" in res["invite_url"]
     assert "utm_campaign=share" in res["invite_url"]
 
@@ -89,7 +89,7 @@ async def test_step3_api_endpoints():
             "/api/card/generate",
             json={
                 "session_id": "test-session-step3",
-                "nickname": "Purva B.",
+                "nickname": "Candidate B.",
                 "score": 85,
                 "badge": "Placement Ace"
             }

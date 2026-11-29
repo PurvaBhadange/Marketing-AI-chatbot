@@ -12,12 +12,15 @@ from backend.app.models.models import SessionModel, EventModel, LeadModel, Feedb
 admin_router = APIRouter()
 security = HTTPBasic()
 
-ADMIN_USER = "admin"
-ADMIN_PASS = "smartcookie2026"
 
 def verify_admin_credentials(credentials: HTTPBasicCredentials = Depends(security)):
-    correct_username = secrets.compare_digest(credentials.username, ADMIN_USER)
-    correct_password = secrets.compare_digest(credentials.password, ADMIN_PASS)
+    if not settings.ADMIN_USER or not settings.ADMIN_PASSWORD:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Admin portal is disabled. Credentials not configured."
+        )
+    correct_username = secrets.compare_digest(credentials.username, settings.ADMIN_USER)
+    correct_password = secrets.compare_digest(credentials.password, settings.ADMIN_PASSWORD)
     if not (correct_username and correct_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -149,7 +149,7 @@ async def run_evaluation():
         "",
         f"**Sample Date**: {timestamp}  ",
         "**Selection**: Randomly sampled from 120 real-user inquiries across all 8 test categories.  ",
-        "**Purpose**: Executive review by Purva Bhadange and engineering leadership.  ",
+        "**Purpose**: Technical review and executive quality validation.  ",
         "",
         "---",
         ""

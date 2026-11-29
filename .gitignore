@@ -54,6 +54,7 @@ faiss_index/
 .archify/
 *.log
 scratch/
+.agents/
 
 # OS & IDE
 .DS_Store

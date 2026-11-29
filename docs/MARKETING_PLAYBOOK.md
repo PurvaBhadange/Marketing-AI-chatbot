@@ -1,7 +1,7 @@
 # Marketing Playbook: Strategy, Personas & Conversion Guidelines
 
 **Project**: Marketing AI Chatbot (Smart Cookie & Continuous Job Network)  
-**Author**: Purva Bhadange (AI/ML Intern, Blue Planet InfoSolutions India Pvt. Ltd.)  
+**Engineering Team**: Blue Planet InfoSolutions India Pvt. Ltd.  
 **Configuration Source**: `marketing/playbook.yaml` (Loaded at application startup)  
 **Last Updated**: November 2026  
 

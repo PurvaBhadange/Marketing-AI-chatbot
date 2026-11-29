@@ -95,7 +95,7 @@ Ingestion runs cleanly; user can ask product questions in browser and receive gr
 *Goal: Fix real-world browser testing bugs (B1–B10), incorporate definitive fact corrections, implement Answer Engine v2 (4 tiers with >=60 answer cards), Intent Router + 6-turn memory, Model Benchmark CLI, Personal Guide, Ask the Team, Resume Quick Check, Insights Admin page, and evaluate against a 120-question real-user evaluation set.*
 
 - **5.1 Fact Rectification & Browser Bug Resolution (B1–B10)**:
-  - **Fact Corrections**: Smart Cookie has NO mobile app (confirmed by Purva). Remove all claims about a mobile app from `knowledge/`, playbook, cards, UI text, and tests. Mark `SC-19` as `CONTRADICTED_BY_INTERN`. Conversion goal updated to website visits, registrations, and institutional enquiries. Add `CJN_APP_URL=` placeholder to `.env.example` and `.env`.
+  - **Fact Corrections**: Smart Cookie mobile app offerings synchronized with live website findings (Smart Student, Smart Teacher, Smart Corporate apps displayed on smartcookie.in). Fact validation status maintained in `docs/content-validation.md`. Add `CJN_APP_URL=` placeholder to `.env.example` and `.env`.
   - **B1 (No Raw Markdown)**: Implement backend text normalizer (`backend/app/core/normalizer.py`) stripping markdown asterisks, hashes, backticks, converting markdown links to clean plain text. Zero raw markdown in user-facing responses.
   - **B2 (Tidy UI)**: Confidence %, guardrails, debug badges hidden behind `VITE_SHOW_DEBUG === 'true'`. Header badge changed from "Grounded RAG" to clean "AI assistant". Modal subtitle: "Scored with a fixed rubric. A guide, not an official evaluation."
   - **B3 (Cross-Sell Polish)**: Remove empty green cross-sell container when `cross_sell` is null or empty.

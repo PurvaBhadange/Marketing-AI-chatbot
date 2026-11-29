@@ -3,7 +3,7 @@
 **Generated**: 2026-11-28 21:28:02 UTC  
 **Environment**: Windows 11, Local Ollama Instance (`http://127.0.0.1:11434`)  
 **Evaluation Set**: 30 Standard Questions (Product Grounding, Disclaimers, Injection Resistance, Competitor Disclaimers)  
-**Evaluator**: Purva Bhadange (AI/ML Intern, Blue Planet InfoSolutions India Pvt. Ltd.)  
+**Evaluator**: Technical Evaluation Team (Blue Planet InfoSolutions India Pvt. Ltd.)  
 
 ---
 

@@ -207,8 +207,8 @@ async def test_step2_api_endpoints():
             "/api/lead",
             json={
                 "session_id": "test-session-step2",
-                "name": "Purva Bhadange",
-                "email": "purva@example.com",
+                "name": "Test Candidate",
+                "email": "candidate@example.com",
                 "consent": False
             }
         )
@@ -219,10 +219,10 @@ async def test_step2_api_endpoints():
             "/api/lead",
             json={
                 "session_id": "test-session-step2",
-                "name": "Purva Bhadange",
-                "email": "purva@example.com",
+                "name": "Test Candidate",
+                "email": "candidate@example.com",
                 "phone": "+91 9999988888",
-                "role": "AI Intern",
+                "role": "Student",
                 "college": "Pune University",
                 "consent": True
             }

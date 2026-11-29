@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "sequence",
-  "input": "C:\\Users\\purva\\OneDrive\\Desktop\\PROJECTS\\AI CHATBOT\\Marketing-AI-chatbot\\docs\\diagrams\\chat-flow.candidate.json",
-  "output": "C:\\Users\\purva\\OneDrive\\Desktop\\PROJECTS\\AI CHATBOT\\Marketing-AI-chatbot\\docs\\diagrams\\chat-flow.html",
+  "input": "docs\\diagrams\\chat-flow.candidate.json",
+  "output": "docs\\diagrams\\chat-flow.html",
   "specification": {
     "sha256": "8af405eab7a34f00b0a376c450b7d162c1e2e1f62f078700aaede9a1dae66490",
     "bytes": 4231

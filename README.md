@@ -59,8 +59,7 @@ python -m backend.app.reports.leads_export --output docs/test-reports/leads_expo
 ---
 
 ## 4. Key Documentation & Artifacts
-- **5-Minute Manager Demo Script**: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
-- **Marketing Strategy & Progress Report**: [docs/PROJECT_PROGRESS_REPORT.md](docs/PROJECT_PROGRESS_REPORT.md)
+- **Project Overview & Technical Report**: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md)
 - **Editable Marketing Playbook**: [marketing/playbook.yaml](marketing/playbook.yaml) & [docs/MARKETING_PLAYBOOK.md](docs/MARKETING_PLAYBOOK.md)
 - **Product Content Validation Matrix**: [docs/content-validation.md](docs/content-validation.md)
 - **Interactive Archify Diagrams**:
