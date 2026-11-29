@@ -1,0 +1,26 @@
+id: cjn_sectors
+title: Industry Sectors on CJN
+product: CJN
+topic: sectors
+type: LIVE_SITE
+source_url: https://cjnnow.com/
+cta_id: candidate_signup
+bridge: Exploring varied industry sectors broadens your prospective job opportunities.
+follow_up_chips:
+- Scan to apply
+- Build AI video resume
+- CJN overview
+questions:
+- What industry sectors hire on CJN?
+- cjn job industries
+- sectors on cjn
+- what companies hire on cjn
+- cjn career domains
+answer: According to the official website, employers hiring on CJN span multiple industry sectors including BFSI and financial services, IT and technology, healthcare and pharmaceuticals, and manufacturing and logistics.
+evidence:
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: BFSI, IT, healthcare, manufacturing
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: BFSI and financial services
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: healthcare and pharmaceuticals

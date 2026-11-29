@@ -59,7 +59,7 @@
    - Removed promotional language (e.g. "dramatically increase your employability") from `backend/app/core/guardrails.py`. Replaced with strictly neutral, factual phrasing.
 
 5. **Manager Review Artifact Created**:
-   - Created `docs/facts-to-validate.md`: Complete matrix of every product fact the bot can state, mapped to source pages/URLs, status tags, and specific questions for the product team.
+   - Created `docs/content-validation.md`: Complete matrix of every product fact the bot can state, mapped to source pages/URLs, status tags, and specific questions for the product team.
 
 6. **Held-Out and Placeholder Test Sets**:
    - Created `tests/rag_eval_purva.json`: 10 structured placeholder test cases (`PURVA-001` to `PURVA-010`) ready for Purva to populate.

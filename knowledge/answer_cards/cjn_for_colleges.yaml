@@ -1,0 +1,24 @@
+id: cjn_for_colleges
+title: CJN for Colleges and Placement Offices
+product: CJN
+topic: colleges
+type: LIVE_SITE
+source_url: https://cjnnow.com/
+cta_id: college_inquiry
+bridge: Streamlined campus workflows help placement cells coordinate smoothly with hiring companies.
+follow_up_chips:
+- CJN for employers
+- Scan to apply
+- Contact the team
+questions:
+- How does CJN work for colleges?
+- cjn for colleges
+- campus placement cell cjn
+- tpo workflow cjn
+- college drives on cjn
+answer: Colleges use CJN to run campus drives end-to-end, maintain an active employer roster, and track placements by graduation year and hiring company within an integrated workflow.
+evidence:
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: run campus drives end-to-end
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: track placements by year and company

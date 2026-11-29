@@ -1,0 +1,24 @@
+id: cjn_for_employers
+title: CJN for Employers
+product: CJN
+topic: employers
+type: LIVE_SITE
+source_url: https://cjnnow.com/
+cta_id: cjn_for_employers
+bridge: Employers can showcase company culture and reach verified candidates through video formats.
+follow_up_chips:
+- CJN for colleges
+- Video job network
+- Contact the team
+questions:
+- How do employers hire on CJN?
+- cjn for employers
+- post jobs on cjn
+- ai video job descriptions
+- cjn recruiter features
+answer: Employers on CJN can post jobs as AI video JDs, run branded company shows on the live network, and reach pre-qualified talent from partner colleges across the network.
+evidence:
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: post jobs as AI video JDs
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: reach pre-qualified talent from partner colleges

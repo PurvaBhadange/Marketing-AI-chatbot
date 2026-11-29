@@ -1,0 +1,24 @@
+id: cjn_video_job_network
+title: Continuous Job Network (CJN) Video Platform
+product: CJN
+topic: video_network
+type: LIVE_SITE
+source_url: https://cjnnow.com/
+cta_id: candidate_signup
+bridge: Video shows and live broadcasting change how jobs are discovered.
+follow_up_chips:
+- Scan to apply
+- Build AI video resume
+- CJN for employers
+questions:
+- What is CJN?
+- tell me about cjn
+- cjn video job network
+- is cjn a video platform
+- continuous job network overview
+answer: Continuous Job Network (CJN) is India's Video Job Network, broadcasting live 24x7 at https://cjnnow.com/. Rather than relying solely on static text resumes and job postings, CJN delivers career opportunities through live streaming, video job shows, and candidate profiles.
+evidence:
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: India's Video Job Network. Live 24x7.
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: 24/7 live career channel

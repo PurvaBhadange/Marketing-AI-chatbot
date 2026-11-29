@@ -81,6 +81,51 @@ ctas:
       B: "Start Recognition Journey"
     destination_key: "SMARTCOOKIE_URL"
     default_url: "https://www.smartcookie.in"
+  smartcookie_student_app:
+    variants:
+      A: "Get the Smart Student App"
+      B: "Download Smart Student App"
+    destination_key: "SMARTCOOKIE_STUDENT_APP_URL"
+    fallback_destination_key: "SMARTCOOKIE_URL"
+    default_url: "https://www.smartcookie.in"
+    fallback_label: "Open Smart Cookie"
+    note: "Downloads from the official Smart Cookie site"
+  smartcookie_teacher_app:
+    variants:
+      A: "Get the Smart Teacher App"
+      B: "Download Smart Teacher App"
+    destination_key: "SMARTCOOKIE_TEACHER_APP_URL"
+    fallback_destination_key: "SMARTCOOKIE_URL"
+    default_url: "https://www.smartcookie.in"
+    fallback_label: "Open Smart Cookie"
+    note: "Downloads from the official Smart Cookie site"
+  smartcookie_corporate_app:
+    variants:
+      A: "Get the Smart Corporate App"
+      B: "Download Smart Corporate App"
+    destination_key: "SMARTCOOKIE_CORPORATE_APP_URL"
+    fallback_destination_key: "SMARTCOOKIE_URL"
+    default_url: "https://www.smartcookie.in"
+    fallback_label: "Open Smart Cookie"
+    note: "Downloads from the official Smart Cookie site"
+  candidate_signup:
+    variants:
+      A: "Join as a Candidate on CJN"
+      B: "Sign Up on CJN"
+    destination_key: "CJN_SIGNUP_URL"
+    default_url: "https://cjnnow.com/candidate-login"
+  cjn_for_employers:
+    variants:
+      A: "Hire on CJN"
+      B: "Post Video JDs on CJN"
+    destination_key: "CJN_URL"
+    default_url: "https://cjnnow.com/"
+  college_inquiry:
+    variants:
+      A: "Partner Campus Drives on CJN"
+      B: "Connect College with CJN"
+    destination_key: "CJN_URL"
+    default_url: "https://cjnnow.com/"
   teacher_lead:
     variants:
       A: "Connect with Institution Team"
@@ -108,6 +153,10 @@ topic_to_cta:
   teacher: teacher_lead
   college: teacher_lead
   institution: teacher_lead
+  app: smartcookie_student_app
+  apps: smartcookie_student_app
+  mobile_apps: smartcookie_student_app
+  access: smartcookie_student_app
   general: job_skills
 
 bridges:

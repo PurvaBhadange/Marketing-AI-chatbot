@@ -62,7 +62,7 @@ python -m backend.app.reports.leads_export --output docs/test-reports/leads_expo
 - **5-Minute Manager Demo Script**: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
 - **Marketing Strategy & Progress Report**: [docs/PROJECT_PROGRESS_REPORT.md](docs/PROJECT_PROGRESS_REPORT.md)
 - **Editable Marketing Playbook**: [marketing/playbook.yaml](marketing/playbook.yaml) & [docs/MARKETING_PLAYBOOK.md](docs/MARKETING_PLAYBOOK.md)
-- **Product Facts Matrix**: [docs/facts-to-validate.md](docs/facts-to-validate.md)
+- **Product Content Validation Matrix**: [docs/content-validation.md](docs/content-validation.md)
 - **Interactive Archify Diagrams**:
   - Full Marketing Funnel & Attribution: [docs/diagrams/marketing-funnel.html](docs/diagrams/marketing-funnel.html)
   - Four Directed Conversation Paths: [docs/diagrams/conversation-paths.html](docs/diagrams/conversation-paths.html)

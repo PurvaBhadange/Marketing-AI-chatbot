@@ -1,0 +1,24 @@
+id: cjn_scan_to_apply
+title: CJN Scan to Apply
+product: CJN
+topic: apply
+type: LIVE_SITE
+source_url: https://cjnnow.com/
+cta_id: candidate_signup
+bridge: Applying via QR code removes friction from job discovery on video streams.
+follow_up_chips:
+- Build AI video resume
+- CJN for employers
+- CJN overview
+questions:
+- How do I apply for jobs on CJN?
+- scan to apply
+- cjn qr code application
+- how does scan to apply work
+- apply on cjn
+answer: On CJN, jobs featured on the live video stream feature a QR-first approach where candidates can scan to apply in one tap. This connects candidate profiles directly to openings without navigating multi-step static application portals.
+evidence:
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: QR-first, scan to apply
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: scan to apply in one tap

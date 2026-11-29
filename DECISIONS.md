@@ -162,8 +162,8 @@ This document records all significant technical, design, and architectural decis
   1. `status: VISION` reserved solely for source statements using future/concept language ("CJN will..."), phrased by the bot as concept or future vision.
   2. `status: NEEDS_PRODUCT_TEAM_VALIDATION` applied to present-tense PDF statements (Smart Cookie point colors, separate mobile apps, redemption categories), phrased by the bot as `"According to Smart Cookie's company materials, ..."` with instructions to verify current availability on the official website (`https://smartcookie.in/`). Never say "planned" for items presented as existing in source materials.
 - **Options Considered**: Rewriting present-tense PDF facts as "planned architecture" vs acknowledging company materials with explicit validation guidance.
-- **Reason**: Aligns with user and corporate governance requirements: prevents hallucination, accurately distinguishes between visionary concepts and historical company specifications, and ensures manager review via `docs/facts-to-validate.md`.
-- **Consequences**: Updated all knowledge files, system prompts in `retriever.py`, and created `docs/facts-to-validate.md`.
+- **Reason**: Aligns with governance requirements: prevents hallucination, accurately distinguishes between visionary concepts and historical company specifications, and ensures review via `docs/content-validation.md`.
+- **Consequences**: Updated all knowledge files, system prompts in `retriever.py`, and created `docs/content-validation.md`.
 
 ---
 

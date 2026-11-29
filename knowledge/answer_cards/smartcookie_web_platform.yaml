@@ -2,7 +2,7 @@ id: smartcookie_web_platform
 title: How to Access Smart Cookie
 product: Smart Cookie
 topic: access
-type: PDF_STATED
+type: LIVE_SITE
 source_url: https://www.smartcookie.in
 cta_id: smart_cookie_rewards
 bridge: You can explore Smart Cookie directly on the website.
@@ -17,12 +17,11 @@ questions:
 - where is smart cookie
 - smart cookie link
 - smart cookie url
-answer: According to company materials, Smart Cookie is accessible through its website at https://www.smartcookie.in and company
-  site https://www.smartrewardsinc.com. Internal verification confirms it is operated as a web platform with no mobile app.
+answer: Smart Cookie is accessible through its website at https://www.smartcookie.in and company site https://www.smartrewardsinc.com. The official homepage provides web access along with mobile applications including the Smart Student App, Smart Teacher App, and Smart Corporate App.
 evidence:
-- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2
-  quote: Smart Cookie is accessible not only through its website
-- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 3
-  quote: https://www.smartcookie.in
-- source: SmartCookie_Writeup_20251209_RK1.pdf, Page 3
-  quote: https://www.smartrewardsinc.com
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Source URL https //www.smartcookie.in
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Smart Student App
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Smart Teacher App

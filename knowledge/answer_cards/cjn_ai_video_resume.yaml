@@ -1,0 +1,23 @@
+id: cjn_ai_video_resume
+title: AI Video Resume on CJN
+product: CJN
+topic: video_resume
+type: LIVE_SITE
+source_url: https://cjnnow.com/
+cta_id: candidate_signup
+bridge: A video resume highlights your communication skills and domain enthusiasm directly to recruiters.
+follow_up_chips:
+- Resume Lab on CJN
+- Scan to apply
+- Mock interviews on CJN
+questions:
+- What is an AI video resume on CJN?
+- cjn video resume
+- how to create video resume
+- ai video resume
+answer: CJN enables candidates to build an AI video resume that stands out to prospective employers. Instead of static text alone, candidates showcase their presentation, communication skills, and project experience in dynamic video formats.
+evidence:
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: build an AI video resume that stands out
+- source: knowledge/raw_pages/manual/cjn_home.md
+  quote: 100% video-first hiring

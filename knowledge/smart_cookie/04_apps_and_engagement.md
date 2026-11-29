@@ -12,10 +12,11 @@ sensitivity: public
 
 Smart Cookie is accessible as a web platform through its official website (https://smartcookie.in/) and company site (https://www.smartrewardsinc.com/).
 
-### Web Platform Access
-- Smart Cookie is strictly a web-based platform designed for desktop and mobile browsers.
-- Smart Cookie has NO mobile application. Statements in historical company write-ups regarding mobile apps or separate software for teachers, students, parents, and sponsors are outdated.
-- Students, teachers, parents, and sponsors access all platform services, rule configurations, and reward distributions via the responsive web interface.
+### Mobile Applications and Web Access
+- Smart Cookie is accessible through its official website (https://smartcookie.in/) and offers mobile applications.
+- The official homepage displays three mobile apps: Smart Student App, Smart Teacher App, and Smart Corporate App.
+- Company materials describe these applications as Android apps. Company write-ups also reference planned or separate apps for parents and sponsors.
+- Students, teachers, corporate members, parents, and sponsors access platform services, rule configurations, and reward distributions via the web interface and mobile applications.
 
 ### Self-Motivation and Social Media Integration
 - Active members on social media platforms like Facebook, WhatsApp, Amazon, Twitter, LinkedIn, and Quora can earn reward points by logging in. (Source: SmartCookie_Writeup_20251209_RK1.pdf, Page 2)

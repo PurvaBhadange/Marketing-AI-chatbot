@@ -1,0 +1,23 @@
+id: smartcookie_just_in_time
+title: Just in Time Rewards
+product: Smart Cookie
+topic: rewards
+type: LIVE_SITE
+source_url: https://www.smartcookie.in
+cta_id: smart_cookie_rewards
+bridge: Instant recognition helps reinforce positive behavior and academic dedication.
+follow_up_chips:
+- What are Green Points?
+- How to earn Blue Points?
+- Smart Cookie overview
+questions:
+- What is Just in Time Rewards?
+- how does smart cookie reward students
+- just in time reward program
+- protsahan bharti rewards
+answer: Smart Cookie / Protsahan Bharti operates as a Student-Teacher Reward Program. According to the official website, it is a process of providing Just in Time Rewards for the encouragement of Students and Teachers to bring out the Best in them.
+evidence:
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: providing Just in Time Rewards
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Student Teacher Reward Program

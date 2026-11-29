@@ -53,13 +53,21 @@ class Settings(BaseSettings):
     # Product URLs & Destination Links
     CJN_URL: str = "https://cjnnow.com/"
     CJN_SIGNUP_URL: str = "https://cjnnow.com/candidate-login"
+    CJN_APP_URL: str = ""
     SMARTCOOKIE_URL: str = "https://www.smartcookie.in"
     SMARTREWARDS_URL: str = "https://www.smartrewardsinc.com"
     SMARTCOOKIE_APP_URL: str = ""
+    SMARTCOOKIE_STUDENT_APP_URL: str = ""
+    SMARTCOOKIE_TEACHER_APP_URL: str = ""
+    SMARTCOOKIE_CORPORATE_APP_URL: str = ""
     CJNNOW_URL: str = "https://cjnnow.com/"  # backward compat alias
     UTM_SOURCE: str = "chatbot"
     UTM_MEDIUM: str = "widget"
     UTM_CAMPAIGN: str = "default"
+
+    # Admin Portal Credentials (disabled if unset)
+    ADMIN_USER: str | None = None
+    ADMIN_PASSWORD: str | None = None
 
     # Privacy & Consent
     CONSENT_VERSION: str = "v1.0-2026"

@@ -78,17 +78,32 @@ class Playbook:
         cta_cfg = self.ctas.get(cta_id)
         if not cta_cfg:
             return None
+        dest_key = cta_cfg.get("destination_key", "CJN_URL")
+        raw_url = getattr(settings, dest_key, "")
+        fallback_key = cta_cfg.get("fallback_destination_key")
+
         variants = cta_cfg.get("variants", {})
         label = variants.get(variant, variants.get("A", "Learn More"))
-        dest_key = cta_cfg.get("destination_key", "CJN_URL")
-        fallback_key = cta_cfg.get("fallback_destination_key")
-        final_url = self.resolve_destination_url(dest_key, fallback_key)
-        return {
+        note = ""
+
+        if not raw_url:
+            if cta_cfg.get("fallback_label"):
+                label = cta_cfg["fallback_label"]
+            final_url = self.resolve_destination_url(dest_key, fallback_key)
+        else:
+            final_url = raw_url
+            if cta_cfg.get("note"):
+                note = cta_cfg["note"]
+
+        res = {
             "id": cta_id,
             "label": label,
             "variant": variant,
             "destination_url": final_url
         }
+        if note:
+            res["note"] = note
+        return res
 
     def check_objection(self, query: str) -> dict[str, str] | None:
         q_lower = query.lower()

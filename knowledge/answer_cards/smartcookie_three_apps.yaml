@@ -1,0 +1,27 @@
+id: smartcookie_three_apps
+title: Smart Cookie Mobile Applications
+product: Smart Cookie
+topic: mobile_apps
+type: LIVE_SITE
+source_url: https://www.smartcookie.in
+cta_id: smartcookie_student_app
+bridge: You can download the official mobile apps directly from Smart Cookie.
+follow_up_chips:
+- Smart Cookie overview
+- How do schools register?
+- What are Green Points?
+questions:
+- What apps does Smart Cookie have?
+- smart cookie mobile apps
+- smart student app
+- smart teacher app
+- smart corporate app
+- does smart cookie have an app
+answer: "Smart Cookie offers three mobile applications prominently displayed on its official homepage: Smart Student App, Smart Teacher App, and Smart Corporate App. Company materials describe these applications as Android apps, while separate apps for parents and sponsors are mentioned in company documents."
+evidence:
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Smart Student App
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Smart Teacher App
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Smart Corporate App

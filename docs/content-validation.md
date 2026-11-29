@@ -1,9 +1,8 @@
-# Product Facts Validation Matrix (For Manager & Product Team Review)
+# Product Content Validation Matrix
 
 **Project**: Marketing AI Chatbot (Smart Cookie & Continuous Job Network)  
-**Author**: Purva Bhadange (AI/ML Intern, Blue Planet InfoSolutions India Pvt. Ltd.)  
 **Date**: November 2026  
-**Status**: Ready for Product Team & Engineering Manager Review  
+**Status**: Ready for Product Team Review  
 
 ---
 
@@ -41,7 +40,7 @@ Each fact is mapped to its exact source (PDF write-up page or active live-site U
 | **SC-16** | Permanent achievement record: All redeemed points are permanently stored and can be verified by employers or organizations using Member ID. | `SmartCookie_Writeup_20251209_RK1.pdf`, Page 2 | `NEEDS_PRODUCT_TEAM_VALIDATION` | Is the public Member ID achievement verification lookup accessible without login? |
 | **SC-17** | Social media login points: Active members on Facebook, WhatsApp, Amazon, Twitter, LinkedIn, and Quora earn points by logging in. | `SmartCookie_Writeup_20251209_RK1.pdf`, Page 2 | `NEEDS_PRODUCT_TEAM_VALIDATION` | Is automated social media daily login point distribution currently active, or has it been deprecated? |
 | **SC-18** | Generated coupons can be directly posted to social media platforms such as Facebook. | `SmartCookie_Writeup_20251209_RK1.pdf`, Page 2 | `NEEDS_PRODUCT_TEAM_VALIDATION` | Which social platforms support one-click coupon sharing in the current app release? |
-| **SC-19** | Smart Cookie has NO mobile app (it is strictly a responsive web platform: https://smartcookie.in/ and https://smartrewardsinc.com/). Statements in historical company write-ups regarding Android applications or separate apps for teachers, students, parents, and sponsors are outdated. | `SmartCookie_Writeup_20251209_RK1.pdf`, Page 2; Confirmed by Purva | `CONTRADICTED_BY_INTERN` | Can the product team formally confirm that Smart Cookie operates solely as a web portal, and whether any native mobile app development is on the roadmap? |
+| **SC-19** | Smart Cookie offers mobile applications alongside its web platform. The live homepage displays 3 apps: Smart Student App, Smart Teacher App, and Smart Corporate App. Company materials also mention separate apps for parents and sponsors. | `https://smartcookie.in/`; `SmartCookie_Writeup_20251209_RK1.pdf`, Page 2 | `LIVE_SITE` / `NEEDS_PRODUCT_TEAM_VALIDATION` | Correction 2026-11-29: Smart Cookie homepage displays 3 apps (Student, Teacher, Corporate); parent and sponsor apps remain PDF-only pending product team confirmation. |
 | **SC-20** | Platform architecture can be extended to Player-Coach and Employee-Manager reward models. | `SmartCookie_Writeup_20251209_RK1.pdf`, Page 1 | `VISION` | Have player-coach or corporate HR modules been deployed for any commercial clients? |
 
 ---

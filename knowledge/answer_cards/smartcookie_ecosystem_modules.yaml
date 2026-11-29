@@ -1,0 +1,26 @@
+id: smartcookie_ecosystem_modules
+title: Campus Connect Ecosystem Modules
+product: Smart Cookie
+topic: ecosystem
+type: LIVE_SITE
+source_url: https://www.smartcookie.in
+cta_id: smart_cookie_rewards
+bridge: The Campus Connect Ecosystem integrates recognition, ethics, and career readiness.
+follow_up_chips:
+- Smart Cookie overview
+- How do schools register?
+- What are Green Points?
+questions:
+- What is the Campus Connect Ecosystem?
+- smart cookie campus ecosystem
+- what is Ethical HR in smart cookie
+- what is Campus Radio
+- what is Job Sitara
+answer: The Smart Cookie website features the Campus Connect Ecosystem, which includes integrated platforms such as Campus Radio (an internet radio platform), Ethical HR (ethics and scoring framework for students), Job Sitara (employability approach), and Startup World.
+evidence:
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Campus Radio
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Ethical HR
+- source: knowledge/raw_pages/manual/smartcookie_home.md
+  quote: Job Sitara

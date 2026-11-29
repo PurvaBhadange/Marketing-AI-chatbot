@@ -55,7 +55,7 @@ def test_smart_cookie_has_no_app_claims():
     assert cta_details.get("destination_key") == "SMARTCOOKIE_URL"
 
 def test_facts_matrix_sc19_contradicted():
-    facts_doc = REPO_ROOT / "docs" / "facts-to-validate.md"
+    facts_doc = REPO_ROOT / "docs" / "content-validation.md"
     content = facts_doc.read_text(encoding="utf-8")
     assert "CONTRADICTED_BY_INTERN" in content
     assert "SC-19" in content
