@@ -281,16 +281,18 @@ export default function App() {
   };
 
   return (
-    <div className="flex flex-col h-screen max-w-4xl mx-auto bg-slate-50 shadow-xl border-x border-slate-200">
-      <ChatHeader
-        sessionId={sessionId}
-        onResetSession={handleResetSession}
-        onOpenAssessment={() => setIsAssessmentOpen(true)}
-        onOpenLeadModal={() => {
-          setLeadDefaultPath('job');
-          setIsLeadModalOpen(true);
-        }}
-      />
+    <div className="min-h-screen bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200/70 flex items-center justify-center sm:p-3 md:p-5 selection:bg-blue-100 font-sans">
+      <div className="flex flex-col h-screen sm:h-[92vh] max-w-4xl w-full mx-auto bg-slate-50/70 sm:rounded-2xl shadow-2xl shadow-slate-300/50 border-x sm:border border-slate-200/80 overflow-hidden relative backdrop-blur-sm">
+        <ChatHeader
+          sessionId={sessionId}
+          isGenerating={loading}
+          onResetSession={handleResetSession}
+          onOpenAssessment={() => setIsAssessmentOpen(true)}
+          onOpenLeadModal={() => {
+            setLeadDefaultPath('job');
+            setIsLeadModalOpen(true);
+          }}
+        />
 
       {error && (
         <div className="bg-rose-50 border-b border-rose-200 text-rose-700 px-4 py-2 text-xs font-medium flex items-center justify-between">
@@ -348,6 +350,7 @@ export default function App() {
         onClose={() => setIsLeadModalOpen(false)}
         defaultPath={leadDefaultPath}
       />
+      </div>
     </div>
   );
 }

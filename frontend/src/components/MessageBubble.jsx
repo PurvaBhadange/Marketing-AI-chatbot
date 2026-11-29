@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase, ArrowRight, CornerDownRight } from 'lucide-react';
+import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase, ArrowRight, CornerDownRight, Sparkles } from 'lucide-react';
 import OpeningButtons from './OpeningButtons';
+import DynamicAvatar from './DynamicAvatar';
 
 export default function MessageBubble({ message, onFeedback, onSelectAction, onSendMessage }) {
   const isUser = message.sender === 'user';
@@ -16,8 +17,8 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
 
   if (isUser) {
     return (
-      <div className="flex justify-end mb-4">
-        <div className="max-w-[80%] sm:max-w-[70%] bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-tr-sm text-xs leading-relaxed shadow-xs">
+      <div className="flex justify-end mb-4 animate-in fade-in duration-200">
+        <div className="max-w-[85%] sm:max-w-[72%] bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white px-4 py-3 rounded-2xl rounded-tr-xs text-xs leading-relaxed shadow-xs border border-slate-800">
           {message.content}
         </div>
       </div>
@@ -36,25 +37,31 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
     return src;
   }).filter((v, i, a) => a.indexOf(v) === i);
 
+  const isPending = !message.content || message.content.length === 0;
+
   return (
-    <div className="flex justify-start mb-6">
-      <div className="max-w-[85%] sm:max-w-[75%] bg-white border border-slate-200 text-slate-900 p-4 rounded-2xl rounded-tl-sm text-xs shadow-xs space-y-3">
-        {/* Header metadata pill row (only shown when debug is enabled or for clean product tag) */}
+    <div className="flex items-start gap-2.5 sm:gap-3 mb-5 animate-in fade-in duration-200">
+      {/* Bot Avatar alongside message */}
+      <DynamicAvatar size="sm" isGenerating={isPending} className="mt-0.5" />
+
+      {/* Main Message Card */}
+      <div className="flex-1 max-w-[88%] sm:max-w-[80%] bg-white border border-slate-200/90 text-slate-900 p-4 rounded-2xl rounded-tl-xs text-xs shadow-xs space-y-3 transition-shadow hover:shadow-sm">
+        {/* Header metadata pill row (shown for product tag or debug info) */}
         {(showDebug || (message.product && message.product !== 'unknown' && message.product !== 'both')) && (
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] pb-1">
             {message.product && message.product !== 'unknown' && message.product !== 'both' && (
-              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium ${
+              <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-medium shadow-2xs ${
                 message.product === 'Smart Cookie'
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                  : 'bg-blue-50 text-blue-800 border border-blue-200'
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200/80'
+                  : 'bg-blue-50 text-blue-800 border border-blue-200/80'
               }`}>
-                {message.product === 'Smart Cookie' ? <Award size={12} /> : <Briefcase size={12} />}
-                {message.product}
+                {message.product === 'Smart Cookie' ? <Award size={12} className="text-amber-600" /> : <Briefcase size={12} className="text-blue-600" />}
+                <span>{message.product}</span>
               </span>
             )}
 
             {showDebug && confidencePct !== null && (
-              <span className={`px-2 py-0.5 rounded-md font-mono text-[11px] font-medium ${
+              <span className={`px-2 py-0.5 rounded-full font-mono text-[11px] font-medium ${
                 isLowConfidence
                   ? 'bg-rose-50 text-rose-700 border border-rose-200'
                   : 'bg-slate-100 text-slate-700 border border-slate-200'
@@ -64,7 +71,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
             )}
 
             {showDebug && message.guardrail_triggered && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium bg-red-50 text-red-700 border border-red-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-medium bg-red-50 text-red-700 border border-red-200">
                 <ShieldAlert size={12} />
                 {message.guardrail_triggered}
               </span>
@@ -73,15 +80,19 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         )}
 
         {/* Message body or Thinking State */}
-        {!message.content ? (
-          <div className="flex items-center gap-2 text-slate-400 py-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce"></span>
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.2s]"></span>
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:0.4s]"></span>
-            <span className="text-[11px] text-slate-400 ml-1">Synthesizing answer & matching next step...</span>
+        {isPending ? (
+          <div className="flex items-center gap-2.5 text-slate-500 py-1.5">
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:0.2s]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce [animation-delay:0.4s]"></span>
+            </span>
+            <span className="text-[11px] font-medium text-slate-500">
+              Synthesizing answer & matching next step...
+            </span>
           </div>
         ) : (
-          <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs">
+          <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs selection:bg-blue-100">
             {message.content}
           </div>
         )}
@@ -92,24 +103,24 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         )}
 
         {/* Reply Contract: Bridge sentence */}
-        {message.bridge && (
-          <div className="pt-2 border-t border-slate-100 flex items-start gap-1.5 text-slate-600 italic">
-            <CornerDownRight size={13} className="text-blue-500 mt-0.5 shrink-0" />
-            <span>{message.bridge}</span>
+        {message.bridge && !isPending && (
+          <div className="pt-2 border-t border-slate-100 flex items-start gap-2 text-slate-600 text-xs bg-slate-50/60 p-2.5 rounded-xl border border-slate-100">
+            <CornerDownRight size={14} className="text-blue-500 mt-0.5 shrink-0" />
+            <span className="italic leading-relaxed">{message.bridge}</span>
           </div>
         )}
 
         {/* Reply Contract: Primary Outbound CTA Button */}
-        {message.cta && message.cta.label && (
+        {message.cta && message.cta.label && !isPending && (
           <div className="pt-1 flex flex-col items-start gap-1">
             <a
               href={message.cta.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition shadow-2xs group"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium text-xs transition-all shadow-xs hover:shadow-md active:scale-98 group cursor-pointer"
             >
               <span>{message.cta.label}</span>
-              <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
             </a>
             {message.cta.note && (
               <span className="text-[10px] text-slate-400 italic">
@@ -120,14 +131,14 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         )}
 
         {/* Follow-up Chips */}
-        {message.follow_up_chips && message.follow_up_chips.length > 0 && (
+        {message.follow_up_chips && message.follow_up_chips.length > 0 && !isPending && (
           <div className="pt-2 flex flex-wrap gap-1.5">
             {message.follow_up_chips.map((chip, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => onSendMessage && onSendMessage(chip)}
-                className="text-[11px] bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-200 px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+                className="text-[11px] bg-slate-50 hover:bg-blue-50/80 text-slate-700 hover:text-blue-700 border border-slate-200/90 hover:border-blue-300 px-3 py-1 rounded-full transition-all duration-150 cursor-pointer shadow-2xs hover:shadow-xs active:scale-95"
               >
                 {chip}
               </button>
@@ -135,9 +146,9 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
           </div>
         )}
 
-        {/* Optional Cross-Sell Banner (Only rendered if text and url are present and non-empty) */}
-        {message.cross_sell && message.cross_sell.text && message.cross_sell.text.trim().length > 0 && message.cross_sell.url && (
-          <div className="p-2.5 bg-emerald-50/70 border border-emerald-200 rounded-xl flex items-center justify-between gap-2 text-[11px] text-emerald-900">
+        {/* Optional Cross-Sell Banner */}
+        {message.cross_sell && message.cross_sell.text && message.cross_sell.text.trim().length > 0 && message.cross_sell.url && !isPending && (
+          <div className="p-3 bg-gradient-to-r from-emerald-50/80 to-teal-50/60 border border-emerald-200/80 rounded-xl flex items-center justify-between gap-2 text-[11px] text-emerald-900 shadow-2xs">
             <span className="leading-tight">{message.cross_sell.text}</span>
             <a
               href={message.cross_sell.url}
@@ -151,9 +162,9 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         )}
 
         {/* Sources citation section */}
-        {cleanSources.length > 0 && (
+        {cleanSources.length > 0 && !isPending && (
           <div className="pt-2 border-t border-slate-100">
-            <p className="text-[11px] font-semibold text-slate-500 mb-1">Learn more:</p>
+            <p className="text-[11px] font-semibold text-slate-500 mb-1.5">Learn more:</p>
             <div className="flex flex-wrap gap-1.5">
               {cleanSources.map((src, i) => (
                 <a
@@ -161,38 +172,38 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
                   href={src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[10px] bg-slate-50 hover:bg-slate-100 text-blue-600 hover:text-blue-700 px-2 py-0.5 rounded border border-slate-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[10px] bg-slate-50 hover:bg-slate-100 text-blue-600 hover:text-blue-700 px-2.5 py-0.5 rounded-lg border border-slate-200 transition-colors shadow-2xs"
                 >
                   <ExternalLink size={10} className="text-slate-400" />
-                  {src}
+                  <span>{src}</span>
                 </a>
               ))}
             </div>
           </div>
         )}
 
-        {/* Action & Feedback row (only shown once response has arrived) */}
+        {/* Action & Feedback row */}
         {message.content && message.content.trim().length > 0 && (
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
             <span>Was this helpful?</span>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => handleVote(1)}
-                className={`p-1 rounded hover:bg-slate-100 transition-colors ${
-                  feedbackGiven === 1 ? 'text-emerald-600 bg-emerald-50 border border-emerald-200' : 'text-slate-400 hover:text-slate-600'
+                className={`p-1.5 rounded-lg transition-colors ${
+                  feedbackGiven === 1 ? 'text-emerald-600 bg-emerald-50 border border-emerald-200' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
                 }`}
                 title="Helpful response"
               >
-                <ThumbsUp size={13} />
+                <ThumbsUp size={12} />
               </button>
               <button
                 onClick={() => handleVote(-1)}
-                className={`p-1 rounded hover:bg-slate-100 transition-colors ${
-                  feedbackGiven === -1 ? 'text-rose-600 bg-rose-50 border border-rose-200' : 'text-slate-400 hover:text-slate-600'
+                className={`p-1.5 rounded-lg transition-colors ${
+                  feedbackGiven === -1 ? 'text-rose-600 bg-rose-50 border border-rose-200' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
                 }`}
                 title="Not helpful"
               >
-                <ThumbsDown size={13} />
+                <ThumbsDown size={12} />
               </button>
             </div>
           </div>
