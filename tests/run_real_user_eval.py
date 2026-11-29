@@ -8,6 +8,9 @@ from datetime import datetime, timezone
 import asyncio
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 EVAL_DATA_PATH = REPO_ROOT / "tests" / "real_user_eval.json"
 REPORT_PATH = REPO_ROOT / "docs" / "test-reports" / "real_user_eval_report.md"
 SAMPLE_PATH = REPO_ROOT / "docs" / "test-reports" / "manual_review_sample.md"

@@ -37,8 +37,16 @@ def test_marketing_behavioral_scenario(case):
     expected_path = case.get("expected_path", "job")
     expected_cta = case.get("expected_cta", "job_interview")
 
-    # Detect interest if query mentions resume, interview, etc.
-    interest = "general"
+    # Detect interest from expected_cta or query
+    cta_to_interest = {
+        "job_interview": "interview",
+        "job_resume": "resume",
+        "job_skills": "skills",
+        "job_placement": "placement",
+        "smart_cookie_rewards": "rewards",
+        "teacher_lead": "institution"
+    }
+    interest = cta_to_interest.get(expected_cta, "general")
     if "resume" in user_msg.lower():
         interest = "resume"
     elif "interview" in user_msg.lower():

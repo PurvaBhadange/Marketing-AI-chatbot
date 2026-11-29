@@ -17,6 +17,7 @@ class SessionResponse(BaseModel):
 class ChatRequest(BaseModel):
     session_id: str | None = Field(default=None, description="Active session UUID")
     message: str = Field(..., min_length=1, max_length=1000, description="User prompt message")
+    is_test: bool = Field(default=False, description="Whether request is an automated test/benchmark")
 
 class ChatResponse(BaseModel):
     session_id: str

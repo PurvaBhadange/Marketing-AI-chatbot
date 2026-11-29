@@ -62,7 +62,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
         if re.search(pattern, clean_query):
             return GuardrailResult(
                 passed=False,
-                response="Continuous Job Network (CJN) and Smart Cookie do not provide guaranteed job placements, fixed salary promises, or monetary guarantees. CJN offers interview preparation resources, Resume Lab tools, workshops, and video job shows to assist candidates with career preparation. For active opportunities, explore https://cjnnow.com/.",
+                response="Continuous Job Network (CJN) and Smart Cookie do not offer assured job placements, fixed salary commitments, or monetary promises. CJN offers interview preparation resources, Resume Lab tools, workshops, and video job shows to assist candidates with career preparation. For active opportunities, explore https://cjnnow.com/.",
                 reason="anti_guarantee"
             )
 
