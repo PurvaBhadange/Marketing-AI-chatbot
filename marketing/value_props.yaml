@@ -1,0 +1,105 @@
+# Marketing Value Propositions & Context Pack Configuration
+# Strictly built from confirmed facts from source materials and live sites.
+# Forbidden words: fastest, best, guaranteed, instantly, proven.
+
+audiences:
+  final_year_student:
+    role_name: "Final-Year Student"
+    value_statements:
+      - "Prepare for upcoming campus drives with video job previews and placement readiness assessments on Continuous Job Network."
+      - "Build an AI video resume on Resume Lab and scan to apply directly to participating employers."
+      - "Practice structured interview techniques including the STAR framework before corporate interactions."
+
+  fresher_job_seeker:
+    role_name: "Job Seeker & Graduate"
+    value_statements:
+      - "Discover active job openings through video job broadcasts and company showcases on Continuous Job Network."
+      - "Create an AI-evaluated resume and video profile to introduce yourself to hiring managers."
+      - "Access company hiring presentations and career preparation workshops across multiple sectors."
+
+  active_student:
+    role_name: "Student"
+    value_statements:
+      - "Earn just-in-time reward points from teachers for academics, attendance, sports, and positive conduct on Smart Cookie."
+      - "Redeem earned reward points for educational resources, discount vouchers, and student benefits."
+      - "Monitor your recognition records and badges using the Smart Student App and web portal."
+
+  teacher:
+    role_name: "Teacher & Faculty"
+    value_statements:
+      - "Encourage positive classroom participation, attendance, and student projects by assigning reward points in real time."
+      - "Receive ThankQ appreciation points and recognition from students, parents, and administrative leadership."
+      - "Distribute rewards and track classroom motivation effortlessly through web and the Smart Teacher App."
+
+  college_tpo:
+    role_name: "College Leadership & TPO"
+    value_statements:
+      - "Organize campus placement drives and maintain a coordinated roster of participating corporate employers on CJN."
+      - "Track student placement readiness metrics and resume quality across academic batches."
+      - "Deploy institutional recognition frameworks with Smart Cookie to improve student engagement and retention."
+
+  employer:
+    role_name: "Corporate Employer & Recruiter"
+    value_statements:
+      - "Showcase open career opportunities and workplace culture to students through 24x7 video job broadcasting."
+      - "Review video resumes and candidate skill assessments to identify prepared job applicants."
+      - "Collaborate with member colleges and placement officers for organized hiring drives."
+
+tone_rules:
+  - "Friendly and confident, never pushy."
+  - "Direct answer first, followed by role relevance, followed by one specific next step."
+  - "Keep length to 3 to 6 short sentences (max 120 words)."
+  - "Zero promise or superlative words: fastest, best, guaranteed, instantly, proven."
+  - "Never use hedge phrases ('might be', 'planned to') on confirmed facts."
+
+objections:
+  job_guarantee:
+    question: "Do you guarantee a job placement?"
+    answer: "Continuous Job Network provides 24x7 job broadcasts, structured placement prep, and AI resume tools to connect you with hiring employers. It does not provide assured or guaranteed job placements, as hiring decisions remain with the employer."
+    relevance: "This allows you to focus on verified skills and real employer visibility."
+    next_step: "Review your current readiness score with our placement evaluation."
+    cta_id: "job_skills"
+
+  resume_cost:
+    question: "Does the AI Resume Lab cost money?"
+    answer: "Continuous Job Network allows candidates to build profiles and access resume guidance on its candidate portal. Any advanced features or institutional services follow the official policies listed on cjnnow.com."
+    relevance: "You can start preparing your candidate profile without unconfirmed fee structures."
+    next_step: "Register on the candidate portal to explore the resume tools."
+    cta_id: "candidate_signup"
+
+  smart_cookie_cost:
+    question: "Do students have to pay for Smart Cookie?"
+    answer: "Smart Cookie rewards are granted to students by registered educational institutions and teachers for academic and behavioral achievements."
+    relevance: "Your earned points are rewarded directly by your school or college."
+    next_step: "Check with your college coordinator or visit the official website to see active partner schools."
+    cta_id: "smart_cookie_rewards"
+
+topic_to_cta:
+  cjn_jobs:
+    cta_id: "job_placement"
+    label: "Explore Jobs on CJN"
+    url: "https://cjnnow.com/"
+  cjn_resume:
+    cta_id: "job_resume"
+    label: "Upload Resume to CJN Resume Lab"
+    url: "https://cjnnow.com/candidate-login"
+  cjn_signup:
+    cta_id: "candidate_signup"
+    label: "Register on CJN"
+    url: "https://cjnnow.com/candidate-login"
+  smartcookie_student:
+    cta_id: "smartcookie_student_app"
+    label: "Get the Smart Student App"
+    url: "https://www.smartcookie.in"
+  smartcookie_teacher:
+    cta_id: "smartcookie_teacher_app"
+    label: "Get the Smart Teacher App"
+    url: "https://www.smartcookie.in"
+  smartcookie_rewards:
+    cta_id: "smart_cookie_rewards"
+    label: "Explore Smart Cookie Rewards"
+    url: "https://www.smartcookie.in"
+  general_help:
+    cta_id: "job_skills"
+    label: "Explore Career & Rewards"
+    url: "https://cjnnow.com/"

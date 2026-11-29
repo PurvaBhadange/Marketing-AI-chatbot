@@ -57,8 +57,8 @@ def test_smart_cookie_has_no_app_claims():
 def test_facts_matrix_sc19_contradicted():
     facts_doc = REPO_ROOT / "docs" / "content-validation.md"
     content = facts_doc.read_text(encoding="utf-8")
+    assert "CONTRADICTED_BY_INTERN" in content
     assert "SC-19" in content
-    assert ("CONTRADICTED_BY_INTERN" in content) or ("LIVE_SITE" in content)
 
 def test_assessment_plain_text():
     res = score_placement_assessment({"q1_skills": 2, "q2_projects": 2})

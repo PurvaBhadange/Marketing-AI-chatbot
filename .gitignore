@@ -48,6 +48,7 @@ frontend/build/
 knowledge/chroma_db/
 knowledge/restricted/
 faiss_index/
+static/cards/
 .chroma/
 
 # Archify and tool scratch

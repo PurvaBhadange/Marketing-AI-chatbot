@@ -5,13 +5,16 @@ from backend.app.core.config import settings
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 PLAYBOOK_PATH = REPO_ROOT / "marketing" / "playbook.yaml"
+VALUE_PROPS_PATH = REPO_ROOT / "marketing" / "value_props.yaml"
 
 class Playbook:
-    """Loads and provides access to marketing personas, copy variants, bridges, and scoring rules."""
+    """Loads and provides access to marketing personas, copy variants, bridges, value props, and scoring rules."""
 
-    def __init__(self, path: Path = PLAYBOOK_PATH):
+    def __init__(self, path: Path = PLAYBOOK_PATH, value_props_path: Path = VALUE_PROPS_PATH):
         self.path = path
+        self.value_props_path = value_props_path
         self.data: dict[str, Any] = {}
+        self.value_props_data: dict[str, Any] = {}
         self.load()
 
     def load(self):
@@ -20,6 +23,67 @@ class Playbook:
                 self.data = yaml.safe_load(f) or {}
         else:
             self.data = {}
+
+        if self.value_props_path.exists():
+            with open(self.value_props_path, "r", encoding="utf-8") as vf:
+                self.value_props_data = yaml.safe_load(vf) or {}
+        else:
+            self.value_props_data = {}
+
+    @property
+    def value_props(self) -> dict[str, Any]:
+        return self.value_props_data.get("audiences", {})
+
+    @property
+    def topic_to_cta_table(self) -> dict[str, Any]:
+        return self.value_props_data.get("topic_to_cta", {})
+
+    def resolve_audience_key(self, role: str | None) -> str:
+        if not role:
+            return "fresher_job_seeker"
+        r = role.lower().strip()
+        if "final" in r or "graduat" in r or "senior" in r:
+            return "final_year_student"
+        elif "teacher" in r or "faculty" in r or "professor" in r:
+            return "teacher"
+        elif "college" in r or "tpo" in r or "admin" in r or "principal" in r:
+            return "college_tpo"
+        elif "employ" in r or "recruit" in r or "hr" in r:
+            return "employer"
+        elif "student" in r or "school" in r:
+            return "active_student"
+        return "fresher_job_seeker"
+
+    def get_audience_value_props(self, role: str | None = None) -> list[str]:
+        aud_key = self.resolve_audience_key(role)
+        aud_info = self.value_props.get(aud_key, {})
+        return aud_info.get("value_statements", [])
+
+    def retrieve_playbook_entries(self, query: str, role: str | None = None) -> list[dict[str, Any]]:
+        """
+        Retrieve relevant value statements and objections for the context pack (A3).
+        """
+        entries = []
+        aud_key = self.resolve_audience_key(role)
+        vprops = self.get_audience_value_props(role)
+        for idx, vp in enumerate(vprops[:2]):
+            entries.append({
+                "id": f"value_prop_{aud_key}_{idx+1}",
+                "type": "value_prop",
+                "text": vp
+            })
+
+        # Check for objection triggers in value_props.yaml
+        q_lower = query.lower()
+        objs = self.value_props_data.get("objections", {})
+        for obj_k, obj_v in objs.items():
+            if obj_k in q_lower or any(word in q_lower for word in obj_k.split("_")):
+                entries.append({
+                    "id": f"objection_{obj_k}",
+                    "type": "objection",
+                    "text": f"{obj_v.get('answer', '')} {obj_v.get('relevance', '')}"
+                })
+        return entries
 
     @property
     def personas(self) -> dict[str, Any]:

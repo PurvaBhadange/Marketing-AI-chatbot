@@ -61,7 +61,7 @@ class OllamaClient(BaseLLMClient):
             payload["format"] = "json"
 
         url = f"{self.base_url}/api/generate"
-        eff_timeout = timeout or self.timeout
+        eff_timeout = httpx.Timeout(timeout or self.timeout, connect=1.0)
         async with httpx.AsyncClient(timeout=eff_timeout) as client:
             try:
                 response = await client.post(url, json=payload)
@@ -69,7 +69,10 @@ class OllamaClient(BaseLLMClient):
                 data = response.json()
                 return data.get("response", "").strip()
             except (httpx.ConnectError, httpx.TimeoutException, httpx.HTTPStatusError) as e:
-                logger.warning("Ollama primary generate failed: %s. Retrying once...", e)
+                logger.warning("Ollama primary generate failed: %s.", e)
+                # If connect error, don't retry immediately
+                if isinstance(e, httpx.ConnectError):
+                    raise RuntimeError(f"Ollama server unreachable: {e}") from e
                 response = await client.post(url, json=payload)
                 response.raise_for_status()
                 data = response.json()

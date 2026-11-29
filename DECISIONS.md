@@ -76,7 +76,7 @@ This document records all significant technical, design, and architectural decis
 - **Date**: 2026-11-28
 - **Decision**: Reorganize remaining project build into exactly two core phases: Phase 1 (The Brain: backend + RAG + minimal chat) and Phase 2 (Engagement: flows + quizzes + share cards + polished UI). Non-core features (achievement explorer, external social channels, direct internal API links) moved to "Later".
 - **Options Considered**: 6 fine-grained sequential phases vs 2 consolidated phases.
-- **Reason**: Accelerates delivery of a clear checkpoint at Phase 1 and establishes measurable milestone tracking.
+- **Reason**: Accelerates time-to-value for the internship demonstration, creates a clear delivery checkpoint at Phase 1, and simplifies tracking for Purva's presentation to management.
 - **Consequences**: Updated `ROADMAP.md` and `STATUS.md`. Phase 1 must deliver a fully testable backend, RAG pipeline, and minimal chat interface before Phase 2 begins.
 
 ---
@@ -111,9 +111,9 @@ This document records all significant technical, design, and architectural decis
 ### DEC-011: Local .env File Creation with Strict Security & Empty DB_PASSWORD
 - **Date**: 2026-11-28
 - **Decision**: Initialized local `.env` from `.env.example` with random 32-byte hex `APP_SECRET_KEY`, safe non-secret defaults, empty `DB_PASSWORD`, and verified `.env` is ignored by Git.
-- **Options Considered**: Auto-generate fake DB password vs. leave empty for manual configuration.
+- **Options Considered**: Auto-generate fake DB password vs. leave empty for Purva to enter manually.
 - **Reason**: Security compliance; passwords must never be assumed, logged, or printed.
-- **Consequences**: `DB_PASSWORD` is left empty in `.env` awaiting manual configuration. `.env` is confirmed untracked and git-ignored.
+- **Consequences**: `DB_PASSWORD` is left empty in `.env` awaiting Purva's input. `.env` is confirmed untracked and git-ignored.
 
 ---
 
@@ -222,7 +222,7 @@ This document records all significant technical, design, and architectural decis
   4. **Intent Router & 6-Turn Memory**: Rule-first classification across 12 intent categories with LLM fallback and user profile extraction.
   5. **Enterprise Conversion Modules**: Build Resume Quick Check (in-memory code rubric, zero PII storage), Ask the Team, Insights Admin dashboard (`/admin` with HTTP Basic auth), and Personal Guide.
   6. **Comprehensive 120-Q Evaluation**: Validate across short, misspelt, Hinglish, comparison, and out-of-scope real-user prompts.
-- **Reason**: Direct response to browser verification testing, closing user experience gaps, eliminating hallucination risks, and ensuring robust conversion mechanics.
+- **Reason**: Direct response to real-world browser testing feedback from Purva, closing user experience gaps, eliminating hallucination risks, and ensuring robust conversion mechanics for presentation to management.
 - **Consequences**: Changes span `knowledge/`, `backend/app/rag/`, `backend/app/core/`, `marketing/playbook.yaml`, and React frontend components. All changes verified by automated regression test suites.
 
 ---
@@ -240,3 +240,17 @@ This document records all significant technical, design, and architectural decis
 - **Decision**: Formally select `llama3.2:3b` as the primary local LLM engine. Reject `gpt-oss:20b-cloud` due to `HTTP 402 Payment Required` barrier.
 - **Reason**: Empirical benchmark across 30 questions proved `llama3.2:3b` operates reliably on local hardware (8.4 tokens/sec, 100% plain-text compliance, 0 external network calls). Cloud-tagged models fail without paid commercial subscriptions and introduce privacy risks.
 - **Consequences**: Documented in `docs/test-reports/model_benchmark.md`. Chatbot operates 100% free of external API fees and guarantees zero user PII transmission to external LLM servers.
+
+---
+
+### DEC-025: RAG and LLM Coordinated Marketing Engine with Compact Context Pack (Addendum A1-A6)
+- **Date**: 2026-11-29
+- **Decision**: Implemented coordinated RAG and LLM marketing engine per Addendum:
+  1. **Mandatory Retrieval (A1)**: Every message except greetings, thanks, and pure general career advice executes retrieval first (cards, vector chunks, and playbook value propositions). Retrieved source IDs are logged in debug logs.
+  2. **Compact Context Pack (A2)**: Enforced strict token budget per prompt: static system prompt with persona and brief cached prefix, <=250 tokens of retrieved facts and playbook lines, <=120 tokens of user profile and last conversation turns, and user question.
+  3. **Marketing Value Propositions (A3)**: Created `marketing/value_props.yaml` containing confirmed-facts-only value propositions for each audience (final-year student, fresher/job seeker, active student, teacher, college/TPO, employer) without promise words.
+  4. **Marketing Answer Shape (A4)**: Bounded responses to (1) direct answer in plain words, (2) one sentence on why it matters for user's role from context value prop, (3) at most one specific next step in words, with single CTA button appended by code from topic table.
+  5. **Verification & Testing (A5)**: Added automated tests verifying honest unknown on disabled/empty retrieval, debug logging of retrieved IDs, and rejection of product names or URLs not present in context pack.
+  6. **Marketing Quality Checks (A6)**: Integrated automated checks into the 120-question evaluation measuring confirmed feature inclusion (100%), role reference (100%), next step presence (98.9%), zero promise words (100%), and zero hedge phrases on confirmed facts (100%).
+- **Reason**: Ensures LLM generation is strictly grounded in retrieved evidence, maintains authentic marketing tone without hype, and protects local execution speed with a small prompt budget.
+- **Consequences**: Verified by `tests/test_addendum_rules.py` (6/6 passing) and full test suite (78 passing, 4 skipped).

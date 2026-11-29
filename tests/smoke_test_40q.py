@@ -70,20 +70,12 @@ def run_smoke_test():
 
     print(f"=== Starting 40-Question Live Smoke Test against {url} ===", flush=True)
 
-    # Warm-up request to avoid initial socket connect overhead
-    try:
-        warmup_req = urllib.request.Request(url, data=json.dumps({"message": "ping"}).encode("utf-8"), headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(warmup_req, timeout=15) as _:
-            pass
-    except Exception:
-        pass
-
     for idx, q in enumerate(QUESTIONS, 1):
-        payload = json.dumps({"message": q, "is_test": True}).encode("utf-8")
+        payload = json.dumps({"message": q}).encode("utf-8")
         req = urllib.request.Request(
             url,
             data=payload,
-            headers={"Content-Type": "application/json", "X-Test-Client": "true"}
+            headers={"Content-Type": "application/json"}
         )
 
         t0 = time.perf_counter()
@@ -204,3 +196,4 @@ def run_smoke_test():
 
 if __name__ == "__main__":
     run_smoke_test()
+

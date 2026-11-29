@@ -43,6 +43,16 @@ class CareerAdvisor:
     def advise(self, query: str) -> dict[str, Any] | None:
         clean_q = query.lower()
 
+        # Specific product inquiries must not be intercepted by general career advice (A1, A5)
+        product_triggers = [
+            "resume lab", "smart cookie", "cjn", "continuous job network",
+            "talent idol", "career tank", "new millionaire", "talent parade",
+            "green point", "blue point", "brown point", "purple point", "water point",
+            "thankq", "student app", "teacher app", "corporate app", "protsahan bharti"
+        ]
+        if any(pt in clean_q for pt in product_triggers):
+            return None
+
         # Interview advice
         if any(k in clean_q for k in ["interview", "star method", "behavioral", "introduce myself", "weakness", "anxiety", "nervous"]):
             for tip in self.tips:
@@ -50,7 +60,8 @@ class CareerAdvisor:
                     ans = (
                         "For interview preparation, hiring panels evaluate structured storytelling and calm articulation. "
                         "Use the STAR framework: Situation (set the context), Task (define your challenge), Action (explain what you specifically did), and Result (share the measurable outcome). "
-                        "Prepare 2 to 3 adaptable stories from your academic projects or student activities."
+                        "Prepare 2 to 3 adaptable stories from your academic projects or student activities. "
+                        "Next, explore mock interview practice to structure your responses with confidence."
                     )
                     return {
                         "matched": True,
@@ -71,7 +82,8 @@ class CareerAdvisor:
                     ans = (
                         "A student or fresher resume should be concise, professional, and strictly one page. "
                         "Use a clean single-column format with standard headings (Education, Projects, Technical Skills). "
-                        "Begin bullet points with strong action verbs (Engineered, Implemented, Designed) and quantify outcomes with numbers or scale where possible."
+                        "Begin bullet points with strong action verbs (Engineered, Implemented, Designed) and quantify outcomes with numbers or scale where possible. "
+                        "Next, review your current draft using structured resume guidelines on the candidate portal."
                     )
                     return {
                         "matched": True,
@@ -90,7 +102,8 @@ class CareerAdvisor:
             ans = (
                 "When documenting achievements, focus on verified milestones and consistent effort. "
                 "Highlight team leadership in college clubs, hackathon participation, academic distinctions, and sports. "
-                "Describe the specific impact you created and keep certificates or digital badges organized for recruiter review."
+                "Describe the specific impact you created and keep certificates or digital badges organized for recruiter review. "
+                "Next, check your achievement records to ensure milestones are ready for verification."
             )
             return {
                 "matched": True,
