@@ -254,3 +254,15 @@ This document records all significant technical, design, and architectural decis
   6. **Marketing Quality Checks (A6)**: Integrated automated checks into the 120-question evaluation measuring confirmed feature inclusion (100%), role reference (100%), next step presence (98.9%), zero promise words (100%), and zero hedge phrases on confirmed facts (100%).
 - **Reason**: Ensures LLM generation is strictly grounded in retrieved evidence, maintains authentic marketing tone without hype, and protects local execution speed with a small prompt budget.
 - **Consequences**: Verified by `tests/test_addendum_rules.py` (6/6 passing) and full test suite (78 passing, 4 skipped).
+
+---
+
+### DEC-026: General Question Answering via Local Ollama, Contextual Query Rewriting, and 30-Second Tour Expansion
+- **Date**: 2026-11-29
+- **Decision**: Enhanced the Answer Engine to natively answer general and technical questions via local Ollama while keeping product claims strictly grounded:
+  1. **General Question Answering**: Out-of-scope, conceptual, programming, and general inquiries (e.g., *"what is llm"*, *"what is python"*, *"how does machine learning work"*) are answered by local Ollama (`llama3.2:1b`) in 2 to 4 clear, plain-text sentences with an invitation bridge to CJN career preparation and Smart Cookie rewards, replacing rigid template refusals.
+  2. **Contextual Rewrite Guard**: Hardened `IntentRouter.rewrite_query()` so that standalone definition queries starting with *"what is"*, *"what are"*, *"explain"*, etc. are never erroneously prepended with the previous turn's product name.
+  3. **30-Second Dual-Platform Tour**: Added `knowledge/answer_cards/cjn_smartcookie_tour.yaml` (verified against source PDFs with 100% pass rate in `verify_cards.py`) ensuring the welcome screen quick-reply button *"Give me a quick 30-second tour of CJN and Smart Cookie"* delivers an instant, verified overview of both platforms.
+  4. **UI Streamline**: Embedded thinking animation inside `MessageBubble.jsx` and suppressed the premature *"Was this helpful?"* feedback row on empty pending bubbles until token streaming begins.
+- **Reason**: Resolves user browser testing findings where general questions mistakenly matched product cards and opening tour buttons returned low-confidence fallbacks.
+- **Consequences**: Total verified cards expanded to 76 (100% verified against source PDFs). Verified by live endpoint tests and automated test suites.
