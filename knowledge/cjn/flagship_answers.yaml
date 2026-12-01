@@ -1,0 +1,1592 @@
+# Hand-authored Flagship Answers for CJN (Continuous Job Network)
+# Every entry follows: Hook (<=20w) -> How it works (bullets) -> What this means for you (bullets) -> Next step/closing.
+# Plain text only ('- ' for bullets, 'Label:' for section labels). Zero markdown symbols, zero promise words.
+
+entries:
+  - id: cjn_what_is
+    audience: all
+    category: identity
+    questions:
+      - What is CJN?
+      - What does CJN stand for?
+      - What is Continuous Job Network?
+      - What is CJN in simple words?
+      - cjn kya hai
+      - cgn kya hai
+      - explain cjn in simple words
+    answer: |
+      CJN, short for Continuous Job Network, is a TV channel for jobs. Instead of just a resume and a job description, hiring on CJN plays out in video, around the clock.
+      How it works:
+      - Colleges introduce themselves and their placement efforts to employers.
+      - Employers turn job descriptions into videos that reach students.
+      - Students present their talent, join group discussions and pitch for jobs from home or college.
+      - A QR code under each show takes you straight to an interview, an assessment or training.
+      What this means for you:
+      - CJN is not a job portal and not a course provider.
+      - Trainers present, alumni mentor, and employers watch and make offers, so everyone meets in one place.
+    followups:
+      - cjn_tour_30s
+      - cand_prepare_jobs
+      - col_placements
+    cta: watch_live
+    closing: Tell me if you are a student, a college or an employer, and I will show you what CJN does for you.
+    facts_used:
+      - "Section 1"
+      - "Section 1.1"
+      - "Section 2"
+      - "Section 3"
+      - "Section 11.1"
+
+  - id: cjn_is_job_portal
+    audience: all
+    category: identity
+    questions:
+      - Is CJN a job portal?
+      - Is CJN like Naukri or LinkedIn?
+      - Is CJN a job board?
+      - cjn job portal hai kya
+      - is cgn a job portal
+      - does cjn work like a regular job site
+    answer: |
+      No, CJN is a 24x7 streaming platform and TV channel for job-related video shows, not a job portal.
+      How CJN differs from a job portal:
+      - Traditional job portals work as employer posts a job, candidate applies, candidate gets selected.
+      - CJN turns job descriptions, company profiles and student resumes into live or recorded video shows.
+      - A QR code under each video show takes you straight to an interview, an assessment or training.
+      - The candidate portal also includes Browse Jobs as a supporting list alongside the video channels.
+      What this means for you:
+      - You discover opportunities through video shows on the live channel instead of only searching job boards.
+      - Employers see what you know and how you present projects, not just static resumes.
+    followups:
+      - cjn_what_is
+      - cmp_job_portals
+      - cand_qr_codes
+    cta: watch_live
+    closing: Watch the live channel on cjnnow.com to see how video shows replace static applications.
+    facts_used:
+      - "Section 1"
+      - "Section 2"
+      - "Section 8.1"
+      - "Section 8.2"
+      - "Section 10"
+      - "Section 11.1"
+      - "Section 11.6"
+
+  - id: cjn_how_it_works
+    audience: all
+    category: identity
+    questions:
+      - How does CJN work?
+      - How does Continuous Job Network operate?
+      - cjn kaise kaam karta hai
+      - explain how cjn works
+      - what happens on cjn platform
+      - is cjn a tv channel or a website
+    answer: |
+      CJN works like a 24x7 TV network on cjnnow.com where every stage of hiring plays as video shows.
+      How it runs end to end:
+      - Colleges showcase departments and training in College Infomercial and TPO Showcase.
+      - Employers turn emailed job descriptions into Job News Network (JNN) videos with a QR code.
+      - Candidates build AI video resumes, appear on Talent Parade and join group discussions remotely.
+      - Employers watch from their cabins, judge live pitches in Shark Tank for Placement and extend offers.
+      What this means for you:
+      - You watch live shows on Watch Live or View CJN TV from mobile or laptop.
+      - Every screen lets you scan a QR code to move to an interview, assessment or training.
+    followups:
+      - cjn_tour_30s
+      - cand_qr_codes
+      - cjn_who_for
+    cta: watch_live
+    closing: Open cjnnow.com and select Watch Live to see the current channels on air.
+    facts_used:
+      - "Section 1"
+      - "Section 5"
+      - "Section 6.1"
+      - "Section 6.3"
+      - "Section 6.4"
+      - "Section 6.5"
+      - "Section 6.8"
+      - "Section 8.1"
+      - "Section 11.1"
+
+  - id: cjn_who_for
+    audience: all
+    category: identity
+    questions:
+      - Who uses CJN?
+      - Who is CJN for?
+      - Which people can use Continuous Job Network?
+      - kis ke liye hai cjn
+      - who benefits from cgn
+      - what audiences does cjn serve
+    answer: |
+      CJN brings candidates, colleges, employers, alumni and trainers together on one video job network.
+      Who participates on CJN:
+      - Students, freshers and job seekers prepare, present their work and interview from home or college.
+      - Experienced professionals watch Salary Ladder for promotions and career moves.
+      - Colleges and TPOs introduce campuses, run drives and display student data in one place.
+      - Employers publish video job shows, watch proctored group discussions and judge candidate pitches.
+      What this means for you:
+      - Alumni who work in companies guide current students, while trainers present preparation sessions on CJN.
+      - Candidates, colleges and employers each have dedicated shows and workflows on the CJN platform.
+    followups:
+      - rec_candidate
+      - rec_college
+      - rec_employer
+    cta: watch_live
+    closing: Share whether you are a candidate, college or employer so we can focus on your channels.
+    facts_used:
+      - "Section 1"
+      - "Section 4"
+      - "Section 4.1"
+      - "Section 4.2"
+      - "Section 4.3"
+      - "Section 4.4"
+      - "Section 4.5"
+      - "Section 6.9"
+      - "Section 11.1"
+
+  - id: cjn_why_exists
+    audience: all
+    category: identity
+    questions:
+      - Why does CJN exist?
+      - What problem does CJN solve?
+      - Why was Continuous Job Network created?
+      - cjn kyu banaya gaya
+      - why use cjn
+      - purpose of cjn
+    answer: |
+      CJN solves both job readiness and authentic candidate evaluation by putting hiring in video.
+      Two market gaps CJN addresses:
+      - First, many aspirants need structured preparation for aptitude, technical rounds and interviews before meeting employers.
+      - Second, recruiters need to check whether a candidate really knows what their paper resume claims.
+      - Emailed job descriptions often fail to reach students properly, so JNN converts them into video shows.
+      What this means for you:
+      - As a candidate, you build real readiness and demonstrate your skills visibly on Talent Parade and Project Showcase.
+      - For colleges and employers, video shows present departments, training and job descriptions with engagement reports and pitches.
+    followups:
+      - cjn_what_is
+      - cjn_origin
+      - cmp_job_portals
+    cta: watch_live
+    closing: Explore how video shows bridge preparation and hiring on cjnnow.com.
+    facts_used:
+      - "Section 3"
+      - "Section 5"
+      - "Section 6.3"
+      - "Section 6.5"
+      - "Section 6.11"
+      - "Section 10"
+      - "Section 11.1"
+
+  - id: cjn_origin
+    audience: all
+    category: identity
+    questions:
+      - Where did the idea for CJN come from?
+      - What inspired CJN?
+      - How did Continuous Job Network start?
+      - cjn ka idea kahan se aaya
+      - is cjn inspired by cnn
+      - origin of cgn
+    answer: |
+      CJN was inspired by CNN, the news channel that broadcasts news continuously 24 hours a day.
+      The concept behind the network:
+      - Just as CNN airs general news around the clock, CJN streams job-related shows non-stop.
+      - Careers traditionally ran on two static documents: a text resume and a written job description.
+      - CJN reimagines both into live and recorded video shows on India's Video Job Network.
+      What this means for you:
+      - Watch CJN live 24x7 on cjnnow.com across any field, and join shows from mobile or laptop.
+      - Instead of passive job searches, job-related content plays continuously for candidates, colleges and employers.
+    followups:
+      - cjn_what_is
+      - cjn_how_it_works
+      - cjn_not_only_tech
+    cta: watch_live
+    closing: Tune into CJN Live TV anytime at cjnnow.com to experience the continuous channel format.
+    facts_used:
+      - "Section 1"
+      - "Section 3"
+      - "Section 5"
+      - "Section 8.1"
+      - "Section 11.1"
+
+  - id: cjn_tour_30s
+    audience: all
+    category: identity
+    questions:
+      - Give me a quick 30-second tour of CJN
+      - Give me a 30-second tour
+      - Quick tour of CJN
+      - What are the CJN shows?
+      - Which channels are on the CJN site?
+      - cjn shows overview
+    answer: |
+      CJN works like a 24x7 news channel dedicated to jobs, placements and career preparation.
+      Core channels and shows on CJN:
+      - College Infomercial and TPO Showcase introduce partner campuses and their training efforts.
+      - Company Infomercial and Job News Network (JNN) present employers and turn job descriptions into videos.
+      - Talent Parade, Project Showcase and Shark Tank for Placement let students present and pitch remotely.
+      - Training shows, alumni mentoring, Salary Ladder and Offer Room guide preparation and job offers.
+      What this means for you:
+      - You watch shows from mobile or laptop and scan QR codes to enter interviews or assessments.
+      - Everything runs in video without studio visits for students or recruiters.
+    followups:
+      - cand_prepare_jobs
+      - col_placements
+      - emp_reach_students
+    cta: watch_live
+    closing: Ask about any individual show above to see how you can join or watch live.
+    facts_used:
+      - "Section 1.1"
+      - "Section 6.1"
+      - "Section 6.2"
+      - "Section 6.3"
+      - "Section 6.5"
+      - "Section 6.6"
+      - "Section 6.8"
+      - "Section 6.9"
+      - "Section 6.10"
+      - "Section 6.11"
+      - "Section 6.12"
+      - "Section 8.1"
+      - "Section 11.1"
+
+  - id: cjn_not_only_tech
+    audience: all
+    category: identity
+    questions:
+      - Is CJN only for IT or tech people?
+      - What kinds of jobs does CJN cover?
+      - Can non-tech students use CJN?
+      - I am a CA or an accountant. Is there anything for me on CJN?
+      - non tech jobs hai kya cjn pe
+      - does cgn only support software engineers
+    answer: |
+      No, CJN covers jobs of every kind across multiple industries, not only technical or IT roles.
+      Fields supported on CJN:
+      - Non-technical domains such as Chartered Accountants (CAs) and accounting roles are supported on CJN.
+      - The CJN home page highlights hiring across financial services, healthcare, retail, manufacturing, logistics and IT.
+      - Ten industry sectors appear as tiles on the public channel alongside 24/7 video shows.
+      What this means for you:
+      - Non-tech graduates can present their background in Talent Parade, build video resumes and learn in Offer Room.
+      - Employers outside software can run Company Infomercials and publish JNN video job descriptions with QR codes.
+    followups:
+      - cand_prepare_jobs
+      - emp_reach_students
+      - cjn_what_is
+    cta: candidate_signup
+    closing: Create your candidate profile on CJN to match your field with live video shows.
+    facts_used:
+      - "Section 1"
+      - "Section 2"
+      - "Section 4.3"
+      - "Section 8.1"
+      - "Section 11.1"
+      - "Section 11.2"
+      - "Section 11.4"
+
+  - id: cand_prepare_jobs
+    audience: candidate
+    category: candidate
+    questions:
+      - How can CJN help me prepare for jobs?
+      - I am in my final year. How can CJN help me?
+      - How does CJN help freshers prepare?
+      - placement preparation on cjn
+      - fresher kaise start kare cgn pe
+      - I am a fresher with no experience. Where do I start on CJN?
+    answer: |
+      CJN helps you prepare, present yourself and get noticed, all in video.
+      Prepare:
+      - Training shows for aptitude, interview and technical rounds, plus a weekly aptitude test.
+      - Alumni from your college review resumes, run mock interviews and share career advice.
+      Present yourself:
+      - Join Talent Parade to showcase your talent, or record a Project Showcase to show what you actually built.
+      - Pitch to employers in Shark Tank for Placement from home or college, with no studio visit.
+      Handle the offer:
+      - The Offer Room explains take-home pay and negotiation, so you know what you are agreeing to.
+      QR codes under CJN shows take you to interviews, assessments and training. Ready to start?
+    followups:
+      - cand_talent_parade
+      - cand_shark_tank
+      - cand_offer_room
+    cta: candidate_signup
+    closing: Join as a candidate and pick the show that matches your next preparation goal.
+    facts_used:
+      - "Section 1.1"
+      - "Section 4.1"
+      - "Section 4.7"
+      - "Section 6.5"
+      - "Section 6.8"
+      - "Section 6.10"
+      - "Section 6.11"
+      - "Section 6.12"
+      - "Section 6.13"
+      - "Section 9"
+      - "Section 11.2"
+
+  - id: cand_internship_search
+    audience: candidate
+    category: candidate
+    questions:
+      - I am a third-year BTech student searching for an internship. How can CJN help me?
+      - Can pre-final year students find internships on CJN?
+      - third year student internship cjn
+      - how does cgn help for summer internship
+      - filter internship jobs on cjn
+      - btech 3rd year cjn features
+    answer: |
+      CJN helps third-year students prepare early, showcase hands-on projects and discover internship openings in video.
+      How CJN supports your internship search:
+      - Watch training shows for aptitude and technical rounds, and practise coding in the Practice section.
+      - Record a Project Showcase explaining what you actually built, and keep it on your profile.
+      - Present your skills in Talent Parade or pitch in Shark Tank for Placement from college.
+      - In Browse Jobs, filter directly by Internship and see matched skills for each role.
+      What this means for you:
+      - QR codes under JNN shows take you straight to relevant assessments or interviews in one tap.
+      - Alumni mentors from your own college can review your resume before you apply.
+    followups:
+      - cand_project_showcase
+      - cand_practice_coding
+      - cand_alumni_mentoring
+    cta: candidate_signup
+    closing: Set up your candidate profile on CJN with your college name and target internship skills.
+    facts_used:
+      - "Section 4.1"
+      - "Section 6.5"
+      - "Section 6.8"
+      - "Section 6.11"
+      - "Section 8.2"
+      - "Section 11.2"
+
+  - id: cand_not_shortlisted
+    audience: candidate
+    category: candidate
+    questions:
+      - I apply for jobs but do not get shortlisted. What can I do on CJN?
+      - Why am I not getting shortlisted and how can CJN help?
+      - shortlist nahi ho raha cjn
+      - resume shortlist help cjn
+      - stand out when resume gets rejected
+      - how to prove skills beyond paper resume
+    answer: |
+      When applications are not getting shortlisted, CJN lets you show employers what you actually built in video.
+      How CJN helps you break through:
+      - A text resume gives only a brief overview, so record a Project Showcase explaining your real work.
+      - Present your skills live on Talent Parade, where employers and teachers can watch and share feedback.
+      - Create an AI video resume in your dashboard so recruiters see your communication first-hand.
+      - Book an Alumni-Candidate Mentoring Session or use Find a Mentor for targeted resume reviews.
+      What this means for you:
+      - Showing what you built in a Project Showcase lets employers see your real work beyond a resume.
+      - Practicing with AI Interview or alumni mock interviews strengthens how you answer follow-up questions.
+    followups:
+      - cand_project_showcase
+      - cand_video_resume
+      - cand_alumni_mentoring
+    cta: candidate_signup
+    closing: Sign in to the CJN candidate portal to add a Project Showcase and video resume to your profile.
+    facts_used:
+      - "Section 4.1"
+      - "Section 6.5"
+      - "Section 6.10"
+      - "Section 6.11"
+      - "Section 8.2"
+      - "Section 9.1"
+      - "Section 11.2"
+      - "Section 11.7"
+
+  - id: cand_talent_parade
+    audience: candidate
+    category: candidate
+    questions:
+      - What is Talent Parade?
+      - Tell me about Talent Parade on CJN
+      - talent parade kya hai
+      - how does tp show work on cgn
+      - who watches talent parade
+      - channel 5 cjn show
+    answer: |
+      Talent Parade is the CJN show where candidates present their skills directly to teachers and employers.
+      How Talent Parade works:
+      - It broadcasts as channel 5 on the public CJN Live TV site.
+      - Students showcase their talent, skills and portfolios on air instead of only sending paper resumes.
+      - Viewers include other candidates, college teachers and hiring employers who can suggest improvements.
+      - Showing what you know helps employers verify your real capabilities beyond resume claims.
+      What this means for you:
+      - Presenting on Talent Parade helps candidates get the right job while viewers point out improvements.
+      - You can join from home or college on a mobile or laptop without visiting a studio.
+    followups:
+      - cand_project_showcase
+      - cand_shark_tank
+      - cjn_tour_30s
+    cta: candidate_signup
+    closing: Join CJN as a candidate to prepare your showcase for Talent Parade.
+    facts_used:
+      - "Section 3"
+      - "Section 6.5"
+      - "Section 8.1"
+      - "Section 9.1"
+      - "Section 11.2"
+
+  - id: cand_shark_tank
+    audience: candidate
+    category: candidate
+    questions:
+      - What is Shark Tank for Placement?
+      - How does Shark Tank for Placement work?
+      - How is Shark Tank for Placement different from the TV show?
+      - shark tank placement cjn kya hai
+      - live job pitch on cgn
+      - how many judges in shark tank placement
+    answer: |
+      Shark Tank for Placement lets candidates pitch live to a panel of employers and earn offers on performance.
+      How the show runs:
+      - Unlike the business TV show, employers evaluate job candidates instead of investors judging startups.
+      - Usually three judges with different focus areas ask follow-up questions about your role fit and projects.
+      - Presenting companies' details, background and products are shared beforehand so you can prepare.
+      - CJN holds internal screening rounds before the live show to check presentation readiness.
+      What this means for you:
+      - Unique work like building a real system helps you stand out during panel questions.
+      - You join remotely from home or college, and employers can extend an offer depending on your performance.
+    followups:
+      - cand_offer_room
+      - cand_project_showcase
+      - cmp_video_meetings
+    cta: candidate_signup
+    closing: Register on the CJN candidate portal to build readiness for internal pitch rounds.
+    facts_used:
+      - "Section 6.8"
+      - "Section 10"
+      - "Section 11.2"
+      - "Section 11.4"
+      - "Section 11.6"
+
+  - id: cand_offer_room
+    audience: candidate
+    category: candidate
+    questions:
+      - What is the Offer Room on CJN?
+      - Can CJN help me negotiate my salary?
+      - What does in-hand salary mean?
+      - What is GET?
+      - offer room kya hai cjn
+      - salary negotiation help on cgn
+    answer: |
+      The Offer Room helps candidates understand offer letters, calculate in-hand salary and decide whether to negotiate.
+      What you learn in the Offer Room:
+      - CJN provides videos explaining offer letters, take-home pay, deductions, expenses and deliverables.
+      - Annual packages divided by 12 give monthly gross pay before deductions, helping freshers compare real take-home pay.
+      - Management rounds let capable candidates negotiate salary rather than automatically accepting an opening number.
+      - For Graduate Engineer Trainee (GET) roles with 3 or 6 months of training, you still can accept, negotiate or decline.
+      What this means for you:
+      - The Offer Room helps you understand your offer, take-home salary and deductions before accepting or declining.
+      - Both freshers and candidates in GET roles learn how salary negotiation works.
+    followups:
+      - cand_salary_ladder
+      - cand_shark_tank
+      - pol_no_guarantee
+    cta: candidate_signup
+    closing: Sign in on CJN to access Offer Room resources before responding to an employer offer.
+    facts_used:
+      - "Section 5"
+      - "Section 6.12"
+      - "Section 11.2"
+      - "Section 11.7"
+
+  - id: cand_alumni_mentoring
+    audience: candidate
+    category: candidate
+    questions:
+      - What is the alumni mentoring session on CJN?
+      - Who can guide me on CJN?
+      - How do I find a mentor on CJN?
+      - alumni mentor kaise milega cjn
+      - find a mentor cgn
+      - alumni career guidance
+    answer: |
+      CJN connects you with working alumni from your own college for market-aware career guidance and mock interviews.
+      How alumni mentoring works:
+      - Alumni who work in companies share current hiring trends during Alumni-Candidate Mentoring Sessions.
+      - Mentors review your resume, run mock interviews and advise which skill directions have stronger demand.
+      - In the candidate portal, Find a Mentor ranks alumni from your college by fit with your skills and goals.
+      - You must enter your college name in your profile so the portal can match your alumni network.
+      What this means for you:
+      - You receive honest career advice from seniors who already navigated similar campus placements.
+      - Mock interviews with alumni prepare you cleanly before facing live company panels.
+    followups:
+      - cand_prepare_jobs
+      - cand_ai_interview
+      - col_student_data
+    cta: candidate_signup
+    closing: Set your college in your CJN candidate profile to unlock Find a Mentor recommendations.
+    facts_used:
+      - "Section 4.4"
+      - "Section 6.10"
+      - "Section 8.2"
+      - "Section 11.2"
+      - "Section 11.3"
+      - "Section 11.5"
+
+  - id: cand_project_showcase
+    audience: candidate
+    category: candidate
+    questions:
+      - What is Project Showcase on CJN?
+      - Can I show my projects on CJN?
+      - project showcase kya hai
+      - explain my project in video cjn
+      - how does project showcase help candidates
+      - project video on cgn
+    answer: |
+      Project Showcase lets you explain a real project you built on video so employers see your hands-on depth.
+      How Project Showcase works:
+      - A resume only gives an overview and may not show what the candidate actually did.
+      - In Project Showcase, you explain the project you built on video for employers.
+      - You can keep the completed Project Showcase video on your candidate profile or share it with employers.
+      What this means for you:
+      - Candidates who struggle to get shortlisted through paper resumes can prove real capability directly.
+      - During Shark Tank for Placement, showcasing unique projects helps you handle deep follow-up questions.
+    followups:
+      - cand_not_shortlisted
+      - cand_talent_parade
+      - cand_video_resume
+    cta: candidate_signup
+    closing: Prepare a clear walkthrough of your strongest project and record a Project Showcase on CJN.
+    facts_used:
+      - "Section 4.1"
+      - "Section 6.11"
+      - "Section 9.1"
+      - "Section 11.2"
+      - "Section 11.7"
+
+  - id: cand_video_resume
+    audience: candidate
+    category: candidate
+    questions:
+      - What is a video resume on CJN?
+      - Can I build an AI video resume on CJN?
+      - video resume kya hota hai cjn
+      - ai video resume builder cgn
+      - how do employers receive my resume on cjn
+      - upload resume and video resume cjn
+    answer: |
+      CJN transforms static resumes into video profiles, including an AI video resume builder on the candidate portal.
+      How video resumes work:
+      - Instead of relying only on PDF attachments, your resume reaches employers as an engaging video.
+      - The CJN home page highlights building an AI video resume alongside watching live job shows.
+      - Your dashboard tracks profile completion across education, skills, written resume, video resume and portfolio links.
+      What this means for you:
+      - Your resume reaches employers as a video instead of only a static document.
+      - Completing both your standard resume and video resume helps complete your candidate dashboard profile.
+    followups:
+      - emp_video_resumes
+      - cand_project_showcase
+      - cand_signup_portal
+    cta: candidate_signup
+    closing: Sign up as a candidate on cjnnow.com to build your AI video resume inside your dashboard.
+    facts_used:
+      - "Section 1"
+      - "Section 4.1"
+      - "Section 5"
+      - "Section 8.1"
+      - "Section 8.2"
+      - "Section 11.2"
+
+  - id: cand_ai_interview
+    audience: candidate
+    category: candidate
+    questions:
+      - What is the AI Interview on CJN?
+      - Is the AI Interview on CJN free?
+      - What do I need for the CJN AI Interview?
+      - How much does the AI Interview cost?
+      - ai interview cjn price and details
+      - cjn ai mock interview paid hai kya
+    answer: |
+      The CJN AI Interview is a paid practice feature that gives you instant interview feedback using your camera and microphone.
+      How it works and current portal pricing:
+      - You select your domain, choose a difficulty level and pick 5, 10, 15 or 20 questions.
+      - A working camera and microphone are required during the practice session.
+      - Payments run through Razorpay; prices listed on the CJN portal at the moment are Rs. 11.80, 23.60, 35.40 and 47.20 for 5, 10, 15 and 20 questions including 18% GST.
+      - These prices can change, so check the CJN portal before paying.
+      What this means for you:
+      - You can practice domain-specific interview answers repeatedly from home before facing live recruiters.
+      - Pair paid AI Interview sessions with free alumni mock interviews for well-rounded preparation.
+    followups:
+      - cand_alumni_mentoring
+      - cand_weekly_aptitude
+      - cand_practice_coding
+    cta: candidate_signup
+    closing: Open AI Interview in your CJN candidate portal to view current pricing and start a practice round.
+    facts_used:
+      - "Section 8.2"
+      - "Section 9"
+      - "Section 9.1"
+      - "Section 11.2"
+      - "Section 11.7"
+      - "Section 12"
+
+  - id: cand_practice_coding
+    audience: candidate
+    category: candidate
+    questions:
+      - Can I practise coding on CJN?
+      - What is the Practice section on CJN?
+      - coding practice on cjn portal
+      - cjn practice leaderboard invite code
+      - programming rounds practice cgn
+      - technical coding tests on cjn
+    answer: |
+      Yes, the CJN candidate portal includes a dedicated Practice section for coding problems and timed company assessments.
+      What the Practice section offers:
+      - Solve coding problems inside a built-in editor without leaving the platform.
+      - Track your coding progress over time and compare performance on the Practice leaderboard.
+      - Enter timed company-specific assessments whenever you receive an invite code.
+      What this means for you:
+      - You can build coding fluency alongside watching technical training shows and attempting weekly aptitude tests.
+      - Company-specific practice rounds help you get comfortable with timed evaluation environments.
+    followups:
+      - cand_weekly_aptitude
+      - cand_internship_search
+      - cand_ai_interview
+    cta: candidate_signup
+    closing: Log in to the CJN candidate portal and open Practice from the sidebar to try coding problems.
+    facts_used:
+      - "Section 8.2"
+      - "Section 9"
+      - "Section 9.1"
+      - "Section 11.2"
+
+  - id: cand_weekly_aptitude
+    audience: candidate
+    category: candidate
+    questions:
+      - What is the weekly aptitude test on CJN?
+      - Is CJN a quiz platform?
+      - Does CJN have aptitude tests?
+      - aptitude test cjn kya hai
+      - weekly test demo on cgn
+      - aptitude practice on cjn
+    answer: |
+      CJN offers a weekly aptitude test and structured assessments, with a demo available for candidates.
+      How testing on CJN works:
+      - CJN is not a casual quiz platform; it treats aptitude testing as structured evaluation rather than trivia.
+      - Candidates combine the weekly aptitude test with training shows covering aptitude, interviews and technical topics.
+      - Scanning QR codes under training or job shows can route directly to relevant assessments.
+      What this means for you:
+      - Regular weekly testing sharpens your speed and accuracy before college campus placement rounds begin.
+      - Taking the available demo lets you understand the assessment flow early.
+    followups:
+      - cand_practice_coding
+      - cand_prepare_jobs
+      - cmp_course_platforms
+    cta: candidate_signup
+    closing: Sign in on CJN to try the weekly aptitude test demo and review training shows.
+    facts_used:
+      - "Section 2"
+      - "Section 6.13"
+      - "Section 9"
+      - "Section 9.1"
+      - "Section 11.1"
+      - "Section 11.2"
+
+  - id: cand_group_discussion
+    audience: candidate
+    category: candidate
+    questions:
+      - How do group discussions work for candidates on CJN?
+      - Can I attend group discussions from home on CJN?
+      - What is the Group Discussion show on CJN?
+      - gd round kaise hota hai cjn pe
+      - proctoring in cgn group discussion
+      - channel 3 gd cjn
+    answer: |
+      CJN Group Discussion lets candidates stream GD rounds from home or college while employers review engagement remotely.
+      How CJN Group Discussion works:
+      - Listed as channel 3 on CJN Live TV, sessions run either live or as recordings sent to employers.
+      - You join from home or college on a mobile or laptop without traveling to a testing center.
+      - Built-in proctoring detects misbehaviour such as malpractice or searching online during the round.
+      - Reports measure participation, speaking minutes, answer speed, voice tone and genuine knowledge.
+      What this means for you:
+      - Reports tell whether a candidate has real knowledge and speaking skills, or only talks well.
+      - Built-in proctoring helps keep remote group discussions fair for every student.
+    followups:
+      - cmp_video_meetings
+      - emp_gd_reports
+      - cand_shark_tank
+    cta: watch_live
+    closing: Watch channel 3 on cjnnow.com to see how CJN Group Discussion rounds are structured.
+    facts_used:
+      - "Section 4.1"
+      - "Section 5"
+      - "Section 6.4"
+      - "Section 8.1"
+      - "Section 10"
+      - "Section 11.2"
+      - "Section 11.3"
+      - "Section 11.4"
+      - "Section 11.6"
+
+  - id: cand_qr_codes
+    audience: candidate
+    category: candidate
+    questions:
+      - What happens when I scan the QR code under a CJN show?
+      - What is the QR code under a CJN show?
+      - What does Scan and Apply mean on CJN?
+      - qr code scan karne se kya hota hai cjn
+      - how to apply from cgn video show
+      - scan to apply qr code
+    answer: |
+      Every CJN video show displays a QR code underneath that takes you straight to the next action.
+      Where scanning the QR code takes you:
+      - Depending on the show, scanning leads directly to an interview, an assessment or a training session.
+      - You can also mark that you are interested in the role shown on screen.
+      - Job News Network (JNN) videos pair company job descriptions with Scan and Apply QR codes for quick access.
+      What this means for you:
+      - You scan the QR code under a show to enter an interview, assessment or training directly.
+      - Scanning QR codes turns live video discovery into an immediate application step.
+    followups:
+      - emp_jnn
+      - cand_signup_portal
+      - cjn_how_it_works
+    cta: watch_live
+    closing: Watch a live show on cjnnow.com and scan its QR code to jump directly to the next step.
+    facts_used:
+      - "Section 1"
+      - "Section 4.1"
+      - "Section 5"
+      - "Section 6.3"
+      - "Section 9"
+      - "Section 11.1"
+      - "Section 11.2"
+      - "Section 13"
+
+  - id: cand_salary_ladder
+    audience: candidate
+    category: candidate
+    questions:
+      - What is Salary Ladder on CJN?
+      - Is there anything on CJN for experienced professionals?
+      - Is CJN only for freshers?
+      - salary ladder show kya hai
+      - cjn for working professionals promotion
+      - switching jobs growth on cgn
+    answer: |
+      No, CJN also supports experienced professionals through Salary Ladder, a show focused on career growth and promotions.
+      What Salary Ladder covers:
+      - While most CJN shows focus on freshers and campus placements, Salary Ladder targets working professionals.
+      - Episodes explain how to earn promotions, negotiate better packages and grow within your organization.
+      - It also guides professionals on how and when to switch jobs strategically.
+      What this means for you:
+      - Whether you are preparing for your next step up or considering a job switch, you gain structured guidance.
+      - Pair Salary Ladder insights with the Offer Room when evaluating new compensation packages.
+    followups:
+      - cand_offer_room
+      - cjn_what_it_offers
+      - pol_no_guarantee
+    cta: watch_live
+    closing: Tune into CJN Live TV to catch Salary Ladder topics tailored for career progression.
+    facts_used:
+      - "Section 6.9"
+      - "Section 6.15"
+      - "Section 9.1"
+      - "Section 11.2"
+      - "Section 11.5"
+      - "Section 11.7"
+
+  - id: cand_signup_portal
+    audience: candidate
+    category: candidate
+    questions:
+      - How do I sign up on CJN?
+      - Can I apply for jobs on CJN?
+      - What can I see on my CJN dashboard?
+      - What is My Drives on CJN?
+      - candidate login kaise kare cjn
+      - join as a candidate steps cgn
+    answer: |
+      You can sign up using the Join as a candidate button at cjnnow.com/candidate-login to access the candidate portal.
+      Inside the CJN candidate portal:
+      - Your Dashboard tracks applications, shortlisted roles, interviews, offers, saved jobs and profile completion.
+      - Browse Jobs offers search and filters (Full Time, Internship, Contract, Part Time) with matched skills and Apply Now.
+      - My Drives lists campus placement drives your TPO invited you to, marked Active, Selected or Closed.
+      - Detailed sign-up steps appear directly on the candidate-login page.
+      What this means for you:
+      - Completing your basic info, resume, video resume, certificates and portfolio prepares you for drives and shows.
+      - Quick actions let you upload resumes, launch AI Interview practice and jump into View CJN TV from one sidebar.
+    followups:
+      - cand_video_resume
+      - cand_ai_interview
+      - cand_practice_coding
+    cta: candidate_signup
+    closing: Click Join as a candidate to open cjnnow.com/candidate-login and complete your profile.
+    facts_used:
+      - "Section 8.1"
+      - "Section 8.2"
+      - "Section 11.2"
+      - "Section 11.4"
+
+  - id: cjn_what_it_offers
+    audience: all
+    category: candidate
+    questions:
+      - What features are in the candidate portal sidebar?
+      - What are Alumni Stories, Alumni Directory and Volunteer for CJN?
+      - Can I save and filter jobs on CJN?
+      - What does the Interviews section on CJN show?
+      - dashboard quick actions cjn
+      - candidate portal features cgn
+    answer: |
+      The CJN candidate portal brings job browsing, practice tools, drives, interviews and alumni features into one sidebar.
+      Portal features confirmed in the interface:
+      - Browse Jobs lets you search, filter by work type, view skill matches, save openings and apply.
+      - Interviews lists upcoming, completed and cancelled interviews, while My Drives tracks TPO invitations.
+      - Practice, AI Interview, Find a Mentor and View CJN TV connect directly from the navigation sidebar.
+      - The sidebar also lists Alumni Stories, Alumni Directory and Volunteer for CJN, though their full details are not confirmed here.
+      What this means for you:
+      - You manage applications, coding practice and live channel discovery from one central account.
+      - Ask the CJN team if you need details on sidebar items whose workflows are not yet confirmed.
+    followups:
+      - cand_signup_portal
+      - pol_contact_team
+      - cand_alumni_mentoring
+    cta: candidate_signup
+    closing: Visit cjnnow.com/candidate-login to inspect the active portal sidebar features first-hand.
+    facts_used:
+      - "Section 8.2"
+      - "Section 11.2"
+
+  - id: col_placements
+    audience: college
+    category: college
+    questions:
+      - How will CJN help our college placements?
+      - What does CJN do for colleges and TPOs?
+      - Does CJN have a placement office feature?
+      - college placement me cjn kaise help karega
+      - tpo ke liye cgn me kya hai
+      - benefits of cjn for colleges
+    answer: |
+      CJN helps your college showcase its training to employers, organize student data and run campus drives end to end.
+      How CJN supports your placement cell:
+      - Present your departments, labs and student talent in a College Infomercial.
+      - Highlight aptitude training, webinars and planned skills in the TPO Showcase.
+      - Upload custom college shows that stream directly on the CJN platform.
+      - Use the built-in placement office workflow to manage drives, keep an employer roster and track placements by year.
+      What this means for you:
+      - Employers see your college's departments, labs, training and technologies in video.
+      - Your TPO sees all student data in one place while students join GDs and pitches from college.
+    followups:
+      - col_infomercial
+      - col_tpo_showcase
+      - col_stand_out
+    cta: college_enquiry
+    closing: Talk to the CJN team about your college to plan your first infomercial and drive setup.
+    facts_used:
+      - "Section 1.1"
+      - "Section 4.2"
+      - "Section 4.7"
+      - "Section 6.1"
+      - "Section 6.6"
+      - "Section 8.1"
+      - "Section 10.1"
+      - "Section 11.3"
+
+  - id: col_infomercial
+    audience: college
+    category: college
+    questions:
+      - What is a College Infomercial on CJN?
+      - What should our College Infomercial include?
+      - Who watches our college's show on CJN?
+      - college infomercial kya hota hai
+      - cinf channel 1 cjn
+      - how does college introduce itself to employers
+    answer: |
+      A College Infomercial (CINF) is channel 1 on CJN where your institution introduces its campus and capabilities to employers.
+      What goes into your College Infomercial:
+      - Present your academic departments, laboratories, student strengths and the technologies you teach.
+      - It serves as the first step in approaching companies with a clear video overview of what your campus offers.
+      - Candidates, teachers, TPOs and hiring employers watch shows across the CJN platform.
+      What this means for you:
+      - Employers see your departments, labs, students and taught technologies in video before campus drives.
+      - Combining College Infomercial with TPO Showcase helps companies notice what your college offers.
+    followups:
+      - col_tpo_showcase
+      - col_custom_shows
+      - col_placements
+    cta: college_enquiry
+    closing: Connect with the CJN team to confirm how to submit and schedule your College Infomercial.
+    facts_used:
+      - "Section 6.1"
+      - "Section 6.15"
+      - "Section 8.1"
+      - "Section 10.1"
+      - "Section 11.3"
+      - "Section 13"
+
+  - id: col_tpo_showcase
+    audience: college
+    category: college
+    questions:
+      - What is the TPO Showcase on CJN?
+      - Can our TPO talk about future training on CJN?
+      - What is PPU Showcase on CJN?
+      - tpo showcase kya hai cjn
+      - ppu showcase ppo showcase
+      - how tpo explains preparation to employers
+    answer: |
+      The TPO Showcase is a CJN show where your Training and Placement Officer explains how students are prepared for hiring.
+      What your TPO presents on air:
+      - Share details on your aptitude tests, technical training like Java, speaking courses, webinars and guest lectures.
+      - Explain upcoming planned training initiatives, such as AI and prompt engineering tracks.
+      - Employers watching the showcase see the structure behind your campus readiness efforts.
+      What this means for you:
+      - Your TPO explains your college's training, webinars and preparation efforts directly to employers in video.
+      - Companies evaluating about 100 colleges see concrete evidence of how your students prepare.
+    followups:
+      - col_stand_out
+      - col_infomercial
+      - col_campus_drives
+    cta: college_enquiry
+    closing: Ask the CJN team how your TPO can feature upcoming training programs in a TPO Showcase.
+    facts_used:
+      - "Section 6.6"
+      - "Section 6.15"
+      - "Section 11.3"
+      - "Section 13"
+
+  - id: col_stand_out
+    audience: college
+    category: college
+    questions:
+      - How does our college stand out among many colleges?
+      - How does my college stand out among many colleges?
+      - How does CJN differentiate our college to recruiters?
+      - 100 colleges me apna college alag kaise dikhe
+      - stand out among 100 colleges cjn
+      - why should our college join cjn
+    answer: |
+      When an employer has about 100 colleges to choose from, CJN helps your campus stand out through video.
+      How CJN sets your college apart:
+      - Use College Infomercial to display your real labs, departments and technologies visually.
+      - Use TPO Showcase to present your aptitude classes, training programs, webinars, guest lectures and future plans.
+      - Upload custom college shows so recruiters observe student preparation and communication directly.
+      What this means for you:
+      - Employers see what makes your college stand out when choosing among about 100 colleges.
+      - Alumni mentoring and student Project Showcases further support your students' preparation.
+    followups:
+      - col_infomercial
+      - col_tpo_showcase
+      - col_custom_shows
+    cta: college_enquiry
+    closing: Reach out to the CJN team to showcase your campus strengths to visiting employers.
+    facts_used:
+      - "Section 1.1"
+      - "Section 6.6"
+      - "Section 10.1"
+      - "Section 11.3"
+      - "Section 11.4"
+
+  - id: col_custom_shows
+    audience: college
+    category: college
+    questions:
+      - Can our college create its own show on CJN?
+      - Where will our college's show appear on CJN?
+      - Can colleges upload custom videos to CJN?
+      - college apna show upload kar sakta hai kya
+      - my shows view cjn tv
+      - custom college show on cgn
+    answer: |
+      Yes, your college can create custom shows, upload them to CJN and have them play on the platform.
+      How college shows appear and work:
+      - Uploaded college shows stream on the CJN platform alongside core network channels.
+      - The CJN website sidebar gives quick access to My Shows and View CJN TV, while the homepage features Watch Live.
+      - Students can also join group discussions and pitches from college or home while employers watch remotely.
+      What this means for you:
+      - You control how your college spotlights student events, workshops, project demos and placement stories.
+      - Employers and students can easily find and watch your college shows on cjnnow.com.
+    followups:
+      - col_placements
+      - col_student_data
+      - col_infomercial
+    cta: college_enquiry
+    closing: Ask the CJN team about onboarding steps for uploading custom college shows.
+    facts_used:
+      - "Section 4.2"
+      - "Section 4.7"
+      - "Section 5"
+      - "Section 11.3"
+
+  - id: col_student_data
+    audience: college
+    category: college
+    questions:
+      - Can we see all our students' data in one place on CJN?
+      - How does CJN organize student records for colleges?
+      - student data ek jagah kaise dekhe cjn
+      - centralized student data for tpo
+      - college student tracking cgn
+      - how does cjns placement office manage student data
+    answer: |
+      Yes, CJN displays all of your college's student data in one central place for your placement office.
+      How CJN supports TPO data and mentoring:
+      - See all of your college's student data in one place instead of tracking separate files.
+      - Run campus drives end to end, keep an employer roster and track placements by year and company.
+      - Let working alumni from your college guide students through Alumni-Candidate Mentoring Sessions.
+      What this means for you:
+      - Your placement office saves coordination time across drives, student records and employer tracking.
+      - Students set your college in their profile to get ranked alumni mentor recommendations via Find a Mentor.
+    followups:
+      - col_campus_drives
+      - col_placements
+      - cand_alumni_mentoring
+    cta: college_enquiry
+    closing: Connect with the CJN team to request a walkthrough of college data and placement workflows.
+    facts_used:
+      - "Section 1.1"
+      - "Section 4.2"
+      - "Section 4.7"
+      - "Section 8.2"
+      - "Section 9.1"
+      - "Section 10.1"
+      - "Section 11.3"
+
+  - id: col_campus_drives
+    audience: college
+    category: college
+    questions:
+      - How do campus drives work on CJN?
+      - Can our college keep a list of employers on CJN?
+      - How can our college join CJN?
+      - How does CJN change the way job descriptions reach our students?
+      - campus drive employer roster cjn
+      - college onboarding cgn
+    answer: |
+      CJN provides a built-in placement office workflow so colleges can keep an employer roster, run drives and track offers.
+      How campus drives work on CJN:
+      - Colleges keep a structured employer roster, run drives end to end and track placements by year and company.
+      - On the student side, My Drives displays every drive a TPO has invited the student to join.
+      - Instead of relying only on emailed JDs, CJN converts company job descriptions into video shows with QR codes.
+      - Exact college onboarding steps are not confirmed in the guide, so the CJN team handles campus setup directly.
+      What this means for you:
+      - Students notice drive details properly in video while employers watch student group discussions remotely without visiting campus.
+      - Your placement team tracks every drive and offer cleanly inside one platform.
+    followups:
+      - col_placements
+      - emp_jnn
+      - pol_contact_team
+    cta: college_enquiry
+    closing: Talk to the CJN team through our enquiry form for confirmed college onboarding steps.
+    facts_used:
+      - "Section 4.2"
+      - "Section 5"
+      - "Section 8.1"
+      - "Section 8.2"
+      - "Section 10"
+      - "Section 11.3"
+
+  - id: emp_reach_students
+    audience: employer
+    category: employer
+    questions:
+      - How can an employer reach students on CJN?
+      - How do companies hire on CJN?
+      - Which industries do employers on CJN come from?
+      - Can a company advertise on CJN?
+      - employer recruitment on cjn
+      - company kaise hire kare cgn pe
+    answer: |
+      Employers reach pre-qualified campus talent on CJN through video company shows, JNN job videos and live assessments.
+      How hiring works for employers:
+      - Introduce your company, vacancies, vision and mission in a Company Infomercial.
+      - Convert job descriptions into JNN video shows with QR codes leading students to interviews, assessments or training.
+      - Watch student video resumes and proctored group discussions live or recorded from your own cabin.
+      - Employers hire across IT, financial services, healthcare, retail, manufacturing, logistics and skilling, with self-serve ads also listed for advertisers.
+      What this means for you:
+      - You reach pre-qualified talent from partner colleges across locations, while the CJN team confirms employer joining steps.
+      - Watching candidates communicate in video shows helps employers see what candidates can really do.
+    followups:
+      - emp_company_infomercial
+      - emp_jnn
+      - emp_gd_reports
+    cta: employer_enquiry
+    closing: Talk to the CJN team about hiring to publish your first Company Infomercial and video JDs.
+    facts_used:
+      - "Section 1.1"
+      - "Section 4.3"
+      - "Section 4.6"
+      - "Section 4.7"
+      - "Section 8.1"
+      - "Section 10.1"
+      - "Section 11.4"
+
+  - id: emp_company_infomercial
+    audience: employer
+    category: employer
+    questions:
+      - What is a Company Infomercial on CJN?
+      - Why are vision and mission compulsory in a CJN Company Infomercial?
+      - How can an employer show its culture on CJN?
+      - company infomercial kya hai
+      - comp channel 2 cjn
+      - branded company show on cgn
+    answer: |
+      A Company Infomercial (COMP) is channel 2 on CJN where employers introduce their organization, openings and culture to campuses.
+      What an employer shares in COMP:
+      - Present your company name, background, active vacancies and branded overview directly in video.
+      - Sharing your vision and mission is compulsory in a Company Infomercial because it motivates students to prepare seriously.
+      - When appearing on Shark Tank for Placement, your company profile and products are shared beforehand so students prepare well.
+      What this means for you:
+      - Candidates learn your mission and company background before scanning to apply or pitching to your team.
+      - Sharing your vision and mission motivates candidates to prepare seriously for your roles.
+    followups:
+      - emp_jnn
+      - emp_judge_candidates
+      - emp_reach_students
+    cta: employer_enquiry
+    closing: Connect with the CJN team to set up your Company Infomercial for partner colleges.
+    facts_used:
+      - "Section 6.2"
+      - "Section 6.8"
+      - "Section 6.15"
+      - "Section 8.1"
+      - "Section 11.4"
+      - "Section 13"
+
+  - id: emp_jnn
+    audience: employer
+    category: employer
+    questions:
+      - What is JNN?
+      - How does JNN help employers?
+      - What does Job News Network mean?
+      - jnn kya hai cjn
+      - job description to video show
+      - channel 4 job news cgn
+    answer: |
+      JNN stands for Job News Network, the CJN show that turns written job descriptions into engaging videos with QR codes.
+      How JNN works:
+      - Listed as channel 4 on CJN Live TV, JNN replaces plain emailed job descriptions with visual job broadcasts.
+      - Under every JNN video, a QR code takes students straight to an interview, an assessment or training.
+      - Students can also indicate interest directly after scanning the code under the broadcast.
+      What this means for you:
+      - Your job openings stand out clearly to students instead of sitting unread in college email threads.
+      - Every screen converts viewer interest immediately into structured candidate action.
+    followups:
+      - emp_reach_students
+      - emp_gd_reports
+      - cand_qr_codes
+    cta: employer_enquiry
+    closing: Ask the CJN team about turning your active job descriptions into JNN video shows.
+    facts_used:
+      - "Section 5"
+      - "Section 6.3"
+      - "Section 6.15"
+      - "Section 8.1"
+      - "Section 10"
+      - "Section 11.2"
+      - "Section 11.4"
+      - "Section 13"
+
+  - id: emp_gd_reports
+    audience: employer
+    category: employer
+    questions:
+      - What does an employer learn from a CJN group discussion?
+      - Can employers watch group discussions on CJN?
+      - How can an employer find out who really knows the subject?
+      - gd proctoring reports for employers
+      - watch group discussion from cabin
+      - employer analytics in cjn gd
+    answer: |
+      Employers watch CJN group discussions live or recorded from their cabins and receive structured proctoring and knowledge reports.
+      What CJN reports from every GD round:
+      - Built-in proctoring detects malpractice such as searching answers online during the discussion.
+      - Participation tracking records who spoke, how many minutes each candidate spoke and how fast they responded.
+      - Audio and content evaluation assess voice tone, speaking grammar and whether a candidate has real subject knowledge.
+      What this means for you:
+      - You identify candidates who hold real knowledge and correct speaking skills rather than only talking well without knowledge.
+      - Watching live or recorded group discussions from your own cabin lets you evaluate talent without studio visits.
+    followups:
+      - cmp_video_meetings
+      - emp_judge_candidates
+      - emp_video_resumes
+    cta: employer_enquiry
+    closing: Talk to the CJN team about running proctored remote group discussions for your open roles.
+    facts_used:
+      - "Section 1.1"
+      - "Section 4.3"
+      - "Section 4.7"
+      - "Section 6.4"
+      - "Section 10"
+      - "Section 10.1"
+      - "Section 11.4"
+
+  - id: emp_judge_candidates
+    audience: employer
+    category: employer
+    questions:
+      - Can employers judge candidates on CJN?
+      - Can an employer make an offer on CJN?
+      - Does CJN help employers compare colleges?
+      - how employers select candidates in shark tank
+      - employer hiring offers on cgn
+      - compare colleges before hiring cjn
+    answer: |
+      Employers compare partner colleges through campus shows, judge live pitches on Shark Tank for Placement and extend offers directly.
+      How evaluation and offers work:
+      - College Infomercial and TPO Showcase let hiring teams compare departments, training and readiness across roughly 100 colleges.
+      - In Shark Tank for Placement, usually three judges evaluate candidate pitches remotely and test depth with follow-up questions.
+      - Candidates prepare beforehand using shared company profiles, and CJN pre-screens presentation readiness.
+      - Judges can make offers depending on pitch performance, with Offer Room handling offer acceptance or negotiation.
+      What this means for you:
+      - Your panel meets pre-screened, prepared students remotely without organizing studio visits.
+      - Combining GD reports with live pitch Q&A gives high confidence before extending job offers.
+    followups:
+      - emp_gd_reports
+      - cand_shark_tank
+      - col_stand_out
+    cta: employer_enquiry
+    closing: Connect with the CJN team to reserve an employer judging panel on Shark Tank for Placement.
+    facts_used:
+      - "Section 4.3"
+      - "Section 4.7"
+      - "Section 6.6"
+      - "Section 6.8"
+      - "Section 6.12"
+      - "Section 11.4"
+
+  - id: emp_video_resumes
+    audience: employer
+    category: employer
+    questions:
+      - Can employers watch student video resumes on CJN?
+      - Do employers need to come to a studio?
+      - watch student video resumes cjn
+      - talent parade for recruiters
+      - remote employer hiring on cjn
+      - how resumes reach employers on cgn
+    answer: |
+      Yes, employers watch student video resumes, Project Showcases and Talent Parade remotely from their own office.
+      What employers see instead of plain PDFs:
+      - Student resumes reach the employer as a video on CJN alongside profile details.
+      - Talent Parade broadcasts student presentations where employers watch candidates showcase their talent.
+      - Project Showcases let candidates walk through actual technical or academic work they built.
+      - Employers and students both participate remotely with zero studio travel required.
+      What this means for you:
+      - You quickly check presentation clarity and real project ownership before inviting students into live rounds.
+      - Hiring teams review pre-qualified college talent efficiently from any location.
+    followups:
+      - emp_gd_reports
+      - emp_judge_candidates
+      - cand_video_resume
+    cta: employer_enquiry
+    closing: Talk to the CJN team to start reviewing student video resumes from partner colleges.
+    facts_used:
+      - "Section 1.1"
+      - "Section 4.3"
+      - "Section 5"
+      - "Section 6.5"
+      - "Section 6.8"
+      - "Section 6.11"
+      - "Section 10.1"
+      - "Section 11.4"
+
+  - id: cmp_job_portals
+    audience: all
+    category: comparison
+    questions:
+      - How is CJN different from job portals?
+      - Why use CJN instead of a job board?
+      - Why use CJN if my college already emails job descriptions?
+      - difference between cjn and job portals
+      - cjn vs regular job sites
+      - video network vs job board
+    answer: |
+      CJN is a 24x7 video and TV streaming network, not a job board built around text postings and static resumes.
+      Key differences from job portals and emailed JDs:
+      - Job portals work as employer posts a job, candidate applies, candidate gets selected.
+      - Emailed job descriptions often fail to reach students properly across colleges.
+      - CJN turns job descriptions, company backgrounds and candidate profiles into continuous video shows with QR codes.
+      - Viewers scan the QR code under any show to jump straight into assessments, training or interviews.
+      What this means for you:
+      - Candidates present themselves in video shows and Project Showcases instead of relying only on job portals.
+      - Employers reach students visually through video JDs and built-in campus placement workflows.
+    followups:
+      - cjn_is_job_portal
+      - cmp_course_platforms
+      - cjn_tour_30s
+    cta: watch_live
+    closing: Compare the difference yourself by watching live shows on cjnnow.com.
+    facts_used:
+      - "Section 1"
+      - "Section 2"
+      - "Section 5"
+      - "Section 10"
+      - "Section 11.1"
+      - "Section 11.3"
+      - "Section 11.6"
+
+  - id: cmp_course_platforms
+    audience: all
+    category: comparison
+    questions:
+      - Does CJN offer courses?
+      - How is CJN different from course platforms and video lecture channels?
+      - Is CJN like a lecture channel?
+      - Is CJN like Udemy or Coursera?
+      - cjn training courses deta hai kya
+      - trainers on cgn vs online courses
+    answer: |
+      No, CJN does not create or sell courses; independent trainers present sessions and CJN streams them as preparation support.
+      How CJN differs from course platforms and lecture channels:
+      - Course platforms and video lecture channels offer standalone courses rather than live job channels.
+      - CJN is a live TV channel where trainers present sessions and CJN streams them for preparation.
+      - Shows cover resume building, aptitude, interviews and technical topics alongside a weekly aptitude test.
+      What this means for you:
+      - Treat CJN training shows as a preparation supplement alongside Talent Parade and Project Showcase.
+      - Trainers present preparation shows directly to candidates on the CJN channel.
+    followups:
+      - cand_prepare_jobs
+      - cand_weekly_aptitude
+      - cjn_what_is
+    cta: watch_live
+    closing: Tune into CJN training streams on cjnnow.com to supplement your interview and aptitude prep.
+    facts_used:
+      - "Section 2"
+      - "Section 4.5"
+      - "Section 6.7"
+      - "Section 9"
+      - "Section 10"
+      - "Section 11.1"
+      - "Section 11.2"
+      - "Section 11.5"
+      - "Section 11.6"
+
+  - id: cmp_video_meetings
+    audience: all
+    category: comparison
+    questions:
+      - Why not use a video-meeting tool for group discussions?
+      - Why not Google Meet for group discussions?
+      - Why not just use Google Meet for group discussions?
+      - cjn gd vs video conferencing
+      - difference between cjn group discussion and meeting apps
+      - why cjn gd is better than standard video calls
+    answer: |
+      Standard video-meeting tools host calls without proctoring or scoring, while CJN is purpose-built to evaluate group discussions.
+      What CJN adds beyond ordinary video-meeting tools:
+      - Built-in proctoring detects misbehaviour such as malpractice or searching online during the discussion.
+      - Automated engagement tracking logs who spoke, exact speaking minutes and answer speed.
+      - Post-session reports analyze voice tone, grammatical accuracy and whether a candidate holds real subject knowledge.
+      - Rounds work either live or recorded, streamed directly from candidates' homes or colleges to employer cabins.
+      What this means for you:
+      - Employers see whether a candidate has real knowledge and speaking skills or only talks well without knowledge.
+      - Students join group discussions from home or college with proctoring, without visiting a studio.
+    followups:
+      - emp_gd_reports
+      - cand_group_discussion
+      - emp_judge_candidates
+    cta: watch_live
+    closing: Explore how CJN Group Discussion streamlines remote campus screening on cjnnow.com.
+    facts_used:
+      - "Section 6.4"
+      - "Section 10"
+      - "Section 11.4"
+      - "Section 11.6"
+
+  - id: rec_candidate
+    audience: candidate
+    category: recommendation
+    questions:
+      - Which CJN show should I watch first?
+      - Which CJN feature should I use?
+      - Which CJN feature helps if I do not get shortlisted?
+      - Which CJN feature helps with salary talks?
+      - Which CJN feature helps me practise interviews?
+      - candidate kahan se start kare cjn
+    answer: |
+      Candidates can match each CJN feature to their specific career, practice or offer stage.
+      Pick the right CJN feature for your need:
+      - For aptitude and coding prep: watch training shows, take the weekly aptitude test and use Practice.
+      - For interview practice: combine training shows, AI Interview (paid on portal) and alumni mock interviews.
+      - To stand out when applications stall: record a Project Showcase, upload an AI video resume and join Talent Parade.
+      - To pitch or grow pay: pitch in Shark Tank for Placement, use Offer Room for freshers or watch Salary Ladder.
+      What this means for you:
+      - Prepare through training shows, present yourself in video shows and handle offers with understanding.
+      - QR codes under each show lead directly to interviews, assessments or training.
+    followups:
+      - cand_prepare_jobs
+      - cand_project_showcase
+      - cand_offer_room
+    cta: candidate_signup
+    closing: Sign up as a candidate on cjnnow.com/candidate-login and watch the show for your next step.
+    facts_used:
+      - "Section 4.7"
+      - "Section 9.1"
+      - "Section 11.7"
+
+  - id: rec_college
+    audience: college
+    category: recommendation
+    questions:
+      - I am a TPO. Where should I start on CJN?
+      - Which CJN features should our college start with?
+      - How should a college begin using CJN?
+      - college tpo start guide cjn
+      - best first step for college on cgn
+      - tpo onboarding roadmap cjn
+    answer: |
+      Start with College Infomercial and TPO Showcase so hiring employers see your campus strength and training structure.
+      Recommended starting sequence for colleges:
+      - Step 1: Present your departments, labs and taught technologies in a College Infomercial.
+      - Step 2: Feature your aptitude classes, training programs, webinars and planned tracks in the TPO Showcase.
+      - Step 3: Upload custom campus shows and organize all student profiles and drives inside one placement workflow.
+      - Step 4: Connect alumni mentors with undergraduates and enable remote student group discussions.
+      What this means for you:
+      - Your college stands out cleanly when companies choose among about 100 colleges.
+      - Your placement office sees all student data in one place, keeps an employer roster and tracks placements.
+    followups:
+      - col_infomercial
+      - col_tpo_showcase
+      - col_placements
+    cta: college_enquiry
+    closing: Talk to the CJN team about your college to start setting up your College Infomercial.
+    facts_used:
+      - "Section 4.7"
+      - "Section 6.1"
+      - "Section 6.6"
+      - "Section 9.1"
+      - "Section 11.7"
+
+  - id: rec_employer
+    audience: employer
+    category: recommendation
+    questions:
+      - I am an HR manager. Where should I start on CJN?
+      - Which CJN feature should an employer use first?
+      - How should a recruiter begin hiring on CJN?
+      - hr manager start guide cjn
+      - recruiter first step on cgn
+      - employer onboarding roadmap cjn
+    answer: |
+      Begin with a Company Infomercial and JNN video job shows so pre-qualified campus talent discovers your roles visually.
+      Recommended employer hiring workflow:
+      - Step 1: Introduce your company background, vacancies, compulsory vision and mission in a Company Infomercial.
+      - Step 2: Publish job descriptions through Job News Network (JNN) with Scan and Apply QR codes.
+      - Step 3: Review student video resumes, Talent Parade clips and proctored remote GD reports from your cabin.
+      - Step 4: Judge live candidate pitches on Shark Tank for Placement and extend offers through Offer Room.
+      What this means for you:
+      - Employers see whether a candidate has real knowledge and watch candidates remotely from their own cabin.
+      - Sharing your vision and mission motivates candidates to prepare seriously for your roles.
+    followups:
+      - emp_company_infomercial
+      - emp_jnn
+      - emp_gd_reports
+    cta: employer_enquiry
+    closing: Talk to the CJN team about hiring to plan your Company Infomercial and JNN rollout.
+    facts_used:
+      - "Section 4.7"
+      - "Section 6.2"
+      - "Section 6.3"
+      - "Section 9.1"
+      - "Section 11.7"
+
+  - id: pol_no_guarantee
+    audience: all
+    category: policy
+    questions:
+      - Will CJN guarantee me a job?
+      - Does CJN guarantee a salary?
+      - Can I trust the numbers on the CJN home page?
+      - job guarantee hai kya cjn me
+      - salary package guarantee cgn
+      - are homepage hero counters real statistics
+    answer: |
+      I cannot promise a job or any fixed salary, and nobody honestly can.
+      What CJN provides instead:
+      - CJN equips you with preparation shows, coding practice, Talent Parade, Project Showcase and live pitches to employers.
+      - Compensation depends on the offer an employer makes, and the Offer Room helps you understand and negotiate terms.
+      - Hero counters on the CJN home page (openings, interviews and offers) and demo viewer counts are illustrative only, not real statistics.
+      What this means for you:
+      - Use CJN shows and training to prepare, present yourself to employers and understand offers before deciding.
+      - Ask the CJN team directly if you want confirmed program details rather than relying on sample counters.
+    followups:
+      - cand_prepare_jobs
+      - cand_offer_room
+      - pol_contact_team
+    cta: candidate_signup
+    closing: Prepare your skills and showcase your work on CJN rather than relying on guarantees.
+    facts_used:
+      - "Section 7"
+      - "Section 11.6"
+      - "Section 12"
+
+  - id: pol_privacy_safety
+    audience: all
+    category: policy
+    questions:
+      - Is my data safe on CJN?
+      - Does CJN have a mobile app?
+      - Can I watch CJN shows on my phone?
+      - cjn data privacy dpdp safe hai
+      - cjn mobile app download android ios
+      - cgn privacy policy and mobile access
+    answer: |
+      CJN lists clear data protection links on cjnnow.com and works from mobile browsers or laptops, while no dedicated mobile app is confirmed.
+      Privacy and mobile access facts:
+      - The CJN footer provides Privacy Policy, Terms and Conditions, Cookie Policy, Data Protection (GDPR and DPDP), Grievance Officer and Data Request links.
+      - The site's cookie banner follows India's Digital Personal Data Protection (DPDP) Act 2023.
+      - A standalone CJN mobile app is not confirmed in available materials, though candidates join shows smoothly from mobile or laptop browsers.
+      What this means for you:
+      - Data protection links on the footer cover GDPR, DPDP, Privacy Policy and Data Request options.
+      - Visit cjnnow.com on your mobile browser or laptop to watch CJN shows directly.
+    followups:
+      - pol_contact_team
+      - cjn_how_it_works
+      - cand_signup_portal
+    cta: watch_live
+    closing: Review the Privacy Policy and Data Request links in the footer on cjnnow.com for full details.
+    facts_used:
+      - "Section 8.1"
+      - "Section 11.1"
+      - "Section 11.2"
+      - "Section 11.6"
+
+  - id: pol_contact_team
+    audience: all
+    category: policy
+    questions:
+      - How can I contact the CJN team?
+      - Who should I ask about CJN pricing, joining steps or partnerships?
+      - Is CJN free for candidates?
+      - cjn team se kaise baat kare
+      - college and employer pricing cjn
+      - contact cgn support
+    answer: |
+      You can reach the CJN team through the Contact option on cjnnow.com or leave your enquiry directly in this assistant.
+      Pricing and contact clarity:
+      - Overall pricing statements and exact onboarding steps for candidates, colleges and employers are not confirmed in this guide.
+      - On the candidate portal, AI Interview is paid per session via Razorpay while other core workflows are confirmed directly with the team.
+      - If you agree to be contacted, submitting your enquiry through our Ask the team form connects your question to CJN.
+      What this means for you:
+      - Leave your question with this assistant so the CJN team can follow up if you agree to be contacted.
+      - Ask the CJN team directly about CJN pricing, joining steps or partnerships.
+    followups:
+      - cand_ai_interview
+      - col_placements
+      - emp_reach_students
+    cta: college_enquiry
+    closing: Open Talk to the CJN team above or visit the Contact page on cjnnow.com to send your question.
+    facts_used:
+      - "Section 8.1"
+      - "Section 11.2"
+      - "Section 11.3"
+      - "Section 11.4"
+      - "Section 11.8"
+      - "Section 12"
