@@ -1,70 +1,161 @@
 # CJN Assistant (Continuous Job Network)
 
-Conversational AI assistant for **Continuous Job Network (CJN)** (`https://cjnnow.com/`), built with FastAPI, React, PostgreSQL, Chroma DB, BM25 hybrid retrieval, and local Ollama inference. Smart Cookie is deferred to a later phase.
+A local-first conversational AI assistant for **Continuous Job Network (CJN)** (`https://cjnnow.com/`), built to serve students/candidates, colleges/TPOs, and employers with verified answers, hybrid retrieval-augmented generation, structured conversion paths, and DPDP-compliant lead capture.
+
+> **Scope Note:** This assistant currently covers **CJN only**. Legacy multi-product Smart Cookie materials are archived in `archive/smart_cookie/`.
 
 ---
 
-## 1. Environment Setup
+## Key Capabilities
 
-1. Copy `.env.example` to `.env`:
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-2. Set `DB_PASSWORD` (and optional `ADMIN_USER`, `ADMIN_PASSWORD`, `CJN_COLLEGE_URL`, `CJN_EMPLOYER_URL`) in `.env`.
-3. Never commit `.env` to Git.
+- **Flagship-First Answer Engine (`backend/app/rag/answer_engine.py`)**: Matches queries against 47 hand-authored, audited flagship entries (`knowledge/cjn/flagship_answers.yaml`) with multi-topic compound combining, session-level closing/CTA rotation, and deduplicated follow-up chips.
+- **Hybrid RAG + Local Ollama Synthesis**: Fuses Chroma vector search (`cjn_knowledge`, 527 vectors via `sentence-transformers/all-MiniLM-L6-v2`) and BM25 lexical search (`knowledge/cjn/bm25_index.pkl`) using Reciprocal Rank Fusion (`k = 60`) with audience boosting, paired with local Ollama inference (`llama3.2:1b` by default).
+- **Wording & Grounding Guardrails**: Enforces input protection (prompt injection, contact-request shield, anti-guarantee) and output verification (`grounding_verifier.py` + `filter_supported_sentences` runtime support scoring).
+- **Structured Frontend (`frontend/src/`)**: React + Vite UI with five role/tour quick actions, structured hook/label/bullet rendering (`MessageBubble.jsx`), progressive streaming reveal, interactive assessment modals, and `answer_id` feedback logging.
+- **Conversion & Privacy Controls**: Consented lead capture (`POST /api/lead`), allow-listed UTM outbound redirects (`/r/{cta_id}` restricted to `cjnnow.com`), HTTP Basic Auth admin metrics (`/admin`, `/api/admin/metrics`), and DPDP right-to-erasure (`DELETE /api/data`).
 
 ---
 
-## 2. Quick Start
+## System Architecture
 
-### Prerequisites
-- Python 3.11+ / 3.14
-- Node.js 18+
-- PostgreSQL 18 (`chatbot_db`)
-- Local Ollama (`http://localhost:11434`, e.g. `llama3.2:1b`)
-
-### Rebuild Knowledge Index (`cjn_knowledge`)
-```powershell
-python -m backend.app.rag.ingest_cjn --rebuild
+```mermaid
+flowchart LR
+    U["End Users\n(Students, Colleges, Employers)"] -->|"HTTP :5173"| FE["React + Vite UI\nStructured Chat & Modals"]
+    FE -->|"/api & /r proxy"| API["FastAPI Gateway (:8000)\nSSE, Leads, /r, Admin"]
+    API -->|"SQLAlchemy Async"| DB[("PostgreSQL\nSessions, Leads, Feedback")]
+    API -->|"Rate Limit & Auth"| GR["Guardrails & Auth\nInput Shields, Basic Auth"]
+    API -->|"answer() / stream()"| ENG["Answer Engine v2\nFlagship + Support Checker"]
+    API -->|"compose CTA"| PB["Playbook & Composer\nCTAs, Value Props, Bridges"]
+    ENG -->|"value props"| PB
+    ENG -->|"exact / cosine match"| FS[("Flagship & Brief\n47 YAML Entries + Brief")]
+    ENG -->|"hybrid top-5"| RET["Hybrid RRF Retriever\nDense + BM25 (k=60)"]
+    ENG -.->|"grounded draft"| LLM["Local Ollama LLM\nllama3.2:1b (:11434)"]
+    RET -->|"dense + lexical"| VS[("Chroma & BM25\n527 Vectors + Pickle")]
 ```
 
-### Run Backend (FastAPI :8000)
+- Detailed architecture documentation: [ARCHITECTURE.md](ARCHITECTURE.md)
+- Interactive Archify system diagram (local generated HTML): `.archify/architecture-cjn-chatbot-20261201-200400/cjn-architecture.html`
+
+---
+
+## Repository Structure
+
+```text
+Marketing-AI-chatbot/
+├── backend/
+│   └── app/
+│       ├── api/            # FastAPI routes, SSE streaming, /r redirects, HTTP Basic /admin
+│       ├── core/           # Config, async DB session, guardrails, intent router, normalizer
+│       ├── llm/            # Local Ollama async client & warm-up lifecycle
+│       ├── marketing/      # Playbook loader, Reply Contract composer, assessment, personal guide
+│       ├── models/         # SQLAlchemy ORM models
+│       ├── rag/            # AnswerEngineV2, hybrid RRF retriever, ingestion, flagship verifier
+│       ├── reports/        # Funnel analytics, unanswered tracker, DPDP lead export CSV
+│       └── schemas/        # Pydantic request/response contracts
+├── frontend/
+│   ├── src/                # App.jsx, MessageBubble, OpeningButtons, ChatInput, modals
+│   └── vite.config.js      # Vite :5173 dev server and proxy to FastAPI :8000
+├── knowledge/
+│   └── cjn/                # cjn_master_knowledge.md, flagship_answers.yaml, brief.md, Chroma & BM25
+├── marketing/              # playbook.yaml & value_props.yaml
+├── tests/                  # pytest suites, defect regressions (D1-D10), blind evals
+└── docs/                   # Project overview, content validation notes, verification reports
+```
+
+---
+
+## Quick Start (Local Development)
+
+### Prerequisites
+
+- **Python**: `3.11+` (tested with `3.14`)
+- **Node.js**: `18+`
+- **PostgreSQL**: running instance (database `chatbot_db`)
+- **Ollama**: running locally at `http://localhost:11434` (e.g., `ollama pull llama3.2:1b`)
+
+### 1. Environment Setup
+
+Copy `.env.example` to `.env` and fill in local credentials and URLs:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Key variables in `.env.example`:
+- **Database**: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+- **Ollama**: `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_FALLBACK_MODEL`, `OLLAMA_TIMEOUT_SECONDS`
+- **RAG**: `EMBEDDING_MODEL`, `CHROMA_PERSIST_DIRECTORY`, `RETRIEVAL_TOP_K`
+- **Optional Admin & URLs**: `ADMIN_USER`, `ADMIN_PASSWORD`, `CJN_URL`, `CJN_SIGNUP_URL`, `CJN_COLLEGE_URL`, `CJN_EMPLOYER_URL`
+
+> Never commit `.env` or credential values to Git.
+
+### 2. Knowledge Index & Flagship Audit
+
+Rebuild the Chroma + BM25 index from `knowledge/cjn/cjn_master_knowledge.md` and validate all flagship entries:
+
+```powershell
+python -m backend.app.rag.ingest_cjn --rebuild
+python -m backend.app.rag.verify_flagship
+```
+
+### 3. Run Backend (`http://127.0.0.1:8000`)
+
 ```powershell
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Run Frontend (React + Vite :5173)
+Verify server health at `http://127.0.0.1:8000/api/health` (reports PostgreSQL, Ollama, and Chroma `cjn_knowledge` status).
+
+### 4. Run Frontend (`http://127.0.0.1:5173`)
+
 ```powershell
 cd frontend
 npm install
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-### Run Tests & Evaluations
+To build the production frontend bundle:
+
 ```powershell
-python -m pytest
-python tests/run_cjn_eval.py
+cd frontend
+npm run build
 ```
 
 ---
 
-## 3. Reports & CLI Tools
+## Testing, Evaluation & Reports
 
-- **Funnel Report** (`candidate`, `college`, `employer` funnels):
-  ```powershell
-  python -m backend.app.reports.funnel --demo-seed
-  ```
-- **Consented Leads Export (DPDP Compliant)**:
-  ```powershell
-  python -m backend.app.reports.leads_export --output docs/test-reports/leads_export.csv
-  ```
+```powershell
+# Full unit, grounding, guardrail, and D1-D10 defect regression suite
+python -m pytest -v
+
+# Audit all 47 flagship entries against cjn_master_knowledge.md (Section 14 excluded)
+python -m backend.app.rag.verify_flagship
+
+# Run the 40-question blind persuasion eval and 20x3 reliability benchmark
+python tests/run_answer_quality_eval.py
+
+# Run baseline CJN evaluation
+python tests/run_cjn_eval.py
+
+# Generate synthetic/live funnel report or consented DPDP leads CSV
+python -m backend.app.reports.funnel --demo-seed
+python -m backend.app.reports.leads_export --output docs/test-reports/leads_export.csv
+```
 
 ---
 
-## 4. Key Documentation
-- [ARCHITECTURE.md](ARCHITECTURE.md)
-- [ROADMAP.md](ROADMAP.md)
-- [CHANGELOG.md](CHANGELOG.md)
-- [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md)
-- [docs/content-validation.md](docs/content-validation.md)
-- [docs/test-reports/cjn_rag_eval.md](docs/test-reports/cjn_rag_eval.md)
+## Documentation Index
+
+| Document | Purpose |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System design across ingestion, retrieval, flagship engine, verifier, and UI |
+| [CHANGELOG.md](CHANGELOG.md) | Release history and milestone changes |
+| [ROADMAP.md](ROADMAP.md) | Planned development phases |
+| [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md) | Repository engineering conventions |
+| [DECISIONS.md](DECISIONS.md) | Recorded architecture and scope decisions |
+| [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) | Detailed project walkthrough |
+| [docs/content-validation.md](docs/content-validation.md) | Section 14 notes and content validation log |
+| [docs/test-reports/flagship_audit.md](docs/test-reports/flagship_audit.md) | Automated verification audit of the 47 flagship answers |
+| [docs/test-reports/answer_quality_report.md](docs/test-reports/answer_quality_report.md) | 40-query blind v2 evaluation & 20x3 reliability report |
+| [docs/test-reports/answer_review_sheet.md](docs/test-reports/answer_review_sheet.md) | 25-sample blind human review sheet |
