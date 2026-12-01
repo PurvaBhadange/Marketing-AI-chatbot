@@ -46,16 +46,16 @@ const PATH_INTROS = {
       'CJN lets hiring teams present roles on video and judge candidates before scheduling interviews.',
       'How employers hire on CJN:',
       '- Share company culture and teams through a Company Infomercial.',
-      '- Turn job descriptions into JNN video broadcasts with a scan-to-apply QR code.',
+      '- Turn job descriptions into CJN video broadcasts with a scan-to-apply QR code.',
       '- Review student video resumes and proctored group discussion reports from your office.'
     ].join('\n'),
-    bridge: 'Talk to the CJN hiring team to launch JNN job videos and live student evaluations.',
+    bridge: 'Talk to the CJN hiring team to launch CJN job videos and live student evaluations.',
     cta: { id: 'employer_enquiry', label: 'Ask the CJN team', action_type: 'lead_modal', lead_type: 'employer', url: '/r/employer_enquiry?variant=A&path=employer' },
     answer_id: 'emp_reach_students',
     follow_up_chips: [
       'How can an employer reach students on CJN?',
       'What does an employer learn from a CJN group discussion?',
-      'What is Job News Network?'
+      'Can employers watch student video resumes on CJN?'
     ]
   },
   exploring: {
@@ -81,7 +81,7 @@ const PATH_INTROS = {
       'Around the clock on CJN:',
       '- Candidates practice, showcase projects, and pitch live for offers.',
       '- Colleges present their campus and preparation through infomercials and TPO Showcase.',
-      '- Employers share JNN video jobs and watch candidates perform before interviewing.'
+      '- Employers share CJN video job shows and watch candidates perform before interviewing.'
     ].join('\n'),
     bridge: 'Ask about any specific CJN show or role to dive deeper.',
     cta: { id: 'watch_live', label: 'See CJN shows live', url: '/r/watch_live?variant=A&path=tour' },

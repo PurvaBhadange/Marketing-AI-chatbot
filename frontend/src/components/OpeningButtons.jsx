@@ -17,7 +17,7 @@ export default function OpeningButtons({ buttons, onSelectAction }) {
     },
     employer: {
       icon: <Users size={16} className="text-blue-600" />,
-      desc: "Company Infomercial, JNN video JDs, video resumes & remote GDs",
+      desc: "Company Infomercial, CJN video job shows, video resumes & remote GDs",
       accent: "hover:border-blue-300 hover:bg-blue-50/40",
     },
     exploring: {

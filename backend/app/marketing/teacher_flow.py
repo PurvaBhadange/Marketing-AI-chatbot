@@ -97,7 +97,7 @@ def generate_employer_plan() -> dict[str, Any]:
         "title": "CJN Employer Video Hiring Plan",
         "bullets": [
             "Company Infomercial: Introduce your company, background, vacancies, vision, and mission.",
-            "JNN Video Shows: Turn job descriptions into videos with QR codes leading candidates to interviews, assessments, or training.",
+            "CJN Video Job Shows: Turn job descriptions into videos with QR codes leading candidates to interviews, assessments, or training.",
             "Video Resumes & Remote GDs: Watch student video resumes and proctored group discussions live or recorded from your cabin.",
             "Shark Tank for Placement & Offers: Judge live candidate pitches and make offers based on performance.",
         ],

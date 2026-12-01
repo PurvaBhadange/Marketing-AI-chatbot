@@ -86,7 +86,7 @@ entries:
       CJN works like a 24x7 TV network on cjnnow.com where every stage of hiring plays as video shows.
       How it runs end to end:
       - Colleges showcase departments and training in College Infomercial and TPO Showcase.
-      - Employers turn emailed job descriptions into Job News Network (JNN) videos with a QR code.
+      - Employers turn emailed job descriptions into CJN video job shows with a QR code.
       - Candidates build AI video resumes, appear on Talent Parade and join group discussions remotely.
       - Employers watch from their cabins, judge live pitches in Shark Tank for Placement and extend offers.
       What this means for you:
@@ -161,7 +161,7 @@ entries:
       Two market gaps CJN addresses:
       - First, many aspirants need structured preparation for aptitude, technical rounds and interviews before meeting employers.
       - Second, recruiters need to check whether a candidate really knows what their paper resume claims.
-      - Emailed job descriptions often fail to reach students properly, so JNN converts them into video shows.
+      - Emailed job descriptions often fail to reach students properly, so CJN converts them into video shows.
       What this means for you:
       - As a candidate, you build real readiness and demonstrate your skills visibly on Talent Parade and Project Showcase.
       - For colleges and employers, video shows present departments, training and job descriptions with engagement reports and pitches.
@@ -226,7 +226,7 @@ entries:
       CJN works like a 24x7 news channel dedicated to jobs, placements and career preparation.
       Core channels and shows on CJN:
       - College Infomercial and TPO Showcase introduce partner campuses and their training efforts.
-      - Company Infomercial and Job News Network (JNN) present employers and turn job descriptions into videos.
+      - Company Infomercial and CJN job broadcasts present employers and turn job descriptions into videos.
       - Talent Parade, Project Showcase and Shark Tank for Placement let students present and pitch remotely.
       - Training shows, alumni mentoring, Salary Ladder and Offer Room guide preparation and job offers.
       What this means for you:
@@ -271,7 +271,7 @@ entries:
       - Ten industry sectors appear as tiles on the public channel alongside 24/7 video shows.
       What this means for you:
       - Non-tech graduates can present their background in Talent Parade, build video resumes and learn in Offer Room.
-      - Employers outside software can run Company Infomercials and publish JNN video job descriptions with QR codes.
+      - Employers outside software can run Company Infomercials and publish CJN video job shows with QR codes.
     followups:
       - cand_prepare_jobs
       - emp_reach_students
@@ -345,7 +345,7 @@ entries:
       - Present your skills in Talent Parade or pitch in Shark Tank for Placement from college.
       - In Browse Jobs, filter directly by Internship and see matched skills for each role.
       What this means for you:
-      - QR codes under JNN shows take you straight to relevant assessments or interviews in one tap.
+      - QR codes under CJN job shows take you straight to relevant assessments or interviews in one tap.
       - Alumni mentors from your own college can review your resume before you apply.
     followups:
       - cand_project_showcase
@@ -744,12 +744,12 @@ entries:
       Where scanning the QR code takes you:
       - Depending on the show, scanning leads directly to an interview, an assessment or a training session.
       - You can also mark that you are interested in the role shown on screen.
-      - Job News Network (JNN) videos pair company job descriptions with Scan and Apply QR codes for quick access.
+      - CJN job broadcast videos pair company job descriptions with Scan and Apply QR codes for quick access.
       What this means for you:
       - You scan the QR code under a show to enter an interview, assessment or training directly.
       - Scanning QR codes turns live video discovery into an immediate application step.
     followups:
-      - emp_jnn
+      - cand_talent_parade
       - cand_signup_portal
       - cjn_how_it_works
     cta: watch_live
@@ -1101,10 +1101,10 @@ entries:
       - employer recruitment on cjn
       - company kaise hire kare cgn pe
     answer: |
-      Employers reach pre-qualified campus talent on CJN through video company shows, JNN job videos and live assessments.
+      Employers reach pre-qualified campus talent on CJN through video company shows, job broadcasts and live assessments.
       How hiring works for employers:
       - Introduce your company, vacancies, vision and mission in a Company Infomercial.
-      - Convert job descriptions into JNN video shows with QR codes leading students to interviews, assessments or training.
+      - Convert job descriptions into CJN video shows with QR codes leading students to interviews, assessments or training.
       - Watch student video resumes and proctored group discussions live or recorded from your own cabin.
       - Employers hire across IT, financial services, healthcare, retail, manufacturing, logistics and skilling, with self-serve ads also listed for advertisers.
       What this means for you:
@@ -1112,7 +1112,7 @@ entries:
       - Watching candidates communicate in video shows helps employers see what candidates can really do.
     followups:
       - emp_company_infomercial
-      - emp_jnn
+      - emp_video_resumes
       - emp_gd_reports
     cta: employer_enquiry
     closing: Talk to the CJN team about hiring to publish your first Company Infomercial and video JDs.
@@ -1145,7 +1145,7 @@ entries:
       - Candidates learn your mission and company background before scanning to apply or pitching to your team.
       - Sharing your vision and mission motivates candidates to prepare seriously for your roles.
     followups:
-      - emp_jnn
+      - emp_gd_reports
       - emp_judge_candidates
       - emp_reach_students
     cta: employer_enquiry
@@ -1169,20 +1169,20 @@ entries:
       - job description to video show
       - channel 4 job news cgn
     answer: |
-      JNN stands for Job News Network, the CJN show that turns written job descriptions into engaging videos with QR codes.
-      How JNN works:
-      - Listed as channel 4 on CJN Live TV, JNN replaces plain emailed job descriptions with visual job broadcasts.
-      - Under every JNN video, a QR code takes students straight to an interview, an assessment or training.
+      On CJN, Job News (JNN) is the show that turns written job descriptions into videos with QR codes.
+      How CJN Job News works:
+      - Listed as channel 4 on CJN Live TV, CJN replaces plain emailed job descriptions with visual job broadcasts.
+      - Under every CJN job broadcast video, a QR code takes students straight to an interview, an assessment or training.
       - Students can also indicate interest directly after scanning the code under the broadcast.
       What this means for you:
-      - Your job openings stand out clearly to students instead of sitting unread in college email threads.
+      - Your job openings stand out clearly on CJN instead of sitting unread in college email threads.
       - Every screen converts viewer interest immediately into structured candidate action.
     followups:
       - emp_reach_students
       - emp_gd_reports
       - cand_qr_codes
     cta: employer_enquiry
-    closing: Ask the CJN team about turning your active job descriptions into JNN video shows.
+    closing: Ask the CJN team about turning your active job descriptions into CJN video shows.
     facts_used:
       - "Section 5"
       - "Section 6.3"
@@ -1475,10 +1475,10 @@ entries:
       - recruiter first step on cgn
       - employer onboarding roadmap cjn
     answer: |
-      Begin with a Company Infomercial and JNN video job shows so pre-qualified campus talent discovers your roles visually.
+      Begin with a Company Infomercial and CJN video job shows so pre-qualified campus talent discovers your roles visually.
       Recommended employer hiring workflow:
       - Step 1: Introduce your company background, vacancies, compulsory vision and mission in a Company Infomercial.
-      - Step 2: Publish job descriptions through Job News Network (JNN) with Scan and Apply QR codes.
+      - Step 2: Publish job descriptions on CJN's job broadcast channel with Scan and Apply QR codes.
       - Step 3: Review student video resumes, Talent Parade clips and proctored remote GD reports from your cabin.
       - Step 4: Judge live candidate pitches on Shark Tank for Placement and extend offers through Offer Room.
       What this means for you:
@@ -1486,10 +1486,10 @@ entries:
       - Sharing your vision and mission motivates candidates to prepare seriously for your roles.
     followups:
       - emp_company_infomercial
-      - emp_jnn
+      - emp_video_resumes
       - emp_gd_reports
     cta: employer_enquiry
-    closing: Talk to the CJN team about hiring to plan your Company Infomercial and JNN rollout.
+    closing: Talk to the CJN team about hiring to plan your Company Infomercial and CJN video rollout.
     facts_used:
       - "Section 4.7"
       - "Section 6.2"

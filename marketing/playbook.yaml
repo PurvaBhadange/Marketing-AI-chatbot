@@ -12,7 +12,7 @@ personas:
   employer:
     description: "Companies, HR managers, and recruiters."
     primary_path: "employer"
-    key_hook: "Turn job descriptions into JNN videos and evaluate talent remotely."
+    key_hook: "Turn job descriptions into CJN videos and evaluate talent remotely."
 
 opening:
   variants:
@@ -52,12 +52,12 @@ opening:
         CJN lets hiring teams present roles on video and judge candidates before scheduling interviews.
         How employers hire on CJN:
         - Share company culture and teams through a Company Infomercial.
-        - Turn job descriptions into JNN video broadcasts with a scan-to-apply QR code.
+        - Turn job descriptions into CJN video broadcasts with a scan-to-apply QR code.
         - Review video resumes and proctored group discussion reports from your office.
       chips:
         - "How can an employer reach students on CJN?"
         - "What does an employer learn from a CJN group discussion?"
-        - "What is Job News Network?"
+        - "Can employers watch student video resumes on CJN?"
     - label: "Just exploring CJN"
       path: "exploring"
       icon: "compass"
@@ -79,7 +79,7 @@ opening:
         Around the clock on CJN:
         - Candidates practice, showcase projects, and pitch live for offers.
         - Colleges present their campus and preparation through infomercials and TPO Showcase.
-        - Employers share JNN video jobs and watch candidates perform before interviewing.
+        - Employers share CJN video job shows and watch candidates perform before interviewing.
       chips:
         - "How does CJN work?"
         - "What is Talent Parade?"
@@ -134,7 +134,7 @@ bridges:
     B: "Talk to the CJN team about showcasing your college and managing campus drives."
   employer:
     A: "Talk to the CJN team about sharing video job descriptions and watching live rounds."
-    B: "Connect with the CJN team to explore Company Infomercials and JNN video shows."
+    B: "Connect with the CJN team to explore Company Infomercials and CJN video shows."
   exploring:
     A: "Watch the live channel on cjnnow.com or ask about any CJN show."
     B: "Explore how CJN works for candidates, colleges, and employers."

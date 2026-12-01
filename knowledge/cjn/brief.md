@@ -18,7 +18,7 @@
 ## Shows
 - College Infomercial (College to employers): The college introduces its departments, labs, students and technologies.
 - Company Infomercial (Employer to colleges and candidates): The employer shares its name, background, vacancies, vision and mission.
-- JNN (Job News Network) (Employers to students): Job descriptions become videos with a QR code.
+- Job News (Employers to students): Job descriptions become CJN video shows with a QR code.
 - Group Discussion (Students and employers): Students stream a GD; employers watch live or recorded.
 - Talent Parade (Students, viewed by candidates, teachers and employers): Students present themselves.
 - TPO Showcase (TPO to employers): The TPO explains training and preparation efforts.

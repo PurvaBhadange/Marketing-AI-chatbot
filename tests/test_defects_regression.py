@@ -153,3 +153,32 @@ def test_d10_footer_disclaimer_updated():
     chat_input = (REPO_ROOT / "frontend" / "src" / "components" / "ChatInput.jsx").read_text(encoding="utf-8")
     assert "AI assistant for CJN. Answers are based on CJN information." in chat_input
     assert "Confidential & safe • Verified partner facts" not in chat_input
+
+
+@pytest.mark.asyncio
+async def test_cjn_focus_no_unprompted_jnn():
+    queries = [
+        "What is CJN?",
+        "How does CJN work?",
+        "Give me a 30-second tour of CJN",
+        "How can an employer reach students on CJN?",
+        "Which CJN feature should an employer use first?",
+        "How should recruiters turn job descriptions into videos on CJN?",
+    ]
+    for q in queries:
+        res = await answer_engine.answer(q, session_id="reg_cjn_focus")
+        combined = " ".join([
+            res.get("answer", ""),
+            res.get("bridge") or "",
+            " ".join(res.get("follow_up_chips") or []),
+        ])
+        assert not re.search(r"\bJNN\b", combined), f"Unexpected JNN mention for '{q}': {combined}"
+
+    for rel_path in (
+        "frontend/src/App.jsx",
+        "frontend/src/components/OpeningButtons.jsx",
+        "marketing/playbook.yaml",
+        "backend/app/marketing/personal_guide.py",
+    ):
+        txt = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+        assert not re.search(r"\bJNN\b", txt), f"Unexpected JNN mention in UI/playbook file: {rel_path}"

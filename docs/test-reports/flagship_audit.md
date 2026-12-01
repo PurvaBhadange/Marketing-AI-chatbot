@@ -27,11 +27,11 @@ Total Flagship Entries: **47**
 - (0.43/0.57) `Employers see what you know and how you present projects, not just static resumes.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
 - (0.36/0.82) `Watch the live channel on cjnnow.com to see how video shows replace static applications.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 
-## `cjn_how_it_works` (135 words)
+## `cjn_how_it_works` (134 words)
 - (0.43/0.93) `CJN works like a 24x7 TV network on cjnnow.com where every stage of hiring plays as video shows.` <- [Sec 1.1] **One line:** CJN (Continuous Job Network) is a TV and streaming platform where everything related t
 - **ALLOWLIST**: `How it runs end to end:`
 - (1.00/1.00) `Colleges showcase departments and training in College Infomercial and TPO Showcase.` <- [Sec 1.1] **Two minutes for a college:** CJN helps your college show employers what it offers. In a College In
-- (0.83/0.83) `Employers turn emailed job descriptions into Job News Network (JNN) videos with a QR code.` <- [Sec 11.2] Q: What is JNN? A: JNN is the CJN Job News Network. Employers' job descriptions are turned into vide
+- (0.82/0.82) `Employers turn emailed job descriptions into CJN video job shows with a QR code.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
 - (0.42/0.92) `Candidates build AI video resumes, appear on Talent Parade and join group discussions remotely.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 - (0.73/0.91) `Employers watch from their cabins, judge live pitches in Shark Tank for Placement and extend offers.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 - **ALLOWLIST**: `What this means for you:`
@@ -56,7 +56,7 @@ Total Flagship Entries: **47**
 - **ALLOWLIST**: `Two market gaps CJN addresses:`
 - (0.38/0.54) `First, many aspirants need structured preparation for aptitude, technical rounds and interviews before meeting employers.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
 - (0.40/0.50) `Second, recruiters need to check whether a candidate really knows what their paper resume claims.` <- [Sec 3] Side two: someone must check whether a candidate really knows what they claim. CJN asks students to 
-- (0.79/0.86) `Emailed job descriptions often fail to reach students properly, so JNN converts them into video shows.` <- [Sec 10] | Emailed job descriptions | CJN converts them into video shows with QR codes so they reach students
+- (0.86/0.86) `Emailed job descriptions often fail to reach students properly, so CJN converts them into video shows.` <- [Sec 10] | Emailed job descriptions | CJN converts them into video shows with QR codes so they reach students
 - **ALLOWLIST**: `What this means for you:`
 - (0.45/0.45) `As a candidate, you build real readiness and demonstrate your skills visibly on Talent Parade and Project Showcase.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
 - (0.58/0.83) `For colleges and employers, video shows present departments, training and job descriptions with engagement reports and pitches.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
@@ -73,11 +73,11 @@ Total Flagship Entries: **47**
 - (0.50/0.80) `Instead of passive job searches, job-related content plays continuously for candidates, colleges and employers.` <- [Sec 1] The idea for CJN comes from CNN, the news channel that shows news 24 hours a day. CJN is a channel w
 - (0.42/0.75) `Tune into CJN Live TV anytime at cjnnow.com to experience the continuous channel format.` <- [Sec 5] Continuous live broadcast: people tune in like a TV channel all day, and jobs are discovered, not se
 
-## `cjn_tour_30s` (129 words)
+## `cjn_tour_30s` (128 words)
 - (0.55/0.91) `CJN works like a 24x7 news channel dedicated to jobs, placements and career preparation.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
 - **ALLOWLIST**: `Core channels and shows on CJN:`
 - (0.78/0.78) `College Infomercial and TPO Showcase introduce partner campuses and their training efforts.` <- [Sec 11.3] Q: How will CJN help our college placements? A: CJN lets your college introduce itself in a College 
-- (0.67/1.00) `Company Infomercial and Job News Network (JNN) present employers and turn job descriptions into videos.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
+- (0.73/0.91) `Company Infomercial and CJN job broadcasts present employers and turn job descriptions into videos.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
 - (0.75/1.00) `Talent Parade, Project Showcase and Shark Tank for Placement let students present and pitch remotely.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
 - (0.75/1.00) `Training shows, alumni mentoring, Salary Ladder and Offer Room guide preparation and job offers.` <- [Sec 11.1] Q: What are the CJN shows? A: CJN shows include College Infomercial, Company Infomercial, JNN (Job N
 - **ALLOWLIST**: `What this means for you:`
@@ -93,7 +93,7 @@ Total Flagship Entries: **47**
 - (0.64/0.73) `Ten industry sectors appear as tiles on the public channel alongside 24/7 video shows.` <- [Sec 8.1] The CJN home page shows tiles for 10 industry sectors, a 24/7 live career channel and video-first hi
 - **ALLOWLIST**: `What this means for you:`
 - (0.46/0.92) `Non-tech graduates can present their background in Talent Parade, build video resumes and learn in Offer Room.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
-- (0.54/0.77) `Employers outside software can run Company Infomercials and publish JNN video job descriptions with QR codes.` <- [Sec 11.4] Q: How can an employer reach students on CJN? A: An employer can introduce the company in a Company 
+- (0.54/0.77) `Employers outside software can run Company Infomercials and publish CJN video job shows with QR codes.` <- [Sec 11.4] Q: How can an employer reach students on CJN? A: An employer can introduce the company in a Company 
 - (0.44/0.78) `Create your candidate profile on CJN to match your field with live video shows.` <- [Sec 2] CJN is not a job portal. CJN is not like Naukri or LinkedIn. CJN does not work as 'employer posts a 
 
 ## `cand_prepare_jobs` (128 words)
@@ -110,7 +110,7 @@ Total Flagship Entries: **47**
 - **ALLOWLIST**: `Ready to start?`
 - (0.25/0.50) `Join as a candidate and pick the show that matches your next preparation goal.` <- [Sec 1.1] **Two minutes for a college:** CJN helps your college show employers what it offers. In a College In
 
-## `cand_internship_search` (135 words)
+## `cand_internship_search` (136 words)
 - (0.36/0.79) `CJN helps third-year students prepare early, showcase hands-on projects and discover internship openings in video.` <- [Sec 11.2] Q: I am a third-year BTech student searching for an internship. How can CJN help me? A: CJN has trai
 - **ALLOWLIST**: `How CJN supports your internship search:`
 - (0.70/1.00) `Watch training shows for aptitude and technical rounds, and practise coding in the Practice section.` <- [Sec 4.7] Prepare: watch CJN training shows for aptitude, interview and technical rounds, take the weekly apti
@@ -118,7 +118,7 @@ Total Flagship Entries: **47**
 - (0.89/1.00) `Present your skills in Talent Parade or pitch in Shark Tank for Placement from college.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
 - (0.60/0.90) `In Browse Jobs, filter directly by Internship and see matched skills for each role.` <- [Sec 11.2] Q: Can I filter jobs on CJN? A: Yes. CJN Browse Jobs has search and filters for Matching, All, Full 
 - **ALLOWLIST**: `What this means for you:`
-- (0.58/0.83) `QR codes under JNN shows take you straight to relevant assessments or interviews in one tap.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
+- (0.62/0.85) `QR codes under CJN job shows take you straight to relevant assessments or interviews in one tap.` <- [Sec 1.1] **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can pr
 - (0.50/1.00) `Alumni mentors from your own college can review your resume before you apply.` <- [Sec 8.2] Find a Mentor: alumni mentors from your own college, ranked by fit with your skills and goals. The c
 - (0.60/0.80) `Set up your candidate profile on CJN with your college name and target internship skills.` <- [Sec 11.2] Q: How do I find a mentor on CJN? A: The CJN candidate portal has a Find a Mentor section that ranks
 
@@ -251,12 +251,12 @@ Total Flagship Entries: **47**
 - (0.40/0.90) `Built-in proctoring helps keep remote group discussions fair for every student.` <- [Sec 1.1] **Two minutes for a college:** CJN helps your college show employers what it offers. In a College In
 - (0.40/0.90) `Watch channel 3 on cjnnow.com to see how CJN Group Discussion rounds are structured.` <- [Sec 1.1] **Two minutes for a college:** CJN helps your college show employers what it offers. In a College In
 
-## `cand_qr_codes` (128 words)
+## `cand_qr_codes` (127 words)
 - (0.42/0.67) `Every CJN video show displays a QR code underneath that takes you straight to the next action.` <- [Sec 11.1] Q: What is the QR code under a CJN show? A: The QR code under a CJN show takes you to an interview, 
 - **ALLOWLIST**: `Where scanning the QR code takes you:`
 - (0.67/0.89) `Depending on the show, scanning leads directly to an interview, an assessment or a training session.` <- [Sec 11.2] Q: What happens when I scan the QR code under a CJN show? A: Scanning the QR code takes you to an in
 - (0.20/0.80) `You can also mark that you are interested in the role shown on screen.` <- [Sec 1] Under CJN shows, a QR code is displayed. Scanning it takes the candidate to an interview, an assessm
-- (0.50/0.86) `Job News Network (JNN) videos pair company job descriptions with Scan and Apply QR codes for quick access.` <- [Sec 6.15] | JNN (Job News Network) | Employers to students | Job descriptions become videos with a QR code | J
+- (0.46/0.85) `CJN job broadcast videos pair company job descriptions with Scan and Apply QR codes for quick access.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 - **ALLOWLIST**: `What this means for you:`
 - (0.80/0.80) `You scan the QR code under a show to enter an interview, assessment or training directly.` <- [Sec 9] Candidates can scan the QR code under a show to go to an interview, an assessment or training.
 - (0.45/0.82) `Scanning QR codes turns live video discovery into an immediate application step.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
@@ -376,11 +376,11 @@ Total Flagship Entries: **47**
 - (0.30/0.70) `Your placement team tracks every drive and offer cleanly inside one platform.` <- [Sec 4.2] The CJN home page describes a built-in placement office, a full TPO workflow with drives, offers and
 - (0.50/0.70) `Talk to the CJN team through our enquiry form for confirmed college onboarding steps.` <- [Sec 11.3] Q: How can our college join CJN? A: The CJN home page has a For Colleges section and a Contact optio
 
-## `emp_reach_students` (142 words)
-- (0.62/0.94) `Employers reach pre-qualified campus talent on CJN through video company shows, JNN job videos and live assessments.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
+## `emp_reach_students` (141 words)
+- (0.60/0.87) `Employers reach pre-qualified campus talent on CJN through video company shows, job broadcasts and live assessments.` <- [Sec 4.3] On the CJN home page, employers can post jobs as AI video JDs, run branded company shows and reach p
 - **ALLOWLIST**: `How hiring works for employers:`
 - (0.83/1.00) `Introduce your company, vacancies, vision and mission in a Company Infomercial.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
-- (0.57/0.86) `Convert job descriptions into JNN video shows with QR codes leading students to interviews, assessments or training.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
+- (0.64/0.86) `Convert job descriptions into CJN video shows with QR codes leading students to interviews, assessments or training.` <- [Sec 10] | Emailed job descriptions | CJN converts them into video shows with QR codes so they reach students
 - (0.73/0.91) `Watch student video resumes and proctored group discussions live or recorded from your own cabin.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 - (0.67/0.87) `Employers hire across IT, financial services, healthcare, retail, manufacturing, logistics and skilling, with self-serve ads also listed for advertisers.` <- [Sec 4.3] The CJN home page says employers hire on CJN across sectors such as financial services, IT and techn
 - **ALLOWLIST**: `What this means for you:`
@@ -399,16 +399,16 @@ Total Flagship Entries: **47**
 - (0.38/0.50) `Sharing your vision and mission motivates candidates to prepare seriously for your roles.` <- [Sec 6.2] Vision and mission are compulsory in a CJN Company Infomercial because they motivate candidates.
 - (0.44/0.67) `Connect with the CJN team to set up your Company Infomercial for partner colleges.` <- [Sec 4.3] On the CJN home page, employers can post jobs as AI video JDs, run branded company shows and reach p
 
-## `emp_jnn` (121 words)
-- (0.60/0.87) `JNN stands for Job News Network, the CJN show that turns written job descriptions into engaging videos with QR codes.` <- [Sec 11.2] Q: What is JNN? A: JNN is the CJN Job News Network. Employers' job descriptions are turned into vide
-- **ALLOWLIST**: `How JNN works:`
-- (0.38/0.62) `Listed as channel 4 on CJN Live TV, JNN replaces plain emailed job descriptions with visual job broadcasts.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
-- (0.67/0.92) `Under every JNN video, a QR code takes students straight to an interview, an assessment or training.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
+## `emp_jnn` (123 words)
+- (0.67/0.92) `On CJN, Job News (JNN) is the show that turns written job descriptions into videos with QR codes.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
+- **ALLOWLIST**: `How CJN Job News works:`
+- (0.33/0.58) `Listed as channel 4 on CJN Live TV, CJN replaces plain emailed job descriptions with visual job broadcasts.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
+- (0.64/0.93) `Under every CJN job broadcast video, a QR code takes students straight to an interview, an assessment or training.` <- [Sec 1.1] **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, empl
 - (0.33/0.56) `Students can also indicate interest directly after scanning the code under the broadcast.` <- [Sec 1] Under CJN shows, a QR code is displayed. Scanning it takes the candidate to an interview, an assessm
 - **ALLOWLIST**: `What this means for you:`
-- (0.36/0.55) `Your job openings stand out clearly to students instead of sitting unread in college email threads.` <- [Sec 1.1] **Two minutes for a college:** CJN helps your college show employers what it offers. In a College In
+- (0.36/0.55) `Your job openings stand out clearly on CJN instead of sitting unread in college email threads.` <- [Sec 1.1] **Two minutes for a college:** CJN helps your college show employers what it offers. In a College In
 - (0.20/0.60) `Every screen converts viewer interest immediately into structured candidate action.` <- [Sec 5] Normally a company emails a job description to colleges. CJN converts that information into a video 
-- (0.50/0.92) `Ask the CJN team about turning your active job descriptions into JNN video shows.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
+- (0.55/0.91) `Ask the CJN team about turning your active job descriptions into CJN video shows.` <- [Sec 10] | Emailed job descriptions | CJN converts them into video shows with QR codes so they reach students
 
 ## `emp_gd_reports` (130 words)
 - (0.62/0.85) `Employers watch CJN group discussions live or recorded from their cabins and receive structured proctoring and knowledge reports.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
@@ -504,17 +504,17 @@ Total Flagship Entries: **47**
 - (0.50/0.58) `Your placement office sees all student data in one place, keeps an employer roster and tracks placements.` <- [Sec 11.3] Q: How will CJN help our college placements? A: CJN lets your college introduce itself in a College 
 - (0.56/0.56) `Talk to the CJN team about your college to start setting up your College Infomercial.` <- [Sec 10.1] **Calls to action:** Join as a candidate. Watch the live channel. Talk to the CJN team about your co
 
-## `rec_employer` (142 words)
-- (0.43/0.50) `Begin with a Company Infomercial and JNN video job shows so pre-qualified campus talent discovers your roles visually.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
+## `rec_employer` (143 words)
+- (0.50/0.50) `Begin with a Company Infomercial and CJN video job shows so pre-qualified campus talent discovers your roles visually.` <- [Sec 4.3] On the CJN home page, employers can post jobs as AI video JDs, run branded company shows and reach p
 - **ALLOWLIST**: `Recommended employer hiring workflow:`
 - (0.67/0.89) `Step 1: Introduce your company background, vacancies, compulsory vision and mission in a Company Infomercial.` <- [Sec 6.2] In the Company Infomercial, the employer shows its name, background, vacancies, vision and mission.
-- (0.50/0.67) `Step 2: Publish job descriptions through Job News Network (JNN) with Scan and Apply QR codes.` <- [Sec 6.15] | JNN (Job News Network) | Employers to students | Job descriptions become videos with a QR code | J
+- (0.55/0.55) `Step 2: Publish job descriptions on CJN's job broadcast channel with Scan and Apply QR codes.` <- [Sec 11.4] Q: How can an employer reach students on CJN? A: An employer can introduce the company in a Company 
 - (0.38/0.46) `Step 3: Review student video resumes, Talent Parade clips and proctored remote GD reports from your cabin.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 - (0.62/0.85) `Step 4: Judge live candidate pitches on Shark Tank for Placement and extend offers through Offer Room.` <- [Sec 1.1] **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Compan
 - **ALLOWLIST**: `What this means for you:`
 - (0.36/0.64) `Employers see whether a candidate has real knowledge and watch candidates remotely from their own cabin.` <- [Sec 6.4] In CJN Group Discussion, students stream from their home or college. Employers watch from their own 
 - (0.38/0.50) `Sharing your vision and mission motivates candidates to prepare seriously for your roles.` <- [Sec 6.2] Vision and mission are compulsory in a CJN Company Infomercial because they motivate candidates.
-- (0.50/0.50) `Talk to the CJN team about hiring to plan your Company Infomercial and JNN rollout.` <- [Sec 10.1] **Calls to action:** Join as a candidate. Watch the live channel. Talk to the CJN team about your co
+- (0.50/0.50) `Talk to the CJN team about hiring to plan your Company Infomercial and CJN video rollout.` <- [Sec 10.1] **Calls to action:** Join as a candidate. Watch the live channel. Talk to the CJN team about your co
 
 ## `pol_no_guarantee` (130 words)
 - (0.38/0.62) `I cannot promise a job or any fixed salary, and nobody honestly can.` <- [Sec 11.6] Q: Will CJN guarantee me a job? A: I can't promise a job, and nobody can. CJN offers shows and tools

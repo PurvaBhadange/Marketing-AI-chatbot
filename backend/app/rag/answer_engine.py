@@ -65,10 +65,10 @@ _CLOSING_POOL: dict[str, list[str]] = {
         "Request a college walkthrough with the CJN team to showcase your placement efforts.",
     ],
     "employer": [
-        "Share your hiring focus with the CJN team to explore JNN videos and campus evaluation.",
+        "Share your hiring focus with the CJN team to explore CJN job videos and campus evaluation.",
         "Connect with the CJN team to set up a Company Infomercial or live pitching session.",
         "Ask about reviewing student video resumes or proctored group discussion reports next.",
-        "Reach out to the CJN team to launch a JNN hiring show for your open roles.",
+        "Reach out to the CJN team to launch a CJN hiring show for your open roles.",
     ],
     "all": [
         "Tell me if you are a student, a college or an employer, and I will focus on what helps you most.",
@@ -124,7 +124,8 @@ Answer Pattern & Rules (Binding):
 5. Trainers present sessions and CJN streams them as a supplement. Say 'weekly aptitude test', never 'tech placement quiz'. Always write CJN, never CGN.
 6. Never promise a job, salary, or outcome. Never use promise words (fastest, best, guaranteed, instantly, proven, assured).
 7. Do not name competitor brands unless the user named them first; compare by category (job portals, course platforms, video-meeting tools).
-8. Never invent phone numbers or emails. Qualify AI Interview prices strictly as 'listed on the CJN portal at the moment' and 'prices can change', never 'captured'. State ONLY facts present in the Brief or Retrieved Context."""
+8. Never invent phone numbers or emails. Qualify AI Interview prices strictly as 'listed on the CJN portal at the moment' and 'prices can change', never 'captured'. State ONLY facts present in the Brief or Retrieved Context.
+9. Focus strictly on CJN (Continuous Job Network) across every answer. Refer to job broadcasts as CJN video job shows and do NOT mention JNN unless the user explicitly asks what JNN means."""
 
 
 def _load_static_system_prompt() -> str:
@@ -162,7 +163,18 @@ def _norm_for_flagship(text: str) -> str:
     return re.sub(r"\s+", " ", q).strip()
 
 
-def _extract_clean_chunk_text(chunk: dict[str, Any]) -> str:
+def _focus_on_cjn(text: str, user_query: str = "") -> str:
+    """Keep answers centered on CJN rather than JNN unless the user explicitly asked about JNN."""
+    low_q = (user_query or "").lower()
+    if "jnn" in low_q or "job news" in low_q:
+        return text
+    out = re.sub(r"\bJob News Network\s*\(JNN\)\s*", "CJN ", text)
+    out = re.sub(r"\bJob News Network\b", "CJN video job shows", out)
+    out = re.sub(r"\bJNN\b", "CJN", out)
+    return re.sub(r"CJN\s+CJN\b", "CJN", out)
+
+
+def _extract_clean_chunk_text(chunk: dict[str, Any], user_query: str = "") -> str:
     txt = chunk.get("text", "")
     # Strip both "Q: ... A: ..." and stray "A:" / "Q:" prefixes (D2, D3)
     m = re.match(r"^(?:Q:\s*.+?\s+)?A:\s*(.+)$", txt, flags=re.DOTALL | re.IGNORECASE)
@@ -171,7 +183,7 @@ def _extract_clean_chunk_text(chunk: dict[str, Any]) -> str:
     txt = re.sub(r"(?:^|\n)\s*(?:Q:|A:|Next step:)\s*", "\n", txt, flags=re.IGNORECASE).strip()
     txt = re.sub(r"^\[Section[^\]]+\]\s*", "", txt).strip()
     txt = re.sub(r"\bcaptured\b", "listed on the portal", txt, flags=re.IGNORECASE)
-    return txt
+    return _focus_on_cjn(txt, user_query)
 
 
 def _split_compound_clauses(query: str) -> list[str] | None:
@@ -446,8 +458,12 @@ class AnswerEngineV2:
                     return False
             return True
 
+        allow_jnn = "jnn" in current_query.lower() or "job news" in current_query.lower()
+
         chips: list[str] = []
         for fid in followup_ids:
+            if not allow_jnn and fid == "emp_jnn":
+                continue
             target = self._flagship_by_id.get(fid)
             if target and target.get("questions"):
                 q_cand = target["questions"][0]
@@ -458,6 +474,8 @@ class AnswerEngineV2:
         if len(chips) < 3:
             target_aud = audience if audience in ("candidate", "college", "employer") else "candidate"
             for entry in self._flagship_entries:
+                if not allow_jnn and entry.get("id") == "emp_jnn":
+                    continue
                 if entry.get("audience") in (target_aud, "all") and entry.get("questions"):
                     q_cand = entry["questions"][0]
                     if _is_fresh(q_cand) and q_cand not in chips:
@@ -561,7 +579,7 @@ class AnswerEngineV2:
         user_profile: dict[str, Any],
         last_turns: list[dict[str, str]],
     ) -> tuple[str, list[str]]:
-        clean_fact_lines = [_extract_clean_chunk_text(ch) for ch in chunks[:4]]
+        clean_fact_lines = [_extract_clean_chunk_text(ch, query) for ch in chunks[:4]]
         facts_str = _truncate_tokens("\n".join(clean_fact_lines), 300)
 
         vp_entries = playbook.retrieve_playbook_entries(query, role=audience)
@@ -779,7 +797,7 @@ class AnswerEngineV2:
         for ch in chunks:
             if ch.get("metadata", {}).get("record_type") == "qa_question":
                 continue
-            txt = _extract_clean_chunk_text(ch)
+            txt = _extract_clean_chunk_text(ch, clean_q)
             if not txt or txt.rstrip().endswith("?") or len(txt.split()) < 6:
                 continue
             if txt not in cleaned_chunks:
@@ -864,11 +882,12 @@ class AnswerEngineV2:
             ["col_infomercial", "col_tpo_showcase", "col_campus_drives"]
             if audience == "college"
             else (
-                ["emp_infomercial", "emp_jnn", "emp_gd_reports"]
+                ["emp_company_infomercial", "emp_reach_students", "emp_gd_reports"]
                 if audience == "employer"
                 else ["cand_talent_parade", "cand_shark_tank", "cand_ai_interview"]
             )
         )
+        final_ans = _focus_on_cjn(final_ans, clean_q)
         res = {
             "answer": final_ans,
             "tier": "tier_2_rag_llm" if verified else "tier_2_rag_fallback",

@@ -11,7 +11,7 @@ def generate_personal_plan(profile: dict[str, Any]) -> dict[str, Any]:
       Shark Tank for Placement, alumni mentoring, Offer Room, QR codes under shows,
       AI Interview (paid; prices are a snapshot).
     - Colleges: College Infomercial, TPO Showcase, custom shows, student data in one place, drives.
-    - Employers: Company Infomercial, JNN job shows with QR codes, video resumes,
+    - Employers: Company Infomercial, CJN video job shows with QR codes, video resumes,
       remote GD viewing, Shark Tank for Placement, and offers.
     """
     role = str(profile.get("role", "candidate")).lower()
@@ -30,7 +30,7 @@ def generate_personal_plan(profile: dict[str, Any]) -> dict[str, Any]:
     elif any(k in role for k in ("employer", "recruiter", "hr", "company")):
         plan_title = "CJN Employer Hiring & Show Plan"
         step1 = "Introduce your company, vacancies, vision, and mission in a Company Infomercial."
-        step2 = "Publish job descriptions as JNN video shows with QR codes so candidates can scan to interview or take an assessment."
+        step2 = "Publish job descriptions as CJN video shows with QR codes so candidates can scan to interview or take an assessment."
         step3 = "Watch student video resumes and proctored group discussions remotely from your cabin, judge Shark Tank for Placement pitches, and make offers."
         cta1_title = "Talk to the CJN team"
         cta1_url = settings.CJN_EMPLOYER_URL or settings.CJN_URL
