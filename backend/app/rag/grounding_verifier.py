@@ -28,7 +28,17 @@ def sanitize_wording(text: str) -> str:
     out = re.sub(r"\bcgn\b", "CJN", out)
     out = re.sub(r"\btech\s+placement\s+quiz\b", "weekly aptitude test", out, flags=re.IGNORECASE)
     out = out.replace("**", "").replace("##", "").replace("`", "")
-    out = re.sub(r"^\s*[-*]\s+", "", out, flags=re.MULTILINE)
+    # Normalize asterisk/numbered markdown bullets to plain '- ' bullets while preserving '- '
+    out = re.sub(r"^\s*\*\s+", "- ", out, flags=re.MULTILINE)
+    out = re.sub(r"^(?:Q:|A:|Next step:)\s*", "", out, flags=re.MULTILINE | re.IGNORECASE)
+    # Remove forbidden filler openers if an LLM slips them in
+    out = re.sub(
+        r"^(?:I can provide that information[.!,:]*\s*|Certainly[.!,:]*\s*|Sure[.!,:]*\s*|Great question[.!,:]*\s*|Of course[.!,:]*\s*|Here is (?:what I found|the answer)[.!,:]*\s*)",
+        "",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(r"\bcaptured\b", "listed on the portal", out, flags=re.IGNORECASE)
     return re.sub(r"\n{3,}", "\n\n", out).strip()
 
 
@@ -61,6 +71,14 @@ def verify_grounding(
     # 1. Markdown check
     if "**" in response_text or "##" in response_text or "`" in response_text:
         return False, "raw_markdown_detected"
+
+    # 1b. Forbidden structural artifacts / defect markers (D2, D4, D7)
+    if re.search(r"(?:^|\s)(?:Q:|A:|Next step:)", response_text, re.IGNORECASE):
+        return False, "forbidden_raw_qa_or_next_step_marker"
+    if re.search(r"\bcaptured\b", low_resp):
+        return False, "forbidden_captured_wording"
+    if re.search(r"watch\s+(?:your\s+)?project\s+showcase", low_resp) or re.search(r"watch\s+(?:the\s+)?ai\s+interview", low_resp):
+        return False, "forbidden_invented_watch_action"
 
     # 2. CGN check
     if re.search(r"\bcgn\b", low_resp):

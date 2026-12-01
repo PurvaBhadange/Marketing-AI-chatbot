@@ -1,7 +1,53 @@
 import React, { useState } from 'react';
-import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase, ArrowRight, CornerDownRight, Sparkles } from 'lucide-react';
+import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Briefcase, ArrowRight, CornerDownRight } from 'lucide-react';
 import OpeningButtons from './OpeningButtons';
 import DynamicAvatar from './DynamicAvatar';
+
+function StructuredAnswer({ content }) {
+  const lines = (content || '').split('\n');
+  let hookRendered = false;
+
+  return (
+    <div className="max-w-[65ch] space-y-1.5 text-slate-800 selection:bg-blue-100">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return null;
+
+        if (line.startsWith('- ')) {
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-0.5 text-xs leading-relaxed text-slate-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600/80 mt-1.5 shrink-0" />
+              <span>{line.slice(2).trim()}</span>
+            </div>
+          );
+        }
+
+        if (line.endsWith(':') && line.split(/\s+/).length <= 8) {
+          return (
+            <p key={idx} className="text-[11px] font-semibold text-slate-900 pt-1.5">
+              {line}
+            </p>
+          );
+        }
+
+        if (!hookRendered && idx === 0) {
+          hookRendered = true;
+          return (
+            <p key={idx} className="text-[13px] font-medium text-slate-900 leading-relaxed">
+              {line}
+            </p>
+          );
+        }
+
+        return (
+          <p key={idx} className="text-xs text-slate-700 leading-relaxed">
+            {line}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function MessageBubble({ message, onFeedback, onSelectAction, onSendMessage, onOpenLeadModal }) {
   const isUser = message.sender === 'user';
@@ -11,14 +57,14 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
     if (feedbackGiven === rating) return;
     setFeedbackGiven(rating);
     if (onFeedback && message.id) {
-      onFeedback(message.id, rating);
+      onFeedback(message.id, rating, message.answer_id || null);
     }
   };
 
   if (isUser) {
     return (
       <div className="flex justify-end mb-4 animate-in fade-in duration-200">
-        <div className="max-w-[85%] sm:max-w-[72%] bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white px-4 py-3 rounded-2xl rounded-tr-xs text-xs leading-relaxed shadow-xs border border-slate-800">
+        <div className="max-w-[85%] sm:max-w-[72%] bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-tr-xs text-xs leading-relaxed shadow-xs">
           {message.content}
         </div>
       </div>
@@ -88,9 +134,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
             </span>
           </div>
         ) : (
-          <div className="text-slate-800 leading-relaxed whitespace-pre-wrap text-xs selection:bg-blue-100">
-            {message.content}
-          </div>
+          <StructuredAnswer content={message.content} />
         )}
 
         {/* Initial 4 quick-reply buttons (if on welcome message) */}
@@ -113,20 +157,20 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
               <button
                 type="button"
                 onClick={() => onOpenLeadModal(message.cta.lead_type || 'college')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium text-xs transition-all shadow-xs hover:shadow-md active:scale-98 group cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition-colors shadow-xs group cursor-pointer"
               >
                 <span>{message.cta.label}</span>
-                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
               </button>
             ) : (
               <a
                 href={message.cta.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium text-xs transition-all shadow-xs hover:shadow-md active:scale-98 group cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition-colors shadow-xs group cursor-pointer"
               >
                 <span>{message.cta.label}</span>
-                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
               </a>
             )}
             {message.cta.note && (

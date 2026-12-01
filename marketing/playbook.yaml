@@ -16,41 +16,74 @@ personas:
 
 opening:
   variants:
-    A: "Hi there! I'm the CJN assistant for Continuous Job Network. Ask me how CJN works for candidates, colleges, or employers."
-    B: "Welcome to Continuous Job Network (CJN), India's 24x7 video job network. Choose your path below or ask any question."
+    A: "Hi, I'm the CJN assistant. CJN is a TV channel where jobs, talent and offers play as live video."
+    B: "Hi, I'm the CJN assistant. CJN is a TV channel where jobs, talent and offers play as live video."
   buttons:
     - label: "I'm a student or job seeker"
       path: "candidate"
       icon: "briefcase"
-      intro: "CJN helps you prepare for aptitude, interview and technical rounds through training shows, present yourself in Talent Parade or Project Showcase, pitch in Shark Tank for Placement from home or college, get alumni mentoring, and understand offers in the Offer Room."
+      intro: |
+        CJN helps you prepare, get seen in live shows, and handle job offers with confidence.
+        What you can do on CJN:
+        - Build job readiness through shows for aptitude, interviews and technical preparation.
+        - Present your work in Talent Parade, Project Showcase, and your AI video resume.
+        - Pitch live to employers in Shark Tank for Placement and review offers in Offer Room.
       chips:
         - "How can CJN help me prepare for jobs?"
         - "What is Shark Tank for Placement?"
-        - "What is the AI Interview on CJN?"
+        - "What is the AI Interview and how much does it cost?"
     - label: "I'm a college or TPO"
       path: "college"
       icon: "building"
-      intro: "CJN helps your college introduce its departments, labs, and students in a College Infomercial, highlight preparation in the TPO Showcase, upload custom shows, keep student data in one place, run campus drives, and connect alumni mentors."
+      intro: |
+        CJN puts your campus, departments and placement drives on air in front of hiring employers.
+        What colleges get on CJN:
+        - Present labs, departments and student batches in a College Infomercial.
+        - Highlight placement preparation and TPO efforts in the TPO Showcase.
+        - Upload custom campus shows, organize student data, and run campus drives.
       chips:
         - "How will CJN help our college placements?"
-        - "What is a College Infomercial on CJN?"
-        - "How does our college stand out among many colleges?"
+        - "What is a College Infomercial?"
+        - "How do campus drives work on CJN?"
     - label: "I'm an employer"
       path: "employer"
       icon: "users"
-      intro: "CJN lets you introduce your company in a Company Infomercial, turn job descriptions into JNN videos with QR codes, watch student video resumes and proctored group discussions from your cabin, and judge pitches in Shark Tank for Placement."
+      intro: |
+        CJN lets hiring teams present roles on video and judge candidates before scheduling interviews.
+        How employers hire on CJN:
+        - Share company culture and teams through a Company Infomercial.
+        - Turn job descriptions into JNN video broadcasts with a scan-to-apply QR code.
+        - Review video resumes and proctored group discussion reports from your office.
       chips:
         - "How can an employer reach students on CJN?"
         - "What does an employer learn from a CJN group discussion?"
-        - "Can employers watch student video resumes on CJN?"
+        - "What is Job News Network?"
     - label: "Just exploring CJN"
       path: "exploring"
       icon: "compass"
-      intro: "CJN (Continuous Job Network) is a TV and streaming platform where everything related to jobs plays as video shows, with QR codes leading to interviews, assessments, or training. CJN is not a job portal and not a course provider."
+      intro: |
+        CJN is a 24x7 TV and streaming channel where every step of hiring runs as interactive video shows.
+        How the network works:
+        - Live shows serve candidates, colleges and employers under one channel.
+        - Scan the QR code under any show to jump into assessments, training or interviews.
+        - CJN complements trainers and portals instead of acting as a plain job board or course site.
       chips:
         - "What is CJN?"
         - "Is CJN a job portal?"
-        - "What are the CJN shows?"
+        - "What shows are on CJN?"
+    - label: "Give me a 30-second tour"
+      path: "tour"
+      icon: "compass"
+      intro: |
+        In 30 seconds: CJN is a live video channel connecting students, colleges and employers around real hiring shows.
+        Around the clock on CJN:
+        - Candidates practice, showcase projects, and pitch live for offers.
+        - Colleges present their campus and preparation through infomercials and TPO Showcase.
+        - Employers share JNN video jobs and watch candidates perform before interviewing.
+      chips:
+        - "How does CJN work?"
+        - "What is Talent Parade?"
+        - "How do colleges benefit from CJN?"
 
 ctas:
   candidate_signup:

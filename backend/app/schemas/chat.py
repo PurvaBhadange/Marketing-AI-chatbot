@@ -29,12 +29,14 @@ class ChatResponse(BaseModel):
     cta: dict[str, Any] | None = None
     buttons: list[dict[str, Any]] = Field(default_factory=list)
     cross_sell: dict[str, Any] | None = None
-    tier: str | None = Field(default=None, description="Answer Engine Tier used: tier_1_card, tier_2_rag, tier_3_career_advice, tier_4_unknown")
+    tier: str | None = Field(default=None, description="Answer Engine Tier used: tier_1_flagship, tier_1_golden, tier_2_rag_llm, tier_4_unknown")
+    answer_id: str | None = Field(default=None, description="Flagship or retrieved source identifier for this answer")
     follow_up_chips: list[str] = Field(default_factory=list, description="Contextual follow-up suggestions from card")
 
 class FeedbackRequest(BaseModel):
     session_id: str
     message_id: str | None = None
+    answer_id: str | None = None
     rating: int = Field(..., ge=-1, le=1, description="+1 for thumbs up, -1 for thumbs down")
     comment: str | None = None
 

@@ -62,7 +62,7 @@ export default function ChatInput({ onSendMessage, disabled }) {
         </button>
       </form>
       <div className="flex justify-between items-center px-1 pt-1.5 text-[10px] text-slate-400">
-        <span>Confidential & safe • Verified partner facts</span>
+        <span>AI assistant for CJN. Answers are based on CJN information.</span>
         <span className="hidden sm:inline">Press Enter ↵ to send</span>
       </div>
     </div>

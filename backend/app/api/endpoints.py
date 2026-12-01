@@ -188,15 +188,20 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     if custom_cta_id and custom_cta_id in playbook.ctas:
         cta_info = playbook.get_cta_details(custom_cta_id)
         if cta_info and composed.get("cta"):
+            dynamic_label = engine_result.get("cta_label") or cta_info["label"]
             composed["cta"]["id"] = custom_cta_id
-            composed["cta"]["label"] = cta_info["label"]
+            composed["cta"]["label"] = dynamic_label
             composed["cta"]["destination"] = cta_info["destination_url"]
             composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
             if cta_info.get("action_type"):
                 composed["cta"]["action_type"] = cta_info["action_type"]
             if cta_info.get("lead_type"):
                 composed["cta"]["lead_type"] = cta_info["lead_type"]
-    if engine_result.get("bridge") and composed.get("bridge"):
+            if composed.get("buttons"):
+                composed["buttons"][0]["cta_id"] = custom_cta_id
+                composed["buttons"][0]["label"] = dynamic_label
+                composed["buttons"][0]["url"] = composed["cta"]["url"]
+    if engine_result.get("bridge") is not None and current_declines < 2:
         composed["bridge"] = engine_result["bridge"]
 
     if db is not None:
@@ -223,6 +228,8 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
             metadata_json={
                 "sources": engine_result.get("sources", []),
                 "confidence": engine_result.get("confidence", 0.0),
+                "support_score": engine_result.get("support_score", 1.0),
+                "answer_id": engine_result.get("card_id"),
                 "guardrail_triggered": engine_result.get("guardrail_triggered"),
                 "tier": engine_result.get("tier"),
                 "bridge": composed["bridge"],
@@ -234,6 +241,8 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
             event_type="query_answered",
             payload_json={
                 "confidence": engine_result.get("confidence", 0.0),
+                "support_score": engine_result.get("support_score", 1.0),
+                "answer_id": engine_result.get("card_id"),
                 "path": path,
                 "tier": engine_result.get("tier")
             }
@@ -254,6 +263,7 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         buttons=composed["buttons"],
         cross_sell=composed["cross_sell"],
         tier=engine_result.get("tier"),
+        answer_id=engine_result.get("card_id"),
         follow_up_chips=engine_result.get("follow_up_chips", [])
     )
 
@@ -313,15 +323,16 @@ async def chat_stream_endpoint(req: ChatRequest, request: Request, db: AsyncSess
         if custom_cta_id and custom_cta_id in playbook.ctas:
             cta_info = playbook.get_cta_details(custom_cta_id)
             if cta_info and composed.get("cta"):
+                dynamic_label = engine_result.get("cta_label") or cta_info["label"]
                 composed["cta"]["id"] = custom_cta_id
-                composed["cta"]["label"] = cta_info["label"]
+                composed["cta"]["label"] = dynamic_label
                 composed["cta"]["destination"] = cta_info["destination_url"]
                 composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
                 if cta_info.get("action_type"):
                     composed["cta"]["action_type"] = cta_info["action_type"]
                 if cta_info.get("lead_type"):
                     composed["cta"]["lead_type"] = cta_info["lead_type"]
-        if engine_result.get("bridge") and composed.get("bridge"):
+        if engine_result.get("bridge") is not None and current_declines < 2:
             composed["bridge"] = engine_result["bridge"]
 
         # 1. Meta event
@@ -329,7 +340,10 @@ async def chat_stream_endpoint(req: ChatRequest, request: Request, db: AsyncSess
             "type": "meta",
             "session_id": session_id,
             "tier": engine_result.get("tier"),
+            "answer_id": engine_result.get("card_id"),
+            "card_id": engine_result.get("card_id"),
             "confidence": engine_result.get("confidence", 0.0),
+            "support_score": engine_result.get("support_score", 1.0),
             "sources": engine_result.get("sources", []),
             "bridge": composed.get("bridge"),
             "cta": composed.get("cta"),
@@ -608,17 +622,29 @@ async def delete_user_data(req: DataDeletionRequest, db: AsyncSession = Depends(
 
 @router.post("/feedback", response_model=FeedbackResponse)
 async def submit_feedback(req: FeedbackRequest, db: AsyncSession = Depends(get_db)):
-    """Submit thumbs up (+1) or thumbs down (-1) feedback."""
+    """Submit thumbs up (+1) or thumbs down (-1) feedback with optional answer_id."""
     feedback_id = str(uuid.uuid4())
     if db is not None:
+        comment_val = req.comment or (f"answer_id={req.answer_id}" if req.answer_id else None)
         feedback = FeedbackModel(
             id=feedback_id,
             session_id=req.session_id,
             message_id=req.message_id,
             rating=req.rating,
-            comment=req.comment
+            comment=comment_val
         )
         db.add(feedback)
+        if req.answer_id:
+            db.add(EventModel(
+                session_id=req.session_id,
+                event_type="feedback_submitted",
+                payload_json={
+                    "feedback_id": feedback_id,
+                    "answer_id": req.answer_id,
+                    "message_id": req.message_id,
+                    "rating": req.rating,
+                }
+            ))
         await db.commit()
 
     return FeedbackResponse(
