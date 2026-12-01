@@ -70,13 +70,19 @@ def check_input_guardrails(query: str) -> GuardrailResult:
         if re.search(pattern, clean_query):
             if "salary" in clean_query or "package" in clean_query or "lpa" in clean_query:
                 msg = (
-                    "I can't promise any salary. The CJN Offer Room helps you understand offers and negotiate. "
-                    "Pay depends on the offer an employer makes."
+                    "I cannot promise any salary or package, because pay depends on the offer an employer makes.\n"
+                    "What CJN provides instead:\n"
+                    "- Use the Offer Room to learn how to read, compare and negotiate job offers.\n"
+                    "- Present your skills on Talent Parade, Project Showcase, and Shark Tank for Placement.\n"
+                    "- Practise aptitude, coding and AI Interviews before facing real employers."
                 )
             else:
                 msg = (
-                    "I can't promise a job, and nobody can. CJN offers shows and tools to help you prepare, "
-                    "present yourself to employers, and learn about offers."
+                    "I cannot promise a job or guaranteed hiring outcome, and no honest platform can.\n"
+                    "What CJN provides instead:\n"
+                    "- Training shows for aptitude, interviews and technical skills on live channels.\n"
+                    "- Live pitching in Talent Parade and Shark Tank for Placement directly before employers.\n"
+                    "- Alumni mentoring and Offer Room guidance as you prepare and evaluate offers."
                 )
             return GuardrailResult(
                 passed=False,

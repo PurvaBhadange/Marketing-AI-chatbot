@@ -13,17 +13,19 @@
 - **BM25 Search**: Queries `knowledge/cjn/bm25_index.pkl` with synonym expansion.
 - **Reciprocal Rank Fusion (RRF)**: Merges dense and BM25 rankings (`k = 60`), applies a `1.25x` audience boost (`candidate`, `college`, `employer`) without filtering out general chunks, and returns the top 5 results.
 
-## 3. Golden Answers & Grounded LLM Synthesis (`backend/app/rag/answer_engine.py`)
-- **Golden Shortcut**: Exact/semantic matches (>= 0.87 cosine) to `golden_answers.json` stream the exact document `A:` text directly without LLM paraphrasing.
-- **Summary Shortcuts**: Tour/explain queries route to Section `1.1`; journey queries route to Section `4.7`.
-- **Context Pack**: Static cached system prompt (persona + Section 12 wording rules + `brief.md`), followed by top 3-4 retrieved chunks (~300 tokens), matching audience value propositions from `marketing/value_props.yaml` (Section `10.1`), user profile + last 2 turns (~120 tokens), and the user question.
-- **Local Ollama Streaming**: Uses local Ollama (`keep_alive: "10m"`, startup warm-up, 12 s timeout with fallback to best retrieved QA/chunk text, 10-minute query cache).
-- **Honest Gaps**: When retrieval confidence is below threshold, the assistant states what CJN is briefly, notes the specific point is unconfirmed, and offers Ask the team.
+## 3. Flagship-First Answers & Grounded LLM Synthesis (`backend/app/rag/answer_engine.py`)
+- **Flagship Knowledge Base**: `knowledge/cjn/flagship_answers.yaml` contains 44 hand-authored, verified flagship entries covering identity, candidates, colleges, employers, comparisons, recommendations, and policy (`verify_flagship.py` audit). Every entry uses a uniform plain-text 4-part layout: hook (`<= 20 words`), `Label:` subheadings, `- ` bullets, and a unique closing line.
+- **Compound Query Combiner**: Multi-topic questions (e.g., two CJN shows or AI Interview + price) split cleanly and merge top matched flagship answers without leaking unrelated topics or emitting `Q:`, `A:`, `Next step:`, or `"captured"`.
+- **Context Pack & Runtime Support Check**: For non-flagship queries, static cached system prompt + top retrieved substantive chunks (~300 tokens, skipping `qa_question` stubs) + Section 10.1 audience value propositions + conversation window (~120 tokens) feed local Ollama (`keep_alive: "10m"`, 12 s timeout). `filter_supported_sentences` validates sentence-level support against retrieved context and logs `support_score` alongside `RETRIEVED_SOURCE_IDS`.
+- **Anti-Repetition & Contextual Chips**: Session state deduplicates follow-up chips against the last 6 user queries and last 2 replies' chips, and rotates closing sentences and CTA labels across consecutive turns.
+- **Honest Gaps**: When retrieval confidence or non-generic topic overlap is below threshold, the assistant states what CJN is briefly, notes the specific detail is not confirmed, and offers Ask the team.
 
 ## 4. Wording Filter & Grounding Verifier (`backend/app/rag/grounding_verifier.py`)
-- Rejects raw markdown (`**`, `##`, `` ` ``), `CGN` typos, `tech placement quiz`, defining CJN as a job portal/course provider/quiz platform, promise words (`fastest`, `best`, `guaranteed`, `instantly`, `proven`), unprompted competitor brand names, superseded legacy show names, phone numbers/emails, and ungrounded numbers or unauthorized URLs.
-- Regenerates once on failure before falling back to the best verified chunk/QA text.
+- Preserves `- ` plain-text bullets while normalizing `* ` bullets and stripping `**`, `##`, backticks, `Q:`, `A:`, `Next step:`, `"captured"`, filler openers, and `CGN`/`tech placement quiz` defects.
+- Rejects identity violations (job portal/course provider/quiz platform), promise words (`fastest`, `best`, `guaranteed`, `instantly`, `proven`), unprompted competitor brand names, superseded legacy show names, invented watch actions (`watch your project showcase`, `watch the ai interview`), phone numbers/emails, and ungrounded numbers or unauthorized URLs.
+- Regenerates once on failure before falling back to structured retrieved facts + Section 10.1 value proposition.
 
-## 5. Conversion Paths & DPDP Privacy
-- **Paths**: Candidate (`Join as a candidate` / `Watch live`), College (`Ask the team` college enquiry), and Employer (`Ask the team` employer enquiry).
-- **Privacy**: Lead and contact data are never sent to any LLM; `DELETE /api/data` supports DPDP erasure; `/admin` is protected by HTTP Basic Auth.
+## 5. Structured UI & Conversion Paths (`frontend/src/`)
+- **Structured Renderer (`MessageBubble.jsx`)**: Renders the plain-text hook line, crisp bold `: ` labels, `- ` bullet points, unique closing line, and single clean accent CTA button (`bg-blue-600`).
+- **Quick Entry & Smooth Reveal (`App.jsx`, `OpeningButtons.jsx`)**: Five opening actions (including a 30-second tour), structured bulleted path intros, progressive word-by-word reveal, updated footer attribution, and `answer_id` feedback logging.
+- **Paths & Privacy**: Candidate (`Join as a candidate` / `Watch live`), College (`Ask the CJN team`), and Employer (`Ask the CJN team`). Lead/contact data never goes to any LLM; `DELETE /api/data` supports DPDP erasure; `/admin` is protected by HTTP Basic Auth.

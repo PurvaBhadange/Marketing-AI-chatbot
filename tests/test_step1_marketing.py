@@ -15,7 +15,7 @@ def test_playbook_loaded():
     assert len(playbook.forbidden_claims) > 0
     assert "A" in playbook.opening["variants"]
     assert "B" in playbook.opening["variants"]
-    assert len(playbook.opening["buttons"]) == 4
+    assert len(playbook.opening["buttons"]) == 5
 
 
 def test_response_composer_reply_contract():

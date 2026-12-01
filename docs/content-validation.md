@@ -49,3 +49,11 @@ The following show names appeared only in an earlier company write-up PDF (`arch
 12. **Channel Numbering Alignment**:
     - *Observation*: The public site lists channels `0` to `5`, whereas the demo lists channels `1` to `8` (with AI Training on CH 07 and Resume Building on CH 08).
     - *Action*: Confirm which live channel carries training shows.
+
+---
+
+## 3. Flagship Answer Verification & Wording Guardrails
+
+- All 44 entries in `knowledge/cjn/flagship_answers.yaml` are validated by `python -m backend.app.rag.verify_flagship` against non-Section-14 lines of `knowledge/cjn/cjn_master_knowledge.md` (see `docs/test-reports/flagship_audit.md`).
+- Snapshot AI Interview Razorpay fees (`Rs. 11.80`, `23.60`, `35.40`, `47.20`, stated as including 18% GST) must always be qualified as `"listed on the CJN portal at the moment"` and `"prices can change"` (never described as `"captured"`).
+- Action accuracy: `Project Showcase` is recorded by the candidate (`record a Project Showcase`, never `"watch your Project Showcase"`), and `AI Interview` is a paid practice round (`start a practice round`, never `"watch the AI Interview"`).

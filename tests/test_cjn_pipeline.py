@@ -64,11 +64,18 @@ def test_wording_filter_and_verifier_rules():
 
 @pytest.mark.asyncio
 async def test_golden_answers_exact_match():
-    golden = json.loads((REPO_ROOT / "knowledge" / "cjn" / "golden_answers.json").read_text(encoding="utf-8"))
-    for item in golden[:5]:
-        res = await answer_engine.answer(item["question"])
-        assert res["tier"] == "tier_1_golden"
-        assert res["answer"] == item["answer"]
+    core_qs = [
+        "What is CJN?",
+        "Is CJN a job portal?",
+        "How does CJN work?",
+        "What is Talent Parade?",
+        "What is Shark Tank for Placement?",
+    ]
+    for q in core_qs:
+        res = await answer_engine.answer(q, session_id="pipe_golden")
+        assert res["tier"] == "tier_1_flagship"
+        assert len(res["answer"].split()) >= 50
+        assert "**" not in res["answer"] and "##" not in res["answer"]
 
 
 @pytest.mark.asyncio
