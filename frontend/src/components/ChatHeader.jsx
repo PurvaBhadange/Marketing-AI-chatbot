@@ -17,7 +17,7 @@ export default function ChatHeader({
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-sm font-semibold text-slate-900 tracking-tight">
-              Career & Recognition Assistant
+              CJN assistant
             </h1>
             <span className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border transition-colors ${
               isGenerating
@@ -25,11 +25,11 @@ export default function ChatHeader({
                 : 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
             }`}>
               <Sparkles size={11} className={isGenerating ? 'animate-spin text-indigo-600' : 'text-emerald-500'} />
-              <span>{isGenerating ? 'Thinking...' : 'AI Assistant'}</span>
+              <span>{isGenerating ? 'Thinking...' : 'AI assistant'}</span>
             </span>
           </div>
           <p className="text-[11px] text-slate-500 font-normal">
-            Continuous Job Network (CJN) &bull; Smart Cookie Rewards
+            Continuous Job Network
           </p>
         </div>
       </div>

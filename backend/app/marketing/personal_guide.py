@@ -1,67 +1,58 @@
+"""CJN Personal Guide ('How can CJN help me?') built strictly from confirmed CJN document features."""
+
 from typing import Any
 from backend.app.core.config import settings
 
+
 def generate_personal_plan(profile: dict[str, Any]) -> dict[str, Any]:
     """
-    Personal Guide: Generates a 3-step action plan, 2 personalized CTAs,
-    and a copyable share text based on the user's role and immediate goal.
-    Plain-text output without raw markdown symbols.
+    Generate a 3-step CJN action plan using only features documented in cjn_master_knowledge.md:
+    - Candidates: training shows, weekly aptitude test, Talent Parade, Project Showcase,
+      Shark Tank for Placement, alumni mentoring, Offer Room, QR codes under shows,
+      AI Interview (paid; prices are a snapshot).
+    - Colleges: College Infomercial, TPO Showcase, custom shows, student data in one place, drives.
+    - Employers: Company Infomercial, JNN job shows with QR codes, video resumes,
+      remote GD viewing, Shark Tank for Placement, and offers.
     """
-    role = profile.get("role", "student").lower()
-    goal = profile.get("goal", "career").lower()
-    year = profile.get("year", "final year").lower()
+    role = str(profile.get("role", "candidate")).lower()
+    goal = str(profile.get("goal", "placement")).lower()
+    year = str(profile.get("year", "final year")).lower()
 
-    if "teacher" in role or "faculty" in role:
-        plan_title = "Teacher Recognition and Mentorship Plan"
-        step1 = "Register your faculty account at smartcookie.in to view your school's teacher dashboard."
-        step2 = "Distribute Green Points to acknowledge student excellence in academics, sports, and class participation."
-        step3 = "Receive ThankQ Blue Points from students and parents for your mentorship."
-        cta1_title = "Explore Smart Cookie for Teachers"
-        cta1_url = settings.SMARTCOOKIE_URL
-        cta2_title = "Learn About CJN Career Tools"
-        cta2_url = settings.CJNNOW_URL
-    elif "admin" in role or "college" in role or "principal" in role:
-        plan_title = "Institutional Rollout Plan for Colleges"
-        step1 = "Explore Smart Cookie's campus structure at smartcookie.in for student-teacher reward workflows."
-        step2 = "Schedule an onboarding discussion to upload student and faculty rosters via Excel upload."
-        step3 = "Connect with Continuous Job Network to explore campus recruitment showcases and workshops."
-        cta1_title = "Explore Smart Cookie for Colleges"
-        cta1_url = settings.SMARTCOOKIE_URL
-        cta2_title = "Explore CJN for Employers"
-        cta2_url = settings.CJNNOW_URL
-    elif "rewards" in goal or "points" in goal or "cookie" in goal:
-        plan_title = "Student Rewards and Motivation Plan"
-        step1 = "Visit smartcookie.in to log in with your student ID provided by your school or college."
-        step2 = "Earn Green Points from teachers for academic effort and send ThankQ Blue Points to thank your mentors."
-        step3 = "Redeem points for vendor discounts or digital soft rewards to build your achievement record."
-        cta1_title = "Visit Smart Cookie Web Portal"
-        cta1_url = settings.SMARTCOOKIE_URL
-        cta2_title = "Prepare for Jobs on CJN"
-        cta2_url = settings.CJNNOW_URL
+    if any(k in role for k in ("college", "tpo", "admin", "principal", "faculty")):
+        plan_title = "CJN College & TPO Showcase Plan"
+        step1 = "Introduce your departments, labs, students, and technologies to employers through a College Infomercial."
+        step2 = "Highlight your aptitude classes, training, and placement efforts in the TPO Showcase and upload custom shows."
+        step3 = "Keep student data in one place, run campus drives end to end, and connect alumni mentors with students."
+        cta1_title = "Talk to the CJN team"
+        cta1_url = settings.CJN_COLLEGE_URL or settings.CJN_URL
+        cta2_title = "Watch live on CJN"
+        cta2_url = settings.CJN_URL
+    elif any(k in role for k in ("employer", "recruiter", "hr", "company")):
+        plan_title = "CJN Employer Hiring & Show Plan"
+        step1 = "Introduce your company, vacancies, vision, and mission in a Company Infomercial."
+        step2 = "Publish job descriptions as JNN video shows with QR codes so candidates can scan to interview or take an assessment."
+        step3 = "Watch student video resumes and proctored group discussions remotely from your cabin, judge Shark Tank for Placement pitches, and make offers."
+        cta1_title = "Talk to the CJN team"
+        cta1_url = settings.CJN_EMPLOYER_URL or settings.CJN_URL
+        cta2_title = "Watch live on CJN"
+        cta2_url = settings.CJN_URL
     else:
-        # Default: Placement / Job Seeker / Student
-        plan_title = f"Placement Readiness Plan for {year.title()} Students"
-        step1 = "Take our 2-minute Placement Readiness Assessment to identify your strengths and improvement areas."
-        step2 = "Upload your resume to CJN Resume Lab at cjnnow.com/candidate-login to make it accessible to recruiters."
-        step3 = "Practice behavioral interview questions using the STAR method and attend CJN employability workshops."
-        cta1_title = "Start Placement Assessment"
-        cta1_url = "path_job_skills"
-        cta2_title = "Register on CJN Candidate Portal"
-        cta2_url = f"{settings.CJNNOW_URL.rstrip('/')}/candidate-login"
+        plan_title = f"How CJN Helps You ({year.title()} Candidate)"
+        step1 = "Prepare for aptitude, interview, and technical rounds through CJN training shows and the weekly aptitude test, or practice with AI Interview (paid; prices are a snapshot and may change)."
+        step2 = "Present yourself in Talent Parade, explain what you built in Project Showcase, or pitch remotely to employers in Shark Tank for Placement."
+        step3 = "Get guidance from alumni mentors, scan QR codes under shows to reach interviews or assessments, and use the Offer Room to understand and negotiate offers."
+        cta1_title = "Join as a candidate"
+        cta1_url = settings.CJN_SIGNUP_URL or settings.CJN_URL
+        cta2_title = "Watch live on CJN"
+        cta2_url = settings.CJN_URL
 
-    share_text = f"My Plan: {plan_title}\n1. {step1}\n2. {step2}\n3. {step3}\nPrepared by Marketing AI Assistant"
+    share_text = f"My CJN Plan: {plan_title}\n1. {step1}\n2. {step2}\n3. {step3}"
 
     return {
         "title": plan_title,
         "steps": [step1, step2, step3],
-        "primary_cta": {
-            "title": cta1_title,
-            "url": cta1_url
-        },
-        "secondary_cta": {
-            "title": cta2_title,
-            "url": cta2_url
-        },
+        "primary_cta": {"title": cta1_title, "url": cta1_url},
+        "secondary_cta": {"title": cta2_title, "url": cta2_url},
         "share_text": share_text,
-        "bridge": "Follow this personalized plan step-by-step to achieve your campus and career milestones."
+        "bridge": "Follow these steps on CJN or talk to the CJN team if you have questions.",
     }

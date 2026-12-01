@@ -6,18 +6,61 @@ import AssessmentModal from './components/AssessmentModal';
 import ShareCardModal from './components/ShareCardModal';
 import LeadModal from './components/LeadModal';
 
+const PATH_INTROS = {
+  candidate: {
+    content: "CJN helps you prepare for aptitude, interview and technical rounds through training shows, present yourself in Talent Parade or Project Showcase, pitch in Shark Tank for Placement from home or college, get alumni mentoring, and understand offers in the Offer Room.",
+    bridge: "You can join as a candidate on CJN or try a question below.",
+    cta: { id: 'candidate_signup', label: 'Join as a candidate', url: '/r/candidate_signup?variant=A&path=candidate' },
+    follow_up_chips: [
+      'How can CJN help me prepare for jobs?',
+      'What is Shark Tank for Placement?',
+      'What is the AI Interview on CJN?'
+    ]
+  },
+  college: {
+    content: "CJN helps your college introduce its departments, labs, students and technologies in a College Infomercial, highlight student preparation in the TPO Showcase, upload custom shows, keep student data in one place, run campus drives, and connect alumni mentors.",
+    bridge: "Talk to the CJN team to showcase your college and manage campus drives.",
+    cta: { id: 'college_enquiry', label: 'Ask the team', action_type: 'lead_modal', lead_type: 'college', url: '/r/college_enquiry?variant=A&path=college' },
+    follow_up_chips: [
+      'How will CJN help our college placements?',
+      'What is a College Infomercial on CJN?',
+      'How does our college stand out among many colleges?'
+    ]
+  },
+  employer: {
+    content: "CJN lets you introduce your company in a Company Infomercial, turn job descriptions into JNN videos with QR codes, watch student video resumes and proctored group discussions from your cabin, and judge pitches in Shark Tank for Placement.",
+    bridge: "Talk to the CJN team about hiring and publishing video job shows.",
+    cta: { id: 'employer_enquiry', label: 'Ask the team', action_type: 'lead_modal', lead_type: 'employer', url: '/r/employer_enquiry?variant=A&path=employer' },
+    follow_up_chips: [
+      'How can an employer reach students on CJN?',
+      'What does an employer learn from a CJN group discussion?',
+      'Can employers watch student video resumes on CJN?'
+    ]
+  },
+  exploring: {
+    content: "CJN (Continuous Job Network) is a TV and streaming platform where everything related to jobs plays as video shows, with QR codes leading to interviews, assessments, or training. CJN is not a job portal and not a course provider.",
+    bridge: "Watch the live channel on cjnnow.com or pick a question below.",
+    cta: { id: 'watch_live', label: 'Watch live', url: '/r/watch_live?variant=A&path=exploring' },
+    follow_up_chips: [
+      'What is CJN?',
+      'Is CJN a job portal?',
+      'What are the CJN shows?'
+    ]
+  }
+};
+
 const DEFAULT_WELCOME = {
   id: 'welcome-init',
   sender: 'assistant',
-  content: "Hi! I am the AI assistant for Continuous Job Network (CJN) and Smart Cookie. Whether you're preparing for campus placements, want recognition for your achievements, or represent an educational institution, I'm here to help you take the next step.",
-  product: 'both',
+  content: "Welcome to Continuous Job Network (CJN), India's 24x7 video job network. Choose your role below or ask any question about CJN.",
+  product: 'CJN',
   confidence: 1.0,
-  sources: ['https://cjnnow.com/', 'https://smartcookie.in/'],
+  sources: ['https://cjnnow.com/'],
   buttons: [
-    { id: 'btn_job', label: 'Get a job or internship', path: 'job' },
-    { id: 'btn_rec', label: 'Get recognised for my achievements', path: 'recognition' },
-    { id: 'btn_tch', label: "I'm a teacher or college", path: 'teacher' },
-    { id: 'btn_exp', label: 'Just exploring (30s tour)', path: 'exploring' }
+    { id: 'btn_cand', label: "I'm a student or job seeker", path: 'candidate' },
+    { id: 'btn_col', label: "I'm a college or TPO", path: 'college' },
+    { id: 'btn_emp', label: "I'm an employer", path: 'employer' },
+    { id: 'btn_exp', label: 'Just exploring CJN', path: 'exploring' }
   ]
 };
 
@@ -31,7 +74,7 @@ export default function App() {
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [isShareCardOpen, setIsShareCardOpen] = useState(false);
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
-  const [leadDefaultPath, setLeadDefaultPath] = useState('job');
+  const [leadDefaultPath, setLeadDefaultPath] = useState('candidate');
   const [cardScore, setCardScore] = useState(85);
 
   const messagesEndRef = useRef(null);
@@ -58,9 +101,9 @@ export default function App() {
                 id: 'welcome-' + data.session_id,
                 sender: 'assistant',
                 content: data.opening_message,
-                product: 'both',
+                product: 'CJN',
                 confidence: 1.0,
-                sources: ['Company Materials: CJN & Smart Cookie Write-ups'],
+                sources: ['https://cjnnow.com/'],
                 buttons: data.initial_buttons || DEFAULT_WELCOME.buttons
               }
             ]);
@@ -98,9 +141,9 @@ export default function App() {
             id: 'welcome-' + data.session_id,
             sender: 'assistant',
             content: data.opening_message || DEFAULT_WELCOME.content,
-            product: 'both',
+            product: 'CJN',
             confidence: 1.0,
-            sources: ['Company Materials: CJN & Smart Cookie Write-ups'],
+            sources: ['https://cjnnow.com/'],
             buttons: data.initial_buttons || DEFAULT_WELCOME.buttons
           }
         ]);
@@ -247,16 +290,27 @@ export default function App() {
   };
 
   const handleActionClick = (btn) => {
-    if (btn.path === 'job') {
-      setIsAssessmentOpen(true);
-    } else if (btn.path === 'teacher') {
-      setLeadDefaultPath('teacher');
-      setIsLeadModalOpen(true);
-    } else if (btn.path === 'recognition') {
-      handleSendMessage("Tell me how Smart Cookie reward points and soft rewards work.");
-    } else {
-      handleSendMessage("Give me a quick 30-second tour of CJN and Smart Cookie.");
-    }
+    const pathKey = btn.path || 'exploring';
+    const intro = PATH_INTROS[pathKey] || PATH_INTROS.exploring;
+    const userMsg = {
+      id: 'msg-path-' + Date.now(),
+      sender: 'user',
+      content: btn.label,
+      timestamp: new Date().toISOString()
+    };
+    const botMsg = {
+      id: 'asst-path-' + Date.now(),
+      sender: 'assistant',
+      content: intro.content,
+      product: 'CJN',
+      confidence: 1.0,
+      sources: ['https://cjnnow.com/'],
+      bridge: intro.bridge,
+      cta: intro.cta,
+      follow_up_chips: intro.follow_up_chips,
+      timestamp: new Date().toISOString()
+    };
+    setMessages((prev) => [...prev, userMsg, botMsg]);
   };
 
   const handleFeedback = async (messageId, rating) => {
@@ -289,7 +343,7 @@ export default function App() {
           onResetSession={handleResetSession}
           onOpenAssessment={() => setIsAssessmentOpen(true)}
           onOpenLeadModal={() => {
-            setLeadDefaultPath('job');
+            setLeadDefaultPath('candidate');
             setIsLeadModalOpen(true);
           }}
         />
@@ -310,6 +364,10 @@ export default function App() {
             onFeedback={handleFeedback}
             onSelectAction={handleActionClick}
             onSendMessage={handleSendMessage}
+            onOpenLeadModal={(leadType) => {
+              setLeadDefaultPath(leadType || 'candidate');
+              setIsLeadModalOpen(true);
+            }}
           />
         ))}
 

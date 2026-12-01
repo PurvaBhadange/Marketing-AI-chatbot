@@ -22,8 +22,8 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="Marketing AI Chatbot API",
-    description="Value-first Conversational Marketing Assistant for Smart Cookie & CJN",
+    title="CJN Assistant API",
+    description="Conversational Assistant for Continuous Job Network (CJN)",
     version="1.0.0",
     lifespan=lifespan
 )

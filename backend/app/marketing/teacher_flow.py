@@ -1,80 +1,99 @@
+"""CJN College/TPO 3-Question Path & Employer Path Plan Generators."""
+
 from typing import Any
 from backend.app.core.normalizer import normalize_text
 
-TEACHER_QUESTIONS = [
+COLLEGE_QUESTIONS = [
     {
         "id": "q1_role",
-        "question": "What is your primary role at your educational institution?",
+        "question": "What is your role at your college?",
         "options": [
-            {"id": "teacher", "label": "Teacher / Professor / Faculty"},
+            {"id": "tpo", "label": "Training & Placement Officer (TPO)"},
+            {"id": "faculty", "label": "Faculty / Placement Coordinator"},
             {"id": "hod", "label": "Head of Department (HOD)"},
-            {"id": "principal_dean", "label": "Principal / Dean / Director"},
-            {"id": "trustee_admin", "label": "Management / Trustee / Campus Administrator"}
-        ]
+            {"id": "principal_admin", "label": "Principal / Dean / Management"},
+        ],
     },
     {
-        "id": "q2_institution_type",
-        "question": "What type of educational institution do you represent?",
+        "id": "q2_college_type",
+        "question": "What type of college or institute do you represent?",
         "options": [
-            {"id": "engineering_college", "label": "Engineering & Technology Institute"},
-            {"id": "degree_college", "label": "Arts, Science & Commerce College"},
-            {"id": "school", "label": "K-12 School / Junior College"},
-            {"id": "university", "label": "University / Multi-Campus Group"}
-        ]
+            {"id": "engineering", "label": "Engineering & Technology College"},
+            {"id": "degree", "label": "Arts, Science & Commerce College"},
+            {"id": "management", "label": "Management / Professional Institute"},
+            {"id": "university", "label": "University / Multi-Campus Group"},
+        ],
     },
     {
-        "id": "q3_student_count",
-        "question": "Approximately how many students are enrolled across your campus?",
+        "id": "q3_focus",
+        "question": "What is your primary placement focus on CJN?",
         "options": [
-            {"id": "under_500", "label": "Under 500 students"},
-            {"id": "500_to_2000", "label": "500 to 2,000 students"},
-            {"id": "2000_to_5000", "label": "2,000 to 5,000 students"},
-            {"id": "5000_plus", "label": "5,000+ students"}
-        ]
-    }
+            {"id": "stand_out", "label": "Help our college stand out to employers"},
+            {"id": "campus_drives", "label": "Run campus drives & track placements"},
+            {"id": "student_prep", "label": "Stream custom shows & alumni mentoring"},
+            {"id": "all_in_one", "label": "Keep student data in one place & reach recruiters"},
+        ],
+    },
 ]
+
+# Backward-compat alias for existing endpoint imports
+TEACHER_QUESTIONS = COLLEGE_QUESTIONS
 
 
 def generate_teacher_pitch(answers: dict[str, str]) -> dict[str, Any]:
     """
-    Generates a tailored institutional pitch grounded strictly in validated Smart Cookie company materials.
-    Highlights:
-    - Multi-tier administration: Cookie Admin -> Group Admin -> School Admin -> Teachers & Students
-    - Batch roster upload via Excel
-    - Positive teacher-student recognition & ThankQ points
-    - Permanent verifiable achievement records
+    Generates a CJN College & TPO plan grounded strictly in cjn_master_knowledge.md:
+    College Infomercial, TPO Showcase, custom shows, student data in one place, and drives.
     """
-    role = answers.get("q1_role", "teacher")
-    inst_type = answers.get("q2_institution_type", "engineering_college")
-    student_count = answers.get("q3_student_count", "500_to_2000")
+    role = answers.get("q1_role", "tpo")
+    focus = answers.get("q3_focus", "stand_out")
 
-    role_titles = {
-        "teacher": "Educator & Mentor",
+    role_labels = {
+        "tpo": "Training & Placement Officer",
+        "faculty": "Faculty Coordinator",
         "hod": "Department Leader",
-        "principal_dean": "Institutional Leader",
-        "trustee_admin": "Campus Administrator"
+        "principal_admin": "Campus Leader",
     }
-    role_label = role_titles.get(role, "Educator")
+    role_label = role_labels.get(role, "College Representative")
 
-    pitch_bullets = [
-        "Reward Student Effort: Teachers can award Green Points to recognize academic excellence, sports, positive behavior, and community initiatives.",
-        "Receive Student Gratitude: Students can thank faculty with Blue Points (ThankQ points) for dedication, mentorship, and guidance.",
-        "Structured Roster Management: School Admins upload student, teacher, and subject master data directly via standard Excel spreadsheets into the platform.",
-        "Hierarchical Multi-Campus Governance: Supports multi-school clusters through Group Admin and School Admin access tiers.",
-        "Verifiable Achievement Records: All achievements and soft rewards can be permanently tracked and verified by employers using the student's Member ID."
+    bullets = [
+        "College Infomercial: Introduce your departments, labs, students, and technologies to employers.",
+        "TPO Showcase: Explain how your college prepares students through aptitude classes, training, webinars, and planned training so your college stands out among many colleges.",
+        "Custom Shows: Create and upload your own college shows to play on CJN.",
+        "Student Data & Drives: Keep all student data in one place, maintain an employer roster, run campus drives end to end, and track placements.",
+        "Remote GDs & Alumni Mentoring: Let students stream group discussions from home or college while alumni mentor students.",
     ]
 
-    executive_summary = normalize_text(
-        f"Smart Cookie provides an end-to-end positive reinforcement ecosystem tailored for {role_label}s. "
-        f"By introducing gamified reward points and peer gratitude into your campus of {student_count.replace('_', ' ')} students, "
-        f"your institution can boost classroom engagement, celebrate faculty dedication, and provide students with verifiable career portfolios."
-    )
+    if focus == "campus_drives":
+        headline = f"CJN Campus Drives & Placement Office Plan for {role_label}"
+    elif focus == "student_prep":
+        headline = f"CJN Custom Shows & Mentoring Plan for {role_label}"
+    else:
+        headline = f"CJN College Visibility & Placement Plan for {role_label}"
 
     return {
-        "executive_summary": executive_summary,
-        "role_addressed": role_label,
-        "key_pillars": [normalize_text(p) for p in pitch_bullets],
-        "call_to_action": "Request an Institutional Walkthrough & Demonstration",
-        "cta_id": "teacher_lead",
-        "disclaimer": "According to Smart Cookie's company materials, institutional deployments are configured via school administrative setup on https://smartcookie.in/."
+        "title": headline,
+        "summary": normalize_text(
+            "CJN helps your college stand out to employers in video, keep student data in one place, and run campus drives."
+        ),
+        "bullets": [normalize_text(b) for b in bullets],
+        "cta_label": "Ask the CJN team",
+        "lead_type": "college",
+        "bridge": "Submit the college enquiry form to connect with the CJN team about onboarding your college.",
+    }
+
+
+def generate_employer_plan() -> dict[str, Any]:
+    """Employer path overview grounded strictly in cjn_master_knowledge.md."""
+    return {
+        "title": "CJN Employer Video Hiring Plan",
+        "bullets": [
+            "Company Infomercial: Introduce your company, background, vacancies, vision, and mission.",
+            "JNN Video Shows: Turn job descriptions into videos with QR codes leading candidates to interviews, assessments, or training.",
+            "Video Resumes & Remote GDs: Watch student video resumes and proctored group discussions live or recorded from your cabin.",
+            "Shark Tank for Placement & Offers: Judge live candidate pitches and make offers based on performance.",
+        ],
+        "cta_label": "Ask the CJN team",
+        "lead_type": "employer",
+        "bridge": "Submit the employer enquiry form to talk to the CJN team about hiring on CJN.",
     }

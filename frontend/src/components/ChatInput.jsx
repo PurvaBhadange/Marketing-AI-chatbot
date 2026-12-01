@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Send, Sparkles } from 'lucide-react';
 
 const SUGGESTIONS = [
-  "How do teachers assign points in Smart Cookie?",
-  "What is the CJN Resume Lab?",
-  "Can college students register for video job shows?",
-  "What kinds of reward points are there in Smart Cookie?"
+  "What is CJN?",
+  "How can CJN help me prepare for jobs?",
+  "How will CJN help our college placements?",
+  "How can an employer reach students on CJN?"
 ];
 
 export default function ChatInput({ onSendMessage, disabled }) {
@@ -49,7 +49,7 @@ export default function ChatInput({ onSendMessage, disabled }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask anything about Smart Cookie rewards or CJN career opportunities..."
+          placeholder="Ask anything about Continuous Job Network (CJN)..."
           disabled={disabled}
           className="flex-1 bg-slate-50/90 hover:bg-slate-50 focus:bg-white border border-slate-300/80 rounded-2xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 disabled:opacity-50 transition-all shadow-inner"
         />

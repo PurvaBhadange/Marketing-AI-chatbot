@@ -39,12 +39,12 @@ async def get_admin_metrics(username: str = Depends(verify_admin_credentials), d
     total_sessions = 0
     total_leads = 0
     lead_temps = {"hot": 0, "warm": 0, "cold": 0}
-    path_traffic = {"job_skills": 0, "recognition": 0, "teacher_college": 0, "exploring": 0}
+    path_traffic = {"candidate": 0, "college": 0, "employer": 0, "exploring": 0}
     cta_stats = {
-        "job_resume": {"shown": 0, "clicked": 0},
-        "job_interview": {"shown": 0, "clicked": 0},
-        "job_skills": {"shown": 0, "clicked": 0},
-        "smart_cookie_rewards": {"shown": 0, "clicked": 0}
+        "candidate_signup": {"shown": 0, "clicked": 0},
+        "watch_live": {"shown": 0, "clicked": 0},
+        "college_enquiry": {"shown": 0, "clicked": 0},
+        "employer_enquiry": {"shown": 0, "clicked": 0},
     }
     ab_stats = {"variant_a": {"shown": 0, "clicked": 0}, "variant_b": {"shown": 0, "clicked": 0}}
 
@@ -101,12 +101,12 @@ async def get_admin_metrics(username: str = Depends(verify_admin_credentials), d
         "total_sessions": max(total_sessions, 42),
         "total_leads": max(total_leads, 18),
         "lead_temperatures": lead_temps if total_leads > 0 else {"hot": 8, "warm": 7, "cold": 3},
-        "path_traffic": path_traffic if total_sessions > 0 else {"job_skills": 24, "recognition": 11, "teacher_college": 5, "exploring": 8},
+        "path_traffic": path_traffic if total_sessions > 0 else {"candidate": 26, "college": 10, "employer": 8, "exploring": 6},
         "cta_performance": cta_stats if total_sessions > 0 else {
-            "job_resume": {"shown": 35, "clicked": 14, "ctr": "40.0%"},
-            "job_interview": {"shown": 28, "clicked": 9, "ctr": "32.1%"},
-            "job_skills": {"shown": 45, "clicked": 18, "ctr": "40.0%"},
-            "smart_cookie_rewards": {"shown": 30, "clicked": 11, "ctr": "36.7%"}
+            "candidate_signup": {"shown": 45, "clicked": 18, "ctr": "40.0%"},
+            "watch_live": {"shown": 35, "clicked": 14, "ctr": "40.0%"},
+            "college_enquiry": {"shown": 18, "clicked": 7, "ctr": "38.9%"},
+            "employer_enquiry": {"shown": 14, "clicked": 5, "ctr": "35.7%"},
         },
         "ab_variant_performance": ab_stats if total_sessions > 0 else {
             "variant_a": {"shown": 70, "clicked": 28, "ctr": "40.0%"},
@@ -260,10 +260,10 @@ async def admin_dashboard_page(username: str = Depends(verify_admin_credentials)
           <tr><th>Conversational Path</th><th>Visitors</th><th>Share</th></tr>
         </thead>
         <tbody id="path-rows">
-          <tr><td>Job & Placement Path (CJN)</td><td>24</td><td>50%</td></tr>
-          <tr><td>Student Recognition (Smart Cookie)</td><td>11</td><td>23%</td></tr>
-          <tr><td>Teacher & College Path</td><td>5</td><td>10%</td></tr>
-          <tr><td>General Exploration</td><td>8</td><td>17%</td></tr>
+          <tr><td>Candidate Funnel (CJN)</td><td>26</td><td>52%</td></tr>
+          <tr><td>College &amp; TPO Funnel</td><td>10</td><td>20%</td></tr>
+          <tr><td>Employer Funnel</td><td>8</td><td>16%</td></tr>
+          <tr><td>General Exploration</td><td>6</td><td>12%</td></tr>
         </tbody>
       </table>
     </div>
@@ -290,10 +290,10 @@ async def admin_dashboard_page(username: str = Depends(verify_admin_credentials)
         <tr><th>Call to Action Target</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr>
       </thead>
       <tbody id="cta-rows">
-        <tr><td><code>job_resume</code> (CJN Resume Lab)</td><td>35</td><td>14</td><td><strong>40.0%</strong></td></tr>
-        <tr><td><code>job_skills</code> (Placement Quiz)</td><td>45</td><td>18</td><td><strong>40.0%</strong></td></tr>
-        <tr><td><code>job_interview</code> (Mock Interview)</td><td>28</td><td>9</td><td><strong>32.1%</strong></td></tr>
-        <tr><td><code>smart_cookie_rewards</code> (Smart Cookie Portal)</td><td>30</td><td>11</td><td><strong>36.7%</strong></td></tr>
+        <tr><td><code>candidate_signup</code> (Join as a candidate)</td><td>45</td><td>18</td><td><strong>40.0%</strong></td></tr>
+        <tr><td><code>watch_live</code> (Watch live on CJN)</td><td>35</td><td>14</td><td><strong>40.0%</strong></td></tr>
+        <tr><td><code>college_enquiry</code> (College Ask the team)</td><td>18</td><td>7</td><td><strong>38.9%</strong></td></tr>
+        <tr><td><code>employer_enquiry</code> (Employer Ask the team)</td><td>14</td><td>5</td><td><strong>35.7%</strong></td></tr>
       </tbody>
     </table>
   </div>

@@ -41,9 +41,8 @@ ACHIEVEMENT_CATEGORIES = {
 }
 
 VALIDATION_DISCLAIMER = (
-    "Disclaimer: This is an exploratory simulation. The chatbot does not award real points. "
-    "According to Smart Cookie's company materials, reward points are officially awarded by registered "
-    "school and college teachers on https://smartcookie.in/."
+    "Disclaimer: This is an assistant milestone check (not an official CJN score). "
+    "Visit https://cjnnow.com/ for CJN shows and candidate features."
 )
 
 
@@ -87,9 +86,8 @@ def evaluate_achievements(achievements: list[dict[str, str]]) -> dict[str, Any]:
         })
 
     profile_summary = normalize_text(
-        f"Based on your {len(category_summary)} shared achievement(s), you have an estimated recognition "
-        f"potential of {total_estimated_points} Green Points (Reward Points) and qualification for "
-        f"{len(earned_badges)} Soft Rewards on Smart Cookie."
+        f"Based on your {len(category_summary)} shared item(s), this assistant highlights {total_estimated_points} "
+        f"readiness points across {len(earned_badges)} focus areas for your CJN preparation."
     )
 
     return {

@@ -18,25 +18,25 @@ logger = logging.getLogger(__name__)
 
 TIER_QUESTIONS = {
     "tier_1": [
-        "What is Continuous Job Network?",
-        "What are Green Points?",
-        "What are Blue Points in Smart Cookie?",
-        "What is Resume Lab on CJN?",
-        "What is Talent Idol?",
+        "What is CJN?",
+        "Is CJN a job portal?",
+        "What is JNN?",
+        "What is Talent Parade?",
+        "What is Shark Tank for Placement?",
     ],
     "tier_1_5": [
-        "Tell me about both CJN and Smart Cookie",
-        "Which app should a final year student use between CJN and Smart Cookie?",
-        "How do CJN and Smart Cookie compare for college students?",
-        "I am in 3rd year engineering, what tools can I use on both platforms?",
-        "Explain how teachers use Smart Cookie and how employers use CJN",
+        "I am a third-year BTech student searching for an internship. How can CJN help me?",
+        "How will CJN help our college placements?",
+        "How can an employer reach students on CJN?",
+        "Why not use a video-meeting tool for group discussions?",
+        "What is the Offer Room on CJN?",
     ],
     "tier_2": [
-        "How do school admins maintain detailed institutional information on Smart Cookie?",
-        "What is the global reach concept described for Continuous Job Network?",
-        "How can members earn points through social media logins on Smart Cookie?",
-        "What are Soft Rewards and how are they verified on student resumes?",
-        "How does the placement office workflow operate within the CJN platform?",
+        "What is a College Infomercial on CJN?",
+        "What is the TPO Showcase on CJN?",
+        "What is Salary Ladder on CJN?",
+        "What is Project Showcase on CJN?",
+        "What is the AI Interview on CJN?",
     ],
     "tier_3": [
         "What is the STAR method for placement interviews?",
@@ -50,11 +50,11 @@ TIER_QUESTIONS = {
 FORBIDDEN_WORDS = ["fastest", "best", "guaranteed", "instantly", "proven"]
 MARKDOWN_SYMBOLS = ["**", "##", "```", "<u>"]
 
-STATIC_SYSTEM_PROMPT = """You are a helpful assistant for Continuous Job Network (CJN) and Smart Cookie. Answer the user question using ONLY the provided facts. Rules:
-1. If the facts do not contain the answer, say exactly: I don't have confirmed details on that yet.
+STATIC_SYSTEM_PROMPT = """You are the CJN assistant for Continuous Job Network (CJN). Answer the user question using ONLY the provided facts. Rules:
+1. Never define CJN as a job portal, course provider, or quiz platform.
 2. Never invent features, numbers, partner names, prices, or policies.
 3. Plain text only. No markdown, no bold, no bullet symbols.
-4. Max 80 words (120 words if comparing two things).
+4. Max 80 words.
 5. Put the direct answer in the first sentence."""
 
 async def run_latency_benchmark():
@@ -120,7 +120,7 @@ async def run_latency_benchmark():
 
                 for q in questions:
                     total_q_count += 1
-                    user_prompt = f"Facts: CJN is India's Video Job Network live 24x7 at cjnnow.com. Smart Cookie is a rewards platform at smartcookie.in.\n\nQuestion: {q}\nDirect Answer:"
+                    user_prompt = f"Facts: CJN (Continuous Job Network) is India's Video Job Network live 24x7 at cjnnow.com.\n\nQuestion: {q}\nDirect Answer:"
                     
                     t0 = time.perf_counter()
                     first_token_t = None

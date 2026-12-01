@@ -3,7 +3,7 @@ import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Award, Briefcase, Arro
 import OpeningButtons from './OpeningButtons';
 import DynamicAvatar from './DynamicAvatar';
 
-export default function MessageBubble({ message, onFeedback, onSelectAction, onSendMessage }) {
+export default function MessageBubble({ message, onFeedback, onSelectAction, onSendMessage, onOpenLeadModal }) {
   const isUser = message.sender === 'user';
   const [feedbackGiven, setFeedbackGiven] = useState(message.feedback || null);
 
@@ -29,10 +29,10 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
   const confidencePct = message.confidence ? Math.round(message.confidence * 100) : null;
   const isLowConfidence = message.confidence && message.confidence < 0.42;
 
-  // Filter sources to ensure only official websites, never internal PDF names or file paths
+  // Filter sources to ensure only official CJN websites, never internal paths
   const cleanSources = (message.sources || []).map(src => {
     if (!src || !src.startsWith('http')) {
-      return src && src.toLowerCase().includes('cjn') ? 'https://cjnnow.com/' : 'https://smartcookie.in/';
+      return 'https://cjnnow.com/';
     }
     return src;
   }).filter((v, i, a) => a.indexOf(v) === i);
@@ -50,12 +50,8 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         {(showDebug || (message.product && message.product !== 'unknown' && message.product !== 'both')) && (
           <div className="flex flex-wrap items-center gap-2 text-[11px] pb-1">
             {message.product && message.product !== 'unknown' && message.product !== 'both' && (
-              <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-medium shadow-2xs ${
-                message.product === 'Smart Cookie'
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200/80'
-                  : 'bg-blue-50 text-blue-800 border border-blue-200/80'
-              }`}>
-                {message.product === 'Smart Cookie' ? <Award size={12} className="text-amber-600" /> : <Briefcase size={12} className="text-blue-600" />}
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-medium shadow-2xs bg-blue-50 text-blue-800 border border-blue-200/80">
+                <Briefcase size={12} className="text-blue-600" />
                 <span>{message.product}</span>
               </span>
             )}
@@ -113,15 +109,26 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         {/* Reply Contract: Primary Outbound CTA Button */}
         {message.cta && message.cta.label && !isPending && (
           <div className="pt-1 flex flex-col items-start gap-1">
-            <a
-              href={message.cta.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium text-xs transition-all shadow-xs hover:shadow-md active:scale-98 group cursor-pointer"
-            >
-              <span>{message.cta.label}</span>
-              <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-            </a>
+            {message.cta.action_type === 'lead_modal' && onOpenLeadModal ? (
+              <button
+                type="button"
+                onClick={() => onOpenLeadModal(message.cta.lead_type || 'college')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium text-xs transition-all shadow-xs hover:shadow-md active:scale-98 group cursor-pointer"
+              >
+                <span>{message.cta.label}</span>
+                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+              </button>
+            ) : (
+              <a
+                href={message.cta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium text-xs transition-all shadow-xs hover:shadow-md active:scale-98 group cursor-pointer"
+              >
+                <span>{message.cta.label}</span>
+                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            )}
             {message.cta.note && (
               <span className="text-[10px] text-slate-400 italic">
                 {message.cta.note}

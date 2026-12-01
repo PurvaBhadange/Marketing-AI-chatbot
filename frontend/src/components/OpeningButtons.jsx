@@ -1,53 +1,45 @@
 import React from 'react';
-import { Briefcase, Award, GraduationCap, Compass, ArrowRight } from 'lucide-react';
+import { Briefcase, Building2, Users, Compass, ArrowRight } from 'lucide-react';
 
 export default function OpeningButtons({ buttons, onSelectAction }) {
   if (!buttons || buttons.length === 0) return null;
 
   const styleMap = {
-    job: {
+    candidate: {
       icon: <Briefcase size={16} className="text-blue-600" />,
-      tag: "CJN Placements",
-      desc: "AI Resume Lab, video job shows & QR apply",
-      accent: "hover:border-blue-300 hover:bg-blue-50/40 group-hover:text-blue-700",
-      badge: "bg-blue-100/80 text-blue-800"
+      desc: "Training shows, Talent Parade, Project Showcase & Offer Room",
+      accent: "hover:border-blue-300 hover:bg-blue-50/40",
     },
-    recognition: {
-      icon: <Award size={16} className="text-amber-600" />,
-      tag: "Smart Cookie",
-      desc: "Earn teacher points, medals & soft rewards",
-      accent: "hover:border-amber-300 hover:bg-amber-50/40 group-hover:text-amber-700",
-      badge: "bg-amber-100/80 text-amber-800"
+    college: {
+      icon: <Building2 size={16} className="text-emerald-600" />,
+      desc: "College Infomercial, TPO Showcase, custom shows & drives",
+      accent: "hover:border-emerald-300 hover:bg-emerald-50/40",
     },
-    teacher: {
-      icon: <GraduationCap size={16} className="text-emerald-600" />,
-      tag: "Institutions",
-      desc: "Faculty rewards & college placement roster",
-      accent: "hover:border-emerald-300 hover:bg-emerald-50/40 group-hover:text-emerald-700",
-      badge: "bg-emerald-100/80 text-emerald-800"
+    employer: {
+      icon: <Users size={16} className="text-amber-600" />,
+      desc: "Company Infomercial, JNN video JDs, video resumes & remote GDs",
+      accent: "hover:border-amber-300 hover:bg-amber-50/40",
     },
     exploring: {
       icon: <Compass size={16} className="text-indigo-600" />,
-      tag: "Overview",
-      desc: "Take a fast 30-sec tour of both platforms",
-      accent: "hover:border-indigo-300 hover:bg-indigo-50/40 group-hover:text-indigo-700",
-      badge: "bg-indigo-100/80 text-indigo-800"
-    }
+      desc: "See how CJN works as a 24x7 video job network",
+      accent: "hover:border-indigo-300 hover:bg-indigo-50/40",
+    },
   };
 
   return (
     <div className="mt-4 pt-3.5 border-t border-slate-100">
       <p className="text-xs font-semibold text-slate-600 mb-2.5 flex items-center gap-1.5">
         <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-        <span>Choose how you would like to begin:</span>
+        <span>Choose your role or explore CJN:</span>
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {buttons.map((btn) => {
-          const conf = styleMap[btn.path] || styleMap.job;
+          const conf = styleMap[btn.path] || styleMap.candidate;
           return (
             <button
-              key={btn.id}
+              key={btn.id || btn.label}
               onClick={() => onSelectAction(btn)}
               className={`flex items-start gap-3 p-3 text-left bg-white border border-slate-200/90 rounded-xl transition-all duration-200 shadow-2xs hover:shadow-xs hover:-translate-y-0.5 group cursor-pointer ${conf.accent}`}
             >

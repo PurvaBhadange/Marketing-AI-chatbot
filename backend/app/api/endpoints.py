@@ -156,37 +156,34 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
 
     current_declines = _session_declines[session_id]
 
-    # Detect user path & interest
-    path = "job"
+    # Detect user path & interest (CJN-only)
+    path = "candidate"
     interest = "general"
-    if any(k in query_lower for k in ["resume", "cv", "ats"]):
-        path = "job"
-        interest = "resume"
-    elif any(k in query_lower for k in ["interview", "mock", "behavioral"]):
-        path = "job"
-        interest = "interview"
-    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "hiring"]):
-        path = "job"
+    if any(k in query_lower for k in ["college", "tpo", "faculty", "campus", "hod", "principal", "infomercial"]):
+        path = "college"
+        interest = "college"
+    elif any(k in query_lower for k in ["employer", "company", "recruiter", "hiring", "hr ", "cabin"]):
+        path = "employer"
+        interest = "employer"
+    elif any(k in query_lower for k in ["watch live", "live channel", "cjn tv", "shows"]):
+        path = "exploring"
+        interest = "watch_live"
+    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "interview", "resume", "aptitude"]):
+        path = "candidate"
         interest = "placement"
-    elif any(k in query_lower for k in ["reward", "cookie", "point", "thankq", "achievement", "recognise", "recognize"]):
-        path = "recognition"
-        interest = "rewards"
-    elif any(k in query_lower for k in ["teacher", "school", "faculty", "college", "hod", "principal", "institution"]):
-        path = "teacher"
-        interest = "institution"
 
-    # Answer Engine v2: 4-tier response pipeline
+    # Answer Engine v2: CJN-only hybrid RAG + golden answers + Ollama
     engine_result = await answer_engine.answer(req.message, session_id=session_id)
 
     # Compose response obeying the Reply Contract (Answer + Bridge + ONE CTA Button)
-    custom_cta_id = engine_result.get("cta_id") or "job_skills"
+    custom_cta_id = engine_result.get("cta_id") or "candidate_signup"
     composed = compose_response(
         answer=engine_result["answer"],
         path=path,
         interest=interest,
         session_id=session_id,
         declines_count=current_declines,
-        offer_cross_sell=(path == "job")
+        offer_cross_sell=False
     )
     if custom_cta_id and custom_cta_id in playbook.ctas:
         cta_info = playbook.get_cta_details(custom_cta_id)
@@ -195,6 +192,10 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
             composed["cta"]["label"] = cta_info["label"]
             composed["cta"]["destination"] = cta_info["destination_url"]
             composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
+            if cta_info.get("action_type"):
+                composed["cta"]["action_type"] = cta_info["action_type"]
+            if cta_info.get("lead_type"):
+                composed["cta"]["lead_type"] = cta_info["lead_type"]
     if engine_result.get("bridge") and composed.get("bridge"):
         composed["bridge"] = engine_result["bridge"]
 
@@ -282,35 +283,32 @@ async def chat_stream_endpoint(req: ChatRequest, request: Request, db: AsyncSess
 
     current_declines = _session_declines[session_id]
 
-    path = "job"
+    path = "candidate"
     interest = "general"
-    if any(k in query_lower for k in ["resume", "cv", "ats"]):
-        path = "job"
-        interest = "resume"
-    elif any(k in query_lower for k in ["interview", "mock", "behavioral"]):
-        path = "job"
-        interest = "interview"
-    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "hiring"]):
-        path = "job"
+    if any(k in query_lower for k in ["college", "tpo", "faculty", "campus", "hod", "principal", "infomercial"]):
+        path = "college"
+        interest = "college"
+    elif any(k in query_lower for k in ["employer", "company", "recruiter", "hiring", "hr ", "cabin"]):
+        path = "employer"
+        interest = "employer"
+    elif any(k in query_lower for k in ["watch live", "live channel", "cjn tv", "shows"]):
+        path = "exploring"
+        interest = "watch_live"
+    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "interview", "resume", "aptitude"]):
+        path = "candidate"
         interest = "placement"
-    elif any(k in query_lower for k in ["reward", "cookie", "point", "thankq", "achievement", "recognise", "recognize"]):
-        path = "recognition"
-        interest = "rewards"
-    elif any(k in query_lower for k in ["teacher", "school", "faculty", "college", "hod", "principal", "institution"]):
-        path = "teacher"
-        interest = "institution"
 
     async def event_generator():
         # Get composed structure
         engine_result = await answer_engine.answer(req.message, session_id=session_id)
-        custom_cta_id = engine_result.get("cta_id") or "job_skills"
+        custom_cta_id = engine_result.get("cta_id") or "candidate_signup"
         composed = compose_response(
             answer=engine_result["answer"],
             path=path,
             interest=interest,
             session_id=session_id,
             declines_count=current_declines,
-            offer_cross_sell=(path == "job")
+            offer_cross_sell=False
         )
         if custom_cta_id and custom_cta_id in playbook.ctas:
             cta_info = playbook.get_cta_details(custom_cta_id)
@@ -319,6 +317,10 @@ async def chat_stream_endpoint(req: ChatRequest, request: Request, db: AsyncSess
                 composed["cta"]["label"] = cta_info["label"]
                 composed["cta"]["destination"] = cta_info["destination_url"]
                 composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
+                if cta_info.get("action_type"):
+                    composed["cta"]["action_type"] = cta_info["action_type"]
+                if cta_info.get("lead_type"):
+                    composed["cta"]["lead_type"] = cta_info["lead_type"]
         if engine_result.get("bridge") and composed.get("bridge"):
             composed["bridge"] = engine_result["bridge"]
 
@@ -467,12 +469,12 @@ async def submit_challenge(req: ChallengeSubmitRequest, db: AsyncSession = Depen
 
 @router.post("/achievement-check", response_model=AchievementCheckResponse)
 async def check_achievements(req: AchievementCheckRequest, db: AsyncSession = Depends(get_db)):
-    """Simulate Smart Cookie achievement recognition with non-negotiable grounding disclaimers."""
+    """Estimate CJN readiness milestones (assistant simulation)."""
     result = evaluate_achievements(req.achievements)
     composed = compose_response(
         answer=result["profile_summary"],
-        path="recognition",
-        interest="rewards",
+        path="candidate",
+        interest="placement",
         session_id=req.session_id
     )
 
@@ -492,19 +494,19 @@ async def check_achievements(req: AchievementCheckRequest, db: AsyncSession = De
         achievements_breakdown=result["achievements_breakdown"],
         profile_summary=result["profile_summary"],
         disclaimer=result["disclaimer"],
-        bridge=composed["bridge"] or "Learn how student recognition works:",
-        cta=composed["cta"] or {"label": "Explore Smart Cookie", "url": "/r/smart_cookie_rewards"}
+        bridge=composed["bridge"] or "Explore CJN candidate features:",
+        cta=composed["cta"] or {"label": "Join as a candidate", "url": "/r/candidate_signup"}
     )
 
 
 @router.post("/teacher-flow", response_model=TeacherFlowResponse)
 async def teacher_flow_endpoint(req: TeacherFlowRequest, db: AsyncSession = Depends(get_db)):
-    """Institutional diagnostic returning tailored Smart Cookie pitch for educators and administrators."""
+    """College & TPO 3-question diagnostic returning a CJN college plan."""
     pitch = generate_teacher_pitch(req.answers)
     composed = compose_response(
-        answer=pitch["executive_summary"],
-        path="teacher",
-        interest="institution",
+        answer=pitch.get("summary", pitch.get("executive_summary", "")),
+        path="college",
+        interest="college",
         session_id=req.session_id
     )
 

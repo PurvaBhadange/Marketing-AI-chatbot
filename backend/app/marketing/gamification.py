@@ -40,11 +40,11 @@ DAILY_CHALLENGES = [
     },
     {
         "day_index": 4,  # Friday
-        "theme": "Smart Cookie Recognition",
-        "question": "In Smart Cookie company write-ups, what kind of points do students award to thank teachers for guidance?",
-        "options": ["ThankQ Points (Blue Points)", "Cash Vouchers", "Debit Points", "Attendance Points"],
-        "correct_option": "ThankQ Points (Blue Points)",
-        "tip": "According to Smart Cookie company materials, ThankQ points celebrate faculty mentorship."
+        "theme": "CJN Video Shows",
+        "question": "Which CJN show lets candidates pitch live to employers from home or college?",
+        "options": ["Talent Parade", "Shark Tank for Placement", "Salary Ladder", "Offer Room"],
+        "correct_option": "Shark Tank for Placement",
+        "tip": "Shark Tank for Placement lets candidates pitch live to employers remotely without visiting a studio."
     },
     {
         "day_index": 5,  # Saturday

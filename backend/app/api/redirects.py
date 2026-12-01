@@ -16,10 +16,6 @@ logger = logging.getLogger(__name__)
 ALLOWED_HOSTS = {
     "cjnnow.com",
     "www.cjnnow.com",
-    "smartcookie.in",
-    "www.smartcookie.in",
-    "smartrewardsinc.com",
-    "www.smartrewardsinc.com"
 }
 
 def is_allowed_destination(url: str) -> bool:
@@ -79,11 +75,7 @@ async def handle_tracked_redirect(
         if cta_info and cta_info.get("destination_url"):
             target_url = cta_info["destination_url"]
         else:
-            # Fallback to defaults
-            if "smart_cookie" in cta_id:
-                target_url = settings.SMARTCOOKIE_URL
-            else:
-                target_url = settings.CJN_URL
+            target_url = settings.CJN_URL
 
     if not is_allowed_destination(target_url):
         raise HTTPException(status_code=400, detail="Disallowed target host.")
@@ -99,7 +91,7 @@ async def handle_tracked_redirect(
                 destination_url=final_url,
                 variant=variant,
                 path=path,
-                product="Smart Cookie" if "smart_cookie" in cta_id else "CJN",
+                product="CJN",
                 utm_source=settings.UTM_SOURCE,
                 utm_medium=settings.UTM_MEDIUM,
                 utm_campaign=path,

@@ -45,10 +45,10 @@ class CareerAdvisor:
 
         # Specific product inquiries must not be intercepted by general career advice (A1, A5)
         product_triggers = [
-            "resume lab", "smart cookie", "cjn", "continuous job network",
-            "talent idol", "career tank", "new millionaire", "talent parade",
-            "green point", "blue point", "brown point", "purple point", "water point",
-            "thankq", "student app", "teacher app", "corporate app", "protsahan bharti"
+            "cjn", "continuous job network", "jnn", "talent parade",
+            "shark tank", "offer room", "salary ladder", "project showcase",
+            "tpo showcase", "college infomercial", "company infomercial",
+            "ai interview", "weekly aptitude test",
         ]
         if any(pt in clean_q for pt in product_triggers):
             return None
@@ -111,10 +111,10 @@ class CareerAdvisor:
                 "title": "Describing Student Achievements",
                 "answer": normalize_text(ans),
                 "confidence": 0.85,
-                "sources": ["https://www.smartcookie.in"],
-                "cta_id": "smart_cookie_rewards",
-                "bridge": "Recognizing everyday achievements supports student engagement and builds a verifiable portfolio.",
-                "follow_up_chips": ["What are Green Points?", "How does Smart Cookie record achievements?", "Explore Soft Rewards"]
+                "sources": ["https://cjnnow.com/"],
+                "cta_id": "candidate_signup",
+                "bridge": "You can also showcase your projects and talent in video on CJN.",
+                "follow_up_chips": ["What is Project Showcase on CJN?", "What is Talent Parade?", "How can CJN help me prepare for jobs?"]
             }
 
         return None

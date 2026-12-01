@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
-export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'job' }) {
+export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'candidate' }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [role, setRole] = useState(defaultPath === 'teacher' ? 'Faculty / Teacher' : 'Final Year Student');
+  const [role, setRole] = useState(
+    defaultPath === 'college' ? 'college or TPO' : defaultPath === 'employer' ? 'employer' : 'student'
+  );
   const [college, setCollege] = useState('');
   const [notes, setNotes] = useState('');
   const [consent, setConsent] = useState(false);
@@ -13,7 +15,16 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(null);
 
+  useEffect(() => {
+    if (defaultPath === 'college') setRole('college or TPO');
+    else if (defaultPath === 'employer') setRole('employer');
+    else setRole('student');
+  }, [defaultPath, isOpen]);
+
   if (!isOpen) return null;
+
+  const leadType =
+    role === 'college or TPO' ? 'college' : role === 'employer' ? 'employer' : 'candidate';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,8 +49,9 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
           college: college || null,
           notes: notes || null,
           consent: true,
-          is_institution: defaultPath === 'teacher'
-        })
+          is_institution: leadType === 'college' || leadType === 'employer',
+          utm_campaign: leadType,
+        }),
       });
 
       if (!res.ok) {
@@ -63,10 +75,8 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
           <div className="flex items-center gap-2">
             <ShieldCheck size={18} className="text-emerald-400" />
             <div>
-              <h3 className="font-semibold text-sm">
-                {defaultPath === 'teacher' ? 'Institutional Partnership Request' : 'Connect with Placement Coordinator'}
-              </h3>
-              <p className="text-xs text-slate-400">100% DPDP Consented * Zero Spam Guarantee</p>
+              <h3 className="font-semibold text-sm">Talk to the CJN team</h3>
+              <p className="text-xs text-slate-400">We use your details only to reply to this request.</p>
             </div>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
@@ -97,12 +107,12 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Official Email Address *</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="student@college.edu or name@example.com"
+                  placeholder="name@example.com"
                   required
                   className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"
                 />
@@ -120,30 +130,44 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Role / Designation</label>
-                  <input
-                    type="text"
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Role *</label>
+                  <select
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
-                    placeholder="e.g. Student / HOD"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"
-                  />
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  >
+                    <option value="student">student</option>
+                    <option value="college or TPO">college or TPO</option>
+                    <option value="employer">employer</option>
+                    <option value="other">other</option>
+                  </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">College / School / Organization</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">College / Company</label>
                 <input
                   type="text"
                   value={college}
                   onChange={(e) => setCollege(e.target.value)}
-                  placeholder="e.g. Pune Institute of Computer Technology"
+                  placeholder="e.g. College or Company name"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Question or Request</label>
+                <textarea
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Share your question for the CJN team..."
                   className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"
                 />
               </div>
 
               {/* Mandatory DPDP Consent Checkbox */}
-              <div className="pt-2">
+              <div className="pt-1">
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -153,7 +177,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
                     required
                   />
                   <span className="text-[11px] text-slate-600 leading-tight">
-                    I agree to be contacted by Blue Planet InfoSolutions regarding Continuous Job Network & Smart Cookie platform programs in compliance with the Digital Personal Data Protection (DPDP) Act.
+                    I agree to be contacted by the CJN (Continuous Job Network) team to reply to this request, in compliance with India&apos;s DPDP Act.
                   </span>
                 </label>
               </div>
@@ -182,7 +206,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'j
               </div>
               <h4 className="font-semibold text-slate-900 text-sm">Thank You for Connecting!</h4>
               <p className="text-xs text-slate-600 leading-relaxed max-w-xs mx-auto">
-                Your consented inquiry has been securely recorded. Our coordinator will follow up with relevant program details and scheduling options.
+                Your consented request has been recorded. The CJN team will follow up to reply to your enquiry.
               </p>
               <button
                 onClick={onClose}

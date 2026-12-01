@@ -18,7 +18,7 @@ def generate_share_card(
     Key properties:
     - User nickname
     - Score and/or earned badge
-    - Continuous Job Network & Smart Cookie platform branding
+    - Continuous Job Network (CJN) branding
     - Invite code and UTM-tagged invite link
     - ZERO toxic competition, ranks, or percentiles
     """
@@ -48,7 +48,7 @@ def generate_share_card(
 
     # Accent color bars
     draw.rectangle([(30, 30), (width - 30, 38)], fill=(37, 99, 235))   # CJN Blue
-    draw.rectangle([(30, 38), (300, 42)], fill=(16, 185, 129))         # Smart Cookie Emerald
+    draw.rectangle([(30, 38), (300, 42)], fill=(99, 102, 241))         # CJN Indigo
 
     # 3. Fonts loading with safe fallback
     font_large = None
@@ -76,9 +76,9 @@ def generate_share_card(
         font_small = ImageFont.load_default()
         font_title = ImageFont.load_default()
 
-    # 4. Header branding
-    draw.text((60, 60), "BLUE PLANET CAREER & RECOGNITION PLATFORMS", fill=(148, 163, 184), font=font_title)
-    draw.text((60, 95), "Continuous Job Network | Smart Cookie Rewards", fill=(56, 189, 248), font=font_small)
+    # 4. Header branding (CJN-only, no rank or statistics)
+    draw.text((60, 60), "CONTINUOUS JOB NETWORK (CJN)", fill=(148, 163, 184), font=font_title)
+    draw.text((60, 95), "India's Video Job Network | cjnnow.com", fill=(56, 189, 248), font=font_small)
 
     # 5. Inner Achievement Card Container
     draw.rounded_rectangle([(60, 140), (width - 60, 500)], radius=16, fill=(30, 41, 59), outline=(51, 65, 85), width=2)
