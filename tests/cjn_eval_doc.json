@@ -1,0 +1,5294 @@
+[
+  {
+    "id": "qa_11_1_1_orig",
+    "qa_id": "qa_11_1_1",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What is CJN?",
+    "key_facts": [
+      "stands",
+      "continuous",
+      "job",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_1_1_v1",
+    "qa_id": "qa_11_1_1",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "cgn kya hai",
+    "key_facts": [
+      "stands",
+      "continuous",
+      "job",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_1_1_v2",
+    "qa_id": "qa_11_1_1",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is cjn?",
+    "key_facts": [
+      "stands",
+      "continuous",
+      "job",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_1_2_orig",
+    "qa_id": "qa_11_1_2",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What does CJN stand for?",
+    "key_facts": [
+      "stands",
+      "continuous",
+      "job",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_1_2_v1",
+    "qa_id": "qa_11_1_2",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what does cgn stand for kya hai",
+    "key_facts": [
+      "stands",
+      "continuous",
+      "job",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_1_2_v2",
+    "qa_id": "qa_11_1_2",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what does cjn stand for?",
+    "key_facts": [
+      "stands",
+      "continuous",
+      "job",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_1_3_orig",
+    "qa_id": "qa_11_1_3",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN a job portal?",
+    "key_facts": [
+      "no.",
+      "streaming",
+      "platform",
+      "channel"
+    ]
+  },
+  {
+    "id": "qa_11_1_3_v1",
+    "qa_id": "qa_11_1_3",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn a job portal kya hai",
+    "key_facts": [
+      "no.",
+      "streaming",
+      "platform",
+      "channel"
+    ]
+  },
+  {
+    "id": "qa_11_1_3_v2",
+    "qa_id": "qa_11_1_3",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn a job portal?",
+    "key_facts": [
+      "no.",
+      "streaming",
+      "platform",
+      "channel"
+    ]
+  },
+  {
+    "id": "qa_11_1_4_orig",
+    "qa_id": "qa_11_1_4",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Where did the idea for CJN come from?",
+    "key_facts": [
+      "idea",
+      "comes",
+      "cnn",
+      "news"
+    ]
+  },
+  {
+    "id": "qa_11_1_4_v1",
+    "qa_id": "qa_11_1_4",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "where did the idea for cgn come from",
+    "key_facts": [
+      "idea",
+      "comes",
+      "cnn",
+      "news"
+    ]
+  },
+  {
+    "id": "qa_11_1_4_v2",
+    "qa_id": "qa_11_1_4",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: where did the idea for cjn come from?",
+    "key_facts": [
+      "idea",
+      "comes",
+      "cnn",
+      "news"
+    ]
+  },
+  {
+    "id": "qa_11_1_5_orig",
+    "qa_id": "qa_11_1_5",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN only for IT or tech people?",
+    "key_facts": [
+      "no.",
+      "covers",
+      "jobs",
+      "every"
+    ]
+  },
+  {
+    "id": "qa_11_1_5_v1",
+    "qa_id": "qa_11_1_5",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn only for it or tech people",
+    "key_facts": [
+      "no.",
+      "covers",
+      "jobs",
+      "every"
+    ]
+  },
+  {
+    "id": "qa_11_1_5_v2",
+    "qa_id": "qa_11_1_5",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn only for it or tech people?",
+    "key_facts": [
+      "no.",
+      "covers",
+      "jobs",
+      "every"
+    ]
+  },
+  {
+    "id": "qa_11_1_6_orig",
+    "qa_id": "qa_11_1_6",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Does CJN offer courses?",
+    "key_facts": [
+      "no.",
+      "not",
+      "provide",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_1_6_v1",
+    "qa_id": "qa_11_1_6",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "does cgn offer courses kya hai",
+    "key_facts": [
+      "no.",
+      "not",
+      "provide",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_1_6_v2",
+    "qa_id": "qa_11_1_6",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: does cjn offer courses?",
+    "key_facts": [
+      "no.",
+      "not",
+      "provide",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_1_7_orig",
+    "qa_id": "qa_11_1_7",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN a quiz platform?",
+    "key_facts": [
+      "no.",
+      "offers",
+      "weekly",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_1_7_v1",
+    "qa_id": "qa_11_1_7",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn a quiz platform kya hai",
+    "key_facts": [
+      "no.",
+      "offers",
+      "weekly",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_1_7_v2",
+    "qa_id": "qa_11_1_7",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn a quiz platform?",
+    "key_facts": [
+      "no.",
+      "offers",
+      "weekly",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_1_8_orig",
+    "qa_id": "qa_11_1_8",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Who uses CJN?",
+    "key_facts": [
+      "used",
+      "colleges",
+      "students",
+      "candidates"
+    ]
+  },
+  {
+    "id": "qa_11_1_8_v1",
+    "qa_id": "qa_11_1_8",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "who uses cgn kya hai",
+    "key_facts": [
+      "used",
+      "colleges",
+      "students",
+      "candidates"
+    ]
+  },
+  {
+    "id": "qa_11_1_8_v2",
+    "qa_id": "qa_11_1_8",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: who uses cjn?",
+    "key_facts": [
+      "used",
+      "colleges",
+      "students",
+      "candidates"
+    ]
+  },
+  {
+    "id": "qa_11_1_9_orig",
+    "qa_id": "qa_11_1_9",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Why does CJN exist?",
+    "key_facts": [
+      "helps",
+      "candidates",
+      "not",
+      "yet"
+    ]
+  },
+  {
+    "id": "qa_11_1_9_v1",
+    "qa_id": "qa_11_1_9",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "why does cgn exist kya hai",
+    "key_facts": [
+      "helps",
+      "candidates",
+      "not",
+      "yet"
+    ]
+  },
+  {
+    "id": "qa_11_1_9_v2",
+    "qa_id": "qa_11_1_9",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: why does cjn exist?",
+    "key_facts": [
+      "helps",
+      "candidates",
+      "not",
+      "yet"
+    ]
+  },
+  {
+    "id": "qa_11_1_10_orig",
+    "qa_id": "qa_11_1_10",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Where can I watch CJN?",
+    "key_facts": [
+      "watch",
+      "its",
+      "website",
+      "cjnnow.com"
+    ]
+  },
+  {
+    "id": "qa_11_1_10_v1",
+    "qa_id": "qa_11_1_10",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "where can i watch cgn kya hai",
+    "key_facts": [
+      "watch",
+      "its",
+      "website",
+      "cjnnow.com"
+    ]
+  },
+  {
+    "id": "qa_11_1_10_v2",
+    "qa_id": "qa_11_1_10",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: where can i watch cjn?",
+    "key_facts": [
+      "watch",
+      "its",
+      "website",
+      "cjnnow.com"
+    ]
+  },
+  {
+    "id": "qa_11_1_11_orig",
+    "qa_id": "qa_11_1_11",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN live all day?",
+    "key_facts": [
+      "home",
+      "page",
+      "describes",
+      "live"
+    ]
+  },
+  {
+    "id": "qa_11_1_11_v1",
+    "qa_id": "qa_11_1_11",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn live all day kya hai",
+    "key_facts": [
+      "home",
+      "page",
+      "describes",
+      "live"
+    ]
+  },
+  {
+    "id": "qa_11_1_11_v2",
+    "qa_id": "qa_11_1_11",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn live all day?",
+    "key_facts": [
+      "home",
+      "page",
+      "describes",
+      "live"
+    ]
+  },
+  {
+    "id": "qa_11_1_12_orig",
+    "qa_id": "qa_11_1_12",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What is a CJN show?",
+    "key_facts": [
+      "show",
+      "video",
+      "program",
+      "one"
+    ]
+  },
+  {
+    "id": "qa_11_1_12_v1",
+    "qa_id": "qa_11_1_12",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "a cgn show kya hai",
+    "key_facts": [
+      "show",
+      "video",
+      "program",
+      "one"
+    ]
+  },
+  {
+    "id": "qa_11_1_12_v2",
+    "qa_id": "qa_11_1_12",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is a cjn show?",
+    "key_facts": [
+      "show",
+      "video",
+      "program",
+      "one"
+    ]
+  },
+  {
+    "id": "qa_11_1_13_orig",
+    "qa_id": "qa_11_1_13",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What is the QR code under a CJN show?",
+    "key_facts": [
+      "code",
+      "under",
+      "show",
+      "takes"
+    ]
+  },
+  {
+    "id": "qa_11_1_13_v1",
+    "qa_id": "qa_11_1_13",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "qr code under a cgn show",
+    "key_facts": [
+      "code",
+      "under",
+      "show",
+      "takes"
+    ]
+  },
+  {
+    "id": "qa_11_1_13_v2",
+    "qa_id": "qa_11_1_13",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is the qr code under a cjn show?",
+    "key_facts": [
+      "code",
+      "under",
+      "show",
+      "takes"
+    ]
+  },
+  {
+    "id": "qa_11_1_14_orig",
+    "qa_id": "qa_11_1_14",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What are the CJN shows?",
+    "key_facts": [
+      "shows",
+      "include",
+      "college",
+      "infomercial"
+    ]
+  },
+  {
+    "id": "qa_11_1_14_v1",
+    "qa_id": "qa_11_1_14",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what are the cgn shows kya hai",
+    "key_facts": [
+      "shows",
+      "include",
+      "college",
+      "infomercial"
+    ]
+  },
+  {
+    "id": "qa_11_1_14_v2",
+    "qa_id": "qa_11_1_14",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what are the cjn shows?",
+    "key_facts": [
+      "shows",
+      "include",
+      "college",
+      "infomercial"
+    ]
+  },
+  {
+    "id": "qa_11_1_15_orig",
+    "qa_id": "qa_11_1_15",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What is CJN in simple words?",
+    "key_facts": [
+      "channel",
+      "jobs.",
+      "colleges",
+      "employers"
+    ]
+  },
+  {
+    "id": "qa_11_1_15_v1",
+    "qa_id": "qa_11_1_15",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "cgn in simple words kya hai",
+    "key_facts": [
+      "channel",
+      "jobs.",
+      "colleges",
+      "employers"
+    ]
+  },
+  {
+    "id": "qa_11_1_15_v2",
+    "qa_id": "qa_11_1_15",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is cjn in simple words?",
+    "key_facts": [
+      "channel",
+      "jobs.",
+      "colleges",
+      "employers"
+    ]
+  },
+  {
+    "id": "qa_11_1_16_orig",
+    "qa_id": "qa_11_1_16",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN a TV channel or a website?",
+    "key_facts": [
+      "both.",
+      "streaming",
+      "platform",
+      "channel"
+    ]
+  },
+  {
+    "id": "qa_11_1_16_v1",
+    "qa_id": "qa_11_1_16",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn a tv channel or a website",
+    "key_facts": [
+      "both.",
+      "streaming",
+      "platform",
+      "channel"
+    ]
+  },
+  {
+    "id": "qa_11_1_16_v2",
+    "qa_id": "qa_11_1_16",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn a tv channel or a website?",
+    "key_facts": [
+      "both.",
+      "streaming",
+      "platform",
+      "channel"
+    ]
+  },
+  {
+    "id": "qa_11_1_17_orig",
+    "qa_id": "qa_11_1_17",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What kinds of jobs does CJN cover?",
+    "key_facts": [
+      "covers",
+      "jobs",
+      "every",
+      "kind"
+    ]
+  },
+  {
+    "id": "qa_11_1_17_v1",
+    "qa_id": "qa_11_1_17",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what kinds of jobs does cgn cover",
+    "key_facts": [
+      "covers",
+      "jobs",
+      "every",
+      "kind"
+    ]
+  },
+  {
+    "id": "qa_11_1_17_v2",
+    "qa_id": "qa_11_1_17",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what kinds of jobs does cjn cover?",
+    "key_facts": [
+      "covers",
+      "jobs",
+      "every",
+      "kind"
+    ]
+  },
+  {
+    "id": "qa_11_1_18_orig",
+    "qa_id": "qa_11_1_18",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Which channels are on the CJN site?",
+    "key_facts": [
+      "public",
+      "site",
+      "lists",
+      "career"
+    ]
+  },
+  {
+    "id": "qa_11_1_18_v1",
+    "qa_id": "qa_11_1_18",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "which channels are on the cgn site",
+    "key_facts": [
+      "public",
+      "site",
+      "lists",
+      "career"
+    ]
+  },
+  {
+    "id": "qa_11_1_18_v2",
+    "qa_id": "qa_11_1_18",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: which channels are on the cjn site?",
+    "key_facts": [
+      "public",
+      "site",
+      "lists",
+      "career"
+    ]
+  },
+  {
+    "id": "qa_11_1_19_orig",
+    "qa_id": "qa_11_1_19",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "What can I do on the CJN home page?",
+    "key_facts": [
+      "home",
+      "page",
+      "watch",
+      "live"
+    ]
+  },
+  {
+    "id": "qa_11_1_19_v1",
+    "qa_id": "qa_11_1_19",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what can i do on the cgn home page",
+    "key_facts": [
+      "home",
+      "page",
+      "watch",
+      "live"
+    ]
+  },
+  {
+    "id": "qa_11_1_19_v2",
+    "qa_id": "qa_11_1_19",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what can i do on the cjn home page?",
+    "key_facts": [
+      "home",
+      "page",
+      "watch",
+      "live"
+    ]
+  },
+  {
+    "id": "qa_11_1_20_orig",
+    "qa_id": "qa_11_1_20",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Can I watch CJN shows on my phone?",
+    "key_facts": [
+      "candidates",
+      "join",
+      "shows",
+      "mobile"
+    ]
+  },
+  {
+    "id": "qa_11_1_20_v1",
+    "qa_id": "qa_11_1_20",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i watch cgn shows on my phone",
+    "key_facts": [
+      "candidates",
+      "join",
+      "shows",
+      "mobile"
+    ]
+  },
+  {
+    "id": "qa_11_1_20_v2",
+    "qa_id": "qa_11_1_20",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i watch cjn shows on my phone?",
+    "key_facts": [
+      "candidates",
+      "join",
+      "shows",
+      "mobile"
+    ]
+  },
+  {
+    "id": "qa_11_1_21_orig",
+    "qa_id": "qa_11_1_21",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN an Indian platform?",
+    "key_facts": [
+      "home",
+      "page",
+      "calls",
+      "india"
+    ]
+  },
+  {
+    "id": "qa_11_1_21_v1",
+    "qa_id": "qa_11_1_21",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn an indian platform kya hai",
+    "key_facts": [
+      "home",
+      "page",
+      "calls",
+      "india"
+    ]
+  },
+  {
+    "id": "qa_11_1_21_v2",
+    "qa_id": "qa_11_1_21",
+    "section": "11.1",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn an indian platform?",
+    "key_facts": [
+      "home",
+      "page",
+      "calls",
+      "india"
+    ]
+  },
+  {
+    "id": "qa_11_2_22_orig",
+    "qa_id": "qa_11_2_22",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How can CJN help me prepare for jobs?",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_22_v1",
+    "qa_id": "qa_11_2_22",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "cgn help me prepare for jobs",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_22_v2",
+    "qa_id": "qa_11_2_22",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how can cjn help me prepare for jobs?",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_23_orig",
+    "qa_id": "qa_11_2_23",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I am a third-year BTech student searching for an internship. How can CJN help me?",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_23_v1",
+    "qa_id": "qa_11_2_23",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i am a third-year btech student searching for an internship. how can cgn help me",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_23_v2",
+    "qa_id": "qa_11_2_23",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i am a third-year btech student searching for an internship. how can cjn help me?",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_24_orig",
+    "qa_id": "qa_11_2_24",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I apply for jobs but do not get shortlisted. What can I do on CJN?",
+    "key_facts": [
+      "record",
+      "project",
+      "showcase",
+      "cjn."
+    ]
+  },
+  {
+    "id": "qa_11_2_24_v1",
+    "qa_id": "qa_11_2_24",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i apply for jobs but do not get shortlisted. what can i do on cgn",
+    "key_facts": [
+      "record",
+      "project",
+      "showcase",
+      "cjn."
+    ]
+  },
+  {
+    "id": "qa_11_2_24_v2",
+    "qa_id": "qa_11_2_24",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i apply for jobs but do not get shortlisted. what can i do on cjn?",
+    "key_facts": [
+      "record",
+      "project",
+      "showcase",
+      "cjn."
+    ]
+  },
+  {
+    "id": "qa_11_2_25_orig",
+    "qa_id": "qa_11_2_25",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is Talent Parade?",
+    "key_facts": [
+      "talent",
+      "parade",
+      "show",
+      "students"
+    ]
+  },
+  {
+    "id": "qa_11_2_25_v1",
+    "qa_id": "qa_11_2_25",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "talent parade kya hai",
+    "key_facts": [
+      "talent",
+      "parade",
+      "show",
+      "students"
+    ]
+  },
+  {
+    "id": "qa_11_2_25_v2",
+    "qa_id": "qa_11_2_25",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is talent parade?",
+    "key_facts": [
+      "talent",
+      "parade",
+      "show",
+      "students"
+    ]
+  },
+  {
+    "id": "qa_11_2_26_orig",
+    "qa_id": "qa_11_2_26",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is Shark Tank for Placement?",
+    "key_facts": [
+      "shark",
+      "tank",
+      "placement",
+      "show"
+    ]
+  },
+  {
+    "id": "qa_11_2_26_v1",
+    "qa_id": "qa_11_2_26",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "shark tank for placement kya hai",
+    "key_facts": [
+      "shark",
+      "tank",
+      "placement",
+      "show"
+    ]
+  },
+  {
+    "id": "qa_11_2_26_v2",
+    "qa_id": "qa_11_2_26",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is shark tank for placement?",
+    "key_facts": [
+      "shark",
+      "tank",
+      "placement",
+      "show"
+    ]
+  },
+  {
+    "id": "qa_11_2_27_orig",
+    "qa_id": "qa_11_2_27",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Do I need to go to a studio to join a CJN show?",
+    "key_facts": [
+      "no.",
+      "join",
+      "home",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_2_27_v1",
+    "qa_id": "qa_11_2_27",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "do i need to go to a studio to join a cgn show",
+    "key_facts": [
+      "no.",
+      "join",
+      "home",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_2_27_v2",
+    "qa_id": "qa_11_2_27",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: do i need to go to a studio to join a cjn show?",
+    "key_facts": [
+      "no.",
+      "join",
+      "home",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_2_28_orig",
+    "qa_id": "qa_11_2_28",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is the Offer Room on CJN?",
+    "key_facts": [
+      "offer",
+      "room",
+      "show",
+      "stage."
+    ]
+  },
+  {
+    "id": "qa_11_2_28_v1",
+    "qa_id": "qa_11_2_28",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "offer room on cgn kya hai",
+    "key_facts": [
+      "offer",
+      "room",
+      "show",
+      "stage."
+    ]
+  },
+  {
+    "id": "qa_11_2_28_v2",
+    "qa_id": "qa_11_2_28",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is the offer room on cjn?",
+    "key_facts": [
+      "offer",
+      "room",
+      "show",
+      "stage."
+    ]
+  },
+  {
+    "id": "qa_11_2_29_orig",
+    "qa_id": "qa_11_2_29",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can CJN help me negotiate my salary?",
+    "key_facts": [
+      "yes.",
+      "offer",
+      "room",
+      "covers"
+    ]
+  },
+  {
+    "id": "qa_11_2_29_v1",
+    "qa_id": "qa_11_2_29",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can cgn help me negotiate my salary",
+    "key_facts": [
+      "yes.",
+      "offer",
+      "room",
+      "covers"
+    ]
+  },
+  {
+    "id": "qa_11_2_29_v2",
+    "qa_id": "qa_11_2_29",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can cjn help me negotiate my salary?",
+    "key_facts": [
+      "yes.",
+      "offer",
+      "room",
+      "covers"
+    ]
+  },
+  {
+    "id": "qa_11_2_30_orig",
+    "qa_id": "qa_11_2_30",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What does in-hand salary mean?",
+    "key_facts": [
+      "hand",
+      "salary",
+      "receive",
+      "each"
+    ]
+  },
+  {
+    "id": "qa_11_2_30_v1",
+    "qa_id": "qa_11_2_30",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what does in-hand salary mean kya hai",
+    "key_facts": [
+      "hand",
+      "salary",
+      "receive",
+      "each"
+    ]
+  },
+  {
+    "id": "qa_11_2_30_v2",
+    "qa_id": "qa_11_2_30",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what does in-hand salary mean?",
+    "key_facts": [
+      "hand",
+      "salary",
+      "receive",
+      "each"
+    ]
+  },
+  {
+    "id": "qa_11_2_31_orig",
+    "qa_id": "qa_11_2_31",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Who can guide me on CJN?",
+    "key_facts": [
+      "alumni",
+      "college",
+      "guide",
+      "through"
+    ]
+  },
+  {
+    "id": "qa_11_2_31_v1",
+    "qa_id": "qa_11_2_31",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "who can guide me on cgn",
+    "key_facts": [
+      "alumni",
+      "college",
+      "guide",
+      "through"
+    ]
+  },
+  {
+    "id": "qa_11_2_31_v2",
+    "qa_id": "qa_11_2_31",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: who can guide me on cjn?",
+    "key_facts": [
+      "alumni",
+      "college",
+      "guide",
+      "through"
+    ]
+  },
+  {
+    "id": "qa_11_2_32_orig",
+    "qa_id": "qa_11_2_32",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is the alumni mentoring session on CJN?",
+    "key_facts": [
+      "alumni",
+      "candidate",
+      "mentoring",
+      "session"
+    ]
+  },
+  {
+    "id": "qa_11_2_32_v1",
+    "qa_id": "qa_11_2_32",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "alumni mentoring session on cgn kya hai",
+    "key_facts": [
+      "alumni",
+      "candidate",
+      "mentoring",
+      "session"
+    ]
+  },
+  {
+    "id": "qa_11_2_32_v2",
+    "qa_id": "qa_11_2_32",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is the alumni mentoring session on cjn?",
+    "key_facts": [
+      "alumni",
+      "candidate",
+      "mentoring",
+      "session"
+    ]
+  },
+  {
+    "id": "qa_11_2_33_orig",
+    "qa_id": "qa_11_2_33",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How do I find a mentor on CJN?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "find"
+    ]
+  },
+  {
+    "id": "qa_11_2_33_v1",
+    "qa_id": "qa_11_2_33",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do i find a mentor on cgn",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "find"
+    ]
+  },
+  {
+    "id": "qa_11_2_33_v2",
+    "qa_id": "qa_11_2_33",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how do i find a mentor on cjn?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "find"
+    ]
+  },
+  {
+    "id": "qa_11_2_34_orig",
+    "qa_id": "qa_11_2_34",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is a video resume on CJN?",
+    "key_facts": [
+      "resume",
+      "reaches",
+      "employer",
+      "video."
+    ]
+  },
+  {
+    "id": "qa_11_2_34_v1",
+    "qa_id": "qa_11_2_34",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "a video resume on cgn kya hai",
+    "key_facts": [
+      "resume",
+      "reaches",
+      "employer",
+      "video."
+    ]
+  },
+  {
+    "id": "qa_11_2_34_v2",
+    "qa_id": "qa_11_2_34",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is a video resume on cjn?",
+    "key_facts": [
+      "resume",
+      "reaches",
+      "employer",
+      "video."
+    ]
+  },
+  {
+    "id": "qa_11_2_35_orig",
+    "qa_id": "qa_11_2_35",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is Project Showcase on CJN?",
+    "key_facts": [
+      "project",
+      "showcase",
+      "video",
+      "candidate"
+    ]
+  },
+  {
+    "id": "qa_11_2_35_v1",
+    "qa_id": "qa_11_2_35",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "project showcase on cgn kya hai",
+    "key_facts": [
+      "project",
+      "showcase",
+      "video",
+      "candidate"
+    ]
+  },
+  {
+    "id": "qa_11_2_35_v2",
+    "qa_id": "qa_11_2_35",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is project showcase on cjn?",
+    "key_facts": [
+      "project",
+      "showcase",
+      "video",
+      "candidate"
+    ]
+  },
+  {
+    "id": "qa_11_2_36_orig",
+    "qa_id": "qa_11_2_36",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is the weekly aptitude test on CJN?",
+    "key_facts": [
+      "offers",
+      "weekly",
+      "aptitude",
+      "test"
+    ]
+  },
+  {
+    "id": "qa_11_2_36_v1",
+    "qa_id": "qa_11_2_36",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "weekly aptitude test on cgn kya hai",
+    "key_facts": [
+      "offers",
+      "weekly",
+      "aptitude",
+      "test"
+    ]
+  },
+  {
+    "id": "qa_11_2_36_v2",
+    "qa_id": "qa_11_2_36",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is the weekly aptitude test on cjn?",
+    "key_facts": [
+      "offers",
+      "weekly",
+      "aptitude",
+      "test"
+    ]
+  },
+  {
+    "id": "qa_11_2_37_orig",
+    "qa_id": "qa_11_2_37",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can I practise coding on CJN?",
+    "key_facts": [
+      "yes.",
+      "candidate",
+      "portal",
+      "has"
+    ]
+  },
+  {
+    "id": "qa_11_2_37_v1",
+    "qa_id": "qa_11_2_37",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i practise coding on cgn",
+    "key_facts": [
+      "yes.",
+      "candidate",
+      "portal",
+      "has"
+    ]
+  },
+  {
+    "id": "qa_11_2_37_v2",
+    "qa_id": "qa_11_2_37",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i practise coding on cjn?",
+    "key_facts": [
+      "yes.",
+      "candidate",
+      "portal",
+      "has"
+    ]
+  },
+  {
+    "id": "qa_11_2_38_orig",
+    "qa_id": "qa_11_2_38",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is the AI Interview on CJN?",
+    "key_facts": [
+      "interview",
+      "lets",
+      "practise",
+      "interviews"
+    ]
+  },
+  {
+    "id": "qa_11_2_38_v1",
+    "qa_id": "qa_11_2_38",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "ai interview on cgn kya hai",
+    "key_facts": [
+      "interview",
+      "lets",
+      "practise",
+      "interviews"
+    ]
+  },
+  {
+    "id": "qa_11_2_38_v2",
+    "qa_id": "qa_11_2_38",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is the ai interview on cjn?",
+    "key_facts": [
+      "interview",
+      "lets",
+      "practise",
+      "interviews"
+    ]
+  },
+  {
+    "id": "qa_11_2_39_orig",
+    "qa_id": "qa_11_2_39",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Is the AI Interview on CJN free?",
+    "key_facts": [
+      "interview",
+      "paid.",
+      "time",
+      "was"
+    ]
+  },
+  {
+    "id": "qa_11_2_39_v1",
+    "qa_id": "qa_11_2_39",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is the ai interview on cgn free",
+    "key_facts": [
+      "interview",
+      "paid.",
+      "time",
+      "was"
+    ]
+  },
+  {
+    "id": "qa_11_2_39_v2",
+    "qa_id": "qa_11_2_39",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is the ai interview on cjn free?",
+    "key_facts": [
+      "interview",
+      "paid.",
+      "time",
+      "was"
+    ]
+  },
+  {
+    "id": "qa_11_2_40_orig",
+    "qa_id": "qa_11_2_40",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Is CJN free for candidates?",
+    "key_facts": [
+      "full",
+      "pricing",
+      "statement",
+      "not"
+    ]
+  },
+  {
+    "id": "qa_11_2_40_v1",
+    "qa_id": "qa_11_2_40",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn free for candidates kya hai",
+    "key_facts": [
+      "full",
+      "pricing",
+      "statement",
+      "not"
+    ]
+  },
+  {
+    "id": "qa_11_2_40_v2",
+    "qa_id": "qa_11_2_40",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn free for candidates?",
+    "key_facts": [
+      "full",
+      "pricing",
+      "statement",
+      "not"
+    ]
+  },
+  {
+    "id": "qa_11_2_41_orig",
+    "qa_id": "qa_11_2_41",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How do I sign up on CJN?",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "join"
+    ]
+  },
+  {
+    "id": "qa_11_2_41_v1",
+    "qa_id": "qa_11_2_41",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do i sign up on cgn",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "join"
+    ]
+  },
+  {
+    "id": "qa_11_2_41_v2",
+    "qa_id": "qa_11_2_41",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how do i sign up on cjn?",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "join"
+    ]
+  },
+  {
+    "id": "qa_11_2_42_orig",
+    "qa_id": "qa_11_2_42",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can I apply for jobs on CJN?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "browse"
+    ]
+  },
+  {
+    "id": "qa_11_2_42_v1",
+    "qa_id": "qa_11_2_42",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i apply for jobs on cgn",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "browse"
+    ]
+  },
+  {
+    "id": "qa_11_2_42_v2",
+    "qa_id": "qa_11_2_42",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i apply for jobs on cjn?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "browse"
+    ]
+  },
+  {
+    "id": "qa_11_2_43_orig",
+    "qa_id": "qa_11_2_43",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What can I see on my CJN dashboard?",
+    "key_facts": [
+      "dashboard",
+      "shows",
+      "applications",
+      "shortlisted"
+    ]
+  },
+  {
+    "id": "qa_11_2_43_v1",
+    "qa_id": "qa_11_2_43",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what can i see on my cgn dashboard",
+    "key_facts": [
+      "dashboard",
+      "shows",
+      "applications",
+      "shortlisted"
+    ]
+  },
+  {
+    "id": "qa_11_2_43_v2",
+    "qa_id": "qa_11_2_43",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what can i see on my cjn dashboard?",
+    "key_facts": [
+      "dashboard",
+      "shows",
+      "applications",
+      "shortlisted"
+    ]
+  },
+  {
+    "id": "qa_11_2_44_orig",
+    "qa_id": "qa_11_2_44",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is My Drives on CJN?",
+    "key_facts": [
+      "drives",
+      "shows",
+      "placement",
+      "that"
+    ]
+  },
+  {
+    "id": "qa_11_2_44_v1",
+    "qa_id": "qa_11_2_44",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "my drives on cgn kya hai",
+    "key_facts": [
+      "drives",
+      "shows",
+      "placement",
+      "that"
+    ]
+  },
+  {
+    "id": "qa_11_2_44_v2",
+    "qa_id": "qa_11_2_44",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is my drives on cjn?",
+    "key_facts": [
+      "drives",
+      "shows",
+      "placement",
+      "that"
+    ]
+  },
+  {
+    "id": "qa_11_2_45_orig",
+    "qa_id": "qa_11_2_45",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can non-tech students use CJN?",
+    "key_facts": [
+      "yes.",
+      "jobs",
+      "any",
+      "field"
+    ]
+  },
+  {
+    "id": "qa_11_2_45_v1",
+    "qa_id": "qa_11_2_45",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can non-tech students use cgn kya hai",
+    "key_facts": [
+      "yes.",
+      "jobs",
+      "any",
+      "field"
+    ]
+  },
+  {
+    "id": "qa_11_2_45_v2",
+    "qa_id": "qa_11_2_45",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can non-tech students use cjn?",
+    "key_facts": [
+      "yes.",
+      "jobs",
+      "any",
+      "field"
+    ]
+  },
+  {
+    "id": "qa_11_2_46_orig",
+    "qa_id": "qa_11_2_46",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I am a CA or an accountant. Is there anything for me on CJN?",
+    "key_facts": [
+      "yes.",
+      "covers",
+      "jobs",
+      "every"
+    ]
+  },
+  {
+    "id": "qa_11_2_46_v1",
+    "qa_id": "qa_11_2_46",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i am a ca or an accountant. is there anything for me on cgn",
+    "key_facts": [
+      "yes.",
+      "covers",
+      "jobs",
+      "every"
+    ]
+  },
+  {
+    "id": "qa_11_2_46_v2",
+    "qa_id": "qa_11_2_46",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i am a ca or an accountant. is there anything for me on cjn?",
+    "key_facts": [
+      "yes.",
+      "covers",
+      "jobs",
+      "every"
+    ]
+  },
+  {
+    "id": "qa_11_2_47_orig",
+    "qa_id": "qa_11_2_47",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What happens when I scan the QR code under a CJN show?",
+    "key_facts": [
+      "scanning",
+      "code",
+      "takes",
+      "interview"
+    ]
+  },
+  {
+    "id": "qa_11_2_47_v1",
+    "qa_id": "qa_11_2_47",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what happens when i scan the qr code under a cgn show",
+    "key_facts": [
+      "scanning",
+      "code",
+      "takes",
+      "interview"
+    ]
+  },
+  {
+    "id": "qa_11_2_47_v2",
+    "qa_id": "qa_11_2_47",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what happens when i scan the qr code under a cjn show?",
+    "key_facts": [
+      "scanning",
+      "code",
+      "takes",
+      "interview"
+    ]
+  },
+  {
+    "id": "qa_11_2_48_orig",
+    "qa_id": "qa_11_2_48",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is JNN?",
+    "key_facts": [
+      "jnn",
+      "job",
+      "news",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_2_48_v1",
+    "qa_id": "qa_11_2_48",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "jnn kya hai",
+    "key_facts": [
+      "jnn",
+      "job",
+      "news",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_2_48_v2",
+    "qa_id": "qa_11_2_48",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is jnn?",
+    "key_facts": [
+      "jnn",
+      "job",
+      "news",
+      "network."
+    ]
+  },
+  {
+    "id": "qa_11_2_49_orig",
+    "qa_id": "qa_11_2_49",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Is there anything on CJN for experienced professionals?",
+    "key_facts": [
+      "yes.",
+      "salary",
+      "ladder",
+      "experienced"
+    ]
+  },
+  {
+    "id": "qa_11_2_49_v1",
+    "qa_id": "qa_11_2_49",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is there anything on cgn for experienced professionals",
+    "key_facts": [
+      "yes.",
+      "salary",
+      "ladder",
+      "experienced"
+    ]
+  },
+  {
+    "id": "qa_11_2_49_v2",
+    "qa_id": "qa_11_2_49",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is there anything on cjn for experienced professionals?",
+    "key_facts": [
+      "yes.",
+      "salary",
+      "ladder",
+      "experienced"
+    ]
+  },
+  {
+    "id": "qa_11_2_50_orig",
+    "qa_id": "qa_11_2_50",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Does CJN have a mobile app?",
+    "key_facts": [
+      "mobile",
+      "app",
+      "not",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "qa_11_2_50_v1",
+    "qa_id": "qa_11_2_50",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "does cgn have a mobile app",
+    "key_facts": [
+      "mobile",
+      "app",
+      "not",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "qa_11_2_50_v2",
+    "qa_id": "qa_11_2_50",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: does cjn have a mobile app?",
+    "key_facts": [
+      "mobile",
+      "app",
+      "not",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "qa_11_2_51_orig",
+    "qa_id": "qa_11_2_51",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is GET?",
+    "key_facts": [
+      "get",
+      "means",
+      "graduate",
+      "engineer"
+    ]
+  },
+  {
+    "id": "qa_11_2_51_v1",
+    "qa_id": "qa_11_2_51",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "get kya hai",
+    "key_facts": [
+      "get",
+      "means",
+      "graduate",
+      "engineer"
+    ]
+  },
+  {
+    "id": "qa_11_2_51_v2",
+    "qa_id": "qa_11_2_51",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is get?",
+    "key_facts": [
+      "get",
+      "means",
+      "graduate",
+      "engineer"
+    ]
+  },
+  {
+    "id": "qa_11_2_52_orig",
+    "qa_id": "qa_11_2_52",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I am a fresher with no experience. Where do I start on CJN?",
+    "key_facts": [
+      "start",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_52_v1",
+    "qa_id": "qa_11_2_52",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i am a fresher with no experience. where do i start on cgn",
+    "key_facts": [
+      "start",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_52_v2",
+    "qa_id": "qa_11_2_52",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i am a fresher with no experience. where do i start on cjn?",
+    "key_facts": [
+      "start",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_53_orig",
+    "qa_id": "qa_11_2_53",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I am in my final year. How can CJN help me?",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_53_v1",
+    "qa_id": "qa_11_2_53",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i am in my final year. how can cgn help me",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_53_v2",
+    "qa_id": "qa_11_2_53",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i am in my final year. how can cjn help me?",
+    "key_facts": [
+      "has",
+      "training",
+      "shows",
+      "aptitude"
+    ]
+  },
+  {
+    "id": "qa_11_2_54_orig",
+    "qa_id": "qa_11_2_54",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can I show my projects on CJN?",
+    "key_facts": [
+      "yes.",
+      "project",
+      "showcase",
+      "explain"
+    ]
+  },
+  {
+    "id": "qa_11_2_54_v1",
+    "qa_id": "qa_11_2_54",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i show my projects on cgn",
+    "key_facts": [
+      "yes.",
+      "project",
+      "showcase",
+      "explain"
+    ]
+  },
+  {
+    "id": "qa_11_2_54_v2",
+    "qa_id": "qa_11_2_54",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i show my projects on cjn?",
+    "key_facts": [
+      "yes.",
+      "project",
+      "showcase",
+      "explain"
+    ]
+  },
+  {
+    "id": "qa_11_2_55_orig",
+    "qa_id": "qa_11_2_55",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How do group discussions work for candidates on CJN?",
+    "key_facts": [
+      "stream",
+      "group",
+      "discussion",
+      "home"
+    ]
+  },
+  {
+    "id": "qa_11_2_55_v1",
+    "qa_id": "qa_11_2_55",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do group discussions work for candidates on cgn",
+    "key_facts": [
+      "stream",
+      "group",
+      "discussion",
+      "home"
+    ]
+  },
+  {
+    "id": "qa_11_2_55_v2",
+    "qa_id": "qa_11_2_55",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how do group discussions work for candidates on cjn?",
+    "key_facts": [
+      "stream",
+      "group",
+      "discussion",
+      "home"
+    ]
+  },
+  {
+    "id": "qa_11_2_56_orig",
+    "qa_id": "qa_11_2_56",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What do I need for the CJN AI Interview?",
+    "key_facts": [
+      "interview",
+      "needs",
+      "camera",
+      "microphone."
+    ]
+  },
+  {
+    "id": "qa_11_2_56_v1",
+    "qa_id": "qa_11_2_56",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what do i need for the cgn ai interview",
+    "key_facts": [
+      "interview",
+      "needs",
+      "camera",
+      "microphone."
+    ]
+  },
+  {
+    "id": "qa_11_2_56_v2",
+    "qa_id": "qa_11_2_56",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what do i need for the cjn ai interview?",
+    "key_facts": [
+      "interview",
+      "needs",
+      "camera",
+      "microphone."
+    ]
+  },
+  {
+    "id": "qa_11_2_57_orig",
+    "qa_id": "qa_11_2_57",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What does profile completion on CJN include?",
+    "key_facts": [
+      "dashboard",
+      "tracks",
+      "basic",
+      "info"
+    ]
+  },
+  {
+    "id": "qa_11_2_57_v1",
+    "qa_id": "qa_11_2_57",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what does profile completion on cgn include",
+    "key_facts": [
+      "dashboard",
+      "tracks",
+      "basic",
+      "info"
+    ]
+  },
+  {
+    "id": "qa_11_2_57_v2",
+    "qa_id": "qa_11_2_57",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what does profile completion on cjn include?",
+    "key_facts": [
+      "dashboard",
+      "tracks",
+      "basic",
+      "info"
+    ]
+  },
+  {
+    "id": "qa_11_2_58_orig",
+    "qa_id": "qa_11_2_58",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can I save jobs on CJN?",
+    "key_facts": [
+      "yes.",
+      "browse",
+      "jobs",
+      "save"
+    ]
+  },
+  {
+    "id": "qa_11_2_58_v1",
+    "qa_id": "qa_11_2_58",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i save jobs on cgn",
+    "key_facts": [
+      "yes.",
+      "browse",
+      "jobs",
+      "save"
+    ]
+  },
+  {
+    "id": "qa_11_2_58_v2",
+    "qa_id": "qa_11_2_58",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i save jobs on cjn?",
+    "key_facts": [
+      "yes.",
+      "browse",
+      "jobs",
+      "save"
+    ]
+  },
+  {
+    "id": "qa_11_2_59_orig",
+    "qa_id": "qa_11_2_59",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can I filter jobs on CJN?",
+    "key_facts": [
+      "yes.",
+      "browse",
+      "jobs",
+      "has"
+    ]
+  },
+  {
+    "id": "qa_11_2_59_v1",
+    "qa_id": "qa_11_2_59",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i filter jobs on cgn",
+    "key_facts": [
+      "yes.",
+      "browse",
+      "jobs",
+      "has"
+    ]
+  },
+  {
+    "id": "qa_11_2_59_v2",
+    "qa_id": "qa_11_2_59",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i filter jobs on cjn?",
+    "key_facts": [
+      "yes.",
+      "browse",
+      "jobs",
+      "has"
+    ]
+  },
+  {
+    "id": "qa_11_2_60_orig",
+    "qa_id": "qa_11_2_60",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What does the Interviews section on CJN show?",
+    "key_facts": [
+      "interviews",
+      "section",
+      "lists",
+      "upcoming"
+    ]
+  },
+  {
+    "id": "qa_11_2_60_v1",
+    "qa_id": "qa_11_2_60",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what does the interviews section on cgn show",
+    "key_facts": [
+      "interviews",
+      "section",
+      "lists",
+      "upcoming"
+    ]
+  },
+  {
+    "id": "qa_11_2_60_v2",
+    "qa_id": "qa_11_2_60",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what does the interviews section on cjn show?",
+    "key_facts": [
+      "interviews",
+      "section",
+      "lists",
+      "upcoming"
+    ]
+  },
+  {
+    "id": "qa_11_2_61_orig",
+    "qa_id": "qa_11_2_61",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How do I join a placement drive on CJN?",
+    "key_facts": [
+      "drives",
+      "shows",
+      "placement",
+      "tpo"
+    ]
+  },
+  {
+    "id": "qa_11_2_61_v1",
+    "qa_id": "qa_11_2_61",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do i join a placement drive on cgn",
+    "key_facts": [
+      "drives",
+      "shows",
+      "placement",
+      "tpo"
+    ]
+  },
+  {
+    "id": "qa_11_2_61_v2",
+    "qa_id": "qa_11_2_61",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how do i join a placement drive on cjn?",
+    "key_facts": [
+      "drives",
+      "shows",
+      "placement",
+      "tpo"
+    ]
+  },
+  {
+    "id": "qa_11_2_62_orig",
+    "qa_id": "qa_11_2_62",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What are Alumni Stories, Alumni Directory and Volunteer for CJN?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "lists",
+      "alumni"
+    ]
+  },
+  {
+    "id": "qa_11_2_62_v1",
+    "qa_id": "qa_11_2_62",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what are alumni stories, alumni directory and volunteer for cgn",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "lists",
+      "alumni"
+    ]
+  },
+  {
+    "id": "qa_11_2_62_v2",
+    "qa_id": "qa_11_2_62",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what are alumni stories, alumni directory and volunteer for cjn?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "lists",
+      "alumni"
+    ]
+  },
+  {
+    "id": "qa_11_2_63_orig",
+    "qa_id": "qa_11_2_63",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Does CJN train me?",
+    "key_facts": [
+      "streams",
+      "training",
+      "shows",
+      "presented"
+    ]
+  },
+  {
+    "id": "qa_11_2_63_v1",
+    "qa_id": "qa_11_2_63",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "does cgn train me kya hai",
+    "key_facts": [
+      "streams",
+      "training",
+      "shows",
+      "presented"
+    ]
+  },
+  {
+    "id": "qa_11_2_63_v2",
+    "qa_id": "qa_11_2_63",
+    "section": "11.2",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: does cjn train me?",
+    "key_facts": [
+      "streams",
+      "training",
+      "shows",
+      "presented"
+    ]
+  },
+  {
+    "id": "qa_11_3_64_orig",
+    "qa_id": "qa_11_3_64",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How will CJN help our college placements?",
+    "key_facts": [
+      "lets",
+      "college",
+      "introduce",
+      "itself"
+    ]
+  },
+  {
+    "id": "qa_11_3_64_v1",
+    "qa_id": "qa_11_3_64",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how will cgn help our college placements",
+    "key_facts": [
+      "lets",
+      "college",
+      "introduce",
+      "itself"
+    ]
+  },
+  {
+    "id": "qa_11_3_64_v2",
+    "qa_id": "qa_11_3_64",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how will cjn help my college placements?",
+    "key_facts": [
+      "lets",
+      "college",
+      "introduce",
+      "itself"
+    ]
+  },
+  {
+    "id": "qa_11_3_65_orig",
+    "qa_id": "qa_11_3_65",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "What is a College Infomercial on CJN?",
+    "key_facts": [
+      "college",
+      "infomercial",
+      "show",
+      "introduces"
+    ]
+  },
+  {
+    "id": "qa_11_3_65_v1",
+    "qa_id": "qa_11_3_65",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "a college infomercial on cgn kya hai",
+    "key_facts": [
+      "college",
+      "infomercial",
+      "show",
+      "introduces"
+    ]
+  },
+  {
+    "id": "qa_11_3_65_v2",
+    "qa_id": "qa_11_3_65",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, what is a college infomercial on cjn?",
+    "key_facts": [
+      "college",
+      "infomercial",
+      "show",
+      "introduces"
+    ]
+  },
+  {
+    "id": "qa_11_3_66_orig",
+    "qa_id": "qa_11_3_66",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "What is the TPO Showcase on CJN?",
+    "key_facts": [
+      "tpo",
+      "showcase",
+      "show",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_3_66_v1",
+    "qa_id": "qa_11_3_66",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "tpo showcase on cgn kya hai",
+    "key_facts": [
+      "tpo",
+      "showcase",
+      "show",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_3_66_v2",
+    "qa_id": "qa_11_3_66",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, what is the tpo showcase on cjn?",
+    "key_facts": [
+      "tpo",
+      "showcase",
+      "show",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_3_67_orig",
+    "qa_id": "qa_11_3_67",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How does our college stand out among many colleges?",
+    "key_facts": [
+      "company",
+      "may",
+      "have",
+      "100"
+    ]
+  },
+  {
+    "id": "qa_11_3_67_v1",
+    "qa_id": "qa_11_3_67",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how does our college stand out among many colleges",
+    "key_facts": [
+      "company",
+      "may",
+      "have",
+      "100"
+    ]
+  },
+  {
+    "id": "qa_11_3_67_v2",
+    "qa_id": "qa_11_3_67",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how does my college stand out among many colleges?",
+    "key_facts": [
+      "company",
+      "may",
+      "have",
+      "100"
+    ]
+  },
+  {
+    "id": "qa_11_3_68_orig",
+    "qa_id": "qa_11_3_68",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Can our college create its own show on CJN?",
+    "key_facts": [
+      "yes.",
+      "college",
+      "create",
+      "custom"
+    ]
+  },
+  {
+    "id": "qa_11_3_68_v1",
+    "qa_id": "qa_11_3_68",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can our college create its own show on cgn",
+    "key_facts": [
+      "yes.",
+      "college",
+      "create",
+      "custom"
+    ]
+  },
+  {
+    "id": "qa_11_3_68_v2",
+    "qa_id": "qa_11_3_68",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, can my college create its own show on cjn?",
+    "key_facts": [
+      "yes.",
+      "college",
+      "create",
+      "custom"
+    ]
+  },
+  {
+    "id": "qa_11_3_69_orig",
+    "qa_id": "qa_11_3_69",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Where will our college's show appear on CJN?",
+    "key_facts": [
+      "college",
+      "show",
+      "appears",
+      "platform."
+    ]
+  },
+  {
+    "id": "qa_11_3_69_v1",
+    "qa_id": "qa_11_3_69",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "where will our college's show appear on cgn",
+    "key_facts": [
+      "college",
+      "show",
+      "appears",
+      "platform."
+    ]
+  },
+  {
+    "id": "qa_11_3_69_v2",
+    "qa_id": "qa_11_3_69",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, where will my college's show appear on cjn?",
+    "key_facts": [
+      "college",
+      "show",
+      "appears",
+      "platform."
+    ]
+  },
+  {
+    "id": "qa_11_3_70_orig",
+    "qa_id": "qa_11_3_70",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Can we see all our students' data in one place on CJN?",
+    "key_facts": [
+      "yes.",
+      "shows",
+      "all",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_3_70_v1",
+    "qa_id": "qa_11_3_70",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can we see all our students' data in one place on cgn",
+    "key_facts": [
+      "yes.",
+      "shows",
+      "all",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_3_70_v2",
+    "qa_id": "qa_11_3_70",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, can we see all our students' data in one place on cjn?",
+    "key_facts": [
+      "yes.",
+      "shows",
+      "all",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_3_71_orig",
+    "qa_id": "qa_11_3_71",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How do campus drives work on CJN?",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_71_v1",
+    "qa_id": "qa_11_3_71",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do campus drives work on cgn",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_71_v2",
+    "qa_id": "qa_11_3_71",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how do campus drives work on cjn?",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_72_orig",
+    "qa_id": "qa_11_3_72",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Can our alumni help our students through CJN?",
+    "key_facts": [
+      "yes.",
+      "alumni",
+      "work",
+      "companies"
+    ]
+  },
+  {
+    "id": "qa_11_3_72_v1",
+    "qa_id": "qa_11_3_72",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can our alumni help our students through cgn",
+    "key_facts": [
+      "yes.",
+      "alumni",
+      "work",
+      "companies"
+    ]
+  },
+  {
+    "id": "qa_11_3_72_v2",
+    "qa_id": "qa_11_3_72",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, can our alumni help our students through cjn?",
+    "key_facts": [
+      "yes.",
+      "alumni",
+      "work",
+      "companies"
+    ]
+  },
+  {
+    "id": "qa_11_3_73_orig",
+    "qa_id": "qa_11_3_73",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How can our students do group discussions with employers on CJN?",
+    "key_facts": [
+      "students",
+      "stream",
+      "group",
+      "discussion"
+    ]
+  },
+  {
+    "id": "qa_11_3_73_v1",
+    "qa_id": "qa_11_3_73",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "our students do group discussions with employers on cgn",
+    "key_facts": [
+      "students",
+      "stream",
+      "group",
+      "discussion"
+    ]
+  },
+  {
+    "id": "qa_11_3_73_v2",
+    "qa_id": "qa_11_3_73",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how can our students do group discussions with employers on cjn?",
+    "key_facts": [
+      "students",
+      "stream",
+      "group",
+      "discussion"
+    ]
+  },
+  {
+    "id": "qa_11_3_74_orig",
+    "qa_id": "qa_11_3_74",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Do our students need to come to a studio?",
+    "key_facts": [
+      "no.",
+      "students",
+      "join",
+      "home"
+    ]
+  },
+  {
+    "id": "qa_11_3_74_v1",
+    "qa_id": "qa_11_3_74",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "do our students need to come to a studio",
+    "key_facts": [
+      "no.",
+      "students",
+      "join",
+      "home"
+    ]
+  },
+  {
+    "id": "qa_11_3_74_v2",
+    "qa_id": "qa_11_3_74",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, do our students need to come to a studio?",
+    "key_facts": [
+      "no.",
+      "students",
+      "join",
+      "home"
+    ]
+  },
+  {
+    "id": "qa_11_3_75_orig",
+    "qa_id": "qa_11_3_75",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How can our college join CJN?",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_75_v1",
+    "qa_id": "qa_11_3_75",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "our college join cgn kya hai",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_75_v2",
+    "qa_id": "qa_11_3_75",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how can my college join cjn?",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_76_orig",
+    "qa_id": "qa_11_3_76",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Does CJN have a placement office feature?",
+    "key_facts": [
+      "home",
+      "page",
+      "describes",
+      "built"
+    ]
+  },
+  {
+    "id": "qa_11_3_76_v1",
+    "qa_id": "qa_11_3_76",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "does cgn have a placement office feature",
+    "key_facts": [
+      "home",
+      "page",
+      "describes",
+      "built"
+    ]
+  },
+  {
+    "id": "qa_11_3_76_v2",
+    "qa_id": "qa_11_3_76",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, does cjn have a placement office feature?",
+    "key_facts": [
+      "home",
+      "page",
+      "describes",
+      "built"
+    ]
+  },
+  {
+    "id": "qa_11_3_77_orig",
+    "qa_id": "qa_11_3_77",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "What should our College Infomercial include?",
+    "key_facts": [
+      "college",
+      "infomercial",
+      "shows",
+      "departments"
+    ]
+  },
+  {
+    "id": "qa_11_3_77_v1",
+    "qa_id": "qa_11_3_77",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what should our college infomercial include",
+    "key_facts": [
+      "college",
+      "infomercial",
+      "shows",
+      "departments"
+    ]
+  },
+  {
+    "id": "qa_11_3_77_v2",
+    "qa_id": "qa_11_3_77",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, what should my college infomercial include?",
+    "key_facts": [
+      "college",
+      "infomercial",
+      "shows",
+      "departments"
+    ]
+  },
+  {
+    "id": "qa_11_3_78_orig",
+    "qa_id": "qa_11_3_78",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Can our TPO talk about future training on CJN?",
+    "key_facts": [
+      "yes.",
+      "tpo",
+      "showcase",
+      "explains"
+    ]
+  },
+  {
+    "id": "qa_11_3_78_v1",
+    "qa_id": "qa_11_3_78",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can our tpo talk about future training on cgn",
+    "key_facts": [
+      "yes.",
+      "tpo",
+      "showcase",
+      "explains"
+    ]
+  },
+  {
+    "id": "qa_11_3_78_v2",
+    "qa_id": "qa_11_3_78",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, can our tpo talk about future training on cjn?",
+    "key_facts": [
+      "yes.",
+      "tpo",
+      "showcase",
+      "explains"
+    ]
+  },
+  {
+    "id": "qa_11_3_79_orig",
+    "qa_id": "qa_11_3_79",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Can our college keep a list of employers on CJN?",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_79_v1",
+    "qa_id": "qa_11_3_79",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can our college keep a list of employers on cgn",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_79_v2",
+    "qa_id": "qa_11_3_79",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, can my college keep a list of employers on cjn?",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "colleges"
+    ]
+  },
+  {
+    "id": "qa_11_3_80_orig",
+    "qa_id": "qa_11_3_80",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How does CJN change the way job descriptions reach our students?",
+    "key_facts": [
+      "companies",
+      "normally",
+      "email",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_3_80_v1",
+    "qa_id": "qa_11_3_80",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how does cgn change the way job descriptions reach our students",
+    "key_facts": [
+      "companies",
+      "normally",
+      "email",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_3_80_v2",
+    "qa_id": "qa_11_3_80",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how does cjn change the way job descriptions reach our students?",
+    "key_facts": [
+      "companies",
+      "normally",
+      "email",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_3_81_orig",
+    "qa_id": "qa_11_3_81",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "Who watches our college's show on CJN?",
+    "key_facts": [
+      "shows",
+      "watched",
+      "candidates",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_3_81_v1",
+    "qa_id": "qa_11_3_81",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "who watches our college's show on cgn",
+    "key_facts": [
+      "shows",
+      "watched",
+      "candidates",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_3_81_v2",
+    "qa_id": "qa_11_3_81",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, who watches my college's show on cjn?",
+    "key_facts": [
+      "shows",
+      "watched",
+      "candidates",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_3_82_orig",
+    "qa_id": "qa_11_3_82",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "original",
+    "query": "How do our students find mentors on CJN?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "find"
+    ]
+  },
+  {
+    "id": "qa_11_3_82_v1",
+    "qa_id": "qa_11_3_82",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do our students find mentors on cgn",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "find"
+    ]
+  },
+  {
+    "id": "qa_11_3_82_v2",
+    "qa_id": "qa_11_3_82",
+    "section": "11.3",
+    "audience": "college",
+    "variant_type": "role_reworded",
+    "query": "As a TPO, how do our students find mentors on cjn?",
+    "key_facts": [
+      "candidate",
+      "portal",
+      "has",
+      "find"
+    ]
+  },
+  {
+    "id": "qa_11_4_83_orig",
+    "qa_id": "qa_11_4_83",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "How can an employer reach students on CJN?",
+    "key_facts": [
+      "employer",
+      "introduce",
+      "company",
+      "infomercial"
+    ]
+  },
+  {
+    "id": "qa_11_4_83_v1",
+    "qa_id": "qa_11_4_83",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "an employer reach students on cgn",
+    "key_facts": [
+      "employer",
+      "introduce",
+      "company",
+      "infomercial"
+    ]
+  },
+  {
+    "id": "qa_11_4_83_v2",
+    "qa_id": "qa_11_4_83",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, how can an employer reach students on cjn?",
+    "key_facts": [
+      "employer",
+      "introduce",
+      "company",
+      "infomercial"
+    ]
+  },
+  {
+    "id": "qa_11_4_84_orig",
+    "qa_id": "qa_11_4_84",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "What is a Company Infomercial on CJN?",
+    "key_facts": [
+      "company",
+      "infomercial",
+      "show",
+      "employer"
+    ]
+  },
+  {
+    "id": "qa_11_4_84_v1",
+    "qa_id": "qa_11_4_84",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "a company infomercial on cgn kya hai",
+    "key_facts": [
+      "company",
+      "infomercial",
+      "show",
+      "employer"
+    ]
+  },
+  {
+    "id": "qa_11_4_84_v2",
+    "qa_id": "qa_11_4_84",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, what is a company infomercial on cjn?",
+    "key_facts": [
+      "company",
+      "infomercial",
+      "show",
+      "employer"
+    ]
+  },
+  {
+    "id": "qa_11_4_85_orig",
+    "qa_id": "qa_11_4_85",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Why are vision and mission compulsory in a CJN Company Infomercial?",
+    "key_facts": [
+      "vision",
+      "mission",
+      "compulsory",
+      "company"
+    ]
+  },
+  {
+    "id": "qa_11_4_85_v1",
+    "qa_id": "qa_11_4_85",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "why are vision and mission compulsory in a cgn company infomercial",
+    "key_facts": [
+      "vision",
+      "mission",
+      "compulsory",
+      "company"
+    ]
+  },
+  {
+    "id": "qa_11_4_85_v2",
+    "qa_id": "qa_11_4_85",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, why are vision and mission compulsory in a cjn company infomercial?",
+    "key_facts": [
+      "vision",
+      "mission",
+      "compulsory",
+      "company"
+    ]
+  },
+  {
+    "id": "qa_11_4_86_orig",
+    "qa_id": "qa_11_4_86",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "How does JNN help employers?",
+    "key_facts": [
+      "jnn",
+      "converts",
+      "employer",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_4_86_v1",
+    "qa_id": "qa_11_4_86",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how does jnn help employers kya hai",
+    "key_facts": [
+      "jnn",
+      "converts",
+      "employer",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_4_86_v2",
+    "qa_id": "qa_11_4_86",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, how does jnn help employers?",
+    "key_facts": [
+      "jnn",
+      "converts",
+      "employer",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_4_87_orig",
+    "qa_id": "qa_11_4_87",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Can employers watch student video resumes on CJN?",
+    "key_facts": [
+      "yes.",
+      "student",
+      "resume",
+      "reaches"
+    ]
+  },
+  {
+    "id": "qa_11_4_87_v1",
+    "qa_id": "qa_11_4_87",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can employers watch student video resumes on cgn",
+    "key_facts": [
+      "yes.",
+      "student",
+      "resume",
+      "reaches"
+    ]
+  },
+  {
+    "id": "qa_11_4_87_v2",
+    "qa_id": "qa_11_4_87",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, can employers watch student video resumes on cjn?",
+    "key_facts": [
+      "yes.",
+      "student",
+      "resume",
+      "reaches"
+    ]
+  },
+  {
+    "id": "qa_11_4_88_orig",
+    "qa_id": "qa_11_4_88",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Can employers watch group discussions on CJN?",
+    "key_facts": [
+      "yes.",
+      "employers",
+      "watch",
+      "group"
+    ]
+  },
+  {
+    "id": "qa_11_4_88_v1",
+    "qa_id": "qa_11_4_88",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can employers watch group discussions on cgn",
+    "key_facts": [
+      "yes.",
+      "employers",
+      "watch",
+      "group"
+    ]
+  },
+  {
+    "id": "qa_11_4_88_v2",
+    "qa_id": "qa_11_4_88",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, can employers watch group discussions on cjn?",
+    "key_facts": [
+      "yes.",
+      "employers",
+      "watch",
+      "group"
+    ]
+  },
+  {
+    "id": "qa_11_4_89_orig",
+    "qa_id": "qa_11_4_89",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "What does an employer learn from a CJN group discussion?",
+    "key_facts": [
+      "reports",
+      "participated",
+      "many",
+      "minutes"
+    ]
+  },
+  {
+    "id": "qa_11_4_89_v1",
+    "qa_id": "qa_11_4_89",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "what does an employer learn from a cgn group discussion",
+    "key_facts": [
+      "reports",
+      "participated",
+      "many",
+      "minutes"
+    ]
+  },
+  {
+    "id": "qa_11_4_89_v2",
+    "qa_id": "qa_11_4_89",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, what does an employer learn from a cjn group discussion?",
+    "key_facts": [
+      "reports",
+      "participated",
+      "many",
+      "minutes"
+    ]
+  },
+  {
+    "id": "qa_11_4_90_orig",
+    "qa_id": "qa_11_4_90",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Do employers need to come to a studio?",
+    "key_facts": [
+      "no.",
+      "employers",
+      "join",
+      "remotely"
+    ]
+  },
+  {
+    "id": "qa_11_4_90_v1",
+    "qa_id": "qa_11_4_90",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "do employers need to come to a studio",
+    "key_facts": [
+      "no.",
+      "employers",
+      "join",
+      "remotely"
+    ]
+  },
+  {
+    "id": "qa_11_4_90_v2",
+    "qa_id": "qa_11_4_90",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, do employers need to come to a studio?",
+    "key_facts": [
+      "no.",
+      "employers",
+      "join",
+      "remotely"
+    ]
+  },
+  {
+    "id": "qa_11_4_91_orig",
+    "qa_id": "qa_11_4_91",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Can employers judge candidates on CJN?",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_91_v1",
+    "qa_id": "qa_11_4_91",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can employers judge candidates on cgn",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_91_v2",
+    "qa_id": "qa_11_4_91",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, can employers judge candidates on cjn?",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_92_orig",
+    "qa_id": "qa_11_4_92",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Does CJN help employers compare colleges?",
+    "key_facts": [
+      "company",
+      "may",
+      "have",
+      "100"
+    ]
+  },
+  {
+    "id": "qa_11_4_92_v1",
+    "qa_id": "qa_11_4_92",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "does cgn help employers compare colleges",
+    "key_facts": [
+      "company",
+      "may",
+      "have",
+      "100"
+    ]
+  },
+  {
+    "id": "qa_11_4_92_v2",
+    "qa_id": "qa_11_4_92",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, does cjn help employers compare colleges?",
+    "key_facts": [
+      "company",
+      "may",
+      "have",
+      "100"
+    ]
+  },
+  {
+    "id": "qa_11_4_93_orig",
+    "qa_id": "qa_11_4_93",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Which industries do employers on CJN come from?",
+    "key_facts": [
+      "home",
+      "page",
+      "lists",
+      "sectors"
+    ]
+  },
+  {
+    "id": "qa_11_4_93_v1",
+    "qa_id": "qa_11_4_93",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "which industries do employers on cgn come from",
+    "key_facts": [
+      "home",
+      "page",
+      "lists",
+      "sectors"
+    ]
+  },
+  {
+    "id": "qa_11_4_93_v2",
+    "qa_id": "qa_11_4_93",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, which industries do employers on cjn come from?",
+    "key_facts": [
+      "home",
+      "page",
+      "lists",
+      "sectors"
+    ]
+  },
+  {
+    "id": "qa_11_4_94_orig",
+    "qa_id": "qa_11_4_94",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "How can an employer join CJN?",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "hire"
+    ]
+  },
+  {
+    "id": "qa_11_4_94_v1",
+    "qa_id": "qa_11_4_94",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "an employer join cgn kya hai",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "hire"
+    ]
+  },
+  {
+    "id": "qa_11_4_94_v2",
+    "qa_id": "qa_11_4_94",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, how can an employer join cjn?",
+    "key_facts": [
+      "home",
+      "page",
+      "has",
+      "hire"
+    ]
+  },
+  {
+    "id": "qa_11_4_95_orig",
+    "qa_id": "qa_11_4_95",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Can a company advertise on CJN?",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "advertisers"
+    ]
+  },
+  {
+    "id": "qa_11_4_95_v1",
+    "qa_id": "qa_11_4_95",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can a company advertise on cgn",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "advertisers"
+    ]
+  },
+  {
+    "id": "qa_11_4_95_v2",
+    "qa_id": "qa_11_4_95",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, can a company advertise on cjn?",
+    "key_facts": [
+      "home",
+      "page",
+      "says",
+      "advertisers"
+    ]
+  },
+  {
+    "id": "qa_11_4_96_orig",
+    "qa_id": "qa_11_4_96",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "How can an employer show its culture on CJN?",
+    "key_facts": [
+      "company",
+      "infomercial",
+      "employer",
+      "shares"
+    ]
+  },
+  {
+    "id": "qa_11_4_96_v1",
+    "qa_id": "qa_11_4_96",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "an employer show its culture on cgn",
+    "key_facts": [
+      "company",
+      "infomercial",
+      "employer",
+      "shares"
+    ]
+  },
+  {
+    "id": "qa_11_4_96_v2",
+    "qa_id": "qa_11_4_96",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, how can an employer show its culture on cjn?",
+    "key_facts": [
+      "company",
+      "infomercial",
+      "employer",
+      "shares"
+    ]
+  },
+  {
+    "id": "qa_11_4_97_orig",
+    "qa_id": "qa_11_4_97",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Can employers help candidates prepare for a CJN pitch?",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_97_v1",
+    "qa_id": "qa_11_4_97",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can employers help candidates prepare for a cgn pitch",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_97_v2",
+    "qa_id": "qa_11_4_97",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, can employers help candidates prepare for a cjn pitch?",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_98_orig",
+    "qa_id": "qa_11_4_98",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "How many judges are in CJN Shark Tank for Placement?",
+    "key_facts": [
+      "there",
+      "usually",
+      "three",
+      "judges"
+    ]
+  },
+  {
+    "id": "qa_11_4_98_v1",
+    "qa_id": "qa_11_4_98",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how many judges are in cgn shark tank for placement",
+    "key_facts": [
+      "there",
+      "usually",
+      "three",
+      "judges"
+    ]
+  },
+  {
+    "id": "qa_11_4_98_v2",
+    "qa_id": "qa_11_4_98",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, how many judges are in cjn shark tank for placement?",
+    "key_facts": [
+      "there",
+      "usually",
+      "three",
+      "judges"
+    ]
+  },
+  {
+    "id": "qa_11_4_99_orig",
+    "qa_id": "qa_11_4_99",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "Can an employer make an offer on CJN?",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_99_v1",
+    "qa_id": "qa_11_4_99",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can an employer make an offer on cgn",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_99_v2",
+    "qa_id": "qa_11_4_99",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, can an employer make an offer on cjn?",
+    "key_facts": [
+      "yes.",
+      "shark",
+      "tank",
+      "placement"
+    ]
+  },
+  {
+    "id": "qa_11_4_100_orig",
+    "qa_id": "qa_11_4_100",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "original",
+    "query": "How can an employer find out who really knows the subject?",
+    "key_facts": [
+      "group",
+      "discussions",
+      "reports",
+      "show"
+    ]
+  },
+  {
+    "id": "qa_11_4_100_v1",
+    "qa_id": "qa_11_4_100",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "an employer find out who really knows the subject",
+    "key_facts": [
+      "group",
+      "discussions",
+      "reports",
+      "show"
+    ]
+  },
+  {
+    "id": "qa_11_4_100_v2",
+    "qa_id": "qa_11_4_100",
+    "section": "11.4",
+    "audience": "employer",
+    "variant_type": "role_reworded",
+    "query": "As an HR recruiter, how can an employer find out who really knows the subject?",
+    "key_facts": [
+      "group",
+      "discussions",
+      "reports",
+      "show"
+    ]
+  },
+  {
+    "id": "qa_11_5_101_orig",
+    "qa_id": "qa_11_5_101",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Is CJN only for freshers?",
+    "key_facts": [
+      "no.",
+      "most",
+      "shows",
+      "help"
+    ]
+  },
+  {
+    "id": "qa_11_5_101_v1",
+    "qa_id": "qa_11_5_101",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn only for freshers kya hai",
+    "key_facts": [
+      "no.",
+      "most",
+      "shows",
+      "help"
+    ]
+  },
+  {
+    "id": "qa_11_5_101_v2",
+    "qa_id": "qa_11_5_101",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn only for freshers?",
+    "key_facts": [
+      "no.",
+      "most",
+      "shows",
+      "help"
+    ]
+  },
+  {
+    "id": "qa_11_5_102_orig",
+    "qa_id": "qa_11_5_102",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "What is Salary Ladder on CJN?",
+    "key_facts": [
+      "salary",
+      "ladder",
+      "show",
+      "promotions"
+    ]
+  },
+  {
+    "id": "qa_11_5_102_v1",
+    "qa_id": "qa_11_5_102",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "salary ladder on cgn kya hai",
+    "key_facts": [
+      "salary",
+      "ladder",
+      "show",
+      "promotions"
+    ]
+  },
+  {
+    "id": "qa_11_5_102_v2",
+    "qa_id": "qa_11_5_102",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: what is salary ladder on cjn?",
+    "key_facts": [
+      "salary",
+      "ladder",
+      "show",
+      "promotions"
+    ]
+  },
+  {
+    "id": "qa_11_5_103_orig",
+    "qa_id": "qa_11_5_103",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How do alumni take part in CJN?",
+    "key_facts": [
+      "alumni",
+      "work",
+      "companies",
+      "guide"
+    ]
+  },
+  {
+    "id": "qa_11_5_103_v1",
+    "qa_id": "qa_11_5_103",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how do alumni take part in cgn",
+    "key_facts": [
+      "alumni",
+      "work",
+      "companies",
+      "guide"
+    ]
+  },
+  {
+    "id": "qa_11_5_103_v2",
+    "qa_id": "qa_11_5_103",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how do alumni take part in cjn?",
+    "key_facts": [
+      "alumni",
+      "work",
+      "companies",
+      "guide"
+    ]
+  },
+  {
+    "id": "qa_11_5_104_orig",
+    "qa_id": "qa_11_5_104",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "How can a trainer use CJN?",
+    "key_facts": [
+      "trainer",
+      "presents",
+      "session",
+      "example"
+    ]
+  },
+  {
+    "id": "qa_11_5_104_v1",
+    "qa_id": "qa_11_5_104",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "a trainer use cgn kya hai",
+    "key_facts": [
+      "trainer",
+      "presents",
+      "session",
+      "example"
+    ]
+  },
+  {
+    "id": "qa_11_5_104_v2",
+    "qa_id": "qa_11_5_104",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how can a trainer use cjn?",
+    "key_facts": [
+      "trainer",
+      "presents",
+      "session",
+      "example"
+    ]
+  },
+  {
+    "id": "qa_11_5_105_orig",
+    "qa_id": "qa_11_5_105",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can alumni help with career direction on CJN?",
+    "key_facts": [
+      "yes.",
+      "mentoring",
+      "session",
+      "alumni"
+    ]
+  },
+  {
+    "id": "qa_11_5_105_v1",
+    "qa_id": "qa_11_5_105",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can alumni help with career direction on cgn",
+    "key_facts": [
+      "yes.",
+      "mentoring",
+      "session",
+      "alumni"
+    ]
+  },
+  {
+    "id": "qa_11_5_105_v2",
+    "qa_id": "qa_11_5_105",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can alumni help with career direction on cjn?",
+    "key_facts": [
+      "yes.",
+      "mentoring",
+      "session",
+      "alumni"
+    ]
+  },
+  {
+    "id": "qa_11_5_106_orig",
+    "qa_id": "qa_11_5_106",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Can a trainer present resume building on CJN?",
+    "key_facts": [
+      "yes.",
+      "resume",
+      "building",
+      "example"
+    ]
+  },
+  {
+    "id": "qa_11_5_106_v1",
+    "qa_id": "qa_11_5_106",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can a trainer present resume building on cgn",
+    "key_facts": [
+      "yes.",
+      "resume",
+      "building",
+      "example"
+    ]
+  },
+  {
+    "id": "qa_11_5_106_v2",
+    "qa_id": "qa_11_5_106",
+    "section": "11.5",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can a trainer present resume building on cjn?",
+    "key_facts": [
+      "yes.",
+      "resume",
+      "building",
+      "example"
+    ]
+  },
+  {
+    "id": "qa_11_6_107_orig",
+    "qa_id": "qa_11_6_107",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "How is CJN different from job portals?",
+    "key_facts": [
+      "video",
+      "streaming",
+      "network",
+      "not"
+    ]
+  },
+  {
+    "id": "qa_11_6_107_v1",
+    "qa_id": "qa_11_6_107",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how is cgn different from job portals",
+    "key_facts": [
+      "video",
+      "streaming",
+      "network",
+      "not"
+    ]
+  },
+  {
+    "id": "qa_11_6_107_v2",
+    "qa_id": "qa_11_6_107",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how is cjn different from job portals?",
+    "key_facts": [
+      "video",
+      "streaming",
+      "network",
+      "not"
+    ]
+  },
+  {
+    "id": "qa_11_6_108_orig",
+    "qa_id": "qa_11_6_108",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "How is CJN different from course platforms and video lecture channels?",
+    "key_facts": [
+      "not",
+      "provide",
+      "courses.",
+      "trainers"
+    ]
+  },
+  {
+    "id": "qa_11_6_108_v1",
+    "qa_id": "qa_11_6_108",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how is cgn different from course platforms and video lecture channels",
+    "key_facts": [
+      "not",
+      "provide",
+      "courses.",
+      "trainers"
+    ]
+  },
+  {
+    "id": "qa_11_6_108_v2",
+    "qa_id": "qa_11_6_108",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how is cjn different from course platforms and video lecture channels?",
+    "key_facts": [
+      "not",
+      "provide",
+      "courses.",
+      "trainers"
+    ]
+  },
+  {
+    "id": "qa_11_6_109_orig",
+    "qa_id": "qa_11_6_109",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Why not use a video-meeting tool for group discussions?",
+    "key_facts": [
+      "general",
+      "video",
+      "meeting",
+      "tool"
+    ]
+  },
+  {
+    "id": "qa_11_6_109_v1",
+    "qa_id": "qa_11_6_109",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "why not use a video-meeting tool for group discussions",
+    "key_facts": [
+      "general",
+      "video",
+      "meeting",
+      "tool"
+    ]
+  },
+  {
+    "id": "qa_11_6_109_v2",
+    "qa_id": "qa_11_6_109",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: why not use a video-meeting tool for group discussions?",
+    "key_facts": [
+      "general",
+      "video",
+      "meeting",
+      "tool"
+    ]
+  },
+  {
+    "id": "qa_11_6_110_orig",
+    "qa_id": "qa_11_6_110",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Why use CJN if my college already emails job descriptions?",
+    "key_facts": [
+      "converts",
+      "those",
+      "emailed",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_6_110_v1",
+    "qa_id": "qa_11_6_110",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "why use cgn if my college already emails job descriptions",
+    "key_facts": [
+      "converts",
+      "those",
+      "emailed",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_6_110_v2",
+    "qa_id": "qa_11_6_110",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: why use cjn if my college already emails job descriptions?",
+    "key_facts": [
+      "converts",
+      "those",
+      "emailed",
+      "job"
+    ]
+  },
+  {
+    "id": "qa_11_6_111_orig",
+    "qa_id": "qa_11_6_111",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "How is Shark Tank for Placement different from the TV show?",
+    "key_facts": [
+      "uses",
+      "same",
+      "pitch",
+      "format"
+    ]
+  },
+  {
+    "id": "qa_11_6_111_v1",
+    "qa_id": "qa_11_6_111",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "how is shark tank for placement different from the tv show",
+    "key_facts": [
+      "uses",
+      "same",
+      "pitch",
+      "format"
+    ]
+  },
+  {
+    "id": "qa_11_6_111_v2",
+    "qa_id": "qa_11_6_111",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how is shark tank for placement different from the tv show?",
+    "key_facts": [
+      "uses",
+      "same",
+      "pitch",
+      "format"
+    ]
+  },
+  {
+    "id": "qa_11_6_112_orig",
+    "qa_id": "qa_11_6_112",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Will CJN guarantee me a job?",
+    "key_facts": [
+      "promise",
+      "job",
+      "nobody",
+      "can."
+    ]
+  },
+  {
+    "id": "qa_11_6_112_v1",
+    "qa_id": "qa_11_6_112",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "will cgn guarantee me a job",
+    "key_facts": [
+      "promise",
+      "job",
+      "nobody",
+      "can."
+    ]
+  },
+  {
+    "id": "qa_11_6_112_v2",
+    "qa_id": "qa_11_6_112",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: will cjn guarantee me a job?",
+    "key_facts": [
+      "promise",
+      "job",
+      "nobody",
+      "can."
+    ]
+  },
+  {
+    "id": "qa_11_6_113_orig",
+    "qa_id": "qa_11_6_113",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Does CJN guarantee a salary?",
+    "key_facts": [
+      "promise",
+      "any",
+      "salary.",
+      "offer"
+    ]
+  },
+  {
+    "id": "qa_11_6_113_v1",
+    "qa_id": "qa_11_6_113",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "does cgn guarantee a salary kya hai",
+    "key_facts": [
+      "promise",
+      "any",
+      "salary.",
+      "offer"
+    ]
+  },
+  {
+    "id": "qa_11_6_113_v2",
+    "qa_id": "qa_11_6_113",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: does cjn guarantee a salary?",
+    "key_facts": [
+      "promise",
+      "any",
+      "salary.",
+      "offer"
+    ]
+  },
+  {
+    "id": "qa_11_6_114_orig",
+    "qa_id": "qa_11_6_114",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is my data safe on CJN?",
+    "key_facts": [
+      "website",
+      "footer",
+      "lists",
+      "privacy"
+    ]
+  },
+  {
+    "id": "qa_11_6_114_v1",
+    "qa_id": "qa_11_6_114",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is my data safe on cgn",
+    "key_facts": [
+      "website",
+      "footer",
+      "lists",
+      "privacy"
+    ]
+  },
+  {
+    "id": "qa_11_6_114_v2",
+    "qa_id": "qa_11_6_114",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is my data safe on cjn?",
+    "key_facts": [
+      "website",
+      "footer",
+      "lists",
+      "privacy"
+    ]
+  },
+  {
+    "id": "qa_11_6_115_orig",
+    "qa_id": "qa_11_6_115",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Can I trust the numbers on the CJN home page?",
+    "key_facts": [
+      "openings",
+      "interviews",
+      "offers",
+      "counters"
+    ]
+  },
+  {
+    "id": "qa_11_6_115_v1",
+    "qa_id": "qa_11_6_115",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "can i trust the numbers on the cgn home page",
+    "key_facts": [
+      "openings",
+      "interviews",
+      "offers",
+      "counters"
+    ]
+  },
+  {
+    "id": "qa_11_6_115_v2",
+    "qa_id": "qa_11_6_115",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: can i trust the numbers on the cjn home page?",
+    "key_facts": [
+      "openings",
+      "interviews",
+      "offers",
+      "counters"
+    ]
+  },
+  {
+    "id": "qa_11_6_116_orig",
+    "qa_id": "qa_11_6_116",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN like a lecture channel?",
+    "key_facts": [
+      "no.",
+      "streams",
+      "job",
+      "related"
+    ]
+  },
+  {
+    "id": "qa_11_6_116_v1",
+    "qa_id": "qa_11_6_116",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn like a lecture channel",
+    "key_facts": [
+      "no.",
+      "streams",
+      "job",
+      "related"
+    ]
+  },
+  {
+    "id": "qa_11_6_116_v2",
+    "qa_id": "qa_11_6_116",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn like a lecture channel?",
+    "key_facts": [
+      "no.",
+      "streams",
+      "job",
+      "related"
+    ]
+  },
+  {
+    "id": "qa_11_6_117_orig",
+    "qa_id": "qa_11_6_117",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN like Naukri or LinkedIn?",
+    "key_facts": [
+      "no.",
+      "not",
+      "job",
+      "portal."
+    ]
+  },
+  {
+    "id": "qa_11_6_117_v1",
+    "qa_id": "qa_11_6_117",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn like naukri or linkedin",
+    "key_facts": [
+      "no.",
+      "not",
+      "job",
+      "portal."
+    ]
+  },
+  {
+    "id": "qa_11_6_117_v2",
+    "qa_id": "qa_11_6_117",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn like naukri or linkedin?",
+    "key_facts": [
+      "no.",
+      "not",
+      "job",
+      "portal."
+    ]
+  },
+  {
+    "id": "qa_11_6_118_orig",
+    "qa_id": "qa_11_6_118",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Is CJN like Udemy or Coursera?",
+    "key_facts": [
+      "no.",
+      "not",
+      "provide",
+      "courses."
+    ]
+  },
+  {
+    "id": "qa_11_6_118_v1",
+    "qa_id": "qa_11_6_118",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "is cgn like udemy or coursera",
+    "key_facts": [
+      "no.",
+      "not",
+      "provide",
+      "courses."
+    ]
+  },
+  {
+    "id": "qa_11_6_118_v2",
+    "qa_id": "qa_11_6_118",
+    "section": "11.6",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: is cjn like udemy or coursera?",
+    "key_facts": [
+      "no.",
+      "not",
+      "provide",
+      "courses."
+    ]
+  },
+  {
+    "id": "qa_11_7_119_orig",
+    "qa_id": "qa_11_7_119",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Which CJN show should I watch first?",
+    "key_facts": [
+      "depends",
+      "are.",
+      "candidates",
+      "start"
+    ]
+  },
+  {
+    "id": "qa_11_7_119_v1",
+    "qa_id": "qa_11_7_119",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "which cgn show should i watch first",
+    "key_facts": [
+      "depends",
+      "are.",
+      "candidates",
+      "start"
+    ]
+  },
+  {
+    "id": "qa_11_7_119_v2",
+    "qa_id": "qa_11_7_119",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: which cjn show should i watch first?",
+    "key_facts": [
+      "depends",
+      "are.",
+      "candidates",
+      "start"
+    ]
+  },
+  {
+    "id": "qa_11_7_120_orig",
+    "qa_id": "qa_11_7_120",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I am a TPO. Where should I start on CJN?",
+    "key_facts": [
+      "start",
+      "tpo",
+      "showcase",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_7_120_v1",
+    "qa_id": "qa_11_7_120",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i am a tpo. where should i start on cgn",
+    "key_facts": [
+      "start",
+      "tpo",
+      "showcase",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_7_120_v2",
+    "qa_id": "qa_11_7_120",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i am a tpo. where should i start on cjn?",
+    "key_facts": [
+      "start",
+      "tpo",
+      "showcase",
+      "college"
+    ]
+  },
+  {
+    "id": "qa_11_7_121_orig",
+    "qa_id": "qa_11_7_121",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "I am an HR manager. Where should I start on CJN?",
+    "key_facts": [
+      "start",
+      "company",
+      "infomercial",
+      "introduce"
+    ]
+  },
+  {
+    "id": "qa_11_7_121_v1",
+    "qa_id": "qa_11_7_121",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i am an hr manager. where should i start on cgn",
+    "key_facts": [
+      "start",
+      "company",
+      "infomercial",
+      "introduce"
+    ]
+  },
+  {
+    "id": "qa_11_7_121_v2",
+    "qa_id": "qa_11_7_121",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: i am an hr manager. where should i start on cjn?",
+    "key_facts": [
+      "start",
+      "company",
+      "infomercial",
+      "introduce"
+    ]
+  },
+  {
+    "id": "qa_11_7_122_orig",
+    "qa_id": "qa_11_7_122",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Which CJN feature helps if I do not get shortlisted?",
+    "key_facts": [
+      "project",
+      "showcase",
+      "shows",
+      "employers"
+    ]
+  },
+  {
+    "id": "qa_11_7_122_v1",
+    "qa_id": "qa_11_7_122",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "which cgn feature helps if i do not get shortlisted",
+    "key_facts": [
+      "project",
+      "showcase",
+      "shows",
+      "employers"
+    ]
+  },
+  {
+    "id": "qa_11_7_122_v2",
+    "qa_id": "qa_11_7_122",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: which cjn feature helps if i do not get shortlisted?",
+    "key_facts": [
+      "project",
+      "showcase",
+      "shows",
+      "employers"
+    ]
+  },
+  {
+    "id": "qa_11_7_123_orig",
+    "qa_id": "qa_11_7_123",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Which CJN feature helps with salary talks?",
+    "key_facts": [
+      "offer",
+      "room",
+      "helps",
+      "freshers"
+    ]
+  },
+  {
+    "id": "qa_11_7_123_v1",
+    "qa_id": "qa_11_7_123",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "which cgn feature helps with salary talks",
+    "key_facts": [
+      "offer",
+      "room",
+      "helps",
+      "freshers"
+    ]
+  },
+  {
+    "id": "qa_11_7_123_v2",
+    "qa_id": "qa_11_7_123",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: which cjn feature helps with salary talks?",
+    "key_facts": [
+      "offer",
+      "room",
+      "helps",
+      "freshers"
+    ]
+  },
+  {
+    "id": "qa_11_7_124_orig",
+    "qa_id": "qa_11_7_124",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "original",
+    "query": "Which CJN feature helps me practise interviews?",
+    "key_facts": [
+      "has",
+      "interview",
+      "preparation",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_7_124_v1",
+    "qa_id": "qa_11_7_124",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "which cgn feature helps me practise interviews",
+    "key_facts": [
+      "has",
+      "interview",
+      "preparation",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_7_124_v2",
+    "qa_id": "qa_11_7_124",
+    "section": "11.7",
+    "audience": "candidate",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: which cjn feature helps me practise interviews?",
+    "key_facts": [
+      "has",
+      "interview",
+      "preparation",
+      "training"
+    ]
+  },
+  {
+    "id": "qa_11_8_125_orig",
+    "qa_id": "qa_11_8_125",
+    "section": "11.8",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "How can I contact the CJN team?",
+    "key_facts": [
+      "website",
+      "has",
+      "contact",
+      "option."
+    ]
+  },
+  {
+    "id": "qa_11_8_125_v1",
+    "qa_id": "qa_11_8_125",
+    "section": "11.8",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "i contact the cgn team kya hai",
+    "key_facts": [
+      "website",
+      "has",
+      "contact",
+      "option."
+    ]
+  },
+  {
+    "id": "qa_11_8_125_v2",
+    "qa_id": "qa_11_8_125",
+    "section": "11.8",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: how can i contact the cjn team?",
+    "key_facts": [
+      "website",
+      "has",
+      "contact",
+      "option."
+    ]
+  },
+  {
+    "id": "qa_11_8_126_orig",
+    "qa_id": "qa_11_8_126",
+    "section": "11.8",
+    "audience": "all",
+    "variant_type": "original",
+    "query": "Who should I ask about CJN pricing, joining steps or partnerships?",
+    "key_facts": [
+      "ask",
+      "team.",
+      "those",
+      "details"
+    ]
+  },
+  {
+    "id": "qa_11_8_126_v1",
+    "qa_id": "qa_11_8_126",
+    "section": "11.8",
+    "audience": "all",
+    "variant_type": "short_misspelt_hinglish",
+    "query": "who should i ask about cgn pricing, joining steps or partnerships",
+    "key_facts": [
+      "ask",
+      "team.",
+      "those",
+      "details"
+    ]
+  },
+  {
+    "id": "qa_11_8_126_v2",
+    "qa_id": "qa_11_8_126",
+    "section": "11.8",
+    "audience": "all",
+    "variant_type": "role_reworded",
+    "query": "Tell me please: who should i ask about cjn pricing, joining steps or partnerships?",
+    "key_facts": [
+      "ask",
+      "team.",
+      "those",
+      "details"
+    ]
+  }
+]

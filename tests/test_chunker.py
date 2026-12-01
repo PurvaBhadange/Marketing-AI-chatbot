@@ -1,32 +1,33 @@
-import pytest
 from backend.app.rag.chunker import parse_frontmatter_markdown, chunk_markdown_text
+
 
 def test_parse_frontmatter():
     sample = """---
-product: Smart Cookie
-audience: student
-topic: points
+product: CJN
+audience: candidate
+topic: shows
 status: VERIFIED
 ---
-# Points Guide
+# Shows Guide
 This is the body content.
 """
     meta, body = parse_frontmatter_markdown(sample)
-    assert meta["product"] == "Smart Cookie"
-    assert meta["audience"] == "student"
-    assert meta["topic"] == "points"
+    assert meta["product"] == "CJN"
+    assert meta["audience"] == "candidate"
+    assert meta["topic"] == "shows"
     assert "This is the body content." in body
+
 
 def test_chunk_markdown_text():
     sample = """# Section 1
-First paragraph explaining Smart Cookie rewards for student achievements.
+First paragraph explaining CJN video shows for candidates.
 
-Second paragraph with more details about Green Points.
+Second paragraph with more details about Talent Parade.
 
 ## Section 2
-Detailed paragraph explaining CJN Live Video Job Shows and Resume Lab.
+Detailed paragraph explaining CJN College Infomercial and TPO Showcase.
 """
-    base_meta = {"product": "TestProd", "topic": "Testing"}
+    base_meta = {"product": "CJN", "topic": "Shows"}
     chunks = chunk_markdown_text(sample, base_meta, max_chunk_chars=150)
 
     assert len(chunks) >= 2
@@ -34,4 +35,4 @@ Detailed paragraph explaining CJN Live Video Job Shows and Resume Lab.
         assert "id" in c
         assert "text" in c
         assert "metadata" in c
-        assert c["metadata"]["product"] == "TestProd"
+        assert c["metadata"]["product"] == "CJN"

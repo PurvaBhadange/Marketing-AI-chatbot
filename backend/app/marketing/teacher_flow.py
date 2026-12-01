@@ -80,6 +80,14 @@ def generate_teacher_pitch(answers: dict[str, str]) -> dict[str, Any]:
         "cta_label": "Ask the CJN team",
         "lead_type": "college",
         "bridge": "Submit the college enquiry form to connect with the CJN team about onboarding your college.",
+        "role_addressed": role_label,
+        "executive_summary": normalize_text(
+            "CJN helps your college stand out to employers in video, keep student data in one place, and run campus drives."
+        ),
+        "key_pillars": [normalize_text(b) for b in bullets],
+        "call_to_action": "Ask the CJN team",
+        "cta_id": "college_enquiry",
+        "disclaimer": "College onboarding steps and pricing are confirmed directly by the CJN team.",
     }
 
 

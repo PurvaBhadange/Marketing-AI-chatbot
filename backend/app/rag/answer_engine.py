@@ -349,7 +349,7 @@ class AnswerEngineV2:
         best_bm25 = max((c.get("bm25_score", 0.0) for c in chunks), default=0.0)
 
         # Honest gap check: never reply with a bare "I don't have confirmed details"
-        if not chunks or (best_sim < 0.32 and best_bm25 < 1.2):
+        if not chunks or (best_sim < 0.42 and best_bm25 < 1.5):
             gap_ans = (
                 "CJN (Continuous Job Network) is a TV and streaming platform where job-related shows, preparation sessions, "
                 "and recruitment interactions run as video shows on cjnnow.com. However, that specific point is not confirmed "

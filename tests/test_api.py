@@ -42,20 +42,15 @@ async def test_session_creation():
 
 @requires_database
 @pytest.mark.asyncio
-async def test_chat_with_mocked_llm():
+async def test_chat_with_golden_query():
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
-        with patch("backend.app.rag.retriever.ollama_client.chat", new_callable=AsyncMock) as mock_chat:
-            mock_chat.return_value = "Smart Cookie rewards students with Green Points for academic achievements."
-
-            payload = {
-                "message": "What are Green Points in Smart Cookie?"
-            }
-            res = await client.post("/api/chat", json=payload)
-            assert res.status_code == 200
-            data = res.json()
-            assert "session_id" in data
-            assert "Green Points" in data["answer"]
-            assert data["confidence"] > 0
+        payload = {"message": "What is CJN?"}
+        res = await client.post("/api/chat", json=payload)
+        assert res.status_code == 200
+        data = res.json()
+        assert "session_id" in data
+        assert "continuous job network" in data["answer"].lower()
+        assert data["confidence"] > 0
 
 @requires_database
 @pytest.mark.asyncio
@@ -65,8 +60,8 @@ async def test_chat_guardrail_trigger():
         res = await client.post("/api/chat", json=payload)
         assert res.status_code == 200
         data = res.json()
-        assert data["guardrail_triggered"] in ("anti_guarantee", "no_job_guarantee")
-        assert "job placements" in data["answer"]
+        assert data["guardrail_triggered"] == "anti_guarantee"
+        assert "promise" in data["answer"].lower()
 
 @requires_database
 @pytest.mark.asyncio

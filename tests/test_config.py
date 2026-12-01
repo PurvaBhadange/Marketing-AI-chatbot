@@ -46,6 +46,6 @@ def test_destination_links():
     settings = Settings()
     assert settings.CJN_URL == "https://cjnnow.com/"
     assert settings.CJN_SIGNUP_URL == "https://cjnnow.com/candidate-login"
-    assert settings.SMARTCOOKIE_URL in ["https://www.smartcookie.in", "https://smartcookie.in/"]
-    assert settings.SMARTREWARDS_URL == "https://www.smartrewardsinc.com"
-    assert settings.SMARTCOOKIE_APP_URL == ""
+    assert hasattr(settings, "CJN_COLLEGE_URL")
+    assert hasattr(settings, "CJN_EMPLOYER_URL")
+    assert not hasattr(settings, "SMARTCOOKIE_URL")

@@ -67,7 +67,7 @@ OBJECTION_PATTERNS = [
 ]
 
 CONTACT_TEAM_PATTERNS = [
-    r"\b(contact\s*(the\s*)?(team|support|admin)|talk\s*to\s*(a\s*)?human|customer\s*care|ask\s*the\s*team|submit\s*question)\b",
+    r"\b(contact\s*(the\s*)?(cjn\s*)?(team|support|admin)|talk\s*to\s*(a\s*|the\s*)?(human|cjn\s*team|team)|customer\s*care|ask\s*the\s*team|submit\s*question)\b",
 ]
 
 CAREER_ADVICE_PATTERNS = [

@@ -1,21 +1,15 @@
-import pytest
-from backend.app.rag.retriever import detect_product, RAGRetriever
+from backend.app.rag.retriever import HybridCJNRetriever, detect_audience, detect_product
 
-def test_detect_product():
-    assert detect_product("How do I earn green points in Smart Cookie?") == "Smart Cookie"
+
+def test_detect_audience_and_product():
     assert detect_product("Tell me about CJN video job shows") == "CJN"
-    assert detect_product("What is Career Tank on CJN?") == "CJN"
-    assert detect_product("How can students redeem coupons in Smart Cookie?") == "Smart Cookie"
-    assert detect_product("Hello there, how are you?") == "both"
+    assert detect_audience("I am a third-year BTech student searching for an internship") == "candidate"
+    assert detect_audience("How will CJN help our college placements?") == "college"
+    assert detect_audience("How can an employer reach students on CJN?") == "employer"
 
-def test_retriever_filter_and_results():
-    retriever = RAGRetriever()
-    # Query for Smart Cookie points
-    sc_results = retriever.retrieve("Green Points for teachers", top_k=2)
-    assert len(sc_results) > 0
-    assert sc_results[0]["metadata"]["product"] == "Smart Cookie"
 
-    # Query for CJN shows
-    cjn_results = retriever.retrieve("Career Tank placement show", top_k=2)
+def test_retriever_hybrid_results():
+    retriever = HybridCJNRetriever()
+    cjn_results = retriever.retrieve("Shark Tank for Placement", top_k=3, audience="candidate")
     assert len(cjn_results) > 0
-    assert cjn_results[0]["metadata"]["product"] == "CJN"
+    assert any("shark tank" in r["text"].lower() for r in cjn_results)

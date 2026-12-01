@@ -21,6 +21,7 @@ _STOPWORDS = frozenset(
         "could", "will", "would", "should", "may", "might", "i", "me", "my",
         "we", "our", "you", "your", "it", "its", "they", "their", "this",
         "that", "these", "those", "am", "have", "has", "had",
+        "what", "how", "why", "who", "where", "which", "when",
     }
 )
 

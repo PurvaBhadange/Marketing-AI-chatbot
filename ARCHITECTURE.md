@@ -1,181 +1,29 @@
-# ARCHITECTURE.md: System Architecture & Technical Design
+# Architecture: CJN Assistant (Continuous Job Network)
 
-> **Interactive Architecture Visualizations**:
-> - 📊 [Interactive System Architecture Diagram](file:///docs/diagrams/system-architecture.html) (Local-first standalone architecture, boundary isolation, data persistence)
-> - 🔄 [Interactive Chat Request Lifecycle Diagram](file:///docs/diagrams/chat-flow.html) (End-to-end sequence from user prompt through guardrails, Chroma RAG, Ollama synthesis, to UI render)
+## 1. Single Source of Truth & Ingestion (`backend/app/rag/ingest_cjn.py`)
+- **Master Knowledge**: `knowledge/cjn/cjn_master_knowledge.md` is the sole knowledge source. Section 14 (Internal Notes) is strictly excluded from ingestion and tracked in `docs/content-validation.md`.
+- **Granular Chunking**: Sections 1 to 10 (plus 12 and 13) are chunked at bullet/sentence granularity (<= 80 words per chunk, validated <= 120 words) with prepended section/show context headers. Tables (including 6.15, 7, 9.1, 10) are chunked one row per chunk. Sections tagged `[Summary]` (`1.1`, `4.7`, `6.15`, `9.1`, `10.1`) carry `source_type="summary"`.
+- **Section 11 Q&A Pairs**: Parsed into `knowledge/cjn/qa_records.json` and indexed as two dense vectors per pair (`qa_question` and `qa_full`).
+- **Synonyms & Normalization**: `knowledge/cjn/synonyms.yaml` normalizes `CGN -> CJN`, `PPU/PPO -> TPO`, `cgnow -> cjnnow`, and expands domain terms for BM25.
+- **Static Brief**: `python -m backend.app.rag.build_brief` deterministically builds `knowledge/cjn/brief.md` (<= 450 tokens) from Sections 1, 2, 4, and 6.15.
+- **Golden Answers**: `knowledge/cjn/golden_answers.json` stores exact identity and policy Q&A pairs from Sections 11.1, 11.2, and 11.6.
 
-## 1. System Overview & Layered Architecture
-The **Marketing AI Chatbot** is built as a modular multi-tier application designed for standalone local execution and future embeddability.
+## 2. Hybrid Retrieval (`backend/app/rag/retriever.py`)
+- **Dense Search**: Queries Chroma collection `cjn_knowledge` (`sentence-transformers/all-MiniLM-L6-v2`, cosine metric) stored relative to `REPO_ROOT` at `knowledge/chroma_db`.
+- **BM25 Search**: Queries `knowledge/cjn/bm25_index.pkl` with synonym expansion.
+- **Reciprocal Rank Fusion (RRF)**: Merges dense and BM25 rankings (`k = 60`), applies a `1.25x` audience boost (`candidate`, `college`, `employer`) without filtering out general chunks, and returns the top 5 results.
 
-```
-+-------------------------------------------------------------------------------+
-|                             PRESENTATION TIER                                 |
-|   React 18 + Vite + Tailwind CSS (Polished with Unslop Craft Standards)      |
-|   - Chat View (Streaming Markdown, Mode Transitions)                         |
-|   - Interactive Assessment & Quiz Cards                                       |
-|   - Shareable Badge & Card Preview (Pillow Image Export)                      |
-|   - Consented Lead Form Modal (India DPDP Act Compliant)                      |
-+-------------------------------------------------------------------------------+
-                                      |  HTTP / REST / SSE Streaming
-                                      v
-+-------------------------------------------------------------------------------+
-|                             APPLICATION TIER                                  |
-|   FastAPI (Python 3.14 / 3.11+) Asynchronous REST API                         |
-|   - Endpoints: /api/chat, /api/assessment, /api/lead, /api/privacy, /api/health|
-|   - Request Validation (Pydantic v2)                                          |
-|   - Dependency Injection & Security Middleware                                |
-+-------------------------------------------------------------------------------+
-                                      |
-         +----------------------------+----------------------------+
-         v                                                         v
-+-----------------------------+                           +---------------------+
-|      WORKFLOW ORCHESTRATION |                           | DETERMINISTIC       |
-|   LangGraph StateGraph      |                           | ENGINES             |
-|   - Discover State          |                           | - Scoring Engine    |
-|   - Play/Assess State       |                           | - Recommendation    |
-|   - Explore/Connect State   |                           | - Gamification      |
-|   - Guardrails & Fallbacks  |                           | - Share Card Engine |
-+-----------------------------+                           +---------------------+
-         |                                                         |
-         v                                                         v
-+-----------------------------+                           +---------------------+
-|    KNOWLEDGE & LLM TIER     |                           |    DATA TIER        |
-| - Ollama Client (Local API) |                           | - PostgreSQL 18     |
-| - Chroma Vector DB          |                           | - SQLAlchemy 2.0    |
-| - Sentence Transformers     |                           | - Alembic Migration |
-|   (all-MiniLM-L6-v2)        |                           |                     |
-+-----------------------------+                           +---------------------+
-```
+## 3. Golden Answers & Grounded LLM Synthesis (`backend/app/rag/answer_engine.py`)
+- **Golden Shortcut**: Exact/semantic matches (>= 0.87 cosine) to `golden_answers.json` stream the exact document `A:` text directly without LLM paraphrasing.
+- **Summary Shortcuts**: Tour/explain queries route to Section `1.1`; journey queries route to Section `4.7`.
+- **Context Pack**: Static cached system prompt (persona + Section 12 wording rules + `brief.md`), followed by top 3-4 retrieved chunks (~300 tokens), matching audience value propositions from `marketing/value_props.yaml` (Section `10.1`), user profile + last 2 turns (~120 tokens), and the user question.
+- **Local Ollama Streaming**: Uses local Ollama (`keep_alive: "10m"`, startup warm-up, 12 s timeout with fallback to best retrieved QA/chunk text, 10-minute query cache).
+- **Honest Gaps**: When retrieval confidence is below threshold, the assistant states what CJN is briefly, notes the specific point is unconfirmed, and offers Ask the team.
 
----
+## 4. Wording Filter & Grounding Verifier (`backend/app/rag/grounding_verifier.py`)
+- Rejects raw markdown (`**`, `##`, `` ` ``), `CGN` typos, `tech placement quiz`, defining CJN as a job portal/course provider/quiz platform, promise words (`fastest`, `best`, `guaranteed`, `instantly`, `proven`), unprompted competitor brand names, superseded legacy show names, phone numbers/emails, and ungrounded numbers or unauthorized URLs.
+- Regenerates once on failure before falling back to the best verified chunk/QA text.
 
-## 2. Request Lifecycle & Information Flow
-1. **User Input**: User submits a message via the React chat interface.
-2. **Session Identification**: Anonymous session ID is extracted from headers or auto-generated.
-3. **State Evaluation (LangGraph)**:
-   - Evaluates current conversational mode (`DISCOVER`, `PLAY`, `EXPLORE`).
-   - Determines intent: Product query, assessment answer, skill quiz response, or general chat.
-4. **Deterministic Execution**:
-   - If an assessment answer is submitted: Python code calculates category weights and updates cumulative scores.
-5. **Knowledge Retrieval (RAG)**:
-   - If a product question is asked: Query is embedded using `all-MiniLM-L6-v2`.
-   - Vector search in Chroma against `Smart Cookie` and `CJN` collections.
-   - If cosine similarity < 0.65 (threshold): Returns graceful fallback ("I'm not sure" + product URL).
-6. **Ollama Synthesis**:
-   - Prompt is constructed with system guardrails, retrieved context, and conversation history.
-   - Ollama streams token responses back via FastAPI to the user.
-7. **Attribution & Gamification**:
-   - Relevant action cards or UTM links are surfaced based on user profile.
-   - Session activity and streaks are persisted in PostgreSQL.
-
----
-
-## 3. Database Schema & Data Models
-All models are managed using async SQLAlchemy 2.0:
-
-1. **`sessions`**:
-   - `id` (UUID, PK)
-   - `created_at`, `updated_at` (Timestamp)
-   - `mode` (Enum: DISCOVER, PLAY, EXPLORE)
-   - `user_persona` (String: student, teacher, fresher, job_seeker)
-   - `metadata_json` (JSONB)
-2. **`assessment_attempts`**:
-   - `id` (UUID, PK)
-   - `session_id` (FK -> sessions.id)
-   - `assessment_type` (Enum: career_readiness, aptitude, interview_prep)
-   - `answers_json` (JSONB)
-   - `calculated_score` (Float)
-   - `category_breakdown` (JSONB)
-   - `completed_at` (Timestamp)
-3. **`leads` (Consented Data Only)**:
-   - `id` (UUID, PK)
-   - `session_id` (FK -> sessions.id)
-   - `name` (String, nullable)
-   - `contact_value` (String, encrypted/hashed or plain with consent)
-   - `college_name` (String, nullable)
-   - `consent_given` (Boolean, strictly True)
-   - `consent_text_version` (String, e.g. `v1.0-2026`)
-   - `consent_timestamp` (Timestamp)
-4. **`analytics_events`**:
-   - `id` (UUID, PK)
-   - `session_id` (FK -> sessions.id)
-   - `event_name` (e.g., `assessment_started`, `assessment_completed`, `cjn_click`, `smartcookie_click`)
-   - `utm_campaign` (String)
-   - `created_at` (Timestamp)
-
----
-
-## 4. API Endpoints Table
-
-| Method | Endpoint | Description | Request Body / Params |
-|---|---|---|---|
-| `GET` | `/api/health` | Healthcheck (Ollama + DB status) | None |
-| `POST` | `/api/chat` | Send message and stream response | `{ session_id, message }` |
-| `GET` | `/api/assessment/questions` | Fetch questions for career readiness | `{ type: "career_readiness" }` |
-| `POST` | `/api/assessment/submit` | Submit answers and get code-scored result | `{ session_id, answers }` |
-| `POST` | `/api/card/generate` | Generate shareable Pillow PNG card | `{ session_id, score_id }` |
-| `POST` | `/api/lead/submit` | Save consented lead information | `{ session_id, name, contact, college, consent: true, consent_version }` |
-| `POST` | `/api/privacy/delete-data` | India DPDP Act compliant data deletion | `{ session_id }` |
-
----
-
-## 5. Repository Folder Structure
-```
-Marketing-AI-chatbot/
-├── .agents/
-│   └── skills/
-│       ├── unslop/               # Craft auditing and UI design skill
-│       └── archify/              # Interactive diagram generator
-├── backend/
-│   ├── app/
-│   │   ├── api/                  # FastAPI routers (chat, assessment, lead, privacy)
-│   │   ├── core/                 # Config (.env), database, logging, guardrails
-│   │   ├── models/               # SQLAlchemy DB models
-│   │   ├── schemas/              # Pydantic request/response schemas
-│   │   ├── engines/              # Deterministic scoring, recommendation, Pillow cards
-│   │   ├── rag/                  # Chroma vectorstore, embeddings, chunking
-│   │   ├── flows/                # LangGraph conversational state machines
-│   │   └── llm/                  # Local Ollama client interface
-│   ├── alembic/                  # Database migration scripts
-│   ├── requirements.txt          # Python dependencies
-│   └── Dockerfile                # Future containerization (standalone)
-├── frontend/
-│   ├── src/
-│   │   ├── components/           # Chat window, assessment cards, lead modal
-│   │   ├── hooks/                # useChat, useAssessment, useSession
-│   │   ├── styles/               # Tailwind CSS with unslop tokens
-│   │   └── App.jsx               # Standalone chat shell
-│   ├── package.json
-│   └── vite.config.js
-├── knowledge/
-│   ├── raw/                      # Scraped markdown/text from smartcookie.in & cjnnow.com
-│   └── processed/                # Chunked, verified knowledge files with source URLs
-├── question_bank/                # Structured assessment and quiz YAML/JSON files
-├── tests/
-│   ├── test_api.py               # Endpoint tests
-│   ├── test_scoring.py           # Deterministic math tests
-│   ├── test_rag_retrieval.py     # Similarity threshold tests
-│   └── test_safety_guardrails.py # Off-topic and anti-promise tests
-├── docs/
-│   ├── diagrams/                 # Archify-generated interactive HTML diagrams
-│   ├── knowledge-sources.md      # URL inventory and verification status
-│   ├── test-reports/             # Test execution receipts
-│   └── PROJECT_OVERVIEW.md       # Project overview
-├── AGENTS.md
-├── ARCHITECTURE.md
-├── ROADMAP.md
-├── ENGINEERING_STANDARDS.md
-├── CHANGELOG.md
-├── DECISIONS.md
-├── .env.example
-└── .gitignore
-```
-
----
-
-## 6. Architecture Diagrams
-Interactive HTML diagrams:
-- **System Architecture Diagram**: [System Architecture](docs/diagrams/system-architecture.html)
-- **Request Flow Sequence Diagram**: [Chat Flow](docs/diagrams/chat-flow.html)
-- **Database ERD**: [Database ERD](docs/diagrams/database-erd.html)
-*(Diagram files are created and maintained during respective implementation phases).*
+## 5. Conversion Paths & DPDP Privacy
+- **Paths**: Candidate (`Join as a candidate` / `Watch live`), College (`Ask the team` college enquiry), and Employer (`Ask the team` employer enquiry).
+- **Privacy**: Lead and contact data are never sent to any LLM; `DELETE /api/data` supports DPDP erasure; `/admin` is protected by HTTP Basic Auth.

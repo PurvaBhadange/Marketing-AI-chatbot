@@ -68,16 +68,17 @@ async def test_funnel_report_synthetic_generation(tmp_path):
 
     assert metrics["is_demo"] is True
     assert metrics["total_sessions"] == 240
-    assert metrics["cjn_funnel"]["conversion_rate_pct"] > 0
-    assert metrics["smartcookie_funnel"]["conversion_rate_pct"] > 0
+    assert metrics["candidate_funnel"]["conversion_rate_pct"] > 0
+    assert metrics["college_funnel"]["conversion_rate_pct"] > 0
+    assert metrics["employer_funnel"]["conversion_rate_pct"] > 0
 
     assert os.path.exists(md_path)
     assert os.path.exists(json_path)
 
     with open(md_path, "r", encoding="utf-8") as f:
         md_text = f.read()
-        assert "DEMO / SYNTHETIC DATA ONLY" in md_text
-        assert "CJN Candidate Funnel" in md_text
+        assert "CJN Conversion Funnel Report" in md_text
+        assert "Candidate Funnel" in md_text
 
 
 @pytest.mark.asyncio

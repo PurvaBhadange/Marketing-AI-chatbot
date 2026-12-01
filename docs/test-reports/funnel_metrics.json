@@ -1,53 +1,36 @@
 {
-  "timestamp": "2026-11-28T17:03:51.179258+00:00",
+  "timestamp": "2026-12-01T05:51:31.277586+00:00",
   "is_demo": true,
   "total_sessions": 240,
-  "cjn_funnel": {
-    "sessions": 145,
-    "assessments_started": 112,
-    "assessments_completed": 96,
-    "cta_shown": 96,
-    "cta_clicks": 38,
-    "conversion_rate_pct": 39.6
+  "candidate_funnel": {
+    "sessions": 165,
+    "readiness_checks_completed": 102,
+    "cta_clicks": 48,
+    "leads_submitted": 28,
+    "conversion_rate_pct": 29.1
   },
-  "smartcookie_funnel": {
-    "sessions": 70,
-    "achievement_checks": 52,
-    "cta_shown": 52,
-    "cta_clicks": 21,
-    "conversion_rate_pct": 40.4
+  "college_funnel": {
+    "sessions": 42,
+    "plans_generated": 24,
+    "leads_submitted": 14,
+    "conversion_rate_pct": 33.3
   },
-  "teacher_leads": {
-    "sessions": 25,
-    "teacher_flow_completed": 19,
-    "leads_submitted": 12,
-    "conversion_rate_pct": 63.2
-  },
-  "cross_sell": {
-    "job_to_recognition_offered": 96,
-    "job_to_recognition_clicked": 14,
-    "cross_sell_rate_pct": 14.6
+  "employer_funnel": {
+    "sessions": 33,
+    "plans_generated": 19,
+    "leads_submitted": 11,
+    "conversion_rate_pct": 33.3
   },
   "ab_testing": {
     "variant_a": {
-      "sessions": 122,
-      "clicks": 31,
-      "leads": 9,
-      "click_through_pct": 25.4,
-      "sample_size_warning": "Notice: Sample size < 100. Results not yet statistically significant."
+      "impressions": 120,
+      "clicks": 32,
+      "ctr_pct": 26.7
     },
     "variant_b": {
-      "sessions": 118,
-      "clicks": 36,
-      "leads": 12,
-      "click_through_pct": 30.5,
-      "sample_size_warning": "Notice: Sample size < 100. Results not yet statistically significant."
+      "impressions": 120,
+      "clicks": 38,
+      "ctr_pct": 31.7
     }
-  },
-  "leads_by_temperature": {
-    "hot": 18,
-    "warm": 22,
-    "cold": 7,
-    "total_leads": 47
   }
 }

@@ -86,23 +86,22 @@ def test_achievement_check_evaluation():
         {"title": "Winner Inter-college Hackathon", "category": "academics"}
     ]
     res = evaluate_achievements(achievements)
-    assert res["total_estimated_points"] == 250  # 150 (projects) + 100 (academics)
+    assert res["total_estimated_points"] == 250
     assert len(res["soft_rewards"]) == 2
-    assert "Green Points" in res["point_type"]
     assert VALIDATION_DISCLAIMER in res["disclaimer"]
 
 
 def test_teacher_flow_pitch_generation():
     answers = {
         "q1_role": "hod",
-        "q2_institution_type": "engineering_college",
-        "q3_student_count": "500_to_2000"
+        "q2_college_type": "engineering",
+        "q3_focus": "stand_out"
     }
     res = generate_teacher_pitch(answers)
-    assert res["role_addressed"] == "Department Leader"
-    assert len(res["key_pillars"]) == 5
-    assert any("ThankQ points" in p for p in res["key_pillars"])
-    assert res["cta_id"] == "teacher_lead"
+    assert "Department Leader" in res["title"]
+    assert len(res["bullets"]) == 5
+    assert any("College Infomercial" in p for p in res["bullets"])
+    assert res["lead_type"] == "college"
 
 
 def test_lead_scoring_and_temperature():
@@ -187,7 +186,7 @@ async def test_step2_api_endpoints():
         assert ach_res.status_code == 200
         ach_data = ach_res.json()
         assert ach_data["total_estimated_points"] == 100
-        assert "Smart Cookie" in ach_data["disclaimer"]
+        assert "CJN" in ach_data["disclaimer"]
 
         # 4. Teacher flow endpoint
         tf_res = await client.post(
@@ -200,7 +199,7 @@ async def test_step2_api_endpoints():
         assert tf_res.status_code == 200
         tf_data = tf_res.json()
         assert "executive_summary" in tf_data
-        assert tf_data["cta_id"] == "teacher_lead"
+        assert tf_data["cta_id"] == "college_enquiry"
 
         # 5. Lead endpoint rejecting without consent
         lead_no_consent = await client.post(

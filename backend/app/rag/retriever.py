@@ -171,8 +171,8 @@ class HybridCJNRetriever:
             item_aud = item.get("metadata", {}).get("audience", "all")
             if audience != "all" and item_aud == audience:
                 item["rrf_score"] *= 1.25
-            # Unified similarity score for downstream confidence checks
-            item["similarity"] = round(max(item["dense_sim"], min(0.95, item["rrf_score"] * 25.0)), 4)
+            # Use actual dense cosine similarity for confidence threshold checks
+            item["similarity"] = round(item["dense_sim"], 4)
 
         results.sort(key=lambda x: (x["rrf_score"], x["dense_sim"]), reverse=True)
         return results[:top_k]
