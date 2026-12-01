@@ -1,0 +1,186 @@
+[
+  {
+    "id": "qa_11_1_1",
+    "question": "What is CJN?",
+    "answer": "CJN stands for Continuous Job Network. CJN is a TV and streaming platform where everything related to jobs plays as video shows. CJN is not a job portal.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_2",
+    "question": "What does CJN stand for?",
+    "answer": "CJN stands for Continuous Job Network.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_3",
+    "question": "Is CJN a job portal?",
+    "answer": "No. CJN is a streaming platform and TV channel for job-related shows. CJN does not work as 'employer posts a job, candidate applies, candidate gets selected'. CJN works through video shows.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_4",
+    "question": "Where did the idea for CJN come from?",
+    "answer": "The idea for CJN comes from CNN, the news channel that shows news 24 hours a day. CJN is a similar channel where anything related to jobs plays continuously.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_5",
+    "question": "Is CJN only for IT or tech people?",
+    "answer": "No. CJN covers jobs of every kind. For example, vacancies for CAs and accountants are also supported on CJN.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_6",
+    "question": "Does CJN offer courses?",
+    "answer": "No. CJN does not provide training itself. Trainers present sessions on CJN, and CJN streams them as a supplement to a candidate's preparation.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_7",
+    "question": "Is CJN a quiz platform?",
+    "answer": "No. CJN offers a weekly aptitude test and assessments, which are different from quizzes.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_8",
+    "question": "Who uses CJN?",
+    "answer": "CJN is used by colleges, students (candidates), alumni and employers. Trainers also present shows on CJN.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_9",
+    "question": "Why does CJN exist?",
+    "answer": "CJN helps candidates who are not yet prepared to get ready for the field they want. CJN also lets students present themselves, so employers can see what a candidate really knows.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_10",
+    "question": "Where can I watch CJN?",
+    "answer": "You can watch CJN on its website, cjnnow.com, through the Watch Live or View CJN TV option.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_11",
+    "question": "Is CJN live all day?",
+    "answer": "The CJN home page describes CJN as a live 24x7 channel.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_15",
+    "question": "What is CJN in simple words?",
+    "answer": "CJN is a TV channel for jobs. Colleges, employers, students and alumni take part through video shows, and a QR code under a show leads to an interview, an assessment or training.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_1_16",
+    "question": "Is CJN a TV channel or a website?",
+    "answer": "Both. CJN is a streaming platform and TV channel for job-related shows, and you watch it on the CJN website.",
+    "section": "11.1",
+    "audience": "all",
+    "topic": "identity"
+  },
+  {
+    "id": "qa_11_2_48",
+    "question": "What is JNN?",
+    "answer": "JNN is the CJN Job News Network. Employers' job descriptions are turned into videos and played for students, with a QR code below the video.",
+    "section": "11.2",
+    "audience": "candidate",
+    "topic": "candidates"
+  },
+  {
+    "id": "qa_11_2_50",
+    "question": "Does CJN have a mobile app?",
+    "answer": "A CJN mobile app is not confirmed in the available information. CJN shows can be joined from a mobile or laptop. Check cjnnow.com for current options.",
+    "section": "11.2",
+    "audience": "candidate",
+    "topic": "candidates"
+  },
+  {
+    "id": "qa_11_6_109",
+    "question": "Why not use a video-meeting tool for group discussions?",
+    "answer": "A general video-meeting tool has no proctoring. CJN detects misbehaviour such as malpractice or searching online, and reports participation, speaking time, answer speed, voice tone, and whether a candidate has real knowledge.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_112",
+    "question": "Will CJN guarantee me a job?",
+    "answer": "I can't promise a job, and nobody can. CJN offers shows and tools to help you prepare, present yourself to employers and learn about offers.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_113",
+    "question": "Does CJN guarantee a salary?",
+    "answer": "I can't promise any salary. The CJN Offer Room helps you understand offers and negotiate. Pay depends on the offer an employer makes.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_114",
+    "question": "Is my data safe on CJN?",
+    "answer": "The CJN website footer lists a Privacy Policy, Terms and Conditions, Cookie Policy, Data Protection (GDPR and DPDP), a Grievance Officer and a Data Request option. The cookie banner follows India's DPDP Act 2023.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_115",
+    "question": "Can I trust the numbers on the CJN home page?",
+    "answer": "The openings, interviews and offers counters on the CJN home page hero are illustrative, not statistics. For real information, ask the CJN team.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_116",
+    "question": "Is CJN like a lecture channel?",
+    "answer": "No. CJN streams job-related shows like a TV channel. Trainers present shows as a supplement to preparation, and CJN does not provide courses.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_117",
+    "question": "Is CJN like Naukri or LinkedIn?",
+    "answer": "No. CJN is not a job portal. CJN works through video shows with QR codes, not through an employer posting a job and a candidate applying.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  },
+  {
+    "id": "qa_11_6_118",
+    "question": "Is CJN like Udemy or Coursera?",
+    "answer": "No. CJN does not provide courses. Trainers present sessions and CJN streams them as a supplement.",
+    "section": "11.6",
+    "audience": "all",
+    "topic": "comparison"
+  }
+]

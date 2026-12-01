@@ -76,6 +76,7 @@ class OllamaClient(BaseLLMClient):
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            "keep_alive": "10m",
         }
         if system_prompt:
             payload["system"] = system_prompt
@@ -112,6 +113,7 @@ class OllamaClient(BaseLLMClient):
             "model": self.model,
             "prompt": prompt,
             "stream": True,
+            "keep_alive": "10m",
         }
         if system_prompt:
             payload["system"] = system_prompt

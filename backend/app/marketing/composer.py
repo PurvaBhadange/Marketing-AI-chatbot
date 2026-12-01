@@ -3,24 +3,24 @@ from typing import Any
 from backend.app.core.normalizer import normalize_text
 from backend.app.marketing.playbook import playbook
 
+
 def compose_response(
     answer: str,
-    path: str = "general",
+    path: str = "candidate",
     interest: str = "general",
     stage: str = "general",
     variant: str = "A",
     session_id: str | None = None,
     declines_count: int = 0,
-    offer_cross_sell: bool = False
+    offer_cross_sell: bool = False,
 ) -> dict[str, Any]:
     """
     Implements the Reply Contract: Answer + Bridge + ONE CTA Button.
     Enforces the Two-Declines-Stop Rule: If declines_count >= 2, no bridge or CTA is pushed.
-    Normalizes all text to guarantee ZERO markdown symbols.
+    CJN-only scope: candidate, college, employer, and exploring paths.
     """
     clean_answer = normalize_text(answer.strip())
 
-    # Rule: If user declines twice, stop pushing CTAs and just provide pure helpful assistance
     if declines_count >= 2:
         return {
             "answer": clean_answer,
@@ -28,58 +28,34 @@ def compose_response(
             "cta": None,
             "cross_sell": None,
             "buttons": [],
-            "full_message": clean_answer
+            "full_message": clean_answer,
         }
 
-    # Map (path, interest) to appropriate CTA and Bridge using topic_to_cta mapping
-    topic_cta_map = getattr(playbook, "topic_to_cta", {})
-    if interest in topic_cta_map:
-        cta_id = topic_cta_map[interest]
-        bridge_key = interest if interest in playbook.bridges else (
-            "job_resume" if "resume" in cta_id else (
-                "job_interview" if "interview" in cta_id else (
-                    "recognition" if "cookie" in cta_id or "smart" in cta_id else "faq_general"
-                )
-            )
-        )
-    elif path == "job" or interest in ["interview", "resume", "skills", "placement"]:
-        if interest == "resume":
-            cta_id = "job_resume"
-            bridge_key = "job_resume"
-        elif interest == "skills":
-            cta_id = "job_skills"
-            bridge_key = "job_skills"
-        elif interest == "placement":
-            cta_id = "job_placement"
-            bridge_key = "job_placement"
-        elif interest == "interview":
-            cta_id = "job_interview"
-            bridge_key = "job_interview"
-        else:
-            cta_id = "job_skills"
-            bridge_key = "job_skills"
-    elif path == "recognition" or interest in ["rewards", "points", "achievement", "cookie"]:
-        cta_id = "smart_cookie_rewards"
-        bridge_key = "recognition"
-    elif path == "teacher" or interest in ["institution", "college", "admin"]:
-        cta_id = "teacher_lead"
-        bridge_key = "teacher"
-    elif interest == "general_advice":
-        cta_id = "job_skills"
-        bridge_key = "general_advice"
+    # Map path/interest to CTA and bridge deterministically
+    if path == "college" or interest in ("college", "tpo"):
+        cta_id = "college_enquiry"
+        bridge_key = "college"
+    elif path == "employer" or interest in ("employer", "hiring"):
+        cta_id = "employer_enquiry"
+        bridge_key = "employer"
+    elif interest in ("watch_live", "shows", "live"):
+        cta_id = "watch_live"
+        bridge_key = "exploring"
+    elif path == "exploring":
+        cta_id = "watch_live"
+        bridge_key = "exploring"
     else:
-        # Default for general FAQ: general career or exploration
-        cta_id = "job_skills"
-        bridge_key = "faq_general"
+        cta_id = "candidate_signup"
+        bridge_key = "candidate"
 
     cta_info = playbook.get_cta_details(cta_id, variant=variant)
-    bridge_text = normalize_text(playbook.bridges.get(bridge_key, ""))
+    bridge_dict = playbook.bridges.get(bridge_key, {})
+    if isinstance(bridge_dict, dict):
+        bridge_text = normalize_text(bridge_dict.get(variant, bridge_dict.get("A", "")))
+    else:
+        bridge_text = normalize_text(str(bridge_dict))
 
-    # Build tracked redirect URL
-    params = {
-        "variant": variant,
-        "path": path
-    }
+    params = {"variant": variant, "path": path}
     if session_id:
         params["session_id"] = session_id
     query_str = urllib.parse.urlencode(params)
@@ -93,65 +69,26 @@ def compose_response(
             "label": cta_info["label"],
             "url": redirect_url,
             "destination": cta_info["destination_url"],
-            "variant": variant
+            "variant": variant,
         }
+        if cta_info.get("action_type"):
+            cta_payload["action_type"] = cta_info["action_type"]
+        if cta_info.get("lead_type"):
+            cta_payload["lead_type"] = cta_info["lead_type"]
         buttons.append({
             "type": "cta_link",
             "cta_id": cta_id,
             "label": cta_info["label"],
-            "url": redirect_url
+            "url": redirect_url,
         })
 
-    # Optional single cross-sell
-    cross_sell_payload = None
-    if offer_cross_sell:
-        if path == "job":
-            cs_cfg = playbook.cross_sells.get("job_to_recognition", {})
-            cs_dest = playbook.resolve_destination_url(cs_cfg.get("destination_key", "SMARTCOOKIE_URL"))
-            cs_redirect = f"/r/smart_cookie_rewards?{query_str}&cross_sell=true"
-            cross_sell_payload = {
-                "line": cs_cfg.get("line", ""),
-                "cta_label": cs_cfg.get("cta", "Explore Smart Cookie"),
-                "url": cs_redirect,
-                "destination": cs_dest
-            }
-            buttons.append({
-                "type": "cross_sell_link",
-                "cta_id": "smart_cookie_rewards",
-                "label": cs_cfg.get("cta", "Explore Smart Cookie"),
-                "url": cs_redirect
-            })
-        elif path == "recognition":
-            cs_cfg = playbook.cross_sells.get("recognition_to_job", {})
-            cs_dest = playbook.resolve_destination_url(cs_cfg.get("destination_key", "CJN_URL"))
-            cs_redirect = f"/r/job_placement?{query_str}&cross_sell=true"
-            cross_sell_payload = {
-                "line": cs_cfg.get("line", ""),
-                "cta_label": cs_cfg.get("cta", "Explore CJN Career Tools"),
-                "url": cs_redirect,
-                "destination": cs_dest
-            }
-            buttons.append({
-                "type": "cross_sell_link",
-                "cta_id": "job_placement",
-                "label": cs_cfg.get("cta", "Explore CJN Career Tools"),
-                "url": cs_redirect
-            })
-
-    # Full message text for display
-    parts = [clean_answer]
-    if bridge_text:
-        parts.append(bridge_text)
-    if cross_sell_payload and cross_sell_payload.get("line"):
-        parts.append(cross_sell_payload["line"])
-
-    full_message = "\n\n".join(parts)
+    full_message = f"{clean_answer}\n\n{bridge_text}".strip() if bridge_text else clean_answer
 
     return {
         "answer": clean_answer,
-        "bridge": bridge_text,
+        "bridge": bridge_text or None,
         "cta": cta_payload,
-        "cross_sell": cross_sell_payload,
+        "cross_sell": None,
         "buttons": buttons,
-        "full_message": full_message
+        "full_message": full_message,
     }

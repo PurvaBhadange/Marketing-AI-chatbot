@@ -5,7 +5,7 @@ from chromadb.config import Settings as ChromaSettings
 from backend.app.core.config import settings
 from backend.app.rag.embeddings import SentenceTransformerEmbeddingFunction
 
-COLLECTION_NAME = "marketing_knowledge"
+COLLECTION_NAME = "cjn_knowledge"
 
 def get_chroma_client() -> chromadb.PersistentClient:
     """Returns a persistent Chroma DB client."""

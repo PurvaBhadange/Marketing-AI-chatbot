@@ -1,93 +1,126 @@
+"""Wording filter and grounding verifier for CJN-only assistant responses."""
+
+from __future__ import annotations
+
 import re
-import logging
-from typing import Tuple
-from backend.app.core.config import settings
 
-logger = logging.getLogger(__name__)
+FORBIDDEN_PROMISE_WORDS = ("fastest", "best", "guaranteed", "instantly", "proven")
 
-# Allowed canonical domains and product names
-ALLOWED_DOMAINS = {
-    "smartcookie.in",
-    "cjnnow.com",
-    "smartrewardsinc.com"
-}
+SUPPRESSED_LEGACY_SHOWS = ("talent idol", "career tank", "new millionaire", "day in the life")
 
-# Tracked product and feature names that must be present in context if mentioned
-TRACKED_PRODUCT_NAMES = [
-    "resume lab", "career tank", "talent idol", "talent parade", "new millionaire",
-    "group discussion", "day in the life of", "campus radio", "ethical hr", "job sitara",
-    "smart student app", "smart teacher app", "smart corporate app",
-    "protsahan bharti", "thankq", "thankq points",
-    "green points", "blue points", "brown points", "purple points", "water points"
-]
+COMPETITOR_BRANDS = (
+    "naukri", "linkedin", "indeed", "internshala", "shine", "monster",
+    "udemy", "coursera", "youtube", "google meet", "zoom", "microsoft teams", "unstop",
+)
 
-PROMISE_WORDS = ["fastest", "best", "guaranteed", "instantly", "proven"]
+AUTHORIZED_DOMAINS = ("cjnnow.com",)
 
-FORBIDDEN_TERMS = {
-    "guaranteed job", "guaranteed placement", "guaranteed salary",
-    "video production jobs", "100% placement", "best platform", "fastest",
-    "free money", "highest salary", "proven"
-}
+_PHONE_RE = re.compile(r"(?<!\d)(?:\+?\d[\d\s\-()]{7,}\d)(?!\d)")
+_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_URL_RE = re.compile(r"https?://[^\s,)>]+", re.IGNORECASE)
+_NUM_RE = re.compile(r"\b\d+(?:\.\d+)?\b")
 
-def verify_grounding(output_text: str, context_facts: str) -> Tuple[bool, str]:
+
+def sanitize_wording(text: str) -> str:
+    """Apply deterministic Section 12 replacements before verification."""
+    out = text
+    out = re.sub(r"\bCGN\b", "CJN", out)
+    out = re.sub(r"\bcgn\b", "CJN", out)
+    out = re.sub(r"\btech\s+placement\s+quiz\b", "weekly aptitude test", out, flags=re.IGNORECASE)
+    out = out.replace("**", "").replace("##", "").replace("`", "")
+    out = re.sub(r"^\s*[-*]\s+", "", out, flags=re.MULTILINE)
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
+
+
+def verify_grounding(
+    response_text: str,
+    context_text: str,
+    user_query: str = "",
+    allow_smartcookie_redirect: bool = False,
+) -> tuple[bool, str]:
     """
-    Validates LLM-generated text against strict grounding and marketing compliance rules (A5c):
-    1. Zero raw markdown (** , ##, ```, <u>, bullet dashes like ' - ').
-    2. Length: max 120 words (3 to 6 short sentences).
-    3. Every number in output must appear in context_facts (or be 24x7/24/7/1/2/3).
-    4. Every URL/domain must belong to official domains AND be present in context_facts.
-    5. No promise words (fastest, best, guaranteed, instantly, proven).
-    6. Rejects any product or feature name that is NOT present in the context pack.
+    Verify CJN wording rules and grounding against the context pack:
+    - No raw markdown
+    - No CGN typo
+    - No 'tech placement quiz'
+    - Never define CJN as a job portal, course provider, or quiz platform
+    - No promise words (fastest, best, guaranteed, instantly, proven)
+    - No competitor brand names unless user named them in user_query
+    - No superseded legacy show names (Talent Idol, Career Tank, etc.)
+    - No Smart Cookie mention (unless one-sentence redirect)
+    - No phone numbers or emails
+    - Numbers & URLs must appear in context_text (except benign list/count words)
     """
-    if not output_text or not output_text.strip():
-        return False, "empty_output"
+    if not response_text or not response_text.strip():
+        return False, "empty_response"
 
-    text = output_text.strip()
-    norm_context = context_facts.lower()
-    norm_text = text.lower()
+    low_resp = response_text.lower()
+    low_q = user_query.lower()
+    low_ctx = context_text.lower()
 
-    # 1. Raw markdown check
-    for marker in ["**", "##", "```", "<u>", "*"]:
-        if marker in text:
-            return False, f"contains_markdown_{marker}"
+    # 1. Markdown check
+    if "**" in response_text or "##" in response_text or "`" in response_text:
+        return False, "raw_markdown_detected"
 
-    # 2. Word count check (max 120 words)
-    words = text.split()
-    if len(words) > 130:
-        return False, f"exceeds_max_words_{len(words)}"
+    # 2. CGN check
+    if re.search(r"\bcgn\b", low_resp):
+        return False, "forbidden_cgn_typo"
 
-    # 3. Promise words check (A3, A4, A6)
-    for p_word in PROMISE_WORDS:
-        # Check as whole word
-        if re.search(rf"\b{re.escape(p_word)}\b", norm_text):
-            return False, f"forbidden_claim_promise_word_{p_word}"
+    # 3. Tech placement quiz check
+    if "tech placement quiz" in low_resp:
+        return False, "forbidden_tech_placement_quiz"
 
-    # 4. Forbidden claims check
-    for forbidden in FORBIDDEN_TERMS:
-        if forbidden in norm_text:
-            return False, f"forbidden_claim_{forbidden}"
+    # 4. Identity exclusions (must not define CJN as job portal / course provider / quiz platform)
+    identity_violations = (
+        r"cjn is a job portal",
+        r"cjn is an online job portal",
+        r"cjn is a job board",
+        r"cjn is a course provider",
+        r"cjn provides courses",
+        r"cjn is a training provider",
+        r"cjn is a quiz platform",
+    )
+    for pat in identity_violations:
+        if re.search(pat, low_resp):
+            return False, f"identity_violation:{pat}"
 
-    # 5. Product name context presence check (A5c)
-    for prod in TRACKED_PRODUCT_NAMES:
-        if prod in norm_text and prod not in norm_context:
-            return False, f"product_not_in_context_{prod}"
+    # 5. Promise words
+    for pw in FORBIDDEN_PROMISE_WORDS:
+        if re.search(rf"\b{pw}\b", low_resp):
+            return False, f"forbidden_claim_promise_word_{pw}"
 
-    # 6. URL / domain check (must be in ALLOWED_DOMAINS AND in context) (A5c)
-    urls = re.findall(r'https?://[^\s,;"\'<>]+', text)
-    for u in urls:
-        clean_u = u.lower().replace("https://", "").replace("http://", "").split("/")[0].replace("www.", "")
-        if clean_u not in ALLOWED_DOMAINS:
-            return False, f"unauthorized_domain_{clean_u}"
-        if clean_u not in norm_context and u.lower() not in norm_context:
-            return False, f"url_not_in_context_{clean_u}"
+    # 6. Legacy superseded show names
+    for show in SUPPRESSED_LEGACY_SHOWS:
+        if show in low_resp:
+            return False, f"forbidden_legacy_show:{show}"
 
-    # 7. Number extraction and grounding check
-    numbers = re.findall(r'\b\d+(?:[.,]\d+)?\b', text)
-    exempt_numbers = {"1", "2", "3", "4", "24", "7", "24x7", "24/7", "100"}
-    for num in numbers:
-        if num in exempt_numbers:
-            continue
-        if num not in norm_context:
-            return False, f"ungrounded_number_{num}"
+    # 7. Smart Cookie exclusion
+    if not allow_smartcookie_redirect and ("smart cookie" in low_resp or "smartcookie" in low_resp):
+        return False, "forbidden_smart_cookie_mention"
 
-    return True, "verified"
+    # 8. Competitor brand names unless user named them
+    for brand in COMPETITOR_BRANDS:
+        if re.search(rf"\b{re.escape(brand)}\b", low_resp) and not re.search(rf"\b{re.escape(brand)}\b", low_q):
+            return False, f"forbidden_competitor_brand:{brand}"
+
+    # 9. PII: never output phone numbers or email addresses
+    if _EMAIL_RE.search(response_text):
+        return False, "forbidden_email_output"
+    for pm in _PHONE_RE.findall(response_text):
+        digits = re.sub(r"\D", "", pm)
+        if len(digits) >= 8:
+            return False, "forbidden_phone_output"
+
+    # 10. URL check: any URL in response must be authorized or present in context
+    for url in _URL_RE.findall(response_text):
+        clean_u = url.rstrip(".").lower()
+        if clean_u not in low_ctx and not any(dom in clean_u for dom in AUTHORIZED_DOMAINS):
+            return False, f"unauthorized_url:{url}"
+
+    # 11. Number grounding check (every number > 1 and not in benign set must exist in context)
+    benign_nums = {"1", "2", "3", "4", "5", "6", "10", "12", "15", "20", "24", "30"}
+    for num in _NUM_RE.findall(response_text):
+        if num not in benign_nums and num not in context_text:
+            return False, f"ungrounded_number:{num}"
+
+    return True, "ok"

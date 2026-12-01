@@ -48,37 +48,36 @@ RESUME_CHECK_PATTERNS = [
 ]
 
 RECOMMENDATION_PATTERNS = [
-    r"\b(which\s*(platform|one|product)\s*(is|should\s*i)\s*(right|choose|best|good)\s*(for\s*me)?)\b",
-    r"\b(where\s*should\s*i\s*start|recommend\s*me|guide\s*me|what\s*should\s*i\s*(do|choose))\b",
-    r"\b(cjn\s*or\s*smart\s*cookie|smart\s*cookie\s*or\s*cjn)\b"
+    r"\b(which\s*(feature|show|one)\s*(is|should\s*i)\s*(right|choose|use|start)\s*(for\s*me)?)\b",
+    r"\b(where\s*should\s*i\s*start|recommend\s*me|guide\s*me|what\s*should\s*i\s*(do|choose|watch))\b",
 ]
 
 HOW_TO_JOIN_PATTERNS = [
     r"\bhow\s*(?:do\s*i\s*|can\s*i\s*|to\s*)?(?:join|register|signup|sign\s*up|enroll|apply)\b",
-    r"\b(create\s*(an?\s*)?account|candidate\s*login|student\s*registration|school\s*onboarding|register\s*college)\b"
+    r"\b(create\s*(an?\s*)?account|candidate\s*login|student\s*registration|college\s*onboarding)\b",
 ]
 
 PRICING_PATTERNS = [
-    r"\b(is\s+([a-zA-Z\s]+\s+)?free|free\s+to\s+use|free\s+for|free\s+of\s+cost|\bfree\b|pricing|fees?|charges?|how\s*much\s*(does\s*it\s*)?cost|subscription|payment)\b"
+    r"\b(is\s+([a-zA-Z\s]+\s+)?free|free\s+to\s+use|free\s+for|free\s+of\s+cost|\bfree\b|pricing|fees?|charges?|how\s*much\s*(does\s*it\s*)?cost|subscription|payment)\b",
 ]
 
 OBJECTION_PATTERNS = [
     r"\b(already\s*(use|have)\s*linkedin|why\s*not\s*linkedin|difference\s*from\s*linkedin)\b",
-    r"\b(why\s*should\s*college\s*use|is\s*this\s*worth\s*it|why\s*not\s*naukri)\b"
+    r"\b(why\s*should\s*college\s*use|is\s*this\s*worth\s*it|why\s*not\s*naukri|why\s*not\s*google\s*meet)\b",
 ]
 
 CONTACT_TEAM_PATTERNS = [
-    r"\b(contact\s*(the\s*)?(team|support|admin)|talk\s*to\s*(a\s*)?human|customer\s*care|ask\s*the\s*team|submit\s*question)\b"
+    r"\b(contact\s*(the\s*)?(team|support|admin)|talk\s*to\s*(a\s*)?human|customer\s*care|ask\s*the\s*team|submit\s*question)\b",
 ]
 
 CAREER_ADVICE_PATTERNS = [
     r"\b(how\s*to\s*(write|prepare|improve|format)\s*(a\s*)?(resume|cv|interview))\b",
     r"\b(star\s*method|behavioral\s*interview|ats\s*tips|interview\s*anxiety|group\s*discussion\s*tips|placement\s*roadmap)\b",
-    r"\b(quantify\s*resume|introduce\s*myself|greatest\s*weakness)\b"
+    r"\b(quantify\s*resume|introduce\s*myself|greatest\s*weakness)\b",
 ]
 
 PRODUCT_INFO_PATTERNS = [
-    r"\b(cjn|continuous\s*job\s*network|smart\s*cookie|green\s*points?|blue\s*points?|thankq|talent\s*idol|career\s*tank|resume\s*lab)\b"
+    r"\b(cjn|continuous\s*job\s*network|jnn|job\s*news|talent\s*parade|shark\s*tank|offer\s*room|salary\s*ladder|infomercial|tpo|project\s*showcase|alumni|ai\s*interview)\b",
 ]
 
 class IntentRouter:
@@ -113,13 +112,13 @@ class IntentRouter:
         prof = self.session_profiles[session_id]
 
         # Role
-        if re.search(r"\b(teacher|professor|faculty|lecturer)\b", low):
-            prof["role"] = "teacher"
-        elif re.search(r"\b(principal|dean|director|trustee|hod)\b", low):
-            prof["role"] = "college_admin"
+        if re.search(r"\b(tpo|placement\s*officer|principal|dean|director|trustee|hod|college|faculty)\b", low):
+            prof["role"] = "college"
+        elif re.search(r"\b(employer|recruiter|hr\b|hiring\s*manager|company)\b", low):
+            prof["role"] = "employer"
         elif re.search(r"\b(fresher|graduate|passed\s*out|job\s*seeker)\b", low):
             prof["role"] = "fresher"
-        elif re.search(r"\b(student|engineering|college)\b", low):
+        elif re.search(r"\b(student|engineering|btech)\b", low):
             if "role" not in prof:
                 prof["role"] = "student"
 
@@ -148,8 +147,6 @@ class IntentRouter:
             prof["goal"] = "placement"
         elif re.search(r"\b(internships?|training)\b", low):
             prof["goal"] = "internship"
-        elif re.search(r"\b(recognitions?|rewards?|points?|thankq)\b", low):
-            prof["goal"] = "recognition"
 
     def classify_intent(self, text: str) -> str:
         """
@@ -246,10 +243,8 @@ class IntentRouter:
         if anaphoric or follow_up:
             for turn in reversed(history):
                 last_content = turn.get("content", "")
-                if "smart cookie" in last_content.lower() or "green point" in last_content.lower():
-                    return f"Smart Cookie: {query}"
-                elif "cjn" in last_content.lower() or "resume lab" in last_content.lower() or "interview" in last_content.lower():
-                    return f"Continuous Job Network (CJN): {query}"
+                if "cjn" in last_content.lower() or "show" in last_content.lower() or "interview" in last_content.lower():
+                    return f"CJN (Continuous Job Network): {query}"
 
         return query
 

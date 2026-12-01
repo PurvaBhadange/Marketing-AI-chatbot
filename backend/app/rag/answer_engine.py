@@ -1,452 +1,412 @@
-import logging
+"""CJN-Only Hybrid RAG + Golden Answer + Grounded Ollama Synthesis Engine."""
+
+from __future__ import annotations
+
 import asyncio
+import json
+import logging
+import re
 import time
+from pathlib import Path
 from typing import Any, AsyncGenerator
+
+import numpy as np
+
 from backend.app.core.config import settings
-from backend.app.core.guardrails import check_input_guardrails
-from backend.app.core.normalizer import normalize_text
+from backend.app.core.guardrails import check_input_guardrails, sanitize_output
 from backend.app.core.intent_router import intent_router
-from backend.app.rag.card_matcher import card_matcher
-from backend.app.rag.retriever import rag_retriever, detect_product, is_product_query
-from backend.app.rag.career_advisor import career_advisor
-from backend.app.rag.grounding_verifier import verify_grounding
-from backend.app.marketing.playbook import playbook
+from backend.app.core.normalizer import normalize_text
 from backend.app.llm.ollama import ollama_client
+from backend.app.marketing.playbook import playbook
+from backend.app.rag.bm25 import normalize_query_text
+from backend.app.rag.embeddings import embedding_service
+from backend.app.rag.grounding_verifier import sanitize_wording, verify_grounding
+from backend.app.rag.retriever import detect_audience, rag_retriever
 
 logger = logging.getLogger(__name__)
 
-# Static system prompt with persona, rules and verified brief (A2 cached prefix)
-STATIC_MARKETING_SYSTEM_PROMPT = """You are the official marketing AI assistant for Continuous Job Network (CJN) and Smart Cookie.
-Brief & Verified Knowledge:
-- Continuous Job Network (CJN) is a 24x7 video job broadcasting network with AI Resume Lab, video job shows (Talent Idol, Career Tank, New Millionaire, Talent Parade), and placement prep assessments. Candidates scan QR codes to apply directly. Website: https://cjnnow.com/
-- Smart Cookie is a student-teacher reward and recognition platform. Students earn reward points (green, blue, brown, purple, water) from teachers for academics, attendance, sports, and positive conduct, redeemable for rewards. Offers three apps: Smart Student App, Smart Teacher App, Smart Corporate App. Website: https://www.smartcookie.in
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+BRIEF_PATH = REPO_ROOT / "knowledge" / "cjn" / "brief.md"
+GOLDEN_PATH = REPO_ROOT / "knowledge" / "cjn" / "golden_answers.json"
+CHUNKS_PATH = REPO_ROOT / "knowledge" / "cjn" / "chunks.json"
 
-Rules (Binding):
-1. Output Shape (A4):
-   (1) Direct answer in plain words;
-   (2) Exactly one sentence on why it matters for this user's role (using ONLY the value statement in context);
-   (3) At most one specific next step in words.
-2. 3 to 6 short sentences total (max 120 words). Friendly and confident, never pushy.
-3. Plain text only. Zero raw markdown, zero bold (**), zero bullet dashes.
-4. Zero promise words: never use 'fastest', 'best', 'guaranteed', 'instantly', or 'proven'.
-5. Zero hedge phrases ('might be', 'planned to') on confirmed facts.
-6. If facts are not in context, say exactly: I don't have confirmed details on that yet."""
+_QUERY_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
 
-# In-memory query cache for 10-minute instant repeat responses
-_query_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+_STATIC_PERSONA_RULES = """You are the CJN assistant for Continuous Job Network (CJN).
+Wording Rules (Binding):
+1. Describe CJN first as a TV and streaming network for job-related shows. Never define CJN as a job portal, course provider, or quiz platform.
+2. Trainers present sessions and CJN streams them as a supplement.
+3. Say 'weekly aptitude test', never 'tech placement quiz'.
+4. Answer from the asker's side (candidate, college, or employer) and explain how CJN helps them.
+5. Always write CJN, never CGN. Mention CNN only as the inspiration.
+6. Keep answers direct, 3 to 6 short sentences, plain text only (zero markdown, no **, no bullets), ending with at most one specific next step.
+7. Never promise a job, salary, or outcome. Never use promise words (fastest, best, guaranteed, instantly, proven).
+8. Do not name competitor brands unless the user named them first; compare by category (job portals, course platforms, video-meeting tools).
+9. Never state demo counters, sample salaries, or sample company names as real facts. Qualify AI Interview prices as snapshot figures that may change.
+10. Never invent phone numbers, email addresses, or unconfirmed features. State only facts from the Brief and Retrieved Context."""
 
-def is_compound_query(query: str) -> bool:
-    """Detect if query asks to compare, contrast, or address both platforms."""
+
+def _load_static_system_prompt() -> str:
+    brief_txt = BRIEF_PATH.read_text(encoding="utf-8").strip() if BRIEF_PATH.exists() else ""
+    return f"{_STATIC_PERSONA_RULES}\n\n{brief_txt}".strip()
+
+
+def _truncate_tokens(text: str, max_tokens: int) -> str:
+    max_words = max(1, int(max_tokens / 1.3))
+    words = text.split()
+    if len(words) <= max_words:
+        return text
+    return " ".join(words[:max_words]) + "..."
+
+
+def _select_cta(audience: str, query: str) -> str:
     q = query.lower()
-    triggers = [
-        "both", "compare", "difference between", "versus", "vs",
-        "which one should i use", "which platform", "which app should i use",
-        "cjn and smart cookie", "smart cookie and cjn"
-    ]
-    return any(t in q for t in triggers)
+    if audience == "college":
+        return "college_enquiry"
+    if audience == "employer":
+        return "employer_enquiry"
+    if any(k in q for k in ("watch live", "live channel", "cjn tv", "which channel", "watch cjn")):
+        return "watch_live"
+    return "candidate_signup"
 
-def build_context_pack(
-    query: str,
-    retrieved_facts: str,
-    playbook_entries: list[dict[str, Any]],
-    user_profile: dict[str, Any] | None,
-    last_turns: list[dict[str, str]] | None = None
-) -> str:
-    """
-    Constructs the compact context pack per message (A2):
-    - At most ~250 tokens (~180 words) of retrieved facts and playbook lines
-    - At most ~120 tokens (~80 words) of user profile and last turns
-    - The question
-    """
-    pb_lines = []
-    for pe in playbook_entries:
-        pb_lines.append(f"- {pe.get('text', '')}")
-    pb_text = "\n".join(pb_lines)
 
-    combined_facts = f"Verified Facts:\n{retrieved_facts}\n\nMarketing Value Context:\n{pb_text}".strip()
-    words = combined_facts.split()
-    if len(words) > 180:
-        combined_facts = " ".join(words[:180])
+def _extract_clean_chunk_text(chunk: dict[str, Any]) -> str:
+    txt = chunk.get("text", "")
+    # If QA full format "Q: ... A: ...", return only the A: text
+    m = re.match(r"^Q:\s*.+?\s+A:\s*(.+)$", txt, flags=re.DOTALL)
+    if m:
+        return m.group(1).strip()
+    # Strip leading [Section ...] context prefix for clean fallback display
+    txt = re.sub(r"^\[Section[^\]]+\]\s*", "", txt).strip()
+    return txt
 
-    profile_parts = []
-    role = (user_profile or {}).get("role") or "Candidate & Student"
-    profile_parts.append(f"User Role: {role}")
-    if last_turns:
-        recent = last_turns[-2:]
-        for t in recent:
-            profile_parts.append(f"{t.get('role', 'user').title()}: {t.get('content', '')}")
-    profile_text = " | ".join(profile_parts)
-    p_words = profile_text.split()
-    if len(p_words) > 80:
-        profile_text = " ".join(p_words[:80])
-
-    pack = f"{combined_facts}\n\nContext ({profile_text})\n\nQuestion: {query}\nDirect Answer:"
-    return pack
 
 class AnswerEngineV2:
-    """
-    Answer Engine v2 Orchestrator implementing mandatory retrieval,
-    compact context packing, and grounded marketing voice (A1-A5).
-    """
+    """CJN-only Hybrid RAG + Golden Answer + Grounded Ollama Synthesis Engine."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.retrieval_enabled: bool = True
+        self._static_system_prompt: str | None = None
+        self._golden_items: list[dict[str, Any]] = []
+        self._golden_embeddings: np.ndarray | None = None
+        self._summary_chunks: list[dict[str, Any]] = []
+        self._load_assets()
+
+    def _load_assets(self) -> None:
+        self._static_system_prompt = _load_static_system_prompt()
+        if GOLDEN_PATH.exists():
+            self._golden_items = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+            if self._golden_items:
+                qs = [normalize_query_text(g["question"]) for g in self._golden_items]
+                self._golden_embeddings = embedding_service.embed_texts(qs)
+        if CHUNKS_PATH.exists():
+            all_chunks = json.loads(CHUNKS_PATH.read_text(encoding="utf-8"))
+            self._summary_chunks = [c for c in all_chunks if c.get("metadata", {}).get("source_type") == "summary"]
+
+    def reload_assets(self) -> None:
+        _QUERY_CACHE.clear()
+        self._load_assets()
+        rag_retriever.reload_bm25()
+
+    def _match_golden(self, norm_q: str) -> dict[str, Any] | None:
+        if not self._golden_items:
+            return None
+
+        clean_q = re.sub(r"[?.!,]+$", "", norm_q).strip()
+        # Exact normalized question match
+        for item in self._golden_items:
+            gq = re.sub(r"[?.!,]+$", "", normalize_query_text(item["question"])).strip()
+            if clean_q == gq:
+                return item
+
+        # Semantic embedding match on golden identity/policy questions
+        if self._golden_embeddings is not None and len(clean_q.split()) >= 2:
+            q_vec = embedding_service.embed_query(clean_q)
+            sims = np.dot(self._golden_embeddings, q_vec)
+            best_idx = int(np.argmax(sims))
+            if float(sims[best_idx]) >= 0.87:
+                return self._golden_items[best_idx]
+
+        return None
+
+    def _match_summary_shortcut(self, norm_q: str, audience: str) -> dict[str, Any] | None:
+        """Addendum 1.1: route 'tour'/'explain cjn'/'in simple words' to 1.1 and 'journey' to 4.7."""
+        if not self._summary_chunks:
+            return None
+
+        if any(p in norm_q for p in ("30-second tour", "30 second tour", "quick tour", "tour of cjn", "explain cjn")):
+            for ch in self._summary_chunks:
+                if ch["metadata"]["section"] == "1.1":
+                    txt = _extract_clean_chunk_text(ch)
+                    if audience != "all" and ch["metadata"]["audience"] == audience:
+                        return {"answer": txt, "id": ch["id"], "section": "1.1"}
+                    if audience == "all" and "thirty seconds" in ch["text"].lower():
+                        return {"answer": re.sub(r"^Thirty seconds:\s*", "", txt, flags=re.I), "id": ch["id"], "section": "1.1"}
+
+        if "journey" in norm_q:
+            aud_target = audience if audience != "all" else "candidate"
+            rows = [
+                _extract_clean_chunk_text(ch)
+                for ch in self._summary_chunks
+                if ch["metadata"]["section"] == "4.7" and ch["metadata"]["audience"] == aud_target
+            ]
+            if rows:
+                return {"answer": " ".join(rows[:5]), "id": f"cjn_sec4_7_{aud_target}", "section": "4.7"}
+
+        return None
+
+    def _build_context_pack(
+        self,
+        query: str,
+        chunks: list[dict[str, Any]],
+        audience: str,
+        user_profile: dict[str, Any],
+        last_turns: list[dict[str, str]],
+    ) -> str:
+        # 1. Retrieved top 3-4 chunks (~300 tokens max)
+        fact_lines = [ch["text"] for ch in chunks[:4]]
+        facts_str = _truncate_tokens("\n".join(fact_lines), 300)
+
+        # 2. Audience marketing voice from Section 10.1 (marketing/value_props.yaml)
+        vp_entries = playbook.retrieve_playbook_entries(query, role=audience)
+        vp_str = " ".join(e["text"] for e in vp_entries[:2])
+
+        # 3. User profile + last 2 turns (~120 tokens max)
+        prof_parts = [f"{k}={v}" for k, v in (user_profile or {}).items() if v]
+        hist_parts = [f"{t['role']}: {t['content']}" for t in (last_turns or [])[-2:]]
+        conv_str = _truncate_tokens(
+            f"Audience: {audience}. Profile: {', '.join(prof_parts) or 'none'}.\n"
+            f"Recent turns: {' | '.join(hist_parts) or 'none'}",
+            120,
+        )
+
+        return (
+            f"Retrieved Facts:\n{facts_str}\n\n"
+            f"Audience Value Points (Section 10.1):\n{vp_str}\n\n"
+            f"{conv_str}\n\n"
+            f"User Question: {query}\n"
+            f"Answer concisely in 3 to 6 short plain-text sentences from the user's perspective, ending with at most one next step:"
+        )
 
     async def _synthesize_grounded(
         self,
         query: str,
         context_pack: str,
-        fallback_text: str
+        fallback_text: str,
     ) -> tuple[str, bool]:
-        """
-        Synthesize answer using Ollama with strict 12s timeout and post-generation grounding verifier.
-        Returns (final_answer, passed_verification).
-        """
-        try:
-            raw_gen = await asyncio.wait_for(
-                ollama_client.generate(
-                    prompt=context_pack,
-                    system_prompt=STATIC_MARKETING_SYSTEM_PROMPT,
-                    timeout=12.0
-                ),
-                timeout=12.0
+        sys_prompt = self._static_system_prompt or _load_static_system_prompt()
+        full_ctx = f"{sys_prompt}\n\n{context_pack}"
+
+        for attempt in range(2):
+            prompt = context_pack if attempt == 0 else (
+                f"{context_pack}\n\n"
+                "IMPORTANT: Your previous draft violated a wording rule. Rewrite using ONLY facts in Retrieved Facts/Brief, "
+                "zero markdown, zero promise words, zero competitor brand names unless asked, and never call CJN a job portal, course provider, or quiz platform."
             )
-            clean_gen = normalize_text(raw_gen)
-            # Remove any residual bullet dashes at start of lines
-            clean_gen = clean_gen.replace("\n- ", "\n").replace("\n* ", "\n")
+            try:
+                raw = await asyncio.wait_for(
+                    ollama_client.generate(prompt=prompt, system_prompt=sys_prompt, timeout=12.0),
+                    timeout=12.0,
+                )
+                clean = sanitize_wording(normalize_text(sanitize_output(raw)))
+                ok, reason = verify_grounding(clean, full_ctx, user_query=query)
+                if ok:
+                    return clean, True
+                logger.warning("Verifier rejected attempt %d (%s).", attempt + 1, reason)
+            except Exception as e:
+                logger.warning("Ollama synthesis failed/timed out on attempt %d: %s", attempt + 1, e)
+                break
 
-            valid, reason = verify_grounding(clean_gen, context_pack)
-            if valid:
-                return clean_gen, True
-            else:
-                logger.warning("Grounding verification failed (%s). Discarding LLM output and using fallback.", reason)
-                return fallback_text, False
-        except Exception as e:
-            logger.warning("Ollama grounded synthesis timed out or failed (%s). Falling back to verified text.", e)
-            return fallback_text, False
-
-    async def _answer_general_query(self, query: str, user_role: str = "Candidate & Student") -> dict[str, Any]:
-        """
-        Answers general, technical, career, or conceptual questions using Ollama,
-        maintaining plain text formatting, high quality, and a friendly bridge.
-        """
-        prompt = (
-            f"User Question: {query}\n\n"
-            f"Provide a helpful, accurate, and concise answer in 2 to 4 sentences. "
-            f"Do not invent facts or claims about Continuous Job Network (CJN) or Smart Cookie. "
-            f"Write in plain text only. Do not use bold markdown (**) or bullet points."
-        )
-        system_prompt = (
-            "You are a helpful, professional AI assistant for career preparation and student recognition. "
-            "Explain general concepts, technology, and career questions clearly and accurately in plain text."
-        )
-        try:
-            raw_gen = await asyncio.wait_for(
-                ollama_client.generate(prompt=prompt, system_prompt=system_prompt, timeout=12.0),
-                timeout=12.0
-            )
-            clean_ans = normalize_text(raw_gen)
-            clean_ans = clean_ans.replace("**", "").replace("\n- ", "\n").replace("\n* ", "\n").strip()
-
-            bridge = "Feel free to ask more, or explore CJN placement preparation and Smart Cookie rewards."
-            return {
-                "answer": clean_ans,
-                "tier": "tier_3_general_llm",
-                "confidence": 0.85,
-                "sources": [settings.CJNNOW_URL, settings.SMARTCOOKIE_URL],
-                "guardrail_triggered": None,
-                "cta_id": "job_skills",
-                "bridge": bridge,
-                "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
-            }
-        except Exception as e:
-            logger.warning("Ollama general query failed or offline (%s). Using concise fallback.", e)
-            return {
-                "answer": f"I can help with career preparation, placements, student rewards, and general questions. For details on Continuous Job Network (CJN) and Smart Cookie, visit {settings.CJNNOW_URL} and {settings.SMARTCOOKIE_URL}.",
-                "tier": "tier_4_unknown",
-                "confidence": 0.5,
-                "sources": [settings.CJNNOW_URL, settings.SMARTCOOKIE_URL],
-                "guardrail_triggered": None,
-                "cta_id": "job_skills",
-                "bridge": "Explore verified features on our official portals below.",
-                "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
-            }
+        return sanitize_wording(fallback_text), False
 
     async def answer(self, query: str, session_id: str | None = None) -> dict[str, Any]:
-        raw_query = query.strip()
-        clean_query = normalize_text(raw_query)
-        cache_key = clean_query.lower().strip()
+        raw_q = query.strip()
+        clean_q = normalize_text(raw_q)
+        low_q = clean_q.lower()
+        cache_key = f"{low_q}::{session_id or ''}"
         now_ts = time.time()
 
-        if cache_key in _query_cache:
-            cached_ts, cached_val = _query_cache[cache_key]
-            if now_ts - cached_ts < 600:
-                return dict(cached_val)
+        if cache_key in _QUERY_CACHE:
+            ts, cached = _QUERY_CACHE[cache_key]
+            if now_ts - ts < 600:
+                return dict(cached)
 
-        # 1. Guardrail validation
-        guard = check_input_guardrails(clean_query)
+        # 1. Smart Cookie one-sentence redirect
+        if "smart cookie" in low_q or "smartcookie" in low_q:
+            return {
+                "answer": "This assistant currently covers Continuous Job Network (CJN) only; for Smart Cookie rewards and recognition, please visit the official website at https://www.smartcookie.in.",
+                "tier": "tier_1_redirect",
+                "confidence": 1.0,
+                "sources": ["https://www.smartcookie.in", settings.CJN_URL],
+                "guardrail_triggered": "out_of_scope_product",
+                "cta_id": "watch_live",
+                "bridge": "If you would like to explore CJN video job shows or career preparation, ask any question below.",
+                "follow_up_chips": ["What is CJN?", "What are the CJN shows?", "How can CJN help me prepare for jobs?"],
+            }
+
+        # 2. Input Guardrails
+        guard = check_input_guardrails(clean_q)
         if not guard.passed:
             return {
                 "answer": normalize_text(guard.response or ""),
                 "tier": "tier_guardrail",
                 "confidence": 1.0,
-                "sources": [],
+                "sources": [settings.CJN_URL],
                 "guardrail_triggered": guard.reason,
-                "cta_id": "job_skills",
-                "bridge": None,
-                "follow_up_chips": ["Explore CJN", "Explore Smart Cookie"]
+                "cta_id": "candidate_signup",
+                "bridge": "You can explore verified CJN features on the official website or leave a message for the CJN team.",
+                "follow_up_chips": ["What is CJN?", "How can I contact the CJN team?", "What are the CJN shows?"],
             }
 
-        # 2. Intent classification & memory tracking
-        intent = intent_router.classify_intent(clean_query)
+        # 3. Profile & Intent
+        intent = intent_router.classify_intent(clean_q)
         user_profile = intent_router.get_profile(session_id) if session_id else {}
-        user_role = (user_profile or {}).get("role") or "Candidate & Student"
         last_turns = intent_router.get_history(session_id) if session_id else []
-
         if session_id:
-            intent_router.add_turn(session_id, "user", clean_query)
+            intent_router.add_turn(session_id, "user", clean_q)
 
-        # Allow LLM-only / template only for small talk / greetings / pure general advice (A5)
-        if intent == "out_of_scope":
-            return await self._answer_general_query(clean_query, user_role)
-
-        if intent == "greeting" and len(clean_query.split()) <= 2:
+        if intent == "greeting" and len(clean_q.split()) <= 3:
             return {
-                "answer": "Hello! I am your AI assistant for Continuous Job Network (CJN) and Smart Cookie. How can I help with your placements, resume, or student rewards today?",
-                "tier": "tier_1_card",
+                "answer": "Hello! I am the CJN assistant for Continuous Job Network. Ask me how CJN works for candidates, colleges, or employers.",
+                "tier": "tier_1_golden",
                 "confidence": 1.0,
-                "sources": ["https://cjnnow.com/", "https://smartcookie.in/"],
+                "sources": [settings.CJN_URL],
                 "guardrail_triggered": None,
-                "cta_id": "job_skills",
-                "bridge": "Explore one of our core paths below or ask any question.",
-                "follow_up_chips": ["What is CJN?", "What is Smart Cookie?", "Take Placement Quiz"]
+                "cta_id": "watch_live",
+                "bridge": "Choose a path or ask about any CJN show or feature.",
+                "follow_up_chips": ["What is CJN?", "How can CJN help me prepare for jobs?", "How will CJN help our college placements?"],
             }
 
-        rewritten_query = intent_router.rewrite_query(clean_query, session_id) if session_id else clean_query
+        rewritten_q = intent_router.rewrite_query(clean_q, session_id) if session_id else clean_q
+        norm_q = normalize_query_text(rewritten_q)
+        audience = detect_audience(rewritten_q, user_profile)
+        cta_id = _select_cta(audience, norm_q)
 
-        # MANDATORY RETRIEVAL FIRST (A1, A5a, A5b)
-        # For every product or marketing message, run retrieval FIRST
-        retrieved_source_ids: list[str] = []
-
+        # 4. Retrieval disabled guard (for tests)
         if not self.retrieval_enabled:
             logger.debug("RETRIEVED_SOURCE_IDS: []")
-            link = f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}"
             return {
-                "answer": f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly.",
+                "answer": (
+                    "CJN (Continuous Job Network) is a TV and streaming platform for job-related video shows. "
+                    "The specific details for this question are not confirmed right now because knowledge retrieval is disabled. "
+                    "Please check cjnnow.com or ask the CJN team directly."
+                ),
                 "tier": "tier_4_unknown",
                 "confidence": 0.0,
-                "sources": [settings.SMARTCOOKIE_URL, settings.CJNNOW_URL],
+                "sources": [settings.CJN_URL],
                 "guardrail_triggered": "retrieval_disabled",
-                "cta_id": "job_skills",
-                "bridge": "Would you like to ask our team directly or explore verified features below?",
-                "follow_up_chips": ["Ask the team a question", "What is CJN?", "What is Smart Cookie?"]
+                "cta_id": cta_id,
+                "bridge": "Ask the CJN team directly if you need confirmed details.",
+                "follow_up_chips": ["How can I contact the CJN team?", "What is CJN?"],
             }
 
-        # TIER 3: Pure Career Advice Library (No product claims) (A5)
-        advice_res = career_advisor.advise(rewritten_query)
-        if advice_res and advice_res.get("matched"):
-            raw_advice = advice_res["answer"]
-            return {
-                "answer": raw_advice,
-                "tier": "tier_3_career_advice",
-                "confidence": advice_res["confidence"],
-                "sources": advice_res["sources"],
+        # 5. Golden Answers (exact A: text, never paraphrased by LLM)
+        golden = self._match_golden(norm_q)
+        if golden:
+            logger.debug("RETRIEVED_SOURCE_IDS: %s", [golden["id"]])
+            res = {
+                "answer": golden["answer"],
+                "tier": "tier_1_golden",
+                "card_id": golden["id"],
+                "confidence": 1.0,
+                "sources": [settings.CJN_URL],
                 "guardrail_triggered": None,
-                "cta_id": advice_res["cta_id"],
-                "bridge": advice_res["bridge"],
-                "follow_up_chips": advice_res.get("follow_up_chips", [])
+                "cta_id": cta_id,
+                "bridge": "Explore CJN shows on cjnnow.com or ask another question.",
+                "follow_up_chips": ["What are the CJN shows?", "How can CJN help me prepare for jobs?", "How can I contact the CJN team?"],
             }
+            if session_id:
+                intent_router.add_turn(session_id, "assistant", res["answer"])
+            _QUERY_CACHE[cache_key] = (now_ts, res)
+            return res
 
-        # 1. Retrieve Cards
-        top_cards = card_matcher.match_top_k(rewritten_query, k=3)
-        for c, _ in top_cards:
-            cid = c.get("id")
-            if cid and cid not in retrieved_source_ids:
-                retrieved_source_ids.append(cid)
+        # 6. Summary shortcuts (Addendum 1.1: Section 1.1 & 4.7)
+        summary_hit = self._match_summary_shortcut(norm_q, audience)
+        if summary_hit:
+            logger.debug("RETRIEVED_SOURCE_IDS: %s", [summary_hit["id"]])
+            res = {
+                "answer": summary_hit["answer"],
+                "tier": "tier_1_summary",
+                "card_id": summary_hit["id"],
+                "confidence": 0.96,
+                "sources": [settings.CJN_URL],
+                "guardrail_triggered": None,
+                "cta_id": cta_id,
+                "bridge": "You can ask about any specific CJN show or talk to the CJN team.",
+                "follow_up_chips": ["What are the CJN shows?", "How can CJN help me prepare for jobs?", "How can I contact the CJN team?"],
+            }
+            if session_id:
+                intent_router.add_turn(session_id, "assistant", res["answer"])
+            _QUERY_CACHE[cache_key] = (now_ts, res)
+            return res
 
-        # 2. Retrieve Vector Chunks
-        chunks = rag_retriever.retrieve(rewritten_query, top_k=3)
-        for ch in chunks:
-            ch_meta = ch.get("metadata", {})
-            ch_id = ch_meta.get("chunk_id") or ch_meta.get("section_title")
-            if ch_id and str(ch_id) not in retrieved_source_ids:
-                retrieved_source_ids.append(str(ch_id))
+        # 7. Hybrid Retrieval (Dense + BM25 + RRF + Audience Boost -> top 5)
+        chunks = rag_retriever.retrieve(norm_q, top_k=5, audience=audience)
+        retrieved_ids = [c["id"] for c in chunks]
+        logger.debug("RETRIEVED_SOURCE_IDS: %s", retrieved_ids)
 
-        # 3. Retrieve Marketing Playbook Value Props (A3)
-        playbook_entries = playbook.retrieve_playbook_entries(rewritten_query, role=user_role)
-        for pe in playbook_entries:
-            pe_id = pe.get("id")
-            if pe_id and pe_id not in retrieved_source_ids:
-                retrieved_source_ids.append(pe_id)
+        best_sim = max((c.get("similarity", 0.0) for c in chunks), default=0.0)
+        best_bm25 = max((c.get("bm25_score", 0.0) for c in chunks), default=0.0)
 
-        # Mandatory Debug Logging of all retrieved sources (A1, A5b)
-        logger.debug("RETRIEVED_SOURCE_IDS: %s", retrieved_source_ids)
-
-        # Check for empty retrieval (A5a)
-        best_card_conf = top_cards[0][1] if top_cards else 0.0
-        best_chunk_sim = max((c["similarity"] for c in chunks), default=0.0)
-
-        if best_card_conf < 0.65 and best_chunk_sim < 0.42:
-            # If the user is asking a general question (not specifically asking for CJN/Smart Cookie product specs)
-            if not is_product_query(rewritten_query) and not rewritten_query.startswith("xyznonexistentproductquery"):
-                return await self._answer_general_query(clean_query, user_role)
-
-            detected = detect_product(rewritten_query)
-            link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
-            unknown_answer = f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly."
+        # Honest gap check: never reply with a bare "I don't have confirmed details"
+        if not chunks or (best_sim < 0.32 and best_bm25 < 1.2):
+            gap_ans = (
+                "CJN (Continuous Job Network) is a TV and streaming platform where job-related shows, preparation sessions, "
+                "and recruitment interactions run as video shows on cjnnow.com. However, that specific point is not confirmed "
+                "in the available CJN documentation. Please ask the CJN team directly so they can help you with accurate details."
+            )
             return {
-                "answer": normalize_text(unknown_answer),
+                "answer": gap_ans,
                 "tier": "tier_4_unknown",
-                "confidence": round(max(best_card_conf, best_chunk_sim), 3),
-                "sources": [settings.SMARTCOOKIE_URL, settings.CJNNOW_URL],
+                "confidence": round(best_sim, 3),
+                "sources": [settings.CJN_URL],
                 "guardrail_triggered": "low_confidence",
-                "cta_id": "job_skills",
-                "bridge": "Would you like to ask our team directly or explore verified features below?",
-                "follow_up_chips": ["Ask the team a question", "What is CJN?", "What is Smart Cookie?"]
+                "cta_id": "college_enquiry" if audience == "college" else ("employer_enquiry" if audience == "employer" else cta_id),
+                "bridge": "Leave your question for the CJN team using Ask the team.",
+                "follow_up_chips": ["How can I contact the CJN team?", "What is CJN?", "What are the CJN shows?"],
             }
 
-        compound = is_compound_query(rewritten_query)
-        role_vp_sentence = playbook_entries[0]["text"] if playbook_entries else ""
+        # 8. Grounded LLM Synthesis with Context Pack & Verifier
+        best_fallback = _extract_clean_chunk_text(chunks[0])
+        if len(chunks) > 1 and len(best_fallback.split()) < 22:
+            second = _extract_clean_chunk_text(chunks[1])
+            if second and second not in best_fallback:
+                best_fallback = f"{best_fallback} {second}".strip()
 
-        # Tier 1: Strong single-card match (>=0.85), not compound
-        if top_cards and best_card_conf >= 0.85 and not compound:
-            best_card, _ = top_cards[0]
-            card_res = card_matcher._build_card_response(best_card, best_card_conf, user_profile)
-            base_ans = card_res["answer"]
-            card_bridge = card_res.get("bridge") or "Explore the official website for active features."
+        ctx_pack = self._build_context_pack(clean_q, chunks, audience, user_profile, last_turns)
+        final_ans, verified = await self._synthesize_grounded(clean_q, ctx_pack, best_fallback)
 
-            # Shape answer according to A4:
-            # (1) Direct answer in plain words
-            # (2) One sentence on why it matters for user's role (from context value statement)
-            # (3) At most one specific next step in words
-            formatted_answer = base_ans
-            if role_vp_sentence and not any(k in base_ans.lower() for k in ["for final", "for student", "for job seeker", "for teacher"]):
-                formatted_answer = f"{base_ans} For your goals, {role_vp_sentence.lower().rstrip('.')}."
-            if not any(k in formatted_answer.lower() for k in ["next step", "explore", "review", "visit", "check"]):
-                formatted_answer = f"{formatted_answer} Next, {card_bridge.lower().rstrip('.')}."
-
-            return {
-                "answer": normalize_text(formatted_answer),
-                "tier": "tier_1_card",
-                "card_id": card_res.get("card_id"),
-                "confidence": card_res["confidence"],
-                "sources": card_res["sources"],
-                "guardrail_triggered": None,
-                "cta_id": card_res["cta_id"],
-                "bridge": card_res["bridge"],
-                "follow_up_chips": card_res.get("follow_up_chips", []),
-                "status": card_res.get("status", "LIVE_SITE")
-            }
-
-        # Tier 1.5 or Tier 2: Ollama Grounded Synthesis with Compact Context Pack (A2, A4)
-        facts_list = []
-        sources = []
-        if top_cards:
-            for c, _ in top_cards:
-                facts_list.append(f"{c.get('title')}: {c.get('answer')}")
-                src = c.get("source_url")
-                if src and src not in sources:
-                    sources.append(src)
-
-        if chunks:
-            for ch in chunks[:2]:
-                facts_list.append(f"{ch.get('metadata', {}).get('section_title', 'Fact')}: {ch.get('text', '')}")
-                src = ch.get("metadata", {}).get("source_url")
-                if src and src not in sources:
-                    sources.append(src)
-
-        retrieved_facts_text = "\n\n".join(facts_list)
-        context_pack = build_context_pack(
-            query=rewritten_query,
-            retrieved_facts=retrieved_facts_text,
-            playbook_entries=playbook_entries,
-            user_profile=user_profile,
-            last_turns=last_turns
-        )
-
-        detected = detect_product(rewritten_query)
-        link = settings.SMARTCOOKIE_URL if detected == "Smart Cookie" else (settings.CJNNOW_URL if detected == "CJN" else f"{settings.SMARTCOOKIE_URL} and {settings.CJNNOW_URL}")
-        unknown_fallback = f"I don't have confirmed details on that yet. You can check the official website at {link} or ask our team directly."
-
-        # Construct verified fallback from matched cards or chunks if Ollama is offline or unverified
-        verified_card_texts = []
-        if top_cards:
-            for c, score in top_cards:
-                if score >= 0.65 and c.get("answer"):
-                    ans_text = c["answer"].strip()
-                    if ans_text not in verified_card_texts:
-                        verified_card_texts.append(ans_text)
-
-        if verified_card_texts:
-            combo_text = " ".join(verified_card_texts[:2])
-            bridge_text = top_cards[0][0].get("bridge") or "Check the official website for current availability."
-            parts = [combo_text]
-            if role_vp_sentence:
-                parts.append(role_vp_sentence)
-            if bridge_text:
-                parts.append(bridge_text)
-            grounded_fallback = "\n\n".join(parts)
-        elif chunks and best_chunk_sim >= 0.45:
-            grounded_fallback = chunks[0]["text"]
-            if role_vp_sentence:
-                grounded_fallback = f"{grounded_fallback}\n\n{role_vp_sentence}"
-        else:
-            grounded_fallback = unknown_fallback
-
-        gen_ans, verified = await self._synthesize_grounded(rewritten_query, context_pack, grounded_fallback)
-
-        if "don't have confirmed" in gen_ans.lower() or "no confirmed" in gen_ans.lower():
-            return {
-                "answer": gen_ans,
-                "tier": "tier_4_unknown",
-                "confidence": round(max(best_card_conf, best_chunk_sim), 3),
-                "sources": sources or [link],
-                "guardrail_triggered": "ungrounded_query",
-                "cta_id": "job_skills",
-                "bridge": "Would you like to ask our team directly or explore verified features below?",
-                "follow_up_chips": ["Ask the team a question", "What is CJN?", "What is Smart Cookie?"]
-            }
-
-        # Resolve CTA from topic table or card (A4)
-        cta_id = "job_skills"
-        if top_cards and top_cards[0][0].get("cta_id"):
-            cta_id = top_cards[0][0]["cta_id"]
-        elif detected == "Smart Cookie":
-            cta_id = "smart_cookie_rewards"
-        elif detected == "CJN":
-            cta_id = "candidate_signup"
-
-        bridge = top_cards[0][0].get("bridge", "Explore verified features on our official portals.") if top_cards else "For further details, explore the official portal below."
-        chips = top_cards[0][0].get("follow_up_chips", ["What is CJN?", "What is Smart Cookie?"]) if top_cards else ["What is Resume Lab?", "What are Green Points?", "Take Placement Quiz"]
-
-        return {
-            "answer": gen_ans,
-            "tier": "tier_1_5_grounded" if top_cards else "tier_2_rag",
-            "card_id": top_cards[0][0].get("id") if top_cards else None,
-            "confidence": round(max(best_card_conf, best_chunk_sim), 3),
-            "sources": sources or ["https://cjnnow.com/", "https://smartcookie.in/"],
+        res = {
+            "answer": final_ans,
+            "tier": "tier_2_rag_llm" if verified else "tier_2_rag_fallback",
+            "card_id": chunks[0]["id"],
+            "confidence": round(best_sim, 3),
+            "sources": [settings.CJN_URL],
             "guardrail_triggered": None,
             "cta_id": cta_id,
-            "bridge": bridge,
-            "follow_up_chips": chips,
-            "status": top_cards[0][0].get("status", "LIVE_SITE") if top_cards else "LIVE_SITE"
+            "bridge": "Explore CJN on cjnnow.com or connect with the CJN team for next steps.",
+            "follow_up_chips": (
+                ["What is a College Infomercial on CJN?", "What is the TPO Showcase on CJN?", "How can our college join CJN?"]
+                if audience == "college"
+                else (
+                    ["What is a Company Infomercial on CJN?", "How does JNN help employers?", "How can an employer join CJN?"]
+                    if audience == "employer"
+                    else ["What is Talent Parade?", "What is Shark Tank for Placement?", "How do I sign up on CJN?"]
+                )
+            ),
+            "retrieved_ids": retrieved_ids,
         }
 
-    async def answer_stream(
-        self,
-        query: str,
-        session_id: str | None = None
-    ) -> AsyncGenerator[dict[str, Any], None]:
-        """
-        Streaming generator for SSE endpoints.
-        Yields an initial 'meta' event with tier/confidence/sources/cta,
-        followed by 'token' events for streaming response text,
-        and finally a 'done' event.
-        """
+        if session_id:
+            intent_router.add_turn(session_id, "assistant", res["answer"])
+        _QUERY_CACHE[cache_key] = (now_ts, res)
+        return res
+
+    async def answer_stream(self, query: str, session_id: str | None = None) -> AsyncGenerator[dict[str, Any], None]:
+        """SSE streaming generator yielding meta, token events, and done."""
         full_res = await self.answer(query, session_id)
         ans = full_res.get("answer", "")
 
-        # Emit initial metadata
         yield {
             "type": "meta",
             "tier": full_res.get("tier"),
@@ -455,24 +415,15 @@ class AnswerEngineV2:
             "cta_id": full_res.get("cta_id"),
             "bridge": full_res.get("bridge"),
             "follow_up_chips": full_res.get("follow_up_chips", []),
-            "card_id": full_res.get("card_id")
+            "card_id": full_res.get("card_id"),
         }
 
-        # Stream tokens
         words = ans.split(" ")
         for i, word in enumerate(words):
-            chunk = word if i == 0 else " " + word
-            yield {
-                "type": "token",
-                "token": chunk
-            }
-            # Short yield pause for smooth typing effect if desired
-            await asyncio.sleep(0.01)
+            yield {"type": "token", "token": word if i == 0 else " " + word}
+            await asyncio.sleep(0.005)
 
-        yield {
-            "type": "done",
-            "full_answer": ans
-        }
+        yield {"type": "done", "full_answer": ans}
 
-# Global singleton
+
 answer_engine = AnswerEngineV2()

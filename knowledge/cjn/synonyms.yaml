@@ -1,0 +1,98 @@
+# Domain Synonyms & Normalization Rules for CJN (Continuous Job Network)
+# Used for query normalization and BM25 expansion. Never include test questions.
+
+replacements:
+  "\\bcgn\\b": "cjn"
+  "\\bcgnow\\b": "cjnnow"
+  "\\bcjnow\\b": "cjnnow"
+  "\\bppu\\s+showcase\\b": "tpo showcase"
+  "\\bppo\\s+showcase\\b": "tpo showcase"
+  "\\bppu\\b": "tpo"
+  "\\bppo\\b": "tpo"
+  "\\btech\\s+placement\\s+quiz\\b": "weekly aptitude test"
+
+synonyms:
+  cjn:
+    - continuous job network
+    - video job network
+    - tv channel
+    - streaming platform
+    - cjn live tv
+    - cjnnow
+  jnn:
+    - job news network
+    - job description video
+    - ch 04
+    - channel 4
+  tpo:
+    - training and placement officer
+    - placement officer
+    - college placement cell
+  tpo showcase:
+    - ppu showcase
+    - ppo showcase
+    - ch 06
+    - channel 6
+  college infomercial:
+    - cinf
+    - ch 01
+    - channel 1
+    - college introduction show
+  company infomercial:
+    - comp
+    - ch 02
+    - channel 2
+    - employer introduction show
+  group discussion:
+    - gd
+    - proctoring
+    - ch 03
+    - channel 3
+  talent parade:
+    - tp
+    - ch 05
+    - channel 5
+    - student showcase
+  shark tank for placement:
+    - shark tank
+    - live pitch
+    - recruiter panel
+    - judge pitches
+  salary ladder:
+    - experienced professionals
+    - promotion
+    - switch jobs
+    - salary growth
+  offer room:
+    - offer negotiation
+    - negotiate salary
+    - in-hand salary
+    - take-home salary
+    - get
+    - graduate engineer trainee
+  project showcase:
+    - explain project
+    - project video
+  alumni mentoring:
+    - alumni-candidate mentoring
+    - find a mentor
+    - alumni mentor
+  video resume:
+    - ai video resume
+    - resume video
+  qr code:
+    - qr
+    - scan to apply
+    - scan and apply
+  weekly aptitude test:
+    - aptitude test
+    - assessment
+    - practice
+    - coding practice
+  ai interview:
+    - ai practice interview
+    - razorpay
+  training shows:
+    - ai training
+    - resume building
+    - trainer sessions
