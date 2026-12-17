@@ -16,8 +16,8 @@ personas:
 
 opening:
   variants:
-    A: "Hi there! 👋 Welcome to CJN.\nI’m your CJN assistant. How can I help you today?"
-    B: "Hi there! 👋 Welcome to CJN.\nI’m your CJN assistant. How can I help you today?"
+    A: "Hello! 👋 Welcome to CJN (Continuous Job Network).\n\nI'm your CJN Assistant. How may I help you today?\n\nFeel free to ask me about jobs, internships, career opportunities, skill development, or anything related to CJN. 😊"
+    B: "Hello! 👋 Welcome to CJN (Continuous Job Network).\n\nI'm your CJN Assistant. How may I help you today?\n\nFeel free to ask me about jobs, internships, career opportunities, skill development, or anything related to CJN. 😊"
   buttons:
     - label: "I'm a student or job seeker"
       path: "candidate"

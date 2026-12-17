@@ -15,12 +15,15 @@ for (const width of [375, 1280]) {
     await page.goto('/');
     const input = page.getByLabel('Ask CJN', { exact: true });
     await expect(input).toBeEnabled({timeout: 15000});
-    const greeting = page.getByText('Hi there! 👋 Welcome to CJN.', {exact:true});
+    const greeting = page.getByText('Hello! 👋 Welcome to CJN (Continuous Job Network).', {exact:true});
     await expect(greeting).toBeInViewport();
+    await expect(page.locator('main')).toContainText("I'm your CJN Assistant. How may I help you today?");
+    await expect(page.locator('main')).toContainText("Feel free to ask me about jobs, internships, career opportunities, skill development, or anything related to CJN. 😊");
     await page.getByRole('button', { name: 'New Chat' }).click();
     await expect(input).toBeEnabled();
     await expect(greeting).toBeInViewport();
-    await expect(page.locator('main')).toContainText('How can I help you today?');
+    await expect(page.locator('main')).toContainText("I'm your CJN Assistant. How may I help you today?");
+    await expect(page.locator('main')).toContainText("Feel free to ask me about jobs, internships, career opportunities, skill development, or anything related to CJN. 😊");
     expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width);
     await page.getByText('Check copy', {exact:true}).click();
     const submit = page.getByRole('button', { name: 'Review claims' });

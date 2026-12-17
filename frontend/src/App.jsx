@@ -97,7 +97,7 @@ const PATH_INTROS = {
 const DEFAULT_WELCOME = {
   id: 'welcome-init',
   sender: 'assistant',
-  content: "Hi there! 👋 Welcome to CJN.\nI’m your CJN assistant. How can I help you today?",
+  content: "Hello! 👋 Welcome to CJN (Continuous Job Network).\n\nI'm your CJN Assistant. How may I help you today?\n\nFeel free to ask me about jobs, internships, career opportunities, skill development, or anything related to CJN. 😊",
   product: 'CJN',
   confidence: 1.0,
   sources: ['https://cjnnow.com/'],
