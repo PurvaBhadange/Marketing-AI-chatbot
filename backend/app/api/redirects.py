@@ -23,7 +23,9 @@ def is_allowed_destination(url: str) -> bool:
         parsed = urllib.parse.urlparse(url)
         if not parsed.scheme or parsed.scheme not in ["http", "https"]:
             return False
-        host = parsed.netloc.lower().split(":")[0]  # strip port
+        if parsed.username is not None or parsed.password is not None:
+            return False
+        host = parsed.hostname
         return host in ALLOWED_HOSTS
     except Exception:
         return False

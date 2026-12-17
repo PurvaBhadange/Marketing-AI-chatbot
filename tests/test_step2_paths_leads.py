@@ -142,11 +142,12 @@ def test_lead_consent_validation():
 async def test_step2_api_endpoints():
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+        session = (await client.post("/api/session", json={})).json()
         # 1. Assessment submission endpoint
         ass_res = await client.post(
             "/api/assessment/submit",
             json={
-                "session_id": "test-session-step2",
+                "session_id": session["session_id"],
                 "path": "job",
                 "answers": {"q1_skills": 2, "q2_projects": 2, "q3_resume_status": 1}
             }
@@ -163,7 +164,7 @@ async def test_step2_api_endpoints():
         chal_res = await client.post(
             "/api/challenge/submit",
             json={
-                "session_id": "test-session-step2",
+                "session_id": session["session_id"],
                 "challenge_type": "aptitude",
                 "question_id": "apt_1",
                 "answer": "B"
@@ -179,7 +180,7 @@ async def test_step2_api_endpoints():
         ach_res = await client.post(
             "/api/achievement-check",
             json={
-                "session_id": "test-session-step2",
+                "session_id": session["session_id"],
                 "achievements": [{"title": "Cricket Captain", "category": "sports"}]
             }
         )
@@ -192,7 +193,7 @@ async def test_step2_api_endpoints():
         tf_res = await client.post(
             "/api/teacher-flow",
             json={
-                "session_id": "test-session-step2",
+                "session_id": session["session_id"],
                 "answers": {"q1_role": "teacher", "q2_institution_type": "school", "q3_student_count": "under_500"}
             }
         )
@@ -205,7 +206,7 @@ async def test_step2_api_endpoints():
         lead_no_consent = await client.post(
             "/api/lead",
             json={
-                "session_id": "test-session-step2",
+                "session_id": session["session_id"],
                 "name": "Test Candidate",
                 "email": "candidate@example.com",
                 "consent": False
@@ -217,7 +218,7 @@ async def test_step2_api_endpoints():
         lead_valid = await client.post(
             "/api/lead",
             json={
-                "session_id": "test-session-step2",
+                "session_id": session["session_id"],
                 "name": "Test Candidate",
                 "email": "candidate@example.com",
                 "phone": "+91 9999988888",
@@ -236,7 +237,7 @@ async def test_step2_api_endpoints():
         del_res = await client.request(
             "DELETE",
             "/api/data",
-            json={"session_id": "test-session-step2"}
+            json={"session_id": session["session_id"], "deletion_token": session["deletion_token"]}
         )
         assert del_res.status_code == 200
         del_data = del_res.json()

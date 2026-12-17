@@ -1,18 +1,31 @@
 # CJN Assistant (Continuous Job Network)
 
-A local-first conversational AI assistant for **Continuous Job Network (CJN)** (`https://cjnnow.com/`), built to serve students/candidates, colleges/TPOs, and employers with verified answers, hybrid retrieval-augmented generation, structured conversion paths, and DPDP-compliant lead capture.
+A local-first conversational AI assistant for **Continuous Job Network (CJN)** (`https://cjnnow.com/`), built to serve students/candidates, colleges/TPOs, and employers with verified answers, hybrid retrieval-augmented generation, structured conversion paths, and consent-based lead capture.
 
 > **Scope Note:** This assistant currently covers **CJN only**. Legacy multi-product Smart Cookie materials are archived in `archive/smart_cookie/`.
 
 ---
 
+## Review campaign copy
+
+Open **Check copy** and paste one claim per line. The local MiniLM model compares each line with confirmed CJN passages. Exact matches show the source wording. Related passages need human review. Risk labels identify issues such as hiring promises, identity errors and unsupported numbers. No match means that the checker found insufficient evidence. None of these labels constitutes publication approval.
+
+Try these two lines together.
+
+```text
+CJN stands for Continuous Job Network.
+CJN guarantees a job.
+```
+
+The endpoint accepts up to eight nonblank lines, 300 characters per line and 1,500 characters total. Drafts are processed in memory. Closing the dialog retains the draft until the session changes or the page reloads.
+
 ## Key Capabilities
 
 - **Flagship-First Answer Engine (`backend/app/rag/answer_engine.py`)**: Matches queries against 47 hand-authored, audited flagship entries (`knowledge/cjn/flagship_answers.yaml`) with multi-topic compound combining, session-level closing/CTA rotation, and deduplicated follow-up chips.
-- **Hybrid RAG + Local Ollama Synthesis**: Fuses Chroma vector search (`cjn_knowledge`, 527 vectors via `sentence-transformers/all-MiniLM-L6-v2`) and BM25 lexical search (`knowledge/cjn/bm25_index.pkl`) using Reciprocal Rank Fusion (`k = 60`) with audience boosting, paired with local Ollama inference (`llama3.2:1b` by default).
+- **Hybrid RAG + Local Ollama Synthesis**: Fuses Chroma vector search (`cjn_knowledge`, 527 vectors via `sentence-transformers/all-MiniLM-L6-v2`) and BM25 lexical search (`knowledge/cjn/chunks.json`) using Reciprocal Rank Fusion (`k = 60`) with audience boosting, paired with local Ollama inference (`llama3.2:1b` by default).
 - **Wording & Grounding Guardrails**: Enforces input protection (prompt injection, contact-request shield, anti-guarantee) and output verification (`grounding_verifier.py` + `filter_supported_sentences` runtime support scoring).
 - **Structured Frontend (`frontend/src/`)**: React + Vite UI with five role/tour quick actions, structured hook/label/bullet rendering (`MessageBubble.jsx`), progressive streaming reveal, interactive assessment modals, and `answer_id` feedback logging.
-- **Conversion & Privacy Controls**: Consented lead capture (`POST /api/lead`), allow-listed UTM outbound redirects (`/r/{cta_id}` restricted to `cjnnow.com`), HTTP Basic Auth admin metrics (`/admin`, `/api/admin/metrics`), and DPDP right-to-erasure (`DELETE /api/data`).
+- **Conversion & Privacy Controls**: Consented lead capture (`POST /api/lead`), allow-listed UTM outbound redirects (`/r/{cta_id}` restricted to `cjnnow.com`), HTTP Basic Auth admin metrics (`/admin`, `/api/admin/metrics`), and token-protected session erasure (`DELETE /api/data`).
 
 ---
 
@@ -30,7 +43,7 @@ flowchart LR
     ENG -->|"exact / cosine match"| FS[("Flagship & Brief\n47 YAML Entries + Brief")]
     ENG -->|"hybrid top-5"| RET["Hybrid RRF Retriever\nDense + BM25 (k=60)"]
     ENG -.->|"grounded draft"| LLM["Local Ollama LLM\nllama3.2:1b (:11434)"]
-    RET -->|"dense + lexical"| VS[("Chroma & BM25\n527 Vectors + Pickle")]
+    RET -->|"dense + lexical"| VS[("Chroma & BM25\n527 vectors + JSON")]
 ```
 
 - Detailed architecture documentation: [ARCHITECTURE.md](ARCHITECTURE.md)
@@ -68,7 +81,7 @@ Marketing-AI-chatbot/
 
 ### Prerequisites
 
-- **Python**: `3.11+` (tested with `3.14`)
+- **Python**: `3.12` (tested)
 - **Node.js**: `18+`
 - **PostgreSQL**: running instance (database `chatbot_db`)
 - **Ollama**: running locally at `http://localhost:11434` (e.g., `ollama pull llama3.2:1b`)
@@ -88,6 +101,18 @@ Key variables in `.env.example`:
 - **Optional Admin & URLs**: `ADMIN_USER`, `ADMIN_PASSWORD`, `CJN_URL`, `CJN_SIGNUP_URL`, `CJN_COLLEGE_URL`, `CJN_EMPLOYER_URL`
 
 > Never commit `.env` or credential values to Git.
+
+Use an activated Python 3.12 virtual environment at the repository root. Create the PostgreSQL database and role configured in your local environment first. Run Ollama locally. The default model is 1B. The larger fallback is optional.
+
+```bash
+python -m pip install -r requirements.txt
+python -m alembic -c backend/alembic.ini upgrade head
+python -m alembic -c backend/alembic.ini check
+ollama pull llama3.2:1b
+python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+```
+
+Download the encoder before starting the API because the application uses the offline Hugging Face cache. For CPU deployments, install the appropriate CPU build of PyTorch before installing the requirements. The verified environment used PyTorch 2.16.0+cpu. Keep admin credentials empty unless deploying the dashboard behind HTTPS with restricted access.
 
 ### 2. Knowledge Index & Flagship Audit
 
@@ -110,7 +135,7 @@ Verify server health at `http://127.0.0.1:8000/api/health` (reports PostgreSQL, 
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
@@ -124,6 +149,20 @@ npm run build
 ---
 
 ## Testing, Evaluation & Reports
+
+Use a dedicated migrated test database. Tests write records and generate PNG files. Start the API with a test-only rate limit of at least 60 requests per minute for the live 30-question suite, which also issues ten stream requests. Keep the normal limit in production.
+
+```bash
+python tests/smoke_test_30q.py
+cd frontend
+npx playwright install chromium
+npm test
+```
+
+Playwright starts Vite if needed. Set CHROMIUM_PATH for an existing Chromium executable. Use the same origin for the production bundle and reverse proxy /api, /r and /static to FastAPI. Disable proxy buffering for the stream route. Vite's development proxy is only active during development.
+
+**Erasing data** — Choose Erase chat before reloading or starting another chat. New Chat starts a separate session and leaves the previous records in PostgreSQL. The browser holds the deletion token only in memory. For older sessions or lost tokens, provide an authenticated support process before public launch. See [release notes](docs/release-review.md).
+
 
 ```powershell
 # Full unit, grounding, guardrail, and D1-D10 defect regression suite

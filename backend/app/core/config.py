@@ -22,9 +22,10 @@ class Settings(BaseSettings):
 
     # Ollama LLM
     OLLAMA_BASE_URL: str = "http://localhost:11434"
-    OLLAMA_MODEL: str = "llama3.2:3b"
-    OLLAMA_FALLBACK_MODEL: str = "llama3.2:latest"
+    OLLAMA_MODEL: str = "llama3.2:1b"
+    OLLAMA_FALLBACK_MODEL: str = "llama3.2:3b"
     OLLAMA_TIMEOUT_SECONDS: float = 60.0
+    OLLAMA_NUM_THREAD: int | None = None
 
     # PostgreSQL Database
     DB_HOST: str = "localhost"

@@ -19,6 +19,7 @@ export default function AssessmentModal({ sessionId, isOpen, onClose, onOpenShar
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
 
+  const [error, setError] = useState('');
   if (!isOpen) return null;
 
   const currentQ = QUESTIONS[step];
@@ -42,9 +43,10 @@ export default function AssessmentModal({ sessionId, isOpen, onClose, onOpenShar
 
   const handleSubmit = async () => {
     setSubmitting(true);
+    setError('');
     try {
       const res = await fetch('/api/assessment/submit', {
-        method: 'POST',
+        method: 'POST', signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           session_id: sessionId,
@@ -52,12 +54,11 @@ export default function AssessmentModal({ sessionId, isOpen, onClose, onOpenShar
           answers: answers
         })
       });
-      if (res.ok) {
-        const data = await res.json();
-        setResult(data);
-      }
+      if (!res.ok) throw Error();
+      const data = await res.json();
+      setResult(data);
     } catch (err) {
-      console.error('Failed to submit assessment:', err);
+      setError('Could not calculate your score. Please retry.');
     } finally {
       setSubmitting(false);
     }
@@ -71,14 +72,15 @@ export default function AssessmentModal({ sessionId, isOpen, onClose, onOpenShar
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto border border-slate-200">
+        {error && <p role="alert" className="bg-rose-50 text-rose-800 p-3 text-sm">{error}</p>}
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div>
             <h3 className="font-semibold text-sm">Placement Readiness Check</h3>
             <p className="text-xs text-slate-400">This assistant&apos;s own placement readiness check (not a CJN feature). Scored with a fixed rubric.</p>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
+          <button aria-label="Close" onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
             <X size={18} />
           </button>
         </div>

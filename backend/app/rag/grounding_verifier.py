@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import urlparse
 
 FORBIDDEN_PROMISE_WORDS = ("fastest", "best", "guaranteed", "instantly", "proven")
 
@@ -132,13 +133,18 @@ def verify_grounding(
     # 10. URL check: any URL in response must be authorized or present in context
     for url in _URL_RE.findall(response_text):
         clean_u = url.rstrip(".").lower()
-        if clean_u not in low_ctx and not any(dom in clean_u for dom in AUTHORIZED_DOMAINS):
+        try:
+            parsed = urlparse(clean_u)
+            trusted = parsed.hostname in (*AUTHORIZED_DOMAINS, "www.cjnnow.com") and parsed.username is None
+        except ValueError:
+            trusted = False
+        if not trusted:
             return False, f"unauthorized_url:{url}"
 
     # 11. Number grounding check (every number > 1 and not in benign set must exist in context)
     benign_nums = {"1", "2", "3", "4", "5", "6", "10", "12", "15", "20", "24", "30"}
     for num in _NUM_RE.findall(response_text):
-        if num not in benign_nums and num not in context_text:
+        if num not in benign_nums and num not in set(_NUM_RE.findall(context_text)):
             return False, f"ungrounded_number:{num}"
 
     return True, "ok"

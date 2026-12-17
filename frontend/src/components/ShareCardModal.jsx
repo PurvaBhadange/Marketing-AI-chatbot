@@ -7,6 +7,7 @@ export default function ShareCardModal({ sessionId, defaultScore, isOpen, onClos
   const [cardData, setCardData] = useState(null);
   const [copied, setCopied] = useState(false);
 
+  const [error, setError] = useState('');
   if (!isOpen) return null;
 
   const handleGenerate = async (e) => {
@@ -14,38 +15,44 @@ export default function ShareCardModal({ sessionId, defaultScore, isOpen, onClos
     if (!nickname.trim()) return;
 
     setLoading(true);
+    setError('');
     try {
       const res = await fetch('/api/card/generate', {
-        method: 'POST',
+        method: 'POST', signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           session_id: sessionId,
           nickname: nickname,
-          score: defaultScore || 85,
+          score: defaultScore ?? 0,
           badge: defaultScore >= 70 ? 'Placement Ready Scholar' : 'Active Career Explorer'
         })
       });
-      if (res.ok) {
-        const data = await res.json();
-        setCardData(data);
-      }
+      if (!res.ok) throw Error();
+      const data = await res.json();
+      setCardData(data);
     } catch (err) {
-      console.error('Failed to generate share card:', err);
+      setError('Card unavailable. Please retry.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!cardData) return;
-    navigator.clipboard.writeText(cardData.invite_url);
+    try {
+      await navigator.clipboard.writeText(cardData.invite_url);
+    } catch {
+      setError('Clipboard unavailable. Copy the link manually.');
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto border border-slate-200">
+        {error && <p role="alert" className="bg-rose-50 text-rose-800 p-3 text-sm">{error}</p>}
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -55,7 +62,7 @@ export default function ShareCardModal({ sessionId, defaultScore, isOpen, onClos
               <p className="text-xs text-slate-400">1200x630 High Resolution * Zero Toxic Rankings</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
+          <button aria-label="Close" onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
             <X size={18} />
           </button>
         </div>
@@ -77,7 +84,7 @@ export default function ShareCardModal({ sessionId, defaultScore, isOpen, onClos
                   required
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Card will display readiness score: <strong>{defaultScore || 85}/100</strong> and product badges.
+                  Card will display readiness score: <strong>{defaultScore ?? 0}/100</strong> and product badges.
                 </p>
               </div>
 
@@ -124,6 +131,7 @@ export default function ShareCardModal({ sessionId, defaultScore, isOpen, onClos
                 </button>
               </div>
 
+              <p className="break-all text-xs text-slate-500">{cardData.invite_url}</p>
               {/* Download CTA */}
               <div className="flex gap-2 pt-2">
                 <a

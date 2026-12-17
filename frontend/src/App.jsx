@@ -121,49 +121,58 @@ export default function App() {
   const [isShareCardOpen, setIsShareCardOpen] = useState(false);
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [leadDefaultPath, setLeadDefaultPath] = useState('candidate');
-  const [cardScore, setCardScore] = useState(85);
+  const [cardScore, setCardScore] = useState(0);
 
   const messagesEndRef = useRef(null);
 
-  // Initialize session on mount
-  useEffect(() => {
-    async function initSession() {
-      try {
-        const stored = localStorage.getItem('cjn_sc_chat_session_id');
-        const res = await fetch('/api/session', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ persona: 'student' })
-        });
+  const [starting, setStarting] = useState(true);
+  const token = useRef(null);
+  const initialized = useRef(false);
 
-        if (res.ok) {
-          const data = await res.json();
-          setSessionId(data.session_id);
-          localStorage.setItem('cjn_sc_chat_session_id', data.session_id);
-
-          if (data.opening_message) {
-            setMessages([
-              {
-                id: 'welcome-' + data.session_id,
-                sender: 'assistant',
-                content: data.opening_message,
-                product: 'CJN',
-                confidence: 1.0,
-                sources: ['https://cjnnow.com/'],
-                buttons: data.initial_buttons || DEFAULT_WELCOME.buttons
-              }
-            ]);
-          }
-        } else if (stored) {
-          setSessionId(stored);
-        }
-      } catch (err) {
-        console.warn('Backend session init fallback:', err);
-        const fallback = 'sess_' + Math.random().toString(36).substring(2, 12);
-        setSessionId(fallback);
-      }
+  async function handleResetSession() {
+    setStarting(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/session', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000), body: JSON.stringify({ persona: 'student' })
+      });
+      if (!res.ok) throw Error();
+      const data = await res.json();
+      token.current = data.deletion_token;
+      setSessionId(data.session_id);
+      setMessages([{ ...DEFAULT_WELCOME, id: 'welcome',
+        content: data.opening_message || DEFAULT_WELCOME.content,
+        buttons: data.initial_buttons || DEFAULT_WELCOME.buttons }]);
+    } catch {
+      setError('Could not start a chat. Use New Chat to retry.');
+    } finally {
+      setStarting(false);
     }
-    initSession();
+  }
+
+  async function eraseSession() {
+    if (!window.confirm('Permanently erase this chat, its leads and share cards?')) return;
+    setStarting(true);
+    try {
+      const res = await fetch('/api/data', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, deletion_token: token.current })
+      });
+      if (!res.ok) throw Error();
+      setMessages([]);
+      setSessionId(null);
+      await handleResetSession();
+    } catch {
+      setError('Could not confirm deletion. Please retry.');
+      setStarting(false);
+    }
+  }
+
+  useEffect(() => {
+    if (initialized.current) return;
+    initialized.current = true;
+    handleResetSession();
   }, []);
 
   useEffect(() => {
@@ -192,39 +201,8 @@ export default function App() {
     }, 16);
   };
 
-  const handleResetSession = async () => {
-    localStorage.removeItem('cjn_sc_chat_session_id');
-    try {
-      const res = await fetch('/api/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ persona: 'student' })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setSessionId(data.session_id);
-        localStorage.setItem('cjn_sc_chat_session_id', data.session_id);
-        setMessages([
-          {
-            id: 'welcome-' + data.session_id,
-            sender: 'assistant',
-            content: data.opening_message || DEFAULT_WELCOME.content,
-            product: 'CJN',
-            confidence: 1.0,
-            sources: ['https://cjnnow.com/'],
-            buttons: data.initial_buttons || DEFAULT_WELCOME.buttons
-          }
-        ]);
-      }
-    } catch {
-      setSessionId('sess_' + Math.random().toString(36).substring(2, 12));
-      setMessages([DEFAULT_WELCOME]);
-    }
-    setError(null);
-  };
-
   const handleSendMessage = async (text) => {
-    if (!text.trim() || loading) return;
+    if (!text.trim() || loading || starting || !sessionId) return;
 
     const userMsg = {
       id: 'msg-' + Date.now(),
@@ -249,6 +227,7 @@ export default function App() {
 
     try {
       const res = await fetch('/api/chat/stream', {
+        signal: AbortSignal.timeout(60000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -257,7 +236,7 @@ export default function App() {
         })
       });
 
-      if (!res.ok) {
+      if ([404, 405].includes(res.status)) {
         // Graceful fallback to synchronous /api/chat
         const fallbackRes = await fetch('/api/chat', {
           method: 'POST',
@@ -287,6 +266,8 @@ export default function App() {
         return;
       }
 
+      if (!res.ok) throw Error(String(res.status));
+      let complete = false;
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let accumulatedText = '';
@@ -321,7 +302,6 @@ export default function App() {
                   )
                 );
               } else if (ev.type === 'token') {
-                setLoading(false);
                 accumulatedText += ev.token;
                 setMessages((prev) =>
                   prev.map((m) =>
@@ -329,7 +309,7 @@ export default function App() {
                   )
                 );
               } else if (ev.type === 'done') {
-                setLoading(false);
+                complete = true;
                 setMessages((prev) =>
                   prev.map((m) =>
                     m.id === asstMsgId ? { ...m, content: ev.full_answer || accumulatedText } : m
@@ -337,30 +317,23 @@ export default function App() {
                 );
               }
             } catch {
-              // Ignore partial JSON chunks
+              throw Error('Invalid stream');
             }
           }
         }
       }
+      if (!complete) throw Error('Incomplete stream');
     } catch (err) {
-      console.error('Chat error:', err);
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === asstMsgId
-            ? {
-                ...m,
-                content: "I'm having trouble connecting to the local backend server. Please verify that the FastAPI server is running at http://127.0.0.1:8000.",
-                sources: []
-              }
-            : m
-        )
-      );
+      setMessages(prev => prev.filter(m => m.id !== asstMsgId));
+      setError(err.message === '429' ? 'Too many requests. Please wait a minute.' :
+        'Your answer was interrupted. Please send your question again.');
     } finally {
       setLoading(false);
     }
   };
 
   const handleActionClick = (btn) => {
+    if (!sessionId || loading || starting) return;
     const pathKey = btn.path || 'exploring';
     const intro = PATH_INTROS[pathKey] || PATH_INTROS.exploring;
     const asstId = 'asst-path-' + Date.now();
@@ -389,7 +362,7 @@ export default function App() {
 
   const handleFeedback = async (messageId, rating, answerId = null) => {
     try {
-      await fetch('/api/feedback', {
+      const response = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -399,8 +372,11 @@ export default function App() {
           rating: rating
         })
       });
+      if (!response.ok) throw Error();
+      return true;
     } catch (err) {
-      console.warn('Feedback submission failed:', err);
+      setError('Feedback was not saved. Please retry.');
+      return false;
     }
   };
 
@@ -410,11 +386,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center sm:p-3 md:p-5 selection:bg-blue-100 font-sans">
-      <div className="flex flex-col h-screen sm:h-[92vh] max-w-4xl w-full mx-auto bg-slate-50 sm:rounded-2xl shadow-xl shadow-slate-200/70 border-x sm:border border-slate-200/90 overflow-hidden relative">
-        <ChatHeader
+    <div className="min-h-[100dvh] bg-gradient-to-br from-slate-100 via-indigo-50 to-teal-50 flex items-center justify-center sm:p-3 md:p-5 selection:bg-blue-100 font-sans">
+      <div className="flex flex-col h-[100dvh] sm:h-[92vh] max-w-4xl w-full mx-auto bg-slate-50 sm:rounded-2xl shadow-xl shadow-slate-200/70 border-x sm:border border-slate-200/90 overflow-hidden relative">
+        <ChatHeader key={sessionId}
           sessionId={sessionId}
           isGenerating={loading}
+          starting={starting}
+          onErase={eraseSession}
           onResetSession={handleResetSession}
           onOpenAssessment={() => setIsAssessmentOpen(true)}
           onOpenLeadModal={() => {
@@ -432,7 +410,8 @@ export default function App() {
 
       {/* Messages Scroll Area */}
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-        {messages.map((msg) => (
+        {starting && <p role="status" className="text-sm text-slate-600">Updating session…</p>}
+        {!starting && sessionId && messages.map((msg) => (
           <MessageBubble
             key={msg.id}
             message={msg}
@@ -460,24 +439,24 @@ export default function App() {
         <div ref={messagesEndRef} />
       </main>
 
-      <ChatInput onSendMessage={handleSendMessage} disabled={loading} />
+      <ChatInput onSendMessage={handleSendMessage} disabled={loading || starting || !sessionId} />
 
       {/* Interactive Modals */}
-      <AssessmentModal
+      <AssessmentModal key={sessionId + "-assessment-" + isAssessmentOpen}
         sessionId={sessionId}
         isOpen={isAssessmentOpen}
         onClose={() => setIsAssessmentOpen(false)}
         onOpenShareCard={handleOpenShareCardFromScore}
       />
 
-      <ShareCardModal
+      <ShareCardModal key={sessionId + "-card-" + cardScore}
         sessionId={sessionId}
         defaultScore={cardScore}
         isOpen={isShareCardOpen}
         onClose={() => setIsShareCardOpen(false)}
       />
 
-      <LeadModal
+      <LeadModal key={sessionId + "-lead-" + isLeadModalOpen}
         sessionId={sessionId}
         isOpen={isLeadModalOpen}
         onClose={() => setIsLeadModalOpen(false)}

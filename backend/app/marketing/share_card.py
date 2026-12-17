@@ -23,15 +23,14 @@ def generate_share_card(
     - ZERO toxic competition, ranks, or percentiles
     """
     os.makedirs(output_dir, exist_ok=True)
-    card_id = str(uuid.uuid4())[:8]
+    card_id = str(uuid.uuid4())
 
     # Clean name and generate invite code
     safe_name = "".join(c for c in nickname if c.isalnum() or c in (" ", "-", "_")).strip()
     if not safe_name:
         safe_name = "Candidate"
-    clean_slug = safe_name.replace(" ", "-").upper()[:10]
-    display_score = score if score is not None else 80
-    invite_code = f"CJN-{clean_slug}-{display_score}"
+    display_score = score
+    invite_code = f"CJN-{card_id[:12].upper()}"
     invite_url = (
         f"https://cjnnow.com/candidate-login"
         f"?utm_source=chatbot&utm_medium=share_card&utm_campaign=share&utm_content={invite_code}"
@@ -85,14 +84,14 @@ def generate_share_card(
 
     # User Name & Achievement Headline
     draw.text((100, 175), f"{safe_name}", fill=(248, 250, 252), font=font_large)
-    active_badge = badge or "Placement Ready Candidate"
+    active_badge = badge or "CJN participant"
     draw.text((100, 240), f"Status: {active_badge}", fill=(52, 211, 153), font=font_medium)
 
     # Score Box
     score_box_x = width - 360
     draw.rounded_rectangle([(score_box_x, 170), (score_box_x + 220, 290)], radius=12, fill=(15, 23, 42), outline=(37, 99, 235), width=2)
     draw.text((score_box_x + 35, 185), "READINESS", fill=(148, 163, 184), font=font_small)
-    draw.text((score_box_x + 40, 215), f"{display_score}", fill=(248, 250, 252), font=font_large)
+    draw.text((score_box_x + 40, 215), str(display_score) if display_score is not None else "—", fill=(248, 250, 252), font=font_large)
     draw.text((score_box_x + 115, 235), "/ 100", fill=(148, 163, 184), font=font_small)
 
     # Growth & Capability Notes

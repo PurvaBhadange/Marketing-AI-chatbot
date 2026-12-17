@@ -53,11 +53,11 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
   const isUser = message.sender === 'user';
   const [feedbackGiven, setFeedbackGiven] = useState(message.feedback || null);
 
-  const handleVote = (rating) => {
+  const handleVote = async (rating) => {
     if (feedbackGiven === rating) return;
-    setFeedbackGiven(rating);
+
     if (onFeedback && message.id) {
-      onFeedback(message.id, rating, message.answer_id || null);
+      if (await onFeedback(message.id, rating, message.answer_id || null)) setFeedbackGiven(rating);
     }
   };
 

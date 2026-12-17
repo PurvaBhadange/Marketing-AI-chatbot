@@ -85,11 +85,12 @@ async def test_funnel_report_synthetic_generation(tmp_path):
 async def test_step3_api_endpoints():
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+        session = (await client.post("/api/session", json={})).json()
         # 1. Share card generation endpoint
         card_res = await client.post(
             "/api/card/generate",
             json={
-                "session_id": "test-session-step3",
+                "session_id": session["session_id"],
                 "nickname": "Candidate B.",
                 "score": 85,
                 "badge": "Placement Ace"
@@ -113,7 +114,7 @@ async def test_step3_api_endpoints():
         act_res = await client.post(
             "/api/gamification/activity",
             json={
-                "session_id": "test-session-step3",
+                "session_id": session["session_id"],
                 "user_date": "2026-11-28",
                 "activity_type": "daily_drill"
             }

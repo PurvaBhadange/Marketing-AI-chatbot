@@ -77,7 +77,10 @@ class OllamaClient(BaseLLMClient):
             "prompt": prompt,
             "stream": False,
             "keep_alive": "10m",
+            "options": {"temperature": 0.1, "num_predict": kwargs.get("num_predict", 192)},
         }
+        if settings.OLLAMA_NUM_THREAD:
+            payload["options"]["num_thread"] = settings.OLLAMA_NUM_THREAD
         if system_prompt:
             payload["system"] = system_prompt
         if json_mode:
@@ -96,6 +99,8 @@ class OllamaClient(BaseLLMClient):
                 # If connect error, don't retry immediately
                 if isinstance(e, httpx.ConnectError):
                     raise RuntimeError(f"Ollama server unreachable: {e}") from e
+                if self.fallback_model:
+                    payload["model"] = self.fallback_model
                 response = await client.post(url, json=payload)
                 response.raise_for_status()
                 data = response.json()
@@ -182,17 +187,18 @@ class OllamaClient(BaseLLMClient):
                 ver = ver_res.json().get("version", "unknown") if ver_res.status_code == 200 else "unreachable"
                 tags_res = await client.get(f"{self.base_url}/api/tags")
                 models = [m.get("name") for m in tags_res.json().get("models", [])] if tags_res.status_code == 200 else []
+                available = self.model in models or f"{self.model}:latest" in models
                 return {
-                    "status": "healthy",
+                    "status": "healthy" if available and ver_res.is_success else "unhealthy",
                     "version": ver,
                     "model_configured": self.model,
-                    "model_available": any(self.model in m for m in models),
+                    "model_available": available,
                     "available_models": models
                 }
             except Exception as e:
                 return {
                     "status": "unhealthy",
-                    "error": str(e)
+                    "error": type(e).__name__
                 }
 
 ollama_client = OllamaClient()

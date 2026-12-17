@@ -46,15 +46,15 @@ export default function ChatInput({ onSendMessage, disabled }) {
       {/* Input box */}
       <form onSubmit={handleSubmit} className="relative flex items-center gap-2">
         <input
-          type="text"
+          type="text" maxLength={1000} aria-label="Ask CJN"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask anything about Continuous Job Network (CJN)..."
           disabled={disabled}
-          className="flex-1 bg-slate-50/90 hover:bg-slate-50 focus:bg-white border border-slate-300/80 rounded-2xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 disabled:opacity-50 transition-all shadow-inner"
+          className="min-w-0 flex-1 bg-slate-50/90 hover:bg-slate-50 focus:bg-white border border-slate-300/80 rounded-2xl px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 disabled:opacity-50 transition-all shadow-inner"
         />
         <button
-          type="submit"
+          type="submit" aria-label="Send question"
           disabled={disabled || !input.trim()}
           className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white p-2.5 sm:px-4 sm:py-3 rounded-2xl text-xs sm:text-sm font-medium flex items-center justify-center transition-all shadow-xs hover:shadow-md disabled:opacity-30 disabled:cursor-not-allowed disabled:shadow-none active:scale-95 cursor-pointer shrink-0"
         >

@@ -38,7 +38,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'c
     setSubmitting(true);
     try {
       const res = await fetch('/api/lead', {
-        method: 'POST',
+        method: 'POST', signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           session_id: sessionId,
@@ -56,7 +56,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'c
 
       if (!res.ok) {
         const errData = await res.json();
-        throw new Error(errData.detail || 'Failed to submit enquiry.');
+        throw new Error(typeof errData.detail === 'string' ? errData.detail : 'Check the email and length of each field.');
       }
 
       setSubmitted(true);
@@ -69,7 +69,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'c
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto border border-slate-200">
         {/* Header */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'c
               <p className="text-xs text-slate-400">We use your details only to reply to this request.</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
+          <button aria-label="Close" onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-md">
             <X size={18} />
           </button>
         </div>
@@ -177,7 +177,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'c
                     required
                   />
                   <span className="text-[11px] text-slate-600 leading-tight">
-                    I agree to be contacted by the CJN (Continuous Job Network) team to reply to this request, in compliance with India&apos;s DPDP Act.
+                    I agree to be contacted by the CJN (Continuous Job Network) team to reply to this request.
                   </span>
                 </label>
               </div>
@@ -206,7 +206,7 @@ export default function LeadModal({ sessionId, isOpen, onClose, defaultPath = 'c
               </div>
               <h4 className="font-semibold text-slate-900 text-sm">Thank You for Connecting!</h4>
               <p className="text-xs text-slate-600 leading-relaxed max-w-xs mx-auto">
-                Your consented request has been recorded. The CJN team will follow up to reply to your enquiry.
+                Your consented request has been recorded. You can now return to the conversation.
               </p>
               <button
                 onClick={onClose}

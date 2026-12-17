@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, EmailStr
 from typing import Any
 
 class SessionCreateRequest(BaseModel):
@@ -6,6 +6,7 @@ class SessionCreateRequest(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 class SessionResponse(BaseModel):
+    deletion_token: str
     session_id: str
     mode: str
     created_at: str
@@ -15,14 +16,16 @@ class SessionResponse(BaseModel):
     initial_buttons: list[dict[str, Any]] = Field(default_factory=list)
 
 class ChatRequest(BaseModel):
-    session_id: str | None = Field(default=None, description="Active session UUID")
+    session_id: str | None = Field(default=None, min_length=1, max_length=36, pattern=r"^[a-zA-Z0-9_-]+$", description="Active session UUID")
     message: str = Field(..., min_length=1, max_length=1000, description="User prompt message")
     is_test: bool = Field(default=False, description="Whether request is an automated test/benchmark")
 
 class ChatResponse(BaseModel):
+    deletion_token: str | None = None
     session_id: str
     answer: str
     sources: list[str] = Field(default_factory=list)
+    support_score: float = 0.0
     confidence: float = 0.0
     guardrail_triggered: str | None = None
     bridge: str | None = None
@@ -54,7 +57,7 @@ class HealthStatus(BaseModel):
 class LeadCreateRequest(BaseModel):
     session_id: str | None = None
     name: str = Field(..., min_length=2, max_length=100)
-    email: str = Field(..., min_length=5, max_length=255)
+    email: EmailStr = Field(..., min_length=5, max_length=255)
     phone: str | None = Field(default=None, max_length=50)
     role: str | None = Field(default=None, max_length=50)
     college: str | None = Field(default=None, max_length=255)
@@ -105,7 +108,7 @@ class ChallengeResultResponse(BaseModel):
 class ShareCardRequest(BaseModel):
     session_id: str
     nickname: str = Field(..., min_length=2, max_length=50)
-    score: int | None = None
+    score: int | None = Field(default=None, ge=0, le=100)
     badge: str | None = None
 
 class GamificationActivityRequest(BaseModel):
@@ -116,7 +119,7 @@ class GamificationActivityRequest(BaseModel):
 class ShareCardResponse(BaseModel):
     card_id: str
     nickname: str
-    score: int | None = None
+    score: int | None = Field(default=None, ge=0, le=100)
     badge: str | None = None
     card_url: str
     invite_code: str
@@ -151,6 +154,7 @@ class TeacherFlowResponse(BaseModel):
     cta: dict[str, Any]
 
 class DataDeletionRequest(BaseModel):
+    deletion_token: str = Field(max_length=128)
     session_id: str | None = None
     email: str | None = None
 
@@ -185,3 +189,7 @@ class PersonalGuideResponse(BaseModel):
     secondary_cta: dict[str, str]
     share_text: str
     bridge: str
+
+
+class CopyReviewRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=1500)

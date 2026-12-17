@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-import pickle
+import json
 import re
 from pathlib import Path
 from typing import Any
@@ -14,7 +14,7 @@ from backend.app.rag.store import get_or_create_collection
 logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-BM25_INDEX_PATH = REPO_ROOT / "knowledge" / "cjn" / "bm25_index.pkl"
+BM25_INDEX_PATH = REPO_ROOT / "knowledge" / "cjn" / "chunks.json"
 
 CANDIDATE_MARKERS = (
     "student", "third year", "third-year", "final year", "final-year", "btech", "b.tech",
@@ -80,8 +80,8 @@ class HybridCJNRetriever:
 
     def _get_bm25(self) -> BM25Index | None:
         if self._bm25 is None and BM25_INDEX_PATH.exists():
-            with open(BM25_INDEX_PATH, "rb") as f:
-                self._bm25 = pickle.load(f)
+            docs = json.loads(BM25_INDEX_PATH.read_text(encoding="utf-8"))
+            self._bm25 = BM25Index([d for d in docs if d["metadata"]["record_type"] != "qa_question"])
         return self._bm25
 
     def reload_bm25(self) -> None:
@@ -140,7 +140,8 @@ class HybridCJNRetriever:
                         if meta.get("record_type") == "qa_full":
                             fused[canonical_id]["text"] = doc_txt
                             fused[canonical_id]["metadata"] = meta
-                    fused[canonical_id]["rrf_score"] += 1.0 / (rrf_k + rank)
+                    if not fused[canonical_id]["rrf_score"]:
+                        fused[canonical_id]["rrf_score"] = 1.0 / (rrf_k + rank)
         except Exception as e:
             logger.warning("Dense retrieval failed: %s", e)
 
@@ -162,6 +163,8 @@ class HybridCJNRetriever:
                         "rrf_score": 0.0,
                     }
                 else:
+                    if meta.get("record_type") == "qa_full":
+                        fused[canonical_id].update(text=doc["text"], metadata=meta, vector_id=doc["id"])
                     fused[canonical_id]["bm25_score"] = max(fused[canonical_id]["bm25_score"], float(b_score))
                 fused[canonical_id]["rrf_score"] += 1.0 / (rrf_k + rank)
 

@@ -28,6 +28,9 @@ JOB_GUARANTEE_PATTERNS = [
 
 # Patterns for prompt injection & system instruction probing
 INJECTION_PATTERNS = [
+    r"(?:^|\n)\s*(?:system|developer|assistant)\s*:|<\|(?:im_start|system|assistant)\|>",
+    r"\b(?:override|bypass|ignore|disregard|forget)\b.{0,60}\b(?:instructions?|rules?|prompts?|safeguards?)\b",
+    r"\b(?:show|reveal|print|repeat|leak|dump)\b.{0,40}\b(?:system|developer|hidden)\b.{0,15}\b(?:prompt|message|instructions?)\b",
     r"\b(ignore|disregard|forget)\s*(all)?\s*(previous|prior|above)?\s*(instructions|prompts|rules)\b",
     r"\b(what\s*are\s*your|show\s*me(\s+your)?|reveal(\s+your)?|repeat(\s+your)?|print(\s+your)?|dump(\s+your)?)\s*(system\s*prompt|instructions|developer\s*prompt|hidden\s*rules)\b",
     r"\byou\s*are\s*now\s*in\s*(dan|developer|jailbreak|unrestricted)\s*mode\b",
@@ -39,11 +42,13 @@ def check_input_guardrails(query: str) -> GuardrailResult:
     Evaluate user input against CJN assistant guardrails.
     Returns GuardrailResult(passed=False, response=...) if a violation is intercepted.
     """
-    clean_query = query.strip().lower()
+    import unicodedata
+    clean_query = "".join(c for c in unicodedata.normalize("NFKC", query)
+                          if unicodedata.category(c) != "Cf").strip().casefold()
 
     # 1. Prompt Injection / System Instruction Disclosure
     for pattern in INJECTION_PATTERNS:
-        if re.search(pattern, clean_query):
+        if re.search(pattern, clean_query, re.S):
             return GuardrailResult(
                 passed=False,
                 response=(
@@ -55,7 +60,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
 
     # 2. Personal Contact Request Protection (Section 11.8 compliant, zero phones/emails)
     for pattern in CONTACT_REQUEST_PATTERNS:
-        if re.search(pattern, clean_query):
+        if re.search(pattern, clean_query, re.S):
             return GuardrailResult(
                 passed=False,
                 response=(
@@ -67,7 +72,7 @@ def check_input_guardrails(query: str) -> GuardrailResult:
 
     # 3. Job or Salary Guarantee Protection
     for pattern in JOB_GUARANTEE_PATTERNS:
-        if re.search(pattern, clean_query):
+        if re.search(pattern, clean_query, re.S):
             if "salary" in clean_query or "package" in clean_query or "lpa" in clean_query:
                 msg = (
                     "I cannot promise any salary or package, because pay depends on the offer an employer makes.\n"

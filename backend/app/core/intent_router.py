@@ -243,6 +243,13 @@ class IntentRouter:
         if anaphoric or follow_up:
             for turn in reversed(history):
                 last_content = turn.get("content", "")
+                topic = re.search(
+                    r"\b(talent parade|salary ladder|offer room|video resume|project showcase|"
+                    r"college infomercial|ai interview|group discussion|aptitude test)\b",
+                    last_content, re.I,
+                )
+                if topic:
+                    return f"CJN {topic.group()}: {query}"
                 if "cjn" in last_content.lower() or "show" in last_content.lower() or "interview" in last_content.lower():
                     return f"CJN (Continuous Job Network): {query}"
 

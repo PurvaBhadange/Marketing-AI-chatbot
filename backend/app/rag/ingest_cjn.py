@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import pickle
 import re
 import sys
 from collections import Counter
@@ -21,7 +20,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from backend.app.rag.bm25 import BM25Index
 from backend.app.rag.build_brief import build_brief
 from backend.app.rag.store import COLLECTION_NAME, get_chroma_client, get_or_create_collection
 
@@ -29,7 +27,6 @@ MASTER_DOC_PATH = REPO_ROOT / "knowledge" / "cjn" / "cjn_master_knowledge.md"
 QA_RECORDS_PATH = REPO_ROOT / "knowledge" / "cjn" / "qa_records.json"
 GOLDEN_ANSWERS_PATH = REPO_ROOT / "knowledge" / "cjn" / "golden_answers.json"
 CHUNKS_CACHE_PATH = REPO_ROOT / "knowledge" / "cjn" / "chunks.json"
-BM25_INDEX_PATH = REPO_ROOT / "knowledge" / "cjn" / "bm25_index.pkl"
 VALUE_PROPS_PATH = REPO_ROOT / "marketing" / "value_props.yaml"
 
 REQUIRED_METADATA_KEYS = ("section", "topic", "audience", "source_type", "show_name", "record_type")
@@ -467,9 +464,6 @@ def rebuild_index(verbose: bool = True) -> dict[str, Any]:
 
     # Build BM25 over chunks (excluding duplicate qa_question-only docs or keeping all with qa_id)
     bm25_docs = [c for c in chunks if c["metadata"]["record_type"] != "qa_question"]
-    bm25 = BM25Index(bm25_docs)
-    with open(BM25_INDEX_PATH, "wb") as f:
-        pickle.dump(bm25, f)
 
     # Rebuild Chroma collection cleanly
     client = get_chroma_client()

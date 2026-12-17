@@ -76,7 +76,7 @@ class LeadModel(Base):
     id = Column(String(36), primary_key=True, default=generate_uuid)
     session_id = Column(String(36), ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True, index=True)
     name = Column(String(100), nullable=False)
-    email = Column(String(255), nullable=False)
+    email = Column(String(255), nullable=False, index=True)
     phone = Column(String(50), nullable=True)
     role = Column(String(50), nullable=True)
     college = Column(String(255), nullable=True)
@@ -136,7 +136,7 @@ class GamificationModel(Base):
     __tablename__ = "gamification"
 
     id = Column(String(36), primary_key=True, default=generate_uuid)
-    session_id = Column(String(36), ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
+    session_id = Column(String(36), ForeignKey("sessions.id", ondelete="CASCADE"), nullable=False, unique=True)
     points = Column(Integer, default=0, nullable=False)
     streak_days = Column(Integer, default=1, nullable=False)
     last_active_date = Column(String(10), nullable=True)  # YYYY-MM-DD

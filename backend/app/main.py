@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
     # Model warm-up on startup: 1-token warmup prompt with keep_alive
     async def _warmup():
         try:
-            await ollama_client.generate("hi", timeout=10.0)
+            await ollama_client.generate("hi", timeout=10.0, num_predict=1)
         except Exception:
             pass
     asyncio.create_task(_warmup())

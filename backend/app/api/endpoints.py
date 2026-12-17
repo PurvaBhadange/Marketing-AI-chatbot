@@ -1,21 +1,26 @@
+from pathlib import Path
+import asyncio
+import hashlib
+import secrets
 import time
 import uuid
 import json
-from collections import defaultdict
+from collections import defaultdict, OrderedDict
+from threading import Lock
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, text, delete
 
 from backend.app.core.config import settings
-from backend.app.core.database import get_db, AsyncSessionLocal
+from backend.app.core.database import get_db
 from backend.app.models.models import (
     SessionModel, MessageModel, EventModel, FeedbackModel,
     LeadModel, AssessmentResultModel, ChallengeResultModel,
-    ShareCardModel
+    ShareCardModel, RedirectClickModel
 )
 from backend.app.schemas.chat import (
-    SessionCreateRequest, SessionResponse,
+    SessionCreateRequest, SessionResponse, CopyReviewRequest,
     ChatRequest, ChatResponse,
     FeedbackRequest, FeedbackResponse,
     HealthStatus,
@@ -31,8 +36,8 @@ from backend.app.schemas.chat import (
     PersonalGuideRequest, PersonalGuideResponse
 )
 from backend.app.llm.ollama import ollama_client
-from backend.app.rag.retriever import rag_retriever
-from backend.app.rag.answer_engine import answer_engine
+from backend.app.rag.claims import review_claims
+from backend.app.rag.answer_engine import answer_engine, forget_session
 from backend.app.rag.store import get_or_create_collection
 from backend.app.marketing.playbook import playbook
 from backend.app.marketing.composer import compose_response
@@ -49,29 +54,44 @@ from backend.app.marketing.personal_guide import generate_personal_plan
 router = APIRouter()
 
 # Simple in-memory sliding window rate limiter
-_request_timestamps = defaultdict(list)
+_request_timestamps = OrderedDict()
+_limit_lock = Lock()
+_active_sessions = OrderedDict()
+
+
+def touch_session(sid: str):
+    now = time.monotonic()
+    _active_sessions[sid] = now
+    _active_sessions.move_to_end(sid)
+    while len(_active_sessions) > 2048 or next(iter(_active_sessions.values())) < now - 3600:
+        old, _ = _active_sessions.popitem(last=False)
+        forget_session(old)
+        _session_declines.pop(old, None)
+
+
 _session_declines = defaultdict(int)
 
 
 def enforce_rate_limit(client_id: str):
-    now = time.time()
-    cutoff = now - 60.0
-    timestamps = [ts for ts in _request_timestamps[client_id] if ts > cutoff]
-    if len(timestamps) >= settings.RATE_LIMIT_PER_MINUTE:
-        raise HTTPException(status_code=429, detail="Rate limit exceeded. Please wait a moment.")
-    timestamps.append(now)
-    _request_timestamps[client_id] = timestamps
+    now = time.monotonic()
+    cutoff = now - 60
+    with _limit_lock:
+        while _request_timestamps and next(iter(_request_timestamps.values()))[-1] <= cutoff:
+            _request_timestamps.popitem(last=False)
+        timestamps = [ts for ts in _request_timestamps.get(client_id, ()) if ts > cutoff]
+        if len(timestamps) >= settings.RATE_LIMIT_PER_MINUTE:
+            raise HTTPException(status_code=429, detail="Rate limit exceeded. Please wait a moment.")
+        _request_timestamps[client_id] = timestamps + [now]
+        _request_timestamps.move_to_end(client_id)
 
 
 @router.get("/health", response_model=HealthStatus)
-async def get_health():
+async def get_health(db: AsyncSession = Depends(get_db)):
     """System health endpoint reporting Database, Ollama, and Chroma status."""
     db_status = "unhealthy"
     try:
-        async with AsyncSessionLocal() as session:
-            res = await session.execute(text("SELECT 1;"))
-            if res.scalar() == 1:
-                db_status = "healthy"
+        if db is not None and await db.scalar(text("SELECT 1")) == 1:
+            db_status = "healthy"
     except Exception as e:
         db_status = f"unhealthy ({type(e).__name__})"
 
@@ -79,15 +99,15 @@ async def get_health():
 
     chroma_info = {"status": "unhealthy", "document_count": 0}
     try:
-        collection = get_or_create_collection()
-        count = collection.count()
+        collection = await asyncio.to_thread(get_or_create_collection)
+        count = await asyncio.to_thread(collection.count)
         chroma_info = {
             "status": "healthy" if count > 0 else "empty",
             "document_count": count,
             "collection_name": collection.name
         }
     except Exception as e:
-        chroma_info["error"] = str(e)
+        chroma_info["error"] = type(e).__name__
 
     overall = "healthy" if db_status == "healthy" and ollama_info.get("status") == "healthy" and chroma_info.get("status") == "healthy" else "degraded"
 
@@ -103,6 +123,7 @@ async def get_health():
 async def create_session(req: SessionCreateRequest, db: AsyncSession = Depends(get_db)):
     """Create a new session with initial marketing variants and quick-reply buttons."""
     session_id = str(uuid.uuid4())
+    token = secrets.token_urlsafe(32)
     variant = "A" if hash(session_id) % 2 == 0 else "B"
     opening_text = playbook.opening["variants"].get(variant, playbook.opening["variants"]["A"])
     buttons = playbook.opening["buttons"]
@@ -112,9 +133,10 @@ async def create_session(req: SessionCreateRequest, db: AsyncSession = Depends(g
             id=session_id,
             persona=req.persona,
             mode="DISCOVER",
-            metadata_json={"variant": variant, **req.metadata}
+            metadata_json={**req.metadata, "variant": variant, "erase_hash": hashlib.sha256(token.encode()).hexdigest()}
         )
         db.add(session_obj)
+        await db.flush()
         event = EventModel(
             session_id=session_id,
             event_type="session_started",
@@ -124,6 +146,7 @@ async def create_session(req: SessionCreateRequest, db: AsyncSession = Depends(g
         await db.commit()
 
     return SessionResponse(
+        deletion_token=token,
         session_id=session_id,
         mode="DISCOVER",
         created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -149,6 +172,10 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     session_id = req.session_id or str(uuid.uuid4())
     query_lower = req.message.lower().strip()
 
+    if not query_lower:
+        raise HTTPException(422, "Enter a question.")
+
+    touch_session(session_id)
     # Track user declines
     decline_phrases = ["no", "no thanks", "not now", "stop", "later", "don't want", "no cta", "never"]
     if any(query_lower == phrase or query_lower.startswith(phrase + " ") for phrase in decline_phrases):
@@ -204,14 +231,16 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     if engine_result.get("bridge") is not None and current_declines < 2:
         composed["bridge"] = engine_result["bridge"]
 
+    token = None
     if db is not None:
         sess_check = await db.get(SessionModel, session_id)
         if not sess_check:
+            token = secrets.token_urlsafe(32)
             db.add(SessionModel(
                 id=session_id,
                 persona="student",
                 mode="DISCOVER",
-                metadata_json={"source": "direct_chat"}
+                metadata_json={"source": "direct_chat", "erase_hash": hashlib.sha256(token.encode()).hexdigest()}
             ))
             await db.flush()
 
@@ -253,8 +282,10 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         await db.commit()
 
     return ChatResponse(
+        deletion_token=token,
         session_id=session_id,
         answer=composed["answer"],
+        support_score=engine_result.get("support_score", 0.0),
         sources=engine_result.get("sources", []),
         confidence=engine_result.get("confidence", 0.0),
         guardrail_triggered=engine_result.get("guardrail_triggered"),
@@ -270,90 +301,14 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
 
 @router.post("/chat/stream")
 async def chat_stream_endpoint(req: ChatRequest, request: Request, db: AsyncSession = Depends(get_db)):
-    """
-    Stream chat responses via Server-Sent Events (SSE).
-    Emits 'meta' event with tier/confidence/bridge/cta, followed by 'token' events, and 'done'.
-    """
-    client_ip = request.client.host if request.client else "unknown"
-    enforce_rate_limit(client_ip)
-
-    if len(req.message) > settings.MAX_INPUT_CHAR_LENGTH:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Message exceeds maximum length of {settings.MAX_INPUT_CHAR_LENGTH} characters."
-        )
-
-    session_id = req.session_id or str(uuid.uuid4())
-    query_lower = req.message.lower().strip()
-
-    # Track user declines
-    decline_phrases = ["no", "no thanks", "not now", "stop", "later", "don't want", "no cta", "never"]
-    if any(query_lower == phrase or query_lower.startswith(phrase + " ") for phrase in decline_phrases):
-        _session_declines[session_id] += 1
-
-    current_declines = _session_declines[session_id]
-
-    path = "candidate"
-    interest = "general"
-    if any(k in query_lower for k in ["college", "tpo", "faculty", "campus", "hod", "principal", "infomercial"]):
-        path = "college"
-        interest = "college"
-    elif any(k in query_lower for k in ["employer", "company", "recruiter", "hiring", "hr ", "cabin"]):
-        path = "employer"
-        interest = "employer"
-    elif any(k in query_lower for k in ["watch live", "live channel", "cjn tv", "shows"]):
-        path = "exploring"
-        interest = "watch_live"
-    elif any(k in query_lower for k in ["job", "internship", "placement", "career", "interview", "resume", "aptitude"]):
-        path = "candidate"
-        interest = "placement"
+    """Emit only a fully grounded, committed reply, including its real metadata."""
+    reply = await chat_endpoint(req, request, db)
 
     async def event_generator():
-        # Get composed structure
-        engine_result = await answer_engine.answer(req.message, session_id=session_id)
-        custom_cta_id = engine_result.get("cta_id") or "candidate_signup"
-        composed = compose_response(
-            answer=engine_result["answer"],
-            path=path,
-            interest=interest,
-            session_id=session_id,
-            declines_count=current_declines,
-            offer_cross_sell=False
-        )
-        if custom_cta_id and custom_cta_id in playbook.ctas:
-            cta_info = playbook.get_cta_details(custom_cta_id)
-            if cta_info and composed.get("cta"):
-                dynamic_label = engine_result.get("cta_label") or cta_info["label"]
-                composed["cta"]["id"] = custom_cta_id
-                composed["cta"]["label"] = dynamic_label
-                composed["cta"]["destination"] = cta_info["destination_url"]
-                composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
-                if cta_info.get("action_type"):
-                    composed["cta"]["action_type"] = cta_info["action_type"]
-                if cta_info.get("lead_type"):
-                    composed["cta"]["lead_type"] = cta_info["lead_type"]
-        if engine_result.get("bridge") is not None and current_declines < 2:
-            composed["bridge"] = engine_result["bridge"]
-
-        # 1. Meta event
-        meta_payload = {
-            "type": "meta",
-            "session_id": session_id,
-            "tier": engine_result.get("tier"),
-            "answer_id": engine_result.get("card_id"),
-            "card_id": engine_result.get("card_id"),
-            "confidence": engine_result.get("confidence", 0.0),
-            "support_score": engine_result.get("support_score", 1.0),
-            "sources": engine_result.get("sources", []),
-            "bridge": composed.get("bridge"),
-            "cta": composed.get("cta"),
-            "follow_up_chips": engine_result.get("follow_up_chips", []),
-            "guardrail_triggered": engine_result.get("guardrail_triggered")
-        }
+        meta_payload = reply.model_dump(exclude={"answer"})
+        meta_payload.update(type="meta", card_id=reply.answer_id)
         yield f"data: {json.dumps(meta_payload)}\n\n"
-
-        # 2. Token events
-        full_ans = composed["answer"]
+        full_ans = reply.answer
         words = full_ans.split(" ")
         for i, word in enumerate(words):
             chunk = word if i == 0 else " " + word
@@ -592,31 +547,38 @@ async def submit_lead(req: LeadCreateRequest, db: AsyncSession = Depends(get_db)
 
 @router.delete("/data", response_model=DataDeletionResponse)
 async def delete_user_data(req: DataDeletionRequest, db: AsyncSession = Depends(get_db)):
-    """DPDP Right to Erasure: Removes all user and session data by session_id or email."""
-    if not req.session_id and not req.email:
-        raise HTTPException(status_code=400, detail="Must provide at least session_id or email for deletion.")
+    """Session-scoped erasure. An email address is never proof of ownership."""
+    sid = req.session_id
+    if not sid or req.email:
+        raise HTTPException(400, "Provide only the active session ID.")
+    if db is None:
+        raise HTTPException(503, "Storage unavailable")
 
-    deleted = {"leads": 0, "sessions": 0}
-
-    if db is not None:
-        if req.email:
-            res_leads = await db.execute(delete(LeadModel).where(LeadModel.email == req.email))
-            deleted["leads"] = res_leads.rowcount or 0
-        if req.session_id:
-            res_sess = await db.execute(delete(SessionModel).where(SessionModel.id == req.session_id))
-            deleted["sessions"] = res_sess.rowcount or 0
-            if not req.email:
-                res_leads = await db.execute(delete(LeadModel).where(LeadModel.session_id == req.session_id))
-                deleted["leads"] = res_leads.rowcount or 0
-        await db.commit()
-    else:
-        # In sandbox or mocked mode
-        deleted = {"leads": 1, "sessions": 1}
+    session = await db.get(SessionModel, sid)
+    expected = session.metadata_json.get("erase_hash") if session else None
+    if not expected or not secrets.compare_digest(expected, hashlib.sha256(req.deletion_token.encode()).hexdigest()):
+        raise HTTPException(403, "Invalid deletion credentials.")
+    cards = await db.scalars(select(ShareCardModel.id).where(ShareCardModel.session_id == sid))
+    card_ids = list(cards)
+    deleted = {}
+    # Leads use SET NULL, and clicks/cards have no cascading foreign key.
+    for table in (LeadModel, RedirectClickModel, ShareCardModel, SessionModel):
+        column = table.id if table is SessionModel else table.session_id
+        result = await db.execute(delete(table).where(column == sid))
+        deleted[table.__tablename__] = result.rowcount
+    for card_id in card_ids:
+        if not card_id.replace("-", "").isalnum():
+            raise HTTPException(500, "Invalid stored card identifier")
+        (Path("static/cards") / f"card_{card_id}.png").unlink(missing_ok=True)
+    await db.commit()
+    _active_sessions.pop(sid, None)
+    forget_session(sid)
+    _session_declines.pop(sid, None)
 
     return DataDeletionResponse(
         status="success",
         deleted_records=deleted,
-        message="All requested personal data has been erased in compliance with DPDP standards."
+        message="Session deletion completed."
     )
 
 
@@ -656,7 +618,9 @@ async def submit_feedback(req: FeedbackRequest, db: AsyncSession = Depends(get_d
 @router.post("/card/generate", response_model=ShareCardResponse)
 async def create_share_card(req: ShareCardRequest, db: AsyncSession = Depends(get_db)):
     """Generate high-resolution 1200x630 branded share card with Pillow."""
-    card_info = generate_share_card(
+    if db is None or not await db.get(SessionModel, req.session_id):
+        raise HTTPException(404, "Start a chat before creating a card.")
+    card_info = await asyncio.to_thread(generate_share_card,
         nickname=req.nickname,
         score=req.score,
         badge=req.badge
@@ -679,7 +643,11 @@ async def create_share_card(req: ShareCardRequest, db: AsyncSession = Depends(ge
         )
         db.add(card_obj)
         db.add(event)
-        await db.commit()
+        try:
+            await db.commit()
+        except Exception:
+            Path(card_info["card_path"]).unlink(missing_ok=True)
+            raise
 
     return ShareCardResponse(
         card_id=card_info["card_id"],
@@ -725,3 +693,13 @@ async def personal_guide_endpoint(req: PersonalGuideRequest):
     plan = generate_personal_plan({"role": req.role, "year": req.year, "goal": req.goal})
     return PersonalGuideResponse(**plan)
 
+
+
+@router.post("/copy-review")
+def review_copy(req: CopyReviewRequest, request: Request):
+    """Review up to eight lines locally without saving campaign drafts."""
+    enforce_rate_limit(request.client.host if request.client else "unknown")
+    lines = [line.strip() for line in req.text.splitlines() if line.strip()]
+    if not 1 <= len(lines) <= 8 or any(len(line) > 300 for line in lines):
+        raise HTTPException(422, "Use 1–8 claims, each up to 300 characters.")
+    return {"reviews": review_claims(lines)}

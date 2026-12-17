@@ -14,6 +14,8 @@ Copy `.env.example` to `.env` and fill in local database credentials:
 Copy-Item .env.example .env
 ```
 
+Follow README.md to install requirements, apply migrations, cache MiniLM and build Chroma first. Use a dedicated PostgreSQL test database. The live smoke suite requires a test-only RATE_LIMIT_PER_MINUTE of at least 60.
+
 ## 3. Running the Application
 
 ### Backend (FastAPI)
@@ -37,17 +39,17 @@ Application interface: `http://127.0.0.1:5173/`
 python -m pytest tests/
 ```
 
-### Live Smoke Test (40 Questions)
+### Live Smoke Test (30 Questions and 10 SSE probes)
 ```powershell
-python tests/smoke_test_40q.py
+python tests/smoke_test_30q.py
 ```
 
-### Real-User Evaluation (120 Questions)
+### CJN Evaluation
 ```powershell
-python tests/run_real_user_eval.py
+python tests/run_cjn_eval.py
 ```
 
-### Answer Card Audit
+### Flagship Audit
 ```powershell
-python backend/app/rag/verify_cards.py
+python -m backend.app.rag.verify_flagship
 ```
