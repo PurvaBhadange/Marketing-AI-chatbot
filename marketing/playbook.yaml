@@ -16,8 +16,8 @@ personas:
 
 opening:
   variants:
-    A: "Hi, I'm the CJN assistant. CJN is a TV channel where jobs, talent and offers play as live video."
-    B: "Hi, I'm the CJN assistant. CJN is a TV channel where jobs, talent and offers play as live video."
+    A: "Hi there! 👋 Welcome to CJN.\nI’m your CJN assistant. How can I help you today?"
+    B: "Hi there! 👋 Welcome to CJN.\nI’m your CJN assistant. How can I help you today?"
   buttons:
     - label: "I'm a student or job seeker"
       path: "candidate"

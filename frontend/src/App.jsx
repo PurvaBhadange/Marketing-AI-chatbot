@@ -97,7 +97,7 @@ const PATH_INTROS = {
 const DEFAULT_WELCOME = {
   id: 'welcome-init',
   sender: 'assistant',
-  content: "Hi, I'm the CJN assistant. CJN is a TV channel where jobs, talent and offers play as live video.",
+  content: "Hi there! 👋 Welcome to CJN.\nI’m your CJN assistant. How can I help you today?",
   product: 'CJN',
   confidence: 1.0,
   sources: ['https://cjnnow.com/'],
@@ -176,8 +176,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (starting || messages.length <= 1) {
+      messagesEndRef.current?.parentElement?.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, loading]);
+  }, [messages, loading, starting]);
 
   const revealTextProgressively = (targetMsgId, fullText) => {
     const words = (fullText || '').split(' ');
@@ -410,7 +414,7 @@ export default function App() {
 
       {/* Messages Scroll Area */}
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-        {starting && <p role="status" className="text-sm text-slate-600">Updating session…</p>}
+        {(starting || !sessionId) && <div role="status" className="text-slate-800 whitespace-pre-line">{DEFAULT_WELCOME.content}</div>}
         {!starting && sessionId && messages.map((msg) => (
           <MessageBubble
             key={msg.id}
