@@ -218,3 +218,11 @@ The root page is a demonstration with links to cjnnow.com. The assistant itself 
 The loader creates an **Ask CJN** button in the bottom right. It loads the chat only on first open. Set `data-open="desktop"` for the preview behavior or `data-open="true"` to open immediately. Minimizing keeps the iframe mounted, retaining the conversation until the host page is unloaded. The shadow root and iframe keep styles separate. The widget does not read candidate account data.
 
 Allow that origin in the host page's script-src and frame-src policies. Restrict the chat origin's frame-ancestors policy to approved CJN origins and itself. Check that no conflicting X-Frame-Options rule blocks your approved host. Test in staging and disable any competing chat launcher before rollout. For the static demo, the widget uses only the curated browser guide.
+
+### Multi-question guidance
+
+Try asking “I know Python and SQL, want remote work, and have only two weeks. How should I prepare for interviews without paying?” Then try “Write a mentor message”.
+
+The browser advisor combines question-level matching with curated scenarios, budget guidance and adjustable planning steps. It looks at up to eight preceding user messages in this tab. English includes the additional Q&A search. Hindi and Marathi support the plan and existing localized guide. These replies run in the widget before the backend chat request. They are not stored in server history. The public demo has no live vacancies or access to personal accounts.
+
+When the source changes, review knowledge/cjn/qa_records.json and run `node frontend/scripts/export-guide.mjs` from the repo root. The export excludes historical AI Interview prices. Check the generated answers before publishing. Run the frontend tests with the backend running. The static site also needs the updated advisor, discovery module and exported answers.

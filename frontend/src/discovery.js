@@ -1,3 +1,4 @@
+import {advise} from './advisor.js'
 import trails from './trails.json' with {type:'json'}
 
 const links = {
@@ -11,9 +12,9 @@ const links = {
 const patterns = Object.entries(trails).map(([key,t])=>[key,new RegExp(t.pattern,'iu')])
 const route = {candidate:'jobs',college:'campus',employer:'employer',exploring:'live',tour:'tour'}
 const prompts = [
-  ['Surprise me','Try Resume Lab','Find a mentor','Advertise on CJN'],
-  ['कुछ नया दिखाएँ','Resume Lab आज़माएँ','मेंटर खोजें','विज्ञापन दें'],
-  ['नवीन काही दाखवा','Resume Lab पाहा','मार्गदर्शक शोधा','जाहिरात करा']
+  ['Surprise me','Build a 30-day roadmap','Try Resume Lab','Find a mentor','Advertise on CJN'],
+  ['कुछ नया दिखाएँ','30 दिन की योजना','Resume Lab आज़माएँ','मेंटर खोजें','विज्ञापन दें'],
+  ['नवीन काही दाखवा','30 दिवसांचा आराखडा','Resume Lab पाहा','मार्गदर्शक शोधा','जाहिरात करा']
 ]
 const locale = {en:0,hi:1,mr:2}
 export const suggestions = lang=>prompts[locale[lang]]
@@ -32,6 +33,16 @@ export function discover(text,lang,history,role){
   const pool=audience==='employer'?['screen','employer','campus','department','live']:
     audience==='college'?['department','campus','employer','live','drives']:['stories','resume','mentor','project','live','volunteer','practice','jobs','video','intern','drives','applications','profile','interview']
   if(decline.test(q)) return {sender:'assistant',lang,content:['Of course. Ask me a question whenever you’re ready.','ठीक है। जब चाहें सवाल पूछें।','ठीक आहे. तयार असाल तेव्हा प्रश्न विचारा.'][i]}
+  if(!role&&!labels.has(q)&&!surprise){
+    const answer=advise(text,lang,history)
+    if(answer){
+      if(history.some(m=>m.sender==='user'&&decline.test(normalize(m.content)))){
+        answer.cta=null
+        answer.follow_up_chips=[]
+      }
+      return answer
+    }
+  }
   let ids=[]
   if(role && route[role]) ids=[route[role]]
   else if(labels.has(q)) ids=[labels.get(q)]
