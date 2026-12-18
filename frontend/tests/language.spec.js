@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test'
 
 for (const width of [375,1280]) test('Switch language during chat '+width, async ({page})=>{
   await page.setViewportSize({width,height:812})
-  await page.goto('/')
+  await page.goto('/?widget=1')
   const picker=page.locator('header').getByRole('combobox',{name:'Language / भाषा'})
   const choose = label=>picker.selectOption({label})
   await expect(picker).toBeVisible()

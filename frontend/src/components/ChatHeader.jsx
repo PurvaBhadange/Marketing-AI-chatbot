@@ -1,8 +1,8 @@
-import { LanguagePicker } from '../Language';
+import WidgetHeader from './WidgetHeader';
 import CopyReview from './CopyReview';
 import React from 'react';
 import { RefreshCw, ClipboardCheck, MessageSquarePlus } from 'lucide-react';
-import DynamicAvatar from './DynamicAvatar';
+
 
 export default function ChatHeader({
   sessionId, starting, onErase, language,
@@ -12,25 +12,7 @@ export default function ChatHeader({
   onOpenLeadModal
 }) {
   return (
-    <header className="bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-3 py-3 flex flex-wrap gap-2 items-center justify-between sticky top-0 z-20 transition-all duration-200">
-      {/* Left: Dynamic Brand Avatar & Identity */}
-      <div className="flex items-center gap-3">
-        <DynamicAvatar size="md" isGenerating={isGenerating} />
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-sm font-semibold text-slate-900 tracking-tight">
-              CJN assistant
-            </h1>
-          </div>
-          <p className="text-[11px] text-slate-500 font-normal">
-            {isGenerating ? 'Thinking...' : 'Continuous Job Network'}
-          </p>
-        </div>
-      </div>
-
-      <LanguagePicker language={language} disabled={isGenerating} />
-      {/* Right: Quick Action Buttons */}
-      <div className="flex flex-wrap items-center gap-1.5">
+    <WidgetHeader language={language} busy={isGenerating}>
         <CopyReview />
         <button disabled={!sessionId || starting || isGenerating}
           onClick={onOpenAssessment}
@@ -58,7 +40,6 @@ export default function ChatHeader({
         </button>
         <button disabled={!sessionId || starting || isGenerating} onClick={onErase}
           className="text-xs px-2 py-2 text-slate-600 hover:text-rose-700 disabled:opacity-40">Erase chat</button>
-      </div>
-    </header>
+    </WidgetHeader>
   );
 }

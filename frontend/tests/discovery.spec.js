@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 
 test('Explore a new feature and follow an unseen suggestion',async({page})=>{
-  await page.goto('/')
+  await page.goto('/?widget=1')
   const main=page.locator('main')
   await page.getByRole('button',{name:'Surprise me',exact:true}).click()
   await expect(main).toContainText('Alumni Stories')

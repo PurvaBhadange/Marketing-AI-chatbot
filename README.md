@@ -206,3 +206,15 @@ Choose English, हिंदी or मराठी above the conversation. The s
 ### Explore CJN
 
 Choose **Surprise me** or ask about a portal feature. Try **What else?** for a related topic. The [portal review](docs/portal-discovery.md) covers sources, limitations and maintenance.
+
+### Add the floating chat to CJN
+
+The root page is a demonstration with links to cjnnow.com. The assistant itself lives at `/?widget=1`. Deploy frontend/dist at a dedicated HTTPS origin that also proxies /api, /static and /r to the backend. Include this script once in the CJN site layout, replacing the example hostname with that origin.
+
+```html
+<script defer src="https://chat.example.com/cjn-widget.js"></script>
+```
+
+The loader creates an **Ask CJN** button in the bottom right. It loads the chat only on first open. Set `data-open="desktop"` for the preview behavior or `data-open="true"` to open immediately. Minimizing keeps the iframe mounted, retaining the conversation until the host page is unloaded. The shadow root and iframe keep styles separate. The widget does not read candidate account data.
+
+Allow that origin in the host page's script-src and frame-src policies. Restrict the chat origin's frame-ancestors policy to approved CJN origins and itself. Check that no conflicting X-Frame-Options rule blocks your approved host. Test in staging and disable any competing chat launcher before rollout. For the static demo, the widget uses only the curated browser guide.

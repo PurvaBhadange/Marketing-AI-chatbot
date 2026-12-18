@@ -64,13 +64,20 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
   if (isUser) {
     return (
       <div className="flex justify-end mb-4 animate-in fade-in duration-200">
-        <div className="max-w-[85%] sm:max-w-[72%] bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-tr-xs text-xs leading-relaxed shadow-xs">
+        <div className="user-text max-w-[85%] sm:max-w-[72%] bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-tr-xs text-xs leading-relaxed shadow-xs">
           {message.content}
         </div>
       </div>
     );
   }
 
+  if(message.buttons?.length){
+    const [headline,...body]=message.content.split(/\n+/)
+    return <section lang={message.lang}>
+      <div className="hello"><h2>{headline}</h2>{body.map((line,i)=><div key={i}>{line}</div>)}</div>
+      <OpeningButtons buttons={message.buttons} onSelectAction={onSelectAction}/>
+    </section>
+  }
   const showDebug = import.meta.env.VITE_SHOW_DEBUG === 'true';
   const confidencePct = message.confidence ? Math.round(message.confidence * 100) : null;
   const isLowConfidence = message.confidence && message.confidence < 0.42;
@@ -135,11 +142,6 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
           </div>
         ) : (
           <StructuredAnswer content={message.content} />
-        )}
-
-        {/* Initial 4 quick-reply buttons (if on welcome message) */}
-        {message.buttons && message.buttons.length > 0 && (
-          <OpeningButtons buttons={message.buttons} onSelectAction={onSelectAction} />
         )}
 
         {/* Reply Contract: Bridge sentence */}
