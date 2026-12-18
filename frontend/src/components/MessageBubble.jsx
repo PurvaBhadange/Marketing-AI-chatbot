@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ThumbsUp, ThumbsDown, ExternalLink, ShieldAlert, Briefcase, ArrowRight, CornerDownRight } from 'lucide-react';
+import { ThumbsUp, ThumbsDown, ShieldAlert, Briefcase, ArrowRight, CornerDownRight } from 'lucide-react';
 import OpeningButtons from './OpeningButtons';
 import DynamicAvatar from './DynamicAvatar';
 
@@ -92,14 +92,6 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
   const confidencePct = message.confidence ? Math.round(message.confidence * 100) : null;
   const isLowConfidence = message.confidence && message.confidence < 0.42;
 
-  // Filter sources to ensure only official CJN websites, never internal paths
-  const cleanSources = (message.sources || []).map(src => {
-    if (!src || !src.startsWith('http')) {
-      return 'https://cjnnow.com/';
-    }
-    return src;
-  }).filter((v, i, a) => a.indexOf(v) === i);
-
   const isPending = !message.content || message.content.length === 0;
 
   return (
@@ -151,15 +143,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
             </span>
           </div>
         ) : (
-          <><StructuredAnswer content={message.content} />
-          {message.evidence?.length > 0 && (
-            <details className="mt-3 text-xs text-slate-600">
-              <summary className="cursor-pointer text-blue-700">CJN guide sources</summary>
-              <div className="pt-1">October 2026 manuals · P = Platform, A = Alumni</div>
-              <div>{message.evidence.join(' · ')}</div>
-              <div>Career suggestions are guidance. The manuals document portal features.</div>
-            </details>
-          )}</>
+          <StructuredAnswer content={message.content} />
         )}
 
         {/* Reply Contract: Bridge sentence */}
@@ -232,25 +216,11 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
           </div>
         )}
 
-        {/* Sources citation section */}
-        {cleanSources.length > 0 && !isPending && (
-          <div className="pt-2 border-t border-slate-100">
-            <p className="text-[11px] font-semibold text-slate-500 mb-1.5">{({hi:'और जानें',mr:'अधिक माहिती'})[message.lang]||'Learn more:'}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {cleanSources.map((src, i) => (
-                <a
-                  key={i}
-                  href={src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[10px] bg-slate-50 hover:bg-slate-100 text-blue-600 hover:text-blue-700 px-2.5 py-0.5 rounded-lg border border-slate-200 transition-colors shadow-2xs"
-                >
-                  <ExternalLink size={10} className="text-slate-400" />
-                  <span>{src}</span>
-                </a>
-              ))}
-            </div>
-          </div>
+        {message.offerRegistration && !isPending && (
+          <a href="https://cjnnow.com/candidate-register" target="_blank" rel="noopener noreferrer"
+             className="block text-xs font-medium text-blue-700 hover:underline">
+            Register as a candidate
+          </a>
         )}
 
         {/* Action & Feedback row */}

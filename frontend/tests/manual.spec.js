@@ -21,8 +21,8 @@ test('public workflows and personal follow-ups on mobile',async({page})=>{
     for(const t of terms)await expect(answer,q).toContainText(t)
     await expect(answer).not.toContainText('contact the CJN team')
     await expect(answer.locator('a').first()).toHaveAttribute('href','https://cjnnow.com/'+(path==='/'?'':path))
-    await answer.locator('summary').click()
-    await expect(answer.locator('details')).toContainText(/[PA]\d+/)
+    await expect(answer.locator('details,summary')).toHaveCount(0)
+    await expect(page.locator('main')).not.toContainText(/CJN guide sources|October 2026 manuals|Learn more:/i)
     expect(await page.evaluate(()=>document.body.scrollWidth)).toBeLessThanOrEqual(375)
   }
 })

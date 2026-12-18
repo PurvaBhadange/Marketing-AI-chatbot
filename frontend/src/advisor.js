@@ -148,8 +148,8 @@ export function advise(text,lang,history){
   const result=compose(q,history,{role,concern,retrieve,plan:roadmap})
   if(result?.lines){
     const {lines,destination,chips,topicIds,role:audience}=result
-    const sources=destination==='privacy'&&topicIds.includes('signup')?['https://cjnnow.com/candidate-register']:[]
-    return reply(lines.join('\n'),destination,chips,{audience,explored:topicIds,sources,planDays:roadmap?.planDays})
+    const offerRegistration=destination==='privacy'&&topicIds.includes('signup')
+    return reply(lines.join('\n'),destination,chips,{audience,explored:topicIds,offerRegistration,planDays:roadmap?.planDays})
   }
   if(result)return result
   if(/draft my project pitch|project (?:script|pitch)|write (?:me )?a pitch/.test(q)){

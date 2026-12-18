@@ -14,7 +14,7 @@ Only visitor-facing facts and navigation are included. Never ship the source PDF
 1. Safety checks and existing roadmap handling take precedence in the browser. FastAPI checks guardrails and the retrieval switch before consulting the guide.
 2. Normalization expands common aliases. Concept groups require a combination of terms. Role filters separate a person seeking work from an organization hiring. Guidance uses recent user turns and the skills in the current request. Generated suggestions are examples, not certified curriculum or a prediction of employability.
 3. The public build scores overlapping distinctive words by inverse document frequency. It requires at least three matches and a margin over the next passage. FastAPI also checks its flagship answers and can use MiniLM sentence embeddings for paraphrases with supporting terms. Manual vectors are cached in process. Other queries continue through the existing hybrid retrieval and guarded generation pipeline.
-4. Manual replies provide portal navigation and expandable page references. The demo runs locally in the browser without sending messages to an LLM. Browser-resolved content does not enter FastAPI history. The two paths can differ on ambiguous prompts. Most manual content is English. Selected student, employer and reporting instructions also have Hindi and Marathi versions.
+4. The widget shows portal actions and keeps page references out of chat replies. The demo runs locally in the browser without sending messages to an LLM. Browser-resolved content does not enter FastAPI history. The two paths can differ on ambiguous prompts. Most manual content is English. Selected student, employer and reporting instructions also have Hindi and Marathi versions.
 
 ## Maintenance
 

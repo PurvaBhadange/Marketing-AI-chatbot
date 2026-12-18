@@ -212,7 +212,7 @@ Choose English, हिंदी or मराठी above the conversation. The s
 
 ### CJN manual guidance
 
-Ask how CJN helps students, how to list a vacancy, or which job statistics each dashboard shows. Try “I know HTML and CSS. What should I learn next?” followed by “Which feature should I use?” Expand **CJN guide sources** for the relevant pages. The [manual retrieval guide](docs/manual-retrieval.md) explains coverage, privacy exclusions, testing and updates.
+Ask how CJN helps students, how to list a vacancy, or which job statistics each dashboard shows. Try “I know HTML and CSS. What should I learn next?” followed by “Which feature should I use?” The [manual retrieval guide](docs/manual-retrieval.md) explains coverage, privacy exclusions, testing and updates.
 
 ### Multi-part questions
 
