@@ -1,3 +1,5 @@
+import {topic,localTopics} from './topics.js'
+export {topic}
 import { Globe, ChevronDown } from 'lucide-react'
 import React, { useState } from 'react'
 import guide from './guide.json'
@@ -19,23 +21,6 @@ const copy = {
   }
 }
 const defaults = ['cjn_what_is','cand_prepare_jobs','cand_internship_search','cand_signup_portal','col_placements','emp_reach_students']
-const broad = ['rec_candidate','cand_prepare_jobs','cjn_what_is']
-const patterns = Object.keys(guide).filter(k=>!broad.includes(k)).concat(broad)
-  .map(k=>[k,new RegExp(guide[k].pattern,'iu')])
-const exact = new Map()
-for (const [id,c] of Object.entries(guide)) {
-  for (const q of [...c.english,c.hi[0],c.mr[0]]) exact.set(q.toLowerCase(),id)
-}
-
-export function topic(query) {
-  const q = query.trim().toLowerCase()
-  if (exact.has(q)) return exact.get(q)
-  if (/गारंटी|हमी|guarantee|पक्की|नक्की|गॅरंटी/.test(q)) return 'pol_no_guarantee'
-  if (/कीमत|शुल्क कितना|किती पैसे|फी किती|price|vacancies|आज की|आजच्या/.test(q)) return null
-  if (/^(cjn|सीजेएन) (क्या है|म्हणजे काय|काय आहे)[?. ]*$/.test(q)) return 'cjn_what_is'
-  return patterns.find(([,regex])=>regex.test(q))?.[0]
-}
-
 export function useLanguage(){
   const [lang,setLang] = useState(()=>{
     try { const l=sessionStorage.getItem('cjn-lang'); if(Object.hasOwn(labels,l)) return l } catch {}
@@ -53,9 +38,11 @@ export function useLanguage(){
   }
   function answer(text,forced,last){
     const id=forced || (/^(और बताओ|और बताइए|आणखी|अजून माहिती|more|tell me more)[.!? ]*$/i.test(text)?last?.next?.[0]||'cjn_tour_30s':topic(text))
-    const card=guide[id]
-    const next=[...new Set([...(card?.next||[]),...defaults])].filter(k=>guide[k]&&k!==id).slice(0,3)
-    return {sender:'assistant',lang,content:card?.[lang][1]||local.missing,next,
+    const matches=forced?[]:localTopics(text)
+    const ids=matches.length>1?matches:[id]
+    const cards=ids.map(k=>guide[k]).filter(Boolean)
+    const next=[...new Set([...cards.flatMap(c=>c.next||[]),...defaults])].filter(k=>guide[k]&&!ids.includes(k)).slice(0,3)
+    return {sender:'assistant',lang,content:cards.map(c=>c[lang][1]).join('\n')||local.missing,next,
       sources:['https://cjnnow.com/'],follow_up_chips:questions(next)}
   }
   return {lang,select,local,answer,welcome,englishQuestion:key=>guide[key]?.english[0],prompts:local?questions(defaults):null}

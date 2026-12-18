@@ -1,3 +1,4 @@
+import {localTopics} from './topics.js'
 import {advise} from './advisor.js'
 import trails from './trails.json' with {type:'json'}
 
@@ -43,6 +44,7 @@ export function discover(text,lang,history,role){
       return answer
     }
   }
+  if(!role&&lang!=='en'&&localTopics(q).length>1)return null
   let ids=[]
   if(role && route[role]) ids=[route[role]]
   else if(labels.has(q)) ids=[labels.get(q)]
@@ -56,7 +58,7 @@ export function discover(text,lang,history,role){
     else {
       const hits=patterns.filter(([,re])=>re.test(q)).map(([id])=>id)
       if(hits.includes('employer') && (hits.includes('screen')||hits.includes('campus'))) hits.splice(hits.indexOf('employer'),1)
-      ids=hits.slice(0,3)
+      ids=hits
     }
   }
   if(!ids.length) return null

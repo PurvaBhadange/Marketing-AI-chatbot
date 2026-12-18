@@ -36,3 +36,19 @@ for (const width of [375,1280]) test('Switch language during chat '+width, async
   await expect(main).toContainText('विद्यार्थ्यांपर्यंत पोहोचा')
   expect(await page.evaluate(()=>document.body.scrollWidth)).toBeLessThanOrEqual(width)
 })
+
+test('registration, privacy and placement in a single message',async({page})=>{
+  await page.goto('/?widget=1')
+  for (const [label,text,terms] of [
+    ['हिंदी','पंजीकरण कैसे करें और गोपनीयता और नौकरी की गारंटी?',['गोपनीयता','गारंटी']],
+    ['मराठी','नोंदणी कशी करू आणि गोपनीयता आणि नोकरीची हमी?',['गोपनीयता','हमी']]
+  ]){
+    await page.locator('header select').selectOption({label})
+    const input=page.locator('form input').first()
+    await input.fill(text)
+    await input.press('Enter')
+    const answer=page.locator('main > div:not(:empty)').last()
+    for(const term of terms)await expect(answer).toContainText(term)
+    await expect(answer).toContainText('Join as a candidate')
+  }
+})

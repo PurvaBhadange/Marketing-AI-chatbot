@@ -22,6 +22,16 @@ function StructuredAnswer({ content }) {
           );
         }
 
+        const section = line.match(/^([^·]{1,35}) · (.+)$/);
+        if (section) {
+          return (
+            <p key={idx} className="text-[13px] leading-relaxed text-slate-700 pt-1">
+              <strong className="block font-semibold text-slate-900">{section[1]}</strong>
+              {section[2]}
+            </p>
+          );
+        }
+
         if (line.endsWith(':') && line.split(/\s+/).length <= 8) {
           return (
             <p key={idx} className="text-[11px] font-semibold text-slate-900 pt-1.5">

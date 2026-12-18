@@ -95,6 +95,10 @@ export default function App() {
       messagesEndRef.current?.parentElement?.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
+    if (String(messages.at(-1)?.id).startsWith('guide-')) {
+      messagesEndRef.current?.previousElementSibling?.scrollIntoView({ block: 'start' });
+      return;
+    }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading, starting]);
 
