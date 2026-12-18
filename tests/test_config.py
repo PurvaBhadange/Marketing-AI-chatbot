@@ -45,7 +45,7 @@ def test_database_url_builder_with_special_characters():
 def test_destination_links():
     settings = Settings()
     assert settings.CJN_URL == "https://cjnnow.com/"
-    assert settings.CJN_SIGNUP_URL == "https://cjnnow.com/candidate-login"
+    assert settings.CJN_SIGNUP_URL == "https://cjnnow.com/candidate-register"
     assert hasattr(settings, "CJN_COLLEGE_URL")
     assert hasattr(settings, "CJN_EMPLOYER_URL")
     assert not hasattr(settings, "SMARTCOOKIE_URL")

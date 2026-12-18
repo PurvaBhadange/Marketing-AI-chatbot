@@ -808,12 +808,12 @@ entries:
       - candidate login kaise kare cjn
       - join as a candidate steps cgn
     answer: |
-      You can sign up using the Join as a candidate button at cjnnow.com/candidate-login to access the candidate portal.
+      You can sign up using the Join as a candidate button at cjnnow.com/candidate-register to access the candidate portal.
       Inside the CJN candidate portal:
       - Your Dashboard tracks applications, shortlisted roles, interviews, offers, saved jobs and profile completion.
       - Browse Jobs offers search and filters (Full Time, Internship, Contract, Part Time) with matched skills and Apply Now.
       - My Drives lists campus placement drives your TPO invited you to, marked Active, Selected or Closed.
-      - Detailed sign-up steps appear directly on the candidate-login page.
+      - Follow Personal → Academic → Skills. Verify email and mobile by OTP only on the official site.
       What this means for you:
       - Completing your basic info, resume, video resume, certificates and portfolio prepares you for drives and shows.
       - Quick actions let you upload resumes, launch AI Interview practice and jump into View CJN TV from one sidebar.
@@ -822,7 +822,7 @@ entries:
       - cand_ai_interview
       - cand_practice_coding
     cta: candidate_signup
-    closing: Click Join as a candidate to open cjnnow.com/candidate-login and complete your profile.
+    closing: Click Join as a candidate to open cjnnow.com/candidate-register and complete your profile.
     facts_used:
       - "Section 8.1"
       - "Section 8.2"
@@ -1425,7 +1425,7 @@ entries:
       - cand_project_showcase
       - cand_offer_room
     cta: candidate_signup
-    closing: Sign up as a candidate on cjnnow.com/candidate-login and watch the show for your next step.
+    closing: Sign up as a candidate on cjnnow.com/candidate-register and watch the show for your next step.
     facts_used:
       - "Section 4.7"
       - "Section 9.1"

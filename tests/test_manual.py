@@ -53,3 +53,30 @@ def test_tv_channels_and_airtime():
         assert "3 · Group Discussion" in lookup(category + " channels", [])["answer"]
     assert "can’t verify" in lookup("What is live on CJN TV?", [])["answer"]
     assert "isn’t listed" in lookup("Channel 19", [])["answer"]
+
+
+@pytest.mark.parametrize("query,term,path", [
+    ("How do I register as a candidate?", "Academic", "candidate-register"),
+    ("How do I request a demo?", "WhatsApp", "for-employers"),
+    ("How can our college join CJN?", "partnership call", "for-colleges"),
+    ("How do I register as an advertiser?", "Razorpay", "advertiser-register"),
+    ("Which companies hire here?", "active vacancy", ""),
+    ("Are homepage counters live?", "illustrate", ""),
+])
+def test_public_forms(query, term, path):
+    result = lookup(query, [])
+    assert term in result["answer"]
+    assert result["sources"] == ["https://cjnnow.com/" + path]
+
+
+async def test_public_form_api_destinations():
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        for message, path in [
+            ("How do I request a demo?", "for-employers"),
+            ("How can our college join CJN?", "for-colleges"),
+            ("How do I register as an advertiser?", "advertiser-register"),
+            ("How do I register as a candidate?", "candidate-register"),
+        ]:
+            response = await client.post("/api/chat", json={"message": message})
+            assert response.status_code == 200
+            assert response.json()["cta"]["destination"].endswith("/" + path), message

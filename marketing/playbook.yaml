@@ -104,6 +104,18 @@ ctas:
   portal_college:
     variants: {A: "Open CJN", B: "Open CJN"}
     destination_key: CJN_PORTAL_COLLEGE
+  portal_demo:
+    variants: {A: "See the employer demo form", B: "See the employer demo form"}
+    destination_key: CJN_PORTAL_DEMO
+  portal_partnership:
+    variants: {A: "Explore campus partnerships", B: "Explore campus partnerships"}
+    destination_key: CJN_PORTAL_PARTNERSHIP
+  portal_brand:
+    variants: {A: "Explore advertiser registration", B: "Explore advertiser registration"}
+    destination_key: CJN_PORTAL_BRAND
+  portal_join:
+    variants: {A: "Start registration", B: "Start registration"}
+    destination_key: CJN_PORTAL_JOIN
   portal_all:
     variants: {A: "Open CJN", B: "Open CJN"}
     destination_key: CJN_PORTAL_ALL

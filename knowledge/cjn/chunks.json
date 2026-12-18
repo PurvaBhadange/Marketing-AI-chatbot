@@ -755,10 +755,10 @@
   },
   {
     "id": "cjn_sec4_6_59",
-    "text": "[Section 4.6 - Advertisers] The CJN home page says advertisers can reach a candidate audience on the live channel with self-serve ad plans.",
+    "text": "[Section 4.6 - Advertisers] To reach CJN TV viewers, open Advertiser Registration. Under Contact, enter your name, verify email and mobile using Send OTP, then create and confirm your password. Select Next and complete Brand. CJN offers self-service plans billed through Razorpay. With an active plan, open My Ads → + Create Ad. Keep passwords and codes on the official site.",
     "metadata": {
       "section": "4.6",
-      "topic": "employers",
+      "topic": "pricing",
       "audience": "employer",
       "source_type": "confirmed",
       "show_name": "",
@@ -4323,20 +4323,20 @@
       "topic": "candidates",
       "audience": "candidate",
       "source_type": "qa",
-      "show_name": "JNN",
+      "show_name": "",
       "record_type": "qa_question",
       "qa_id": "qa_11_2_41"
     }
   },
   {
     "id": "qa_11_2_41_full",
-    "text": "Q: How do I sign up on CJN? A: The CJN home page has a Join as a candidate button that leads to the candidate login page at cjnnow.com/candidate-login. The detailed sign-up steps are shown there.",
+    "text": "Q: How do I sign up on CJN? A: Select Join as a candidate. Follow Personal → Academic → Skills. - In Personal, enter your full name. Use Send OTP for both email and mobile, checking the country code. Create and confirm a password of at least six characters. - Choose Next, complete your academic details and add your skills. Only enter passwords and OTPs on the official site.",
     "metadata": {
       "section": "11.2",
       "topic": "candidates",
       "audience": "candidate",
       "source_type": "qa",
-      "show_name": "JNN",
+      "show_name": "",
       "record_type": "qa_full",
       "qa_id": "qa_11_2_41"
     }
@@ -5214,7 +5214,7 @@
   },
   {
     "id": "qa_11_3_75_full",
-    "text": "Q: How can our college join CJN? A: The CJN home page has a For Colleges section and a Contact option. Exact joining steps for colleges are not confirmed here, so the CJN team can guide you.",
+    "text": "Q: How can our college join CJN? A: Open For Colleges → Get in touch. Enter your full name, college, designation, work email and 10-digit phone or WhatsApp number. Select Request a partnership call. Ask to walk through one campus drive on the TPO dashboard, from the employer roster to offers and placement reports by year and company.",
     "metadata": {
       "section": "11.3",
       "topic": "colleges",
@@ -5682,7 +5682,7 @@
   },
   {
     "id": "qa_11_4_93_full",
-    "text": "Q: Which industries do employers on CJN come from? A: The CJN home page lists sectors such as financial services, IT and technology, healthcare and pharmaceuticals, retail and hospitality, manufacturing, logistics and skilling.",
+    "text": "Q: Which industries do employers on CJN come from? A: CJN highlights 10 industry sectors in the CJN–Saksham Skill Census network. Examples include banking, financial services and insurance (BFSI), IT and BPM, healthcare and pharmaceuticals, retail, FMCG, hospitality, manufacturing, automotive, logistics, transport and skilling.",
     "metadata": {
       "section": "11.4",
       "topic": "employers",
@@ -5701,20 +5701,20 @@
       "topic": "employers",
       "audience": "employer",
       "source_type": "qa",
-      "show_name": "",
+      "show_name": "AI Interview",
       "record_type": "qa_question",
       "qa_id": "qa_11_4_94"
     }
   },
   {
     "id": "qa_11_4_94_full",
-    "text": "Q: How can an employer join CJN? A: The CJN home page has a Hire on CJN button and a For Employers section. Exact joining steps for employers are not confirmed here, so the CJN team can guide you.",
+    "text": "Q: How can an employer join CJN? A: Open For Employers → Get in touch. Enter your full name, company, role, work email and 10-digit phone or WhatsApp number. Choose Request a demo. Bring one vacancy to see how an AI video job description, a branded show and AI interviews could help you reach and screen candidates from partner colleges. The form requests a demo. It doesn’t publish a job.",
     "metadata": {
       "section": "11.4",
       "topic": "employers",
       "audience": "employer",
       "source_type": "qa",
-      "show_name": "",
+      "show_name": "AI Interview",
       "record_type": "qa_full",
       "qa_id": "qa_11_4_94"
     }
@@ -5734,7 +5734,7 @@
   },
   {
     "id": "qa_11_4_95_full",
-    "text": "Q: Can a company advertise on CJN? A: The CJN home page says advertisers can reach a candidate audience on the live channel with self-serve ad plans.",
+    "text": "Q: Can a company advertise on CJN? A: To reach CJN TV viewers, open Advertiser Registration. Under Contact, enter your name, verify email and mobile using Send OTP, then create and confirm your password. Select Next and complete Brand. CJN offers self-service plans billed through Razorpay. With an active plan, open My Ads → + Create Ad. Keep passwords and codes on the official site.",
     "metadata": {
       "section": "11.4",
       "topic": "employers",
@@ -6254,7 +6254,7 @@
   },
   {
     "id": "qa_11_6_115_full",
-    "text": "Q: Can I trust the numbers on the CJN home page? A: The openings, interviews and offers counters on the CJN home page hero are illustrative, not statistics. For real information, ask the CJN team.",
+    "text": "Q: Can I trust the numbers on the CJN home page? A: Openings, Interviews and Offered illustrate the hiring process. I can’t verify those homepage figures as live totals. For your own progress, check applications, interviews and offers on your Dashboard.",
     "metadata": {
       "section": "11.6",
       "topic": "comparison",
@@ -6540,7 +6540,7 @@
   },
   {
     "id": "qa_11_8_126_full",
-    "text": "Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Ask the CJN team. Those details are not confirmed here.",
+    "text": "Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Choose Join as a candidate, For Employers → Request a demo, For Colleges → Request a partnership call or Advertiser Registration. Confirm current prices before paying.",
     "metadata": {
       "section": "11.8",
       "topic": "identity",

@@ -79,10 +79,11 @@ export function manualReply(text,history=[]){
   if(tip)sections.unshift(tip)
   const refs=hits.map(c=>c.pages)
   if(tip)refs.push('P97, 107, 114')
-  const url='https://cjnnow.com/'+data.portals[role]
+  const action=hits.find(c=>c.destination)
+  const url='https://cjnnow.com/'+data.portals[action?.destination||role]
   return {sender:'assistant',lang:'en',content:sections.join('\n'),audience:role,
     evidence:refs,explored:hits.map(c=>c.id),
-    cta:{url,label:role==='all'?'Explore CJN':'Open '+role+' portal'},
+    cta:{url,label:action?.label||(role==='all'?'Explore CJN':'Open '+role+' portal')},
     follow_up_chips:(data.suggest[role]||[]).filter(chip=>!hits.some(c=>c.tests.every(re=>re.test(normalize(chip)))))}
 }
 

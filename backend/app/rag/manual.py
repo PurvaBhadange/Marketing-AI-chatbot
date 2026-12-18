@@ -152,13 +152,16 @@ def lookup(query, history, *, semantic=False):
         else:
             return
     role = next((c["role"] for c in matches if c["role"] != "all"), "candidate" if tip else "all")
+    action = next((c for c in matches if "destination" in c), {})
+    destination = action.get("destination", role)
+    label = action.get("label", "Explore CJN" if role == "all" else f"Open {role} portal")
     parts = ([tip] if tip else []) + [c["title"] + " · " + c["body"] for c in matches]
     refs = (["P97, 107, 114"] if tip else []) + [c["pages"] for c in matches]
     return {
         "answer": "\n".join(parts), "tier": "tier_manual", "card_id": matches[0]["id"] if matches else "skills",
         "retrieved_ids": ["manual:" + ref for ref in refs],
-        "sources": ["https://cjnnow.com/" + DATA["portals"][role]],
-        "cta_id": "portal_" + role, "cta_label": "Explore CJN" if role == "all" else f"Open {role} portal",
+        "sources": ["https://cjnnow.com/" + DATA["portals"][destination]],
+        "cta_id": "portal_" + destination, "cta_label": label,
         "bridge": "", "follow_up_chips": DATA["suggest"].get(role, []),
         "guardrail_triggered": None, "evidence": refs,
     }

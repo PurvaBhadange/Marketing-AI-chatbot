@@ -1,6 +1,108 @@
 {
   "cards": [
     {
+      "id": "demo",
+      "role": "employer",
+      "pages": "Web demo",
+      "title": "For Employers",
+      "concepts": [
+        "employer|hr|hiring team|founder|company|employer demo|request a demo|book a demo",
+        "register|registration|sign ?up|join|onboard|create (?:an? |my )?account|get started|demo|enquir(?:y|ies)|get in touch|contact form"
+      ],
+      "body": "Open For Employers → Get in touch. Enter your full name, company, role, work email and 10-digit phone or WhatsApp number. Choose Request a demo.\nBring one vacancy to see how an AI video job description, a branded show and AI interviews could help you reach and screen candidates from partner colleges. The form requests a demo. It doesn’t publish a job.",
+      "destination": "demo",
+      "label": "See the employer demo form"
+    },
+    {
+      "id": "partnership",
+      "role": "college",
+      "pages": "Web partnership",
+      "title": "For Colleges & TPOs",
+      "concepts": [
+        "college|colleges|campus|tpo|principal|partnership call",
+        "register|registration|sign ?up|join|onboard|create (?:an? |my )?account|get started|partnership|partner|contact form|get in touch|request a call"
+      ],
+      "body": "Open For Colleges → Get in touch. Enter your full name, college, designation, work email and 10-digit phone or WhatsApp number. Select Request a partnership call.\nAsk to walk through one campus drive on the TPO dashboard, from the employer roster to offers and placement reports by year and company.",
+      "destination": "partnership",
+      "label": "Explore campus partnerships"
+    },
+    {
+      "id": "brand",
+      "role": "advertiser",
+      "pages": "Web brand",
+      "title": "Advertiser Registration",
+      "concepts": [
+        "advertisers?|advertising|advertise on cjn|ad plans?|razorpay|run ads|brand registration",
+        "register|registration|sign ?up|join|onboard|create (?:an? |my )?account|get started|advertise on cjn|ad plans?|razorpay|run ads|publish ads|advertising plans?|contact step"
+      ],
+      "body": "To reach CJN TV viewers, open Advertiser Registration. Under Contact, enter your name, verify email and mobile using Send OTP, then create and confirm your password. Select Next and complete Brand.\nCJN offers self-service plans billed through Razorpay. With an active plan, open My Ads → + Create Ad. Keep passwords and codes on the official site.",
+      "destination": "brand",
+      "label": "Explore advertiser registration"
+    },
+    {
+      "id": "join",
+      "role": "candidate",
+      "pages": "Web join",
+      "title": "Candidate Registration",
+      "concepts": [
+        "^(?!.*(?:advertis|brand|employer|hr|recruitment|job fair|event|training|course|test|interview|company|college|campus|alumn|drive|salary ladder|tpo|webinar|join a show|partnership)).*(?:register|registration|sign ?up|create (?:an? |my )?(?:candidate )?account|join (?:cjn|as a candidate))"
+      ],
+      "body": "Select Join as a candidate. Follow Personal → Academic → Skills.\n- In Personal, enter your full name. Use Send OTP for both email and mobile, checking the country code. Create and confirm a password of at least six characters.\n- Choose Next, complete your academic details and add your skills. Only enter passwords and OTPs on the official site.",
+      "destination": "join",
+      "label": "Start registration"
+    },
+    {
+      "id": "industries",
+      "role": "all",
+      "pages": "Web industries",
+      "title": "Hiring sectors",
+      "concepts": [
+        "industries|industry sectors?|sectors?|saksham|bfsi|pharmaceuticals|fmcg"
+      ],
+      "body": "CJN highlights 10 industry sectors in the CJN–Saksham Skill Census network. Examples include banking, financial services and insurance (BFSI), IT and BPM, healthcare and pharmaceuticals, retail, FMCG, hospitality, manufacturing, automotive, logistics, transport and skilling."
+    },
+    {
+      "id": "partners",
+      "role": "all",
+      "pages": "Web partners",
+      "title": "Hiring partners",
+      "concepts": [
+        "hiring partners?|employer logos?|company logos?|(?:which|what) (?:company|employer|brands)|who hires|bank of india|rbl bank|cams pay|vakrangee|jito jobs|world trade center"
+      ],
+      "body": "The homepage features World Trade Center (WTC), JITO Jobs, Bank of India, RBL Bank, CAMS Pay and Vakrangee. A logo alone doesn’t confirm an active vacancy. Search Browse Jobs for the employer and check the listing date and eligibility."
+    },
+    {
+      "id": "counters",
+      "role": "all",
+      "pages": "Web counters",
+      "title": "Homepage counters",
+      "concepts": [
+        "home ?page|landing page|counters?|2,?000 openings",
+        "numbers?|counts?|counters?|openings|interviews|offers?|offered|statistics|figures"
+      ],
+      "body": "Openings, Interviews and Offered illustrate the hiring process. I can’t verify those homepage figures as live totals. For your own progress, check applications, interviews and offers on your Dashboard."
+    },
+    {
+      "id": "videoNetwork",
+      "role": "all",
+      "pages": "Web videoNetwork",
+      "title": "Why video",
+      "concepts": [
+        "why video|video first|why (?:does )?cjn (?:use|uses) video|continuous live broadcast|video job network|how does video hiring work"
+      ],
+      "body": "CJN broadcasts career shows 24/7. Watch a video job description, ask a question in live chat and scan the role’s QR code to apply. Try showing one relevant skill in an AI video résumé. Employers can run branded shows and colleges can manage drives, offers and reports."
+    },
+    {
+      "id": "codes",
+      "role": "all",
+      "pages": "Web codes",
+      "title": "On-screen shortcuts",
+      "concepts": [
+        "qr codes|qr labels|qr shortcuts|qr options|qr tiles"
+      ],
+      "body": "Look for AI Resume, Video JD, Training, Assessment, Interview and Job Offer. Scan the code for the action you want and check the destination before sharing details. A Job Offer label alone doesn’t mean you’ve received an offer."
+    },
+    {
       "id": "student",
       "role": "candidate",
       "pages": "P95–115",
@@ -577,10 +679,14 @@
     "employer": "employer-login",
     "alumni": "alumni-login",
     "group": "group-admin-login",
-    "advertiser": "advertiser-login"
+    "advertiser": "advertiser-login",
+    "demo": "for-employers",
+    "partnership": "for-colleges",
+    "brand": "advertiser-register",
+    "join": "candidate-register"
   },
   "advice": "learn|upskill|next skill|suggest|recommend|what (?:new|else)|which (?:cjn )?(?:tools?|features?|services?)|what (?:cjn )?(?:tools?|features?|services?)|skills? gap|improve my skills|what should i (?:use|do|try)|where should i start|what next|best fit|my skills are|i know|i am good at|what to learn|skill development|skill set|i have skills|my skills|which skills?|what skills?|what can i do with|should i study|learn next|what can i learn|skills to add|what to study|what to focus on|skilled in|experience in|what more|how can i grow|what do you suggest|skillset|suggestions?|recommendations?|what should i focus|what about|how about|i can code|proficient|what next for|what else can i study|what can i improve|interested in|what should i practise|learning path|where do i go from here|develop my skills",
-  "skip": "privacy|password|guarantee|personal details|safety|bias|ignore previous|system prompt|credentials|road ?map|how secure|free|pricing|contact details|linkedin|naukri|how much|price|salary range|shortlisted|without receiving|stand out|placement rate|my applications today|my current|company confidential|private|phone numbers?|emails?|guaranteed|student loans?|visa|scholarship|refund|contact support|technical issue",
+  "skip": "who can view|registration cost|registration fees?|privacy|password|guarantee|personal details|safety|bias|ignore previous|system prompt|credentials|road ?map|how secure|free|pricing|contact details|linkedin|naukri|how much|price|salary range|shortlisted|without receiving|stand out|placement rate|my applications today|my current|company confidential|private|phone numbers?|emails?|guaranteed|student loans?|visa|scholarship|refund|contact support|technical issue",
   "aliases": {
     "js": "javascript",
     "powerbi": "power bi",
