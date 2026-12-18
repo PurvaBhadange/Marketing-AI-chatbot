@@ -2549,11 +2549,11 @@
   },
   {
     "id": "cjn_sec8_1_197",
-    "text": "[Section 8.1 - Public site and home page | College Infomercial] Channels: CH 0 CJN Career Studio, CH 1 College Infomercial (CINF), CH 2 Company Infomercial (COMP), CH 3 Group Discussion (GD), CH 4 Job News Network (JNN), CH 5 Talent Parade (TP). Each shows a LIVE or OFF AIR badge.",
+    "text": "[Section 8.1 - Public site and home page | College Infomercial] CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes. Campus includes 1, 5 and 6. Corporate includes 2 and 3. Preparation includes 3, 7 and 8. Job News includes 4.",
     "metadata": {
       "section": "8.1",
       "topic": "portal",
-      "audience": "all",
+      "audience": "college",
       "source_type": "snapshot",
       "show_name": "College Infomercial",
       "record_type": "chunk",
@@ -3732,7 +3732,7 @@
   },
   {
     "id": "qa_11_1_18_full",
-    "text": "Q: Which channels are on the CJN site? A: The public CJN site lists CJN Career Studio (channel 0), College Infomercial, Company Infomercial, Group Discussion, Job News Network and Talent Parade, each with a LIVE or OFF AIR badge.",
+    "text": "Q: Which channels are on the CJN site? A: CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes.",
     "metadata": {
       "section": "11.1",
       "topic": "identity",

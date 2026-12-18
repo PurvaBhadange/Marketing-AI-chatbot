@@ -311,7 +311,7 @@ The CJN home page lists four reasons for video. \[Website\]
 ### 8.1 Public site and home page
 
 - The public CJN site is called CJN Live TV. It has a Guide button, a region selector (IN), dark mode, and a channel list. \[Platform\]
-- Channels: CH 0 CJN Career Studio, CH 1 College Infomercial (CINF), CH 2 Company Infomercial (COMP), CH 3 Group Discussion (GD), CH 4 Job News Network (JNN), CH 5 Talent Parade (TP). Each shows a LIVE or OFF AIR badge. \[Platform\]
+- CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes. Campus includes 1, 5 and 6. Corporate includes 2 and 3. Preparation includes 3, 7 and 8. Job News includes 4. \[Platform\]
 - The CJN home page headline is 'Hiring, reinvented in video'. It invites visitors to watch live job shows, scan to apply and build AI video resumes. \[Website\]
 - The CJN home page has the buttons Watch the live channel and Join as a candidate. The menu has Watch Live, For Employers, For Colleges, About, Contact and Log in. \[Website\]
 - The CJN home page shows tiles for 10 industry sectors, a 24/7 live career channel and video-first hiring. \[Website\]
@@ -436,7 +436,7 @@ Q: Is CJN a TV channel or a website? A: Both. CJN is a streaming platform and TV
 
 Q: What kinds of jobs does CJN cover? A: CJN covers jobs of every kind, not only technical jobs. Vacancies for CAs and accountants are also supported.
 
-Q: Which channels are on the CJN site? A: The public CJN site lists CJN Career Studio (channel 0), College Infomercial, Company Infomercial, Group Discussion, Job News Network and Talent Parade, each with a LIVE or OFF AIR badge.
+Q: Which channels are on the CJN site? A: CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes.
 
 Q: What can I do on the CJN home page? A: On the CJN home page you can watch the live channel, join as a candidate, log in, and read how CJN works for candidates, employers, colleges and advertisers.
 
@@ -713,4 +713,4 @@ Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Ask the
 * The sections marked \[Summary\] (1.1, 4.7, 6.15, 9.1 and 10.1) are written only from the tagged facts. The CJN team should review them before release, especially the marketing messages in 10.1.
 * Confirm what Volunteer for CJN, Alumni Stories and Alumni Directory contain.
 * Confirm the contact route the assistant may offer to colleges and employers (form, email or phone), and the joining steps for each.
-* The public site lists channels 0 to 5, while the demo lists channels 1 to 8. Confirm which channel carries the training shows.
+* TV Guide lists channels 0 to 8. Broadcast schedules change. Never infer the current programme from a screenshot.

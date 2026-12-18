@@ -92,10 +92,45 @@ def semantic_match(q):
         return CARDS[first]
 
 
+TV = json.loads((REPO_ROOT / "frontend/src/tv.json").read_text(encoding="utf-8"))
+
+
+def channel_guide(q):
+    if not re.search(TV["intent"], q):
+        return
+    filters = TV["filters"]
+    category = next((k for k in filters if k != "All" and k.lower() in q), "All")
+    ids = [i for i, (_, topic) in enumerate(TV["channels"]) if re.search(topic, q)]
+    number = re.search(r"channel\s*(?:number|no\.?)?\s*#?(\d+)", q)
+    if number:
+        ids = [i for i in filters["All"] if str(i) == (number[1].lstrip("0") or "0")]
+    else:
+        ids = ids or filters[category]
+    lines = [TV["timingNotice"][0]] if re.search(TV["timing"], q) else []
+    if len(ids) == len(TV["channels"]):
+        lines.append(TV["heading"][0])
+    if not ids:
+        lines.append(TV["missing"][0])
+    for i in ids:
+        groups = [name for name, numbers in filters.items() if name != "All" and i in numbers]
+        suffix = " (" + " / ".join(groups) + ")" if groups else ""
+        lines.append(f"- {i} · {TV['channels'][i][0]}{suffix}")
+    lines.append(TV["instructions"][0])
+    return {
+        "answer": "\n".join(lines), "tier": "tier_manual", "card_id": "tv_guide",
+        "retrieved_ids": ["tv_guide"], "sources": ["https://cjnnow.com/live"],
+        "cta_id": "tv_guide", "cta_label": "Open CJN TV", "bridge": "",
+        "follow_up_chips": ["Campus channels", "Corporate channels", "Preparation channels"],
+        "guardrail_triggered": None,
+    }
+
+
 def lookup(query, history, *, semantic=False):
     q = normalize(query)
     if SKIP.search(q):
         return
+    if guide := channel_guide(q):
+        return guide
     tip = guidance(q, history)
     matches = [c for c, tests in RULES if all(t.search(q) for t in tests)]
     ids = {c["id"] for c in matches}

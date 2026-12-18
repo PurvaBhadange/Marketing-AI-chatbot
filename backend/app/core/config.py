@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     CJN_PORTAL_ALUMNI: str = "https://cjnnow.com/alumni-login"
     CJN_PORTAL_GROUP: str = "https://cjnnow.com/group-admin-login"
     CJN_PORTAL_ADVERTISER: str = "https://cjnnow.com/advertiser-login"
+    CJN_TV_URL: str = "https://cjnnow.com/live"
     CJN_APP_URL: str = ""
     CJN_COLLEGE_URL: str = ""
     CJN_EMPLOYER_URL: str = ""

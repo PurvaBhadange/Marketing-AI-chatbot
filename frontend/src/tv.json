@@ -1,0 +1,97 @@
+{
+  "channels": [
+    [
+      "CJN Career Studio",
+      "career studio"
+    ],
+    [
+      "College Infomercial",
+      "college infomercial|college tour"
+    ],
+    [
+      "Company Infomercial",
+      "company infomercial|employer introduction"
+    ],
+    [
+      "Group Discussion",
+      "group discussion|\\bgd\\b"
+    ],
+    [
+      "Job News Network",
+      "job news|jnn"
+    ],
+    [
+      "Talent Parade",
+      "talent parade"
+    ],
+    [
+      "TPO Showcase",
+      "tpo showcase|placement office"
+    ],
+    [
+      "AI Training",
+      "ai training|artificial intelligence"
+    ],
+    [
+      "Resume Building",
+      "resume|résumé|\\bcv\\b"
+    ]
+  ],
+  "filters": {
+    "All": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "Campus": [
+      1,
+      5,
+      6
+    ],
+    "Corporate": [
+      2,
+      3
+    ],
+    "Preparation": [
+      3,
+      7,
+      8
+    ],
+    "Job News": [
+      4
+    ]
+  },
+  "intent": "tv guide|cjn tv|tv channels?|cjn channels?|channels? (?:on|for|are|is|number|list|do|should|[0-9])|which channel|what channel|how many channels|what.s (?:live|on air|playing)|live now|nothing on air|no shows scheduled|tv schedule|टीवी गाइड|टीव्ही गाईड|चैनल|चॅनेल|what is live on cjn|cjn live|live channels?|channels?$|channel list|what.s on now|channels? (?:no|#)|tv listings|what shows are on cjn|channels? available|channel lineup|cjn shows list|cjn show schedule|what is on air|how many tv channels",
+  "timing": "right now|live now|what.s live|what is live|on air|what.s playing|scheduled|schedule|timing|when|tonight|today|currently|अभी|आत्ता|what.s on now|what is on now",
+  "instructions": [
+    "Open CJN TV → TV Guide and tap a show marked Live Now. If nothing is on air, check another channel.",
+    "CJN TV में TV Guide खोलें और Live Now वाला शो चुनें। शो नहीं चल रहा हो तो दूसरा चैनल देखें।",
+    "CJN TV वर TV Guide उघडा आणि Live Now असलेला कार्यक्रम निवडा. कार्यक्रम सुरू नसल्यास दुसरे चॅनेल पाहा."
+  ],
+  "timingNotice": [
+    "I can’t verify the current broadcast here.",
+    "मैं यहाँ लाइव प्रसारण की पुष्टि नहीं कर सकता।",
+    "मला इथे सध्याचे प्रसारण तपासता येत नाही."
+  ],
+  "buttons": [
+    "Open CJN TV",
+    "CJN TV खोलें",
+    "CJN TV उघडा"
+  ],
+  "missing": [
+    "That channel isn’t listed. Check All for channels 0–8.",
+    "यह चैनल सूची में नहीं है। All में 0–8 देखें।",
+    "हे चॅनेल यादीत नाही. All मध्ये 0–8 पाहा."
+  ],
+  "heading": [
+    "CJN TV · 9 channels",
+    "CJN TV · 9 चैनल",
+    "CJN TV · 9 चॅनेल"
+  ]
+}

@@ -45,3 +45,11 @@ def test_semantic_and_distinctive_terms():
     assert semantic_match("how do i upload a demo video with tech stack and links")["id"] == "project"
     assert semantic_match("where can i adjust the sequence of hiring stages for applicants")["id"] == "flow"
     assert semantic_match("can i pay my electricity bill") is None
+
+
+def test_tv_channels_and_airtime():
+    assert "8 · Resume Building" in lookup("Which channels are on CJN TV?", [])["answer"]
+    for category in ("Corporate", "Preparation"):
+        assert "3 · Group Discussion" in lookup(category + " channels", [])["answer"]
+    assert "can’t verify" in lookup("What is live on CJN TV?", [])["answer"]
+    assert "isn’t listed" in lookup("Channel 19", [])["answer"]

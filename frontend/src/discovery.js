@@ -1,3 +1,4 @@
+import {tvReply} from './tv.js'
 import {localTopics} from './topics.js'
 import {advise} from './advisor.js'
 import trails from './trails.json' with {type:'json'}
@@ -35,7 +36,7 @@ export function discover(text,lang,history,role){
     audience==='college'?['department','campus','employer','live','drives']:['stories','resume','mentor','project','live','volunteer','practice','jobs','video','intern','drives','applications','profile','interview']
   if(decline.test(q)) return {sender:'assistant',lang,content:['Of course. Ask me a question whenever you’re ready.','ठीक है। जब चाहें सवाल पूछें।','ठीक आहे. तयार असाल तेव्हा प्रश्न विचारा.'][i]}
   if((!role&&!labels.has(q)&&!surprise)||(lang==='en'&&role==='candidate')){
-    const answer=advise(text,lang,history)
+    const answer=tvReply(q,i,last)||advise(text,lang,history)
     if(answer){
       if(history.some(m=>m.sender==='user'&&decline.test(normalize(m.content)))){
         answer.cta=null

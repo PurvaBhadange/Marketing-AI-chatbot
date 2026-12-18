@@ -86,6 +86,9 @@ opening:
         - "How do colleges benefit from CJN?"
 
 ctas:
+  tv_guide:
+    variants: {A: "Open CJN TV", B: "Open CJN TV"}
+    destination_key: CJN_TV_URL
   portal_advertiser:
     variants: {A: "Open CJN", B: "Open CJN"}
     destination_key: CJN_PORTAL_ADVERTISER
