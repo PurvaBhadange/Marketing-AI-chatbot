@@ -202,3 +202,7 @@ python -m backend.app.reports.leads_export --output docs/test-reports/leads_expo
 ### Chat language
 
 Choose English, हिंदी or मराठी above the conversation. The selection survives a reload in the same tab when session storage is available. Switching preserves earlier turns. English uses the normal API. Hindi and Marathi use 47 curated topics in `frontend/src/guide.json` locally, with keyword matching, suggested questions and a fallback for unknown topics. Those turns are not added to server memory. The quiz, copy review and other tools remain in English. Run `npm test -- language.spec.js` from frontend with the API running for the mobile and desktop language checks.
+
+### Explore CJN
+
+Choose **Surprise me** or ask about a portal feature. Try **What else?** for a related topic. The [portal review](docs/portal-discovery.md) covers sources, limitations and maintenance.

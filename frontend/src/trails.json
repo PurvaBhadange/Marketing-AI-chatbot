@@ -1,0 +1,547 @@
+{
+  "live": {
+    "url": "live",
+    "pattern": "watch live|live (?:tv|channel|show|job)|cjn tv|scan to apply|qr code|लाइव|थेट कार्यक्रम|what makes cjn different|why (?:use |choose )?cjn",
+    "labels": [
+      "Try CJN TV",
+      "लाइव शो देखें",
+      "थेट शो पाहा"
+    ],
+    "answers": [
+      [
+        "CJN, short for Continuous Job Network, turns job descriptions into video shows. Open the Guide on CJN TV and look for a role you’d usually scroll past. What skill does the employer mention first?",
+        "CJN पर नौकरी का विवरण वीडियो में देखें। CJN TV की Guide खोलें और कोई अलग भूमिका चुनें। कंपनी सबसे पहले कौन सा कौशल बताती है?",
+        "CJN वर नोकरीचे वर्णन व्हिडिओत पाहता येते. CJN TV ची Guide उघडा आणि एखादे वेगळे पद निवडा. कंपनी आधी कोणते कौशल्य सांगते?"
+      ],
+      [
+        "Look for a QR code on a job show. Scan it to read the application details before deciding whether to apply.",
+        "जॉब शो में QR कोड दिखे तो स्कैन करके आवेदन की जानकारी पढ़ें।",
+        "जॉब शोमध्ये QR कोड दिसल्यास तो स्कॅन करून अर्जाचे तपशील वाचा."
+      ]
+    ],
+    "next": [
+      "jobs",
+      "project",
+      "ads"
+    ]
+  },
+  "jobs": {
+    "url": "candidate-login",
+    "pattern": "browse jobs|recommended jobs|job search|(?:find|get|want|need|looking for) (?:a |an )?(?:new )?jobs?\\b|^jobs?$|नौकरी चाहिए|नोकरी हवी|jobs for freshers|looking for work|job seeker|job opportunities",
+    "labels": [
+      "Find a role that fits",
+      "नौकरी खोजें",
+      "नोकरी शोधा"
+    ],
+    "answers": [
+      [
+        "Sign in and try Browse Jobs. Pick two roles that sound different and compare their required skills. Which skill do you already use in a project?",
+        "Browse Jobs में दो अलग पदों के कौशल मिलाएँ। कौन सा कौशल आप अपने प्रोजेक्ट में इस्तेमाल कर चुके हैं?",
+        "Browse Jobs मध्ये दोन वेगवेगळ्या पदांची कौशल्ये तपासा. त्यापैकी कोणते कौशल्य तुम्ही प्रकल्पात वापरले आहे?"
+      ],
+      [
+        "Compare a listing in Recommended Jobs with one you picked yourself. Save the one you could demonstrate a skill for today.",
+        "Recommended Jobs और अपनी पसंद की नौकरी की तुलना करें। जिसके लिए आज अपना काम दिखा सकते हैं उसे सेव करें।",
+        "Recommended Jobs आणि तुम्ही शोधलेले पद यांची तुलना करा. आजच काम दाखवता येईल असे पद जतन करा."
+      ]
+    ],
+    "next": [
+      "intern",
+      "resume",
+      "applications"
+    ]
+  },
+  "intern": {
+    "url": "candidate-login",
+    "pattern": "internship|इंटर्न",
+    "labels": [
+      "Find an internship",
+      "इंटर्नशिप खोजें",
+      "इंटर्नशिप शोधा"
+    ],
+    "answers": [
+      [
+        "In Browse Jobs, choose the Internship filter. Pick one requirement and see if a college project already proves it. Even a small bug you fixed can start a good interview story.",
+        "Browse Jobs में Internship फ़िल्टर चुनें। किसी एक ज़रूरत को अपने कॉलेज प्रोजेक्ट से जोड़ें। आपने कौन सी समस्या हल की थी?",
+        "Browse Jobs मध्ये Internship फिल्टर निवडा. जाहिरातीतील एका कौशल्याशी तुमचा प्रकल्प जोडा. तुम्ही कोणती अडचण सोडवली होती?"
+      ],
+      [
+        "If your college invited you to a placement drive, check My Drives too. Compare the eligibility details before applying.",
+        "कॉलेज से निमंत्रण मिला हो तो My Drives में पात्रता भी जाँचें।",
+        "महाविद्यालयाकडून निमंत्रण आले असल्यास My Drives मध्ये पात्रता तपासा."
+      ]
+    ],
+    "next": [
+      "project",
+      "mentor",
+      "drives"
+    ]
+  },
+  "resume": {
+    "url": "candidate-login",
+    "pattern": "resume lab|résumé lab|resume & docs|improve my resume|cv help|रेज़्यूमे लैब|रेझ्युमे लॅब|^resume$|resume tips",
+    "labels": [
+      "Try Resume Lab",
+      "Resume Lab आज़माएँ",
+      "Resume Lab पाहा"
+    ],
+    "answers": [
+      [
+        "Look under Profile for Resume Lab. Try rewriting one line first. Instead of “Worked on a website,” what did you build, who used it, and what changed?",
+        "Profile में Resume Lab खोलें। “वेबसाइट पर काम किया” की जगह लिखें कि क्या बनाया, किसके लिए और क्या बदला।",
+        "Profile मधील Resume Lab उघडा. “वेबसाइटवर काम केले” ऐवजी काय बनवले, कोणासाठी आणि काय बदलले ते लिहा."
+      ],
+      [
+        "Use Resume & Docs to check your current file. Does the first project match the skill your target role asks for?",
+        "Resume & Docs में अपनी फ़ाइल जाँचें। पहला प्रोजेक्ट नौकरी के ज़रूरी कौशल से जुड़ा है?",
+        "Resume & Docs मध्ये फाइल तपासा. पहिला प्रकल्प त्या पदासाठी लागणारे कौशल्य दाखवतो का?"
+      ]
+    ],
+    "next": [
+      "video",
+      "project",
+      "jobs"
+    ]
+  },
+  "video": {
+    "url": "candidate-login",
+    "pattern": "video r[eé]sum|वीडियो रिज्यू|व्हिडिओ रिझ्य",
+    "labels": [
+      "Record a video résumé",
+      "वीडियो परिचय बनाएँ",
+      "व्हिडिओ परिचय तयार करा"
+    ],
+    "answers": [
+      [
+        "CJN offers AI video résumés. Before opening Video Resume in your profile, try this opening aloud. “I built ___ for ___ because ___.” Can you say it in ten seconds?",
+        "CJN के AI वीडियो रिज्यूमे के लिए दस सेकंड में बोलें “मैंने ___ के लिए ___ बनाया क्योंकि ___।” फिर प्रोफ़ाइल में Video Resume देखें।",
+        "CJN च्या AI व्हिडिओ रिझ्युमेसाठी दहा सेकंदांत बोला “मी ___ साठी ___ बनवले कारण ___.” मग प्रोफाइलमध्ये Video Resume पाहा."
+      ],
+      [
+        "Show the result first. If you made an app, open with the screen that saves someone a step. Then explain your part.",
+        "पहले नतीजा दिखाएँ। ऐप बनाया है तो वह स्क्रीन दिखाएँ जो किसी का काम आसान करती है।",
+        "आधी परिणाम दाखवा. ॲप बनवले असल्यास काम सोपे करणारी स्क्रीन दाखवा."
+      ]
+    ],
+    "next": [
+      "project",
+      "interview",
+      "resume"
+    ]
+  },
+  "project": {
+    "url": "candidate-login",
+    "pattern": "project showcase|my projects|show(?:case)? my (?:work|project)|प्रकल्प|प्रोजेक्ट",
+    "labels": [
+      "Show a project",
+      "प्रोजेक्ट दिखाएँ",
+      "प्रकल्प दाखवा"
+    ],
+    "answers": [
+      [
+        "Project Showcase lets you explain your work on video. Start with a demo of the hardest part you solved. What would a recruiter miss by reading only the project title?",
+        "Project Showcase में अपना काम वीडियो पर दिखाएँ। शुरुआत उस मुश्किल हिस्से से करें जो आपने हल किया। शीर्षक से क्या पता नहीं चलता?",
+        "Project Showcase मध्ये तुमचे काम व्हिडिओवर दाखवा. तुम्ही सोडवलेल्या अवघड भागापासून सुरुवात करा. फक्त शीर्षक वाचून काय कळणार नाही?"
+      ],
+      [
+        "Check My Projects. Pick one project and explain a decision you would change today. That’s a useful answer to rehearse before an interview.",
+        "My Projects से एक काम चुनें। आज आप कौन सा फैसला बदलेंगे? इंटरव्यू से पहले इसका जवाब सोचें।",
+        "My Projects मधून एक प्रकल्प निवडा. आज तुम्ही कोणता निर्णय बदलाल? मुलाखतीआधी उत्तराचा सराव करा."
+      ]
+    ],
+    "next": [
+      "video",
+      "mentor",
+      "interview"
+    ]
+  },
+  "mentor": {
+    "url": "candidate-login",
+    "pattern": "mentor|मेंटर|मेंटॉर|मार्गदर्शन|मार्गदर्शक",
+    "labels": [
+      "Find a mentor",
+      "मेंटर खोजें",
+      "मार्गदर्शक शोधा"
+    ],
+    "answers": [
+      [
+        "Open Find a Mentor in the candidate menu. A useful first question for someone in your target role is “What did you learn in your first month that college didn’t cover?”",
+        "Find a Mentor में अपने क्षेत्र का मार्गदर्शक खोजें। पूछें “पहले महीने में ऐसा क्या सीखा जो कॉलेज में नहीं पढ़ाया गया?”",
+        "Find a Mentor मध्ये तुमच्या क्षेत्रातील मार्गदर्शक शोधा. विचारा “पहिल्या महिन्यात असे काय शिकलात जे कॉलेजमध्ये शिकवले नव्हते?”"
+      ],
+      [
+        "Try the Alumni Directory next. Look for a career path you hadn’t considered and write down one thing you want to understand about it.",
+        "Alumni Directory में कोई नया करियर रास्ता खोजें। उसके बारे में एक सवाल लिखें।",
+        "Alumni Directory मध्ये करिअरचा वेगळा मार्ग शोधा आणि त्याबद्दल एक प्रश्न लिहा."
+      ]
+    ],
+    "next": [
+      "stories",
+      "project",
+      "jobs"
+    ]
+  },
+  "stories": {
+    "url": "candidate-login",
+    "pattern": "alumni|माजी विद्यार्थी|पूर्व छात्र",
+    "labels": [
+      "Explore alumni stories",
+      "पूर्व छात्रों की कहानी",
+      "माजी विद्यार्थ्यांचे अनुभव"
+    ],
+    "answers": [
+      [
+        "Open Alumni Stories and look for a first job that surprised you. Which early decision could you try this semester?",
+        "Alumni Stories में किसी की पहली नौकरी की कहानी पढ़ें। उनका कौन सा कदम आप अभी आज़मा सकते हैं?",
+        "Alumni Stories मध्ये पहिल्या नोकरीचा अनुभव वाचा. त्यातील कोणते पाऊल तुम्ही उचलू शकता?"
+      ],
+      [
+        "Compare two paths in Alumni Directory. Did both people need the same first skill?",
+        "Alumni Directory में दो करियर की तुलना करें। दोनों को पहले एक ही कौशल की ज़रूरत थी?",
+        "Alumni Directory मध्ये दोन वाटा पाहा. दोघांनाही सुरुवातीला एकच कौशल्य लागले का?"
+      ]
+    ],
+    "next": [
+      "mentor",
+      "volunteer",
+      "project"
+    ]
+  },
+  "interview": {
+    "url": "candidate-login",
+    "pattern": "ai interview|mock interview|interview prep|मुलाखत|मुलाखती|इंटरव्यू",
+    "labels": [
+      "Practice an interview",
+      "इंटरव्यू अभ्यास",
+      "मुलाखतीचा सराव"
+    ],
+    "answers": [
+      [
+        "AI Interview is a paid practice tool with feedback. Try one question here first. “Tell me about a time your first solution failed.” What did you change on the second attempt?",
+        "AI Interview सशुल्क है और जवाबों पर तुरंत प्रतिक्रिया देता है। पहले यह सोचें “पहला तरीका नाकाम रहा तो दूसरी कोशिश में क्या बदला?”",
+        "AI Interview सशुल्क आहे आणि उत्तरांवर लगेच अभिप्राय मिळतो. आधी विचार करा “पहिला प्रयत्न फसल्यावर दुसऱ्या वेळी काय बदलले?”"
+      ],
+      [
+        "For scheduled interviews, open Interviews. For practice, choose AI Interview and review the current terms before paying.",
+        "तय इंटरव्यू के लिए Interviews खोलें। अभ्यास के लिए AI Interview में भुगतान की शर्तें देखें।",
+        "ठरलेल्या मुलाखतींसाठी Interviews उघडा. सरावासाठी AI Interview मध्ये शुल्क तपासा."
+      ]
+    ],
+    "next": [
+      "practice",
+      "project",
+      "mentor"
+    ]
+  },
+  "practice": {
+    "url": "candidate-login",
+    "pattern": "^practice$|coding practice|practice coding|कोडिंग",
+    "labels": [
+      "Try a practice problem",
+      "अभ्यास करें",
+      "सराव करा"
+    ],
+    "answers": [
+      [
+        "In Practice, try one coding problem. Before writing code, predict what your solution should do with an empty input. Can you explain why?",
+        "Practice में कोडिंग का एक सवाल चुनें। खाली इनपुट मिलने पर क्या होना चाहिए और क्यों?",
+        "Practice मध्ये कोडिंगचा प्रश्न निवडा. इनपुट रिकामे असल्यास काय व्हायला हवे आणि का?"
+      ],
+      [
+        "Solve the same problem again and explain your approach aloud. Which step was hardest to explain?",
+        "वही सवाल फिर हल करें और तरीका बोलकर समझाएँ। सबसे मुश्किल कदम कौन सा था?",
+        "तोच प्रश्न पुन्हा सोडवा आणि पद्धत बोलून दाखवा. कोणता टप्पा समजावणे कठीण होते?"
+      ]
+    ],
+    "next": [
+      "interview",
+      "jobs",
+      "mentor"
+    ]
+  },
+  "applications": {
+    "url": "candidate-login",
+    "pattern": "my applications|application status|track my|saved jobs|आवेदन की स्थिति|अर्जाची स्थिती",
+    "labels": [
+      "Track applications",
+      "आवेदन देखें",
+      "अर्ज तपासा"
+    ],
+    "answers": [
+      [
+        "Open My Applications to check roles you applied for. The Dashboard separates saved jobs, applications, shortlists, interviews and offers. A saved job still needs an application.",
+        "My Applications में आवेदन देखें। Dashboard में सेव की गई नौकरी और भेजे गए आवेदन अलग हैं।",
+        "My Applications मध्ये अर्ज तपासा. Dashboard वर जतन केलेल्या नोकऱ्या आणि पाठवलेले अर्ज वेगळे दिसतात."
+      ],
+      [
+        "Check Upcoming Interviews on the Dashboard before planning your next practice session. I can’t see your private status here.",
+        "Dashboard में Upcoming Interviews देखें। मैं आपकी निजी स्थिति नहीं देख सकता।",
+        "Dashboard वर Upcoming Interviews पाहा. मला तुमची वैयक्तिक स्थिती दिसत नाही."
+      ]
+    ],
+    "next": [
+      "drives",
+      "interview",
+      "jobs"
+    ]
+  },
+  "drives": {
+    "url": "candidate-login",
+    "pattern": "my drives|ड्राइव|ड्राइव्ह",
+    "labels": [
+      "Check My Drives",
+      "My Drives देखें",
+      "My Drives तपासा"
+    ],
+    "answers": [
+      [
+        "My Drives lists campus drives your placement office invited you to. Check the status there before preparing for a particular employer.",
+        "My Drives में कॉलेज के निमंत्रण और उनकी स्थिति देखें।",
+        "My Drives मध्ये प्लेसमेंट विभागाची निमंत्रणे आणि त्यांची स्थिती पाहा."
+      ],
+      [
+        "Expecting a missing invitation? Ask your placement officer to confirm eligibility for that drive.",
+        "निमंत्रण नहीं दिख रहा? प्लेसमेंट अधिकारी से पात्रता जाँचें।",
+        "निमंत्रण दिसत नाही? प्लेसमेंट अधिकाऱ्यांकडून पात्रता तपासा."
+      ]
+    ],
+    "next": [
+      "applications",
+      "practice",
+      "mentor"
+    ]
+  },
+  "volunteer": {
+    "url": "candidate-login",
+    "pattern": "volunteer|स्वयंसेव",
+    "labels": [
+      "Volunteer for CJN",
+      "स्वयंसेवा",
+      "स्वयंसेवा"
+    ],
+    "answers": [
+      [
+        "Look for Volunteer for CJN below Project Showcase. Check the current options there and ask about the time commitment before deciding.",
+        "Project Showcase के नीचे Volunteer for CJN देखें। पहले समय की ज़रूरत पूछें।",
+        "Project Showcase खाली Volunteer for CJN पाहा. आधी किती वेळ द्यावा लागेल ते विचारा."
+      ],
+      [
+        "Have one skill you’d like to contribute? Mention it when asking the CJN team about volunteering.",
+        "टीम को बताएँ कि आप किस कौशल से मदद कर सकते हैं।",
+        "तुम्ही कोणत्या कौशल्याने मदत करू शकता ते टीमला सांगा."
+      ]
+    ],
+    "next": [
+      "stories",
+      "project",
+      "live"
+    ]
+  },
+  "employer": {
+    "url": "for-employers",
+    "pattern": "^employers?$|for employers|i.m an employer|i am an employer|hire students|hiring team|hire talent|want to hire|भर्ती करना|भरती करायची",
+    "labels": [
+      "Hire on CJN",
+      "भर्ती के विकल्प",
+      "भरतीचे पर्याय"
+    ],
+    "answers": [
+      [
+        "What would candidates see in the first ten seconds of your job show? CJN turns job descriptions into video with a scan-to-apply QR code. Bring one opening to the employer demo.",
+        "आपकी नौकरी के वीडियो के पहले दस सेकंड में क्या दिखेगा? CJN विवरण को QR कोड वाले शो में बदलता है। डेमो में एक पद लेकर जाएँ।",
+        "नोकरीच्या व्हिडिओद्वारे विद्यार्थ्यांपर्यंत पोहोचा. पहिल्या दहा सेकंदांत काय दाखवाल? CJN डेमोसाठी एक पद निवडा."
+      ],
+      [
+        "Ask the demo team to walk through a shortlist using video résumés, coding assessments and AI interviews for that role.",
+        "डेमो में वीडियो रिज्यूमे, कोडिंग परीक्षा और AI इंटरव्यू से चयन की प्रक्रिया देखें।",
+        "डेमोत व्हिडिओ रिझ्युमे, कोडिंग चाचणी आणि AI मुलाखतींची निवड प्रक्रिया पाहा."
+      ]
+    ],
+    "next": [
+      "screen",
+      "live",
+      "campus"
+    ]
+  },
+  "screen": {
+    "url": "for-employers",
+    "pattern": "screen candidates|shortlist candidates",
+    "labels": [
+      "Compare candidates",
+      "उम्मीदवारों की तुलना",
+      "उमेदवारांची तुलना"
+    ],
+    "answers": [
+      [
+        "Pick one job skill and one example of good work. CJN lets employers review video résumés and use coding assessments to check that skill.",
+        "एक कौशल चुनें। वीडियो रिज्यूमे और कोडिंग परीक्षा में उस कौशल का उदाहरण देखें।",
+        "एक कौशल्य निवडा. व्हिडिओ रिझ्युमे आणि कोडिंग चाचणीत ते तपासा."
+      ],
+      [
+        "Ask to see campus and open hiring in the same pipeline during the demo.",
+        "डेमो में कैंपस और खुली भर्ती साथ देखें।",
+        "डेमोत कॅम्पस आणि खुली भरती एकत्र पाहा."
+      ]
+    ],
+    "next": [
+      "employer",
+      "campus",
+      "live"
+    ]
+  },
+  "campus": {
+    "url": "for-colleges",
+    "pattern": "\\btpo\\b|college placement|placement cell|campus partnership|कॉलेज प्लेसमेंट|महाविद्यालयातील प्लेसमेंट",
+    "labels": [
+      "Explore campus tools",
+      "कॉलेज के विकल्प",
+      "महाविद्यालयासाठी सुविधा"
+    ],
+    "answers": [
+      [
+        "Where do students get stuck between applying and interviewing? CJN’s TPO dashboard tracks readiness, applications, interviews and offers. Ask for a walkthrough using one department as an example.",
+        "आवेदन से इंटरव्यू तक छात्र कहाँ रुकते हैं? TPO Dashboard पर तैयारी, आवेदन, इंटरव्यू और ऑफर देख सकते हैं। एक विभाग का डेमो माँगें।",
+        "अर्ज ते मुलाखत या प्रवासात विद्यार्थी कुठे अडकतात? TPO Dashboard वर तयारी, अर्ज, मुलाखती आणि ऑफर पाहता येतात. एका विभागाचे उदाहरण मागा."
+      ],
+      [
+        "Compare placements by company and year. Which employer would you invite back for the next drive?",
+        "कंपनी और साल के आधार पर प्लेसमेंट देखें। अगली बार किसे बुलाएँगे?",
+        "कंपनी आणि वर्षानुसार प्लेसमेंट तपासा. पुढील वेळी कोणाला बोलवाल?"
+      ]
+    ],
+    "next": [
+      "department",
+      "employer",
+      "live"
+    ]
+  },
+  "department": {
+    "url": "for-colleges",
+    "pattern": "department show|college infomercial",
+    "labels": [
+      "Showcase a department",
+      "विभाग का शो",
+      "विभागाचा कार्यक्रम"
+    ],
+    "answers": [
+      [
+        "CJN helps colleges produce department videos. Which student project would you show a recruiter before introducing the syllabus?",
+        "CJN विभाग के वीडियो बनाने में मदद करता है। पाठ्यक्रम से पहले कौन सा प्रोजेक्ट दिखाएँगे?",
+        "CJN विभागाचे व्हिडिओ तयार करण्यात मदत करते. अभ्यासक्रमाआधी कोणता प्रकल्प दाखवाल?"
+      ],
+      [
+        "Bring one lab demonstration and one student story to a partnership call.",
+        "पार्टनरशिप कॉल में एक प्रयोग और एक छात्र की कहानी साझा करें।",
+        "भागीदारीच्या चर्चेत एक प्रयोग आणि एका विद्यार्थ्याचा अनुभव सांगा."
+      ]
+    ],
+    "next": [
+      "campus",
+      "project",
+      "live"
+    ]
+  },
+  "ads": {
+    "url": "advertiser-register",
+    "pattern": "advertis|run ads|brand promotion|जाहिरात|विज्ञापन",
+    "labels": [
+      "Advertise on CJN",
+      "विज्ञापन दें",
+      "जाहिरात करा"
+    ],
+    "answers": [
+      [
+        "Want your brand to reach people watching career shows? CJN offers self-service ad plans and real-time analytics. Watch a show first and decide which audience fits your message.",
+        "CJN पर विज्ञापन प्लान और रियल टाइम आँकड़े मिलते हैं। पहले एक शो देखकर अपने दर्शक चुनें।",
+        "CJN वर जाहिरात योजना आणि थेट आकडेवारी उपलब्ध आहे. आधी कार्यक्रम पाहून प्रेक्षक निवडा."
+      ],
+      [
+        "Registration has two stages, Contact and Brand. Check plan details before choosing a paid option.",
+        "पंजीकरण में Contact और Brand भरें। भुगतान से पहले प्लान देखें।",
+        "नोंदणीत Contact आणि Brand भरा. पैसे देण्यापूर्वी योजना तपासा."
+      ]
+    ],
+    "next": [
+      "live",
+      "employer"
+    ]
+  },
+  "signup": {
+    "url": "candidate-register",
+    "pattern": "candidate registration|how (?:do i|to|can i) (?:join|register|sign up)|नोंदणी|पंजीकरण",
+    "labels": [
+      "Join as a candidate",
+      "पंजीकरण करें",
+      "नोंदणी करा"
+    ],
+    "answers": [
+      [
+        "Candidate registration has three steps. Start with personal details, then academics and skills. Enter verification codes only on the official site.",
+        "पहले व्यक्तिगत जानकारी, फिर शिक्षा और कौशल भरें। OTP सिर्फ आधिकारिक साइट पर दें।",
+        "आधी वैयक्तिक माहिती, नंतर शिक्षण आणि कौशल्ये भरा. OTP फक्त अधिकृत साइटवर द्या."
+      ],
+      [
+        "After registering, open My Profile and check your skills, certificates and portfolio link.",
+        "पंजीकरण के बाद My Profile में कौशल, प्रमाणपत्र और पोर्टफोलियो लिंक जाँचें।",
+        "नोंदणीनंतर My Profile मध्ये कौशल्ये, प्रमाणपत्रे आणि पोर्टफोलिओ लिंक तपासा."
+      ]
+    ],
+    "next": [
+      "resume",
+      "jobs",
+      "video"
+    ]
+  },
+  "profile": {
+    "url": "candidate-login",
+    "pattern": "my profile|profile completion|complete (?:my |your )?profile|प्रोफाइल|प्रोफ़ाइल",
+    "labels": [
+      "Check my profile",
+      "प्रोफ़ाइल जाँचें",
+      "प्रोफाइल तपासा"
+    ],
+    "answers": [
+      [
+        "Your dashboard checklist includes education, skills, résumé, video résumé, certificates and a portfolio link. Open My Profile and check whether your first skill has an example a recruiter can see.",
+        "My Profile में शिक्षा, कौशल, रिज्यूमे, प्रमाणपत्र और पोर्टफोलियो जाँचें। पहले कौशल का उदाहरण कहाँ है?",
+        "My Profile मध्ये शिक्षण, कौशल्ये, रिझ्युमे, प्रमाणपत्रे आणि पोर्टफोलिओ तपासा. पहिल्या कौशल्याचे उदाहरण कुठे आहे?"
+      ],
+      [
+        "If two completion indicators disagree, check each section and report the discrepancy to CJN support. I can’t verify your account percentage.",
+        "अलग प्रतिशत दिखें तो हर भाग जाँचें और CJN सहायता से संपर्क करें।",
+        "वेगवेगळी टक्केवारी दिसल्यास प्रत्येक भाग तपासा आणि CJN शी संपर्क साधा."
+      ]
+    ],
+    "next": [
+      "project",
+      "resume",
+      "video"
+    ]
+  },
+  "tour": {
+    "url": "live",
+    "pattern": "30.second tour|quick tour",
+    "labels": [
+      "Give me a 30-second tour",
+      "30 सेकंड में समझें",
+      "३० सेकंदांत ओळख"
+    ],
+    "answers": [
+      [
+        "Here’s the short tour. An employer turns an opening into a video. You watch the job show, scan its QR code and review the application. A college placement team can track the journey from applications to offers. Want to see the candidate or employer side?",
+        "कंपनी नौकरी का वीडियो दिखाती है। आप शो में QR कोड स्कैन कर आवेदन देख सकते हैं। कॉलेज आवेदन से ऑफर तक प्रगति देख सकता है। आप किस तरफ से शुरुआत करेंगे?",
+        "कंपनी पदाचा व्हिडिओ दाखवते. तुम्ही कार्यक्रमातील QR कोड स्कॅन करून अर्ज पाहू शकता. कॉलेज अर्जापासून ऑफरपर्यंत प्रगती पाहू शकते. कुठून सुरुवात करूया?"
+      ],
+      [
+        "Look for a QR code on a job show. Scan it to read the application details before deciding whether to apply.",
+        "जॉब शो में QR कोड दिखे तो स्कैन करके आवेदन की जानकारी पढ़ें।",
+        "जॉब शोमध्ये QR कोड दिसल्यास तो स्कॅन करून अर्जाचे तपशील वाचा."
+      ]
+    ],
+    "next": [
+      "jobs",
+      "employer",
+      "campus"
+    ]
+  }
+}

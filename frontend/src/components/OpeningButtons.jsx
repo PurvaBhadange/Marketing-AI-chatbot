@@ -7,17 +7,17 @@ export default function OpeningButtons({ buttons, onSelectAction }) {
   const styleMap = {
     candidate: {
       icon: <Briefcase size={16} className="text-blue-600" />,
-      desc: "Training shows, Talent Parade, Project Showcase & Offer Room",
+      desc: "Compare roles and find a project that proves your skills",
       accent: "hover:border-blue-300 hover:bg-blue-50/40",
     },
     college: {
       icon: <Building2 size={16} className="text-blue-600" />,
-      desc: "College Infomercial, TPO Showcase, custom shows & drives",
+      desc: "See where students get stuck in placement",
       accent: "hover:border-blue-300 hover:bg-blue-50/40",
     },
     employer: {
       icon: <Users size={16} className="text-blue-600" />,
-      desc: "Company Infomercial, CJN video job shows, video resumes & remote GDs",
+      desc: "Turn one job description into a video show",
       accent: "hover:border-blue-300 hover:bg-blue-50/40",
     },
     exploring: {
@@ -27,7 +27,7 @@ export default function OpeningButtons({ buttons, onSelectAction }) {
     },
     tour: {
       icon: <PlayCircle size={16} className="text-blue-600" />,
-      desc: "Walk through candidates, colleges and employers in 30 seconds",
+      desc: "See how to go from watching a show to applying",
       accent: "hover:border-blue-300 hover:bg-blue-50/40",
     },
   };

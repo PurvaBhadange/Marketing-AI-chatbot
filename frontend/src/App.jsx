@@ -1,3 +1,4 @@
+import { discover } from './discovery'
 import { LanguageBar, useLanguage, paths } from './Language'
 import React, { useState, useEffect, useRef } from 'react';
 import ChatHeader from './components/ChatHeader';
@@ -6,94 +7,6 @@ import ChatInput from './components/ChatInput';
 import AssessmentModal from './components/AssessmentModal';
 import ShareCardModal from './components/ShareCardModal';
 import LeadModal from './components/LeadModal';
-
-const PATH_INTROS = {
-  candidate: {
-    content: [
-      'CJN helps you prepare, get seen in live shows, and handle job offers with confidence.',
-      'What you can do on CJN:',
-      '- Build job readiness through shows for aptitude, interviews and technical preparation.',
-      '- Present your work in Talent Parade, Project Showcase, and your AI video resume.',
-      '- Pitch live to employers in Shark Tank for Placement and review offers in Offer Room.'
-    ].join('\n'),
-    bridge: 'Open the candidate portal on cjnnow.com or pick a question below to explore further.',
-    cta: { id: 'candidate_signup', label: 'Join as a candidate', url: '/r/candidate_signup?variant=A&path=candidate' },
-    answer_id: 'cand_prepare_jobs',
-    follow_up_chips: [
-      'How can CJN help me prepare for jobs?',
-      'What is Shark Tank for Placement?',
-      'What is the AI Interview and how much does it cost?'
-    ]
-  },
-  college: {
-    content: [
-      'CJN puts your campus, departments and placement drives on air in front of hiring employers.',
-      'What colleges get on CJN:',
-      '- Present labs, departments and student batches in a College Infomercial.',
-      '- Highlight placement preparation and TPO efforts in the TPO Showcase.',
-      '- Upload custom campus shows, organize student data, and run campus drives.'
-    ].join('\n'),
-    bridge: 'Connect with the CJN campus team to plan your College Infomercial and TPO Showcase.',
-    cta: { id: 'college_enquiry', label: 'Ask the CJN team', action_type: 'lead_modal', lead_type: 'college', url: '/r/college_enquiry?variant=A&path=college' },
-    answer_id: 'col_placements',
-    follow_up_chips: [
-      'How will CJN help our college placements?',
-      'What is a College Infomercial?',
-      'How do campus drives work on CJN?'
-    ]
-  },
-  employer: {
-    content: [
-      'CJN lets hiring teams present roles on video and judge candidates before scheduling interviews.',
-      'How employers hire on CJN:',
-      '- Share company culture and teams through a Company Infomercial.',
-      '- Turn job descriptions into CJN video broadcasts with a scan-to-apply QR code.',
-      '- Review student video resumes and proctored group discussion reports from your office.'
-    ].join('\n'),
-    bridge: 'Talk to the CJN hiring team to launch CJN job videos and live student evaluations.',
-    cta: { id: 'employer_enquiry', label: 'Ask the CJN team', action_type: 'lead_modal', lead_type: 'employer', url: '/r/employer_enquiry?variant=A&path=employer' },
-    answer_id: 'emp_reach_students',
-    follow_up_chips: [
-      'How can an employer reach students on CJN?',
-      'What does an employer learn from a CJN group discussion?',
-      'Can employers watch student video resumes on CJN?'
-    ]
-  },
-  exploring: {
-    content: [
-      'CJN is a 24x7 TV and streaming channel where every step of hiring runs as interactive video shows.',
-      'How the network works:',
-      '- Live shows serve candidates, colleges and employers under one channel.',
-      '- Scan the QR code under any show to jump into assessments, training or interviews.',
-      '- CJN complements trainers and portals instead of acting as a plain job board or course site.'
-    ].join('\n'),
-    bridge: 'Watch the live channel on cjnnow.com or pick any show question below.',
-    cta: { id: 'watch_live', label: 'Watch live on CJN', url: '/r/watch_live?variant=A&path=exploring' },
-    answer_id: 'cjn_what_is',
-    follow_up_chips: [
-      'What is CJN?',
-      'Is CJN a job portal?',
-      'What shows are on CJN?'
-    ]
-  },
-  tour: {
-    content: [
-      'In 30 seconds: CJN is a live video channel connecting students, colleges and employers around real hiring shows.',
-      'Around the clock on CJN:',
-      '- Candidates practice, showcase projects, and pitch live for offers.',
-      '- Colleges present their campus and preparation through infomercials and TPO Showcase.',
-      '- Employers share CJN video job shows and watch candidates perform before interviewing.'
-    ].join('\n'),
-    bridge: 'Ask about any specific CJN show or role to dive deeper.',
-    cta: { id: 'watch_live', label: 'See CJN shows live', url: '/r/watch_live?variant=A&path=tour' },
-    answer_id: 'cjn_tour_30s',
-    follow_up_chips: [
-      'How does CJN work?',
-      'What is Talent Parade?',
-      'How will CJN help our college placements?'
-    ]
-  }
-};
 
 const DEFAULT_WELCOME = {
   id: 'welcome-init',
@@ -207,13 +120,14 @@ export default function App() {
     }, 16);
   };
 
-  const handleSendMessage = async (text, forced) => {
+  const handleSendMessage = async (text, forced, role) => {
     if (!text.trim() || loading || starting || !sessionId) return;
-    if (language.local) {
+    const tip = discover(text, language.lang, messages, role);
+    if (tip || language.local) {
       const id = crypto.randomUUID?.() || Date.now();
       setMessages(prev => [...prev,
         {id:'user-'+id, sender:'user', content:text},
-        {...language.answer(text, forced, prev.at(-1)), id:'guide-'+id}
+        {...(tip || language.answer(text, forced, prev.at(-1))), id:'guide-'+id}
       ]);
       return;
     }
@@ -348,31 +262,7 @@ export default function App() {
 
   const handleActionClick = (btn) => {
     if (!sessionId || loading || starting) return;
-    const pathKey = btn.path || 'exploring';
-    if (language.local) return handleSendMessage(btn.label, paths[pathKey]);
-    const intro = PATH_INTROS[pathKey] || PATH_INTROS.exploring;
-    const asstId = 'asst-path-' + Date.now();
-    const userMsg = {
-      id: 'msg-path-' + Date.now(),
-      sender: 'user',
-      content: btn.label,
-      timestamp: new Date().toISOString()
-    };
-    const botMsg = {
-      id: asstId,
-      sender: 'assistant',
-      content: '',
-      answer_id: intro.answer_id || pathKey,
-      product: 'CJN',
-      confidence: 1.0,
-      sources: ['https://cjnnow.com/'],
-      bridge: intro.bridge,
-      cta: intro.cta,
-      follow_up_chips: intro.follow_up_chips,
-      timestamp: new Date().toISOString()
-    };
-    setMessages((prev) => [...prev, userMsg, botMsg]);
-    revealTextProgressively(asstId, intro.content);
+    return handleSendMessage(btn.label, paths[btn.path], btn.path || 'exploring');
   };
 
   const handleFeedback = async (messageId, rating, answerId = null) => {

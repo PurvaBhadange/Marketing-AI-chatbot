@@ -1,3 +1,4 @@
+import { suggestions } from '../discovery'
 import React, { useState } from 'react';
 import { Send, Sparkles } from 'lucide-react';
 
@@ -31,7 +32,7 @@ export default function ChatInput({ onSendMessage, language, disabled }) {
           <Sparkles size={11} className="text-amber-500" />
           {language.local?.suggestions||'Suggestions'}
         </span>
-        {(language.prompts||SUGGESTIONS).map((s, idx) => (
+        {[...suggestions(language.lang), ...(language.prompts||SUGGESTIONS)].map((s, idx) => (
           <button
             key={idx}
             onClick={() => handleSuggestionClick(s)}
