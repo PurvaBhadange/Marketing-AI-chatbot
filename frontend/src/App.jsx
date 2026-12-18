@@ -1,5 +1,5 @@
 import { discover } from './discovery'
-import { LanguageBar, useLanguage, paths } from './Language'
+import { useLanguage, paths } from './Language'
 import React, { useState, useEffect, useRef } from 'react';
 import ChatHeader from './components/ChatHeader';
 import MessageBubble from './components/MessageBubble';
@@ -293,7 +293,7 @@ export default function App() {
   return (
     <div className="min-h-[100dvh] bg-gradient-to-br from-slate-100 via-indigo-50 to-teal-50 flex items-center justify-center sm:p-3 md:p-5 selection:bg-blue-100 font-sans">
       <div className="flex flex-col h-[100dvh] sm:h-[92vh] max-w-4xl w-full mx-auto bg-slate-50 sm:rounded-2xl shadow-xl shadow-slate-200/70 border-x sm:border border-slate-200/90 overflow-hidden relative">
-        <ChatHeader key={sessionId}
+        <ChatHeader key={sessionId} language={language}
           sessionId={sessionId}
           isGenerating={loading}
           starting={starting}
@@ -306,7 +306,6 @@ export default function App() {
           }}
         />
 
-      <LanguageBar language={language} disabled={loading}/>
       {error && (
         <div className="bg-rose-50 border-b border-rose-200 text-rose-700 px-4 py-2 text-xs font-medium flex items-center justify-between">
           <span>{error}</span>

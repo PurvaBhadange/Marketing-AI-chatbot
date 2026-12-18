@@ -1,3 +1,4 @@
+import { Globe, ChevronDown } from 'lucide-react'
 import React, { useState } from 'react'
 import guide from './guide.json'
 
@@ -60,10 +61,23 @@ export function useLanguage(){
   return {lang,select,local,answer,welcome,englishQuestion:key=>guide[key]?.english[0],prompts:local?questions(defaults):null}
 }
 
-export function LanguageBar({language,disabled}){
-  return <div role="group" aria-label="Language / भाषा" className="flex items-center justify-center gap-1 py-1 bg-white border-b text-sm shrink-0">
-    {Object.entries(labels).map(([code,label])=><button key={code} type="button" lang={code}
-      disabled={disabled} aria-pressed={language.lang===code} onClick={()=>language.select(code)}
-      className={'px-4 py-2 rounded-full font-medium '+(language.lang===code?'bg-indigo-700 text-white':'text-slate-700 hover:bg-indigo-50')}>{label}</button>)}
-  </div>
+export function LanguagePicker({language, disabled}) {
+  return (
+    <label className="relative inline-flex shrink-0 items-center text-indigo-700">
+      <Globe size={15} aria-hidden="true" className="absolute left-2.5 pointer-events-none" />
+      <select
+        aria-label="Language / भाषा"
+        lang={language.lang}
+        disabled={disabled}
+        value={language.lang}
+        onChange={event => language.select(event.target.value)}
+        className="appearance-none cursor-pointer rounded-xl border border-indigo-200 bg-indigo-50 pl-8 pr-7 py-2 text-sm leading-5 font-medium hover:bg-indigo-100 focus-visible:outline-indigo-600 disabled:opacity-50"
+      >
+        {Object.entries(labels).map(([code,label]) => (
+          <option key={code} value={code} lang={code}>{label}</option>
+        ))}
+      </select>
+      <ChevronDown size={14} aria-hidden="true" className="absolute right-2 pointer-events-none" />
+    </label>
+  )
 }

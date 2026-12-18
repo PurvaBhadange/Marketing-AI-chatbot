@@ -3,7 +3,13 @@ import {test,expect} from '@playwright/test'
 for (const width of [375,1280]) test('Switch language during chat '+width, async ({page})=>{
   await page.setViewportSize({width,height:812})
   await page.goto('/')
-  const choose = name=>page.getByRole('button',{name,exact:true}).click()
+  const picker=page.locator('header').getByRole('combobox',{name:'Language / भाषा'})
+  const choose = label=>picker.selectOption({label})
+  await expect(picker).toBeVisible()
+  await expect(picker.locator('option')).toHaveText(['English','हिंदी','मराठी'])
+  const titleBox=await page.locator('header h1').boundingBox()
+  const pickerBox=await picker.boundingBox()
+  expect(Math.abs(titleBox.y-pickerBox.y)).toBeLessThan(25)
   const main=page.locator('main')
   const ask=async text=>{
     const input=page.locator('form input').first()
