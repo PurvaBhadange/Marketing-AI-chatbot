@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
+import App from 'cjn-entry';
 import './index.css';
 import './widget.css';
 import Preview from './Preview';

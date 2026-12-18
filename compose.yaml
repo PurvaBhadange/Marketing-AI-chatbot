@@ -1,0 +1,62 @@
+name: cjn-local
+services:
+  init:
+    image: busybox:1.37
+    command: ["sh","-ec","test -s /keys/password || (umask 022 && head -c 32 /dev/urandom | base64 > /keys/password)"]
+    volumes: ["keys:/keys"]
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      init: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_PASSWORD_FILE: /keys/password
+      POSTGRES_USER: chatbot_user
+      POSTGRES_DB: chatbot_db
+    volumes: ["keys:/keys:ro","db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","chatbot_user","-d","chatbot_db"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["models:/root/.ollama"]
+    healthcheck:
+      test: ["CMD","ollama","list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  model:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama: {condition: service_healthy}
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull","llama3.2:1b"]
+  api:
+    build: {context: ., target: api}
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DB_HOST: db
+      OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      db: {condition: service_healthy}
+      model: {condition: service_completed_successfully}
+    volumes: ["keys:/keys:ro","cards:/app/static/cards"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/docs', timeout=4)"]
+      interval: 5s
+      timeout: 6s
+      retries: 45
+  web:
+    build: {context: ., target: web}
+    ports: ["127.0.0.1:5173:5173"]
+    environment:
+      CJN_API_ORIGIN: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  keys:
+  db:
+  models:
+  cards:

@@ -1,23 +1,27 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({mode}) => ({
+  resolve: { alias: {
+    'cjn-entry': fileURLToPath(new URL(mode === 'demo' ? './src/demo/App.jsx' : './src/App.jsx', import.meta.url))
+  }},
   plugins: [react()],
   server: {
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        target: process.env.CJN_API_ORIGIN || 'http://localhost:8000',
         changeOrigin: true,
       },
       '/r': {
-        target: 'http://localhost:8000',
+        target: process.env.CJN_API_ORIGIN || 'http://localhost:8000',
         changeOrigin: true,
       },
       '/static': {
-        target: 'http://localhost:8000',
+        target: process.env.CJN_API_ORIGIN || 'http://localhost:8000',
         changeOrigin: true,
       },
     },
   },
-});
+}));

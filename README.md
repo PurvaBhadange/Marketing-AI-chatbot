@@ -2,6 +2,13 @@
 
 A local-first conversational AI assistant for **Continuous Job Network (CJN)** (`https://cjnnow.com/`), built to serve students/candidates, colleges/TPOs, and employers with verified answers, hybrid retrieval-augmented generation, structured conversion paths, and consent-based lead capture.
 
+## Run on your computer
+
+Download and extract the branch ZIP first. Choose **one** option because both use port 5173. Localhost only reaches the computer running the command.
+
+- **Browser demo**. Install Node.js 22 LTS. On Windows double-click `Start-Demo.cmd` and keep the terminal open. On other systems run `cd frontend && npm ci && npm run demo`. The browser opens automatically. The curated guide, plans, quiz and copy review run without an API or model. This mode does not start port 8000. Stop with Ctrl+C.
+- **Full local stack**. Start Docker Desktop with Linux containers. On Windows double-click `Start-Full.cmd` or run `docker compose up --build -d` from this folder. Allow several GB of disk space and internet access for dependencies, CPU PyTorch, MiniLM and Llama. Open [CJN](http://127.0.0.1:5173) and [API docs](http://127.0.0.1:8000/docs) after startup. Check [health](http://127.0.0.1:8000/api/health). If needed run `docker compose ps -a` and `docker compose logs --tail 50`. Stop with `docker compose down`. The database, keys, generated cards and Ollama models remain in Docker volumes.
+
 > **Scope Note:** This assistant currently covers **CJN only**. Legacy multi-product Smart Cookie materials are archived in `archive/smart_cookie/`.
 
 ---
