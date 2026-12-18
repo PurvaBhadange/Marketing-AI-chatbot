@@ -1,3 +1,4 @@
+import { LanguageBar, useLanguage, paths } from './Language'
 import React, { useState, useEffect, useRef } from 'react';
 import ChatHeader from './components/ChatHeader';
 import MessageBubble from './components/MessageBubble';
@@ -111,6 +112,7 @@ const DEFAULT_WELCOME = {
 };
 
 export default function App() {
+  const language = useLanguage();
   const [sessionId, setSessionId] = useState(null);
   const [messages, setMessages] = useState([DEFAULT_WELCOME]);
   const [loading, setLoading] = useState(false);
@@ -205,8 +207,16 @@ export default function App() {
     }, 16);
   };
 
-  const handleSendMessage = async (text) => {
+  const handleSendMessage = async (text, forced) => {
     if (!text.trim() || loading || starting || !sessionId) return;
+    if (language.local) {
+      const id = crypto.randomUUID?.() || Date.now();
+      setMessages(prev => [...prev,
+        {id:'user-'+id, sender:'user', content:text},
+        {...language.answer(text, forced, prev.at(-1)), id:'guide-'+id}
+      ]);
+      return;
+    }
 
     const userMsg = {
       id: 'msg-' + Date.now(),
@@ -339,6 +349,7 @@ export default function App() {
   const handleActionClick = (btn) => {
     if (!sessionId || loading || starting) return;
     const pathKey = btn.path || 'exploring';
+    if (language.local) return handleSendMessage(btn.label, paths[pathKey]);
     const intro = PATH_INTROS[pathKey] || PATH_INTROS.exploring;
     const asstId = 'asst-path-' + Date.now();
     const userMsg = {
@@ -405,6 +416,7 @@ export default function App() {
           }}
         />
 
+      <LanguageBar language={language} disabled={loading}/>
       {error && (
         <div className="bg-rose-50 border-b border-rose-200 text-rose-700 px-4 py-2 text-xs font-medium flex items-center justify-between">
           <span>{error}</span>
@@ -414,14 +426,17 @@ export default function App() {
 
       {/* Messages Scroll Area */}
       <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-        {(starting || !sessionId) && <div role="status" className="text-slate-800 whitespace-pre-line">{DEFAULT_WELCOME.content}</div>}
-        {!starting && sessionId && messages.map((msg) => (
+        {(starting || !sessionId) && <div role="status" className="text-slate-800 whitespace-pre-line">{language.welcome(DEFAULT_WELCOME).content}</div>}
+        {!starting && sessionId && messages.map((msg, i) => (
           <MessageBubble
             key={msg.id}
-            message={msg}
+            message={i===0 ? language.welcome(msg) : msg}
             onFeedback={handleFeedback}
             onSelectAction={handleActionClick}
-            onSendMessage={handleSendMessage}
+            onSendMessage={q=>{
+              const key=msg.next?.[msg.follow_up_chips?.indexOf(q)];
+              handleSendMessage(!language.local && key ? language.englishQuestion(key) : q,key);
+            }}
             onOpenLeadModal={(leadType) => {
               setLeadDefaultPath(leadType || 'candidate');
               setIsLeadModalOpen(true);
@@ -443,7 +458,7 @@ export default function App() {
         <div ref={messagesEndRef} />
       </main>
 
-      <ChatInput onSendMessage={handleSendMessage} disabled={loading || starting || !sessionId} />
+      <ChatInput language={language} onSendMessage={handleSendMessage} disabled={loading || starting || !sessionId} />
 
       {/* Interactive Modals */}
       <AssessmentModal key={sessionId + "-assessment-" + isAssessmentOpen}

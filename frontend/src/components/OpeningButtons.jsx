@@ -59,7 +59,7 @@ export default function OpeningButtons({ buttons, onSelectAction }) {
                   <ArrowRight size={13} className="text-slate-400 group-hover:text-slate-700 group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
                 <p className="text-[11px] text-slate-500 line-clamp-1 leading-snug">
-                  {conf.desc}
+                  {!btn.localized && conf.desc}
                 </p>
               </div>
             </button>

@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test'
+
+for (const width of [375,1280]) test('Switch language during chat '+width, async ({page})=>{
+  await page.setViewportSize({width,height:812})
+  await page.goto('/')
+  const choose = name=>page.getByRole('button',{name,exact:true}).click()
+  const main=page.locator('main')
+  const ask=async text=>{
+    const input=page.locator('form input').first()
+    await input.fill(text)
+    await input.press('Enter')
+  }
+  await choose('हिंदी')
+  await expect(main).toContainText('आपका स्वागत है')
+  await ask('मुझे इंटर्नशिप कैसे मिलेगी?')
+  await expect(main).toContainText('फ़िल्टर चुनें')
+  await choose('मराठी')
+  await expect(main).toContainText('तुमचे स्वागत')
+  await ask('मुलाखतीची तयारी कशी करू?')
+  await expect(main).toContainText('अभिप्राय मिळतो')
+  await expect(main).toContainText('फ़िल्टर चुनें')
+  await ask('नोकरीची हमी आहे का?')
+  await expect(main).toContainText('हमी देत नाही')
+  await choose('English')
+  await expect(main).toContainText('Welcome to CJN')
+  await choose('मराठी')
+  await page.reload()
+  await expect(main).toContainText('तुमचे स्वागत')
+  await main.getByText('मला भरती करायची आहे').click()
+  await expect(main).toContainText('विद्यार्थ्यांपर्यंत पोहोचा')
+  expect(await page.evaluate(()=>document.body.scrollWidth)).toBeLessThanOrEqual(width)
+})

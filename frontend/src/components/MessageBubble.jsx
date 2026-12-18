@@ -86,7 +86,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
   const isPending = !message.content || message.content.length === 0;
 
   return (
-    <div className="flex items-start gap-2.5 sm:gap-3 mb-5 animate-in fade-in duration-200">
+    <div lang={message.lang} className="flex items-start gap-2.5 sm:gap-3 mb-5 animate-in fade-in duration-200">
       {/* Bot Avatar alongside message */}
       <DynamicAvatar size="sm" isGenerating={isPending} className="mt-0.5" />
 
@@ -215,7 +215,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         {/* Sources citation section */}
         {cleanSources.length > 0 && !isPending && (
           <div className="pt-2 border-t border-slate-100">
-            <p className="text-[11px] font-semibold text-slate-500 mb-1.5">Learn more:</p>
+            <p className="text-[11px] font-semibold text-slate-500 mb-1.5">{({hi:'और जानें',mr:'अधिक माहिती'})[message.lang]||'Learn more:'}</p>
             <div className="flex flex-wrap gap-1.5">
               {cleanSources.map((src, i) => (
                 <a
@@ -234,7 +234,7 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
         )}
 
         {/* Action & Feedback row */}
-        {message.content && message.content.trim().length > 0 && (
+        {!message.lang && message.content && message.content.trim().length > 0 && (
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
             <span>Was this helpful?</span>
             <div className="flex items-center gap-1">

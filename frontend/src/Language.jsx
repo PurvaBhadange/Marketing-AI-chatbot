@@ -1,0 +1,69 @@
+import React, { useState } from 'react'
+import guide from './guide.json'
+
+export const paths = {candidate:'cand_prepare_jobs', college:'col_placements', employer:'emp_reach_students', exploring:'cjn_what_is', tour:'cjn_tour_30s'}
+const labels = {en:'English', hi:'हिंदी', mr:'मराठी'}
+const copy = {
+  hi: {
+    greeting: 'नमस्ते! 👋 CJN (Continuous Job Network) में आपका स्वागत है।\n\nमैं आपका CJN सहायक हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?\n\nनौकरी, इंटर्नशिप, करियर या कौशल विकास के बारे में पूछें। 😊',
+    roles: ['छात्र या नौकरी की तलाश','मैं कॉलेज से हूँ','कंपनी के लिए भर्ती','CJN को जानें','30 सेकंड में समझें'],
+    missing: 'मुझे CJN की जानकारी में इसका जवाब नहीं मिला। नीचे कोई विषय चुनें या cjnnow.com पर Contact खोलें।',
+    placeholder: 'CJN से सवाल पूछें…', suggestions:'सुझाव', note:'CJN गाइड के जवाब इस टैब में मिलते हैं।',
+  },
+  mr: {
+    greeting: 'नमस्कार! 👋 CJN (Continuous Job Network) मध्ये तुमचे स्वागत आहे.\n\nमी तुमचा CJN सहाय्यक आहे. आज मी तुमची कशी मदत करू शकतो?\n\nनोकरी, इंटर्नशिप, करिअर किंवा कौशल्य विकासाबद्दल विचारा. 😊',
+    roles: ['मी विद्यार्थी आहे किंवा नोकरी शोधत आहे','महाविद्यालय प्रतिनिधी','मला भरती करायची आहे','CJN जाणून घ्या','३० सेकंदांत ओळख'],
+    missing:'CJN च्या मार्गदर्शिकेत याचे उत्तर सापडले नाही. खालील विषय निवडा किंवा cjnnow.com वर Contact उघडा.',
+    placeholder:'CJN ला प्रश्न विचारा…', suggestions:'सूचना', note:'CJN मार्गदर्शिकेतील उत्तरे या टॅबमध्ये मिळतात.',
+  }
+}
+const defaults = ['cjn_what_is','cand_prepare_jobs','cand_internship_search','cand_signup_portal','col_placements','emp_reach_students']
+const broad = ['rec_candidate','cand_prepare_jobs','cjn_what_is']
+const patterns = Object.keys(guide).filter(k=>!broad.includes(k)).concat(broad)
+  .map(k=>[k,new RegExp(guide[k].pattern,'iu')])
+const exact = new Map()
+for (const [id,c] of Object.entries(guide)) {
+  for (const q of [...c.english,c.hi[0],c.mr[0]]) exact.set(q.toLowerCase(),id)
+}
+
+export function topic(query) {
+  const q = query.trim().toLowerCase()
+  if (exact.has(q)) return exact.get(q)
+  if (/गारंटी|हमी|guarantee|पक्की|नक्की|गॅरंटी/.test(q)) return 'pol_no_guarantee'
+  if (/कीमत|शुल्क कितना|किती पैसे|फी किती|price|vacancies|आज की|आजच्या/.test(q)) return null
+  if (/^(cjn|सीजेएन) (क्या है|म्हणजे काय|काय आहे)[?. ]*$/.test(q)) return 'cjn_what_is'
+  return patterns.find(([,regex])=>regex.test(q))?.[0]
+}
+
+export function useLanguage(){
+  const [lang,setLang] = useState(()=>{
+    try { const l=sessionStorage.getItem('cjn-lang'); if(Object.hasOwn(labels,l)) return l } catch {}
+    return 'en'
+  })
+  function select(l){
+    setLang(l)
+    try { sessionStorage.setItem('cjn-lang',l) } catch {}
+  }
+  const local = copy[lang]
+  const questions = ids=>ids.map(k=>guide[k][lang][0])
+  function welcome(m){
+    if(!local) return m
+    return {...m,lang,content:local.greeting,buttons:m.buttons.map((b,i)=>({...b,label:local.roles[Object.keys(paths).indexOf(b.path)]||local.roles[i],localized:true}))}
+  }
+  function answer(text,forced,last){
+    const id=forced || (/^(और बताओ|और बताइए|आणखी|अजून माहिती|more|tell me more)[.!? ]*$/i.test(text)?last?.next?.[0]||'cjn_tour_30s':topic(text))
+    const card=guide[id]
+    const next=[...new Set([...(card?.next||[]),...defaults])].filter(k=>guide[k]&&k!==id).slice(0,3)
+    return {sender:'assistant',lang,content:card?.[lang][1]||local.missing,next,
+      sources:['https://cjnnow.com/'],follow_up_chips:questions(next)}
+  }
+  return {lang,select,local,answer,welcome,englishQuestion:key=>guide[key]?.english[0],prompts:local?questions(defaults):null}
+}
+
+export function LanguageBar({language,disabled}){
+  return <div role="group" aria-label="Language / भाषा" className="flex items-center justify-center gap-1 py-1 bg-white border-b text-sm shrink-0">
+    {Object.entries(labels).map(([code,label])=><button key={code} type="button" lang={code}
+      disabled={disabled} aria-pressed={language.lang===code} onClick={()=>language.select(code)}
+      className={'px-4 py-2 rounded-full font-medium '+(language.lang===code?'bg-indigo-700 text-white':'text-slate-700 hover:bg-indigo-50')}>{label}</button>)}
+  </div>
+}

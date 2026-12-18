@@ -1,0 +1,1131 @@
+{
+  "cjn_what_is": {
+    "pattern": "^((what is )?cjn|सीजेएन|सी जे एन|नमस्ते|नमस्कार|हैलो|हॅलो|hello|hi)[ ?.!]*$",
+    "hi": [
+      "CJN क्या है?",
+      "CJN (Continuous Job Network) नौकरी और करियर का 24 घंटे चलने वाला वीडियो चैनल है। cjnnow.com पर लाइव शो देखें।"
+    ],
+    "mr": [
+      "CJN म्हणजे काय?",
+      "CJN (Continuous Job Network) ही नोकरी आणि करिअरविषयक २४ तास चालणारी व्हिडिओ वाहिनी आहे. cjnnow.com वर थेट कार्यक्रम पाहा."
+    ],
+    "next": [
+      "cjn_tour_30s",
+      "cand_prepare_jobs",
+      "col_placements"
+    ],
+    "english": [
+      "What is CJN?",
+      "What does CJN stand for?",
+      "What is Continuous Job Network?",
+      "What is CJN in simple words?",
+      "cjn kya hai",
+      "cgn kya hai",
+      "explain cjn in simple words"
+    ]
+  },
+  "cjn_is_job_portal": {
+    "pattern": "जॉब पोर्टल",
+    "hi": [
+      "जॉब पोर्टल है?",
+      "CJN नौकरी से जुड़े वीडियो शो दिखाने वाला चैनल है।"
+    ],
+    "mr": [
+      "जॉब पोर्टल आहे का?",
+      "CJN ही नोकरीविषयक कार्यक्रम दाखवणारी वाहिनी आहे."
+    ],
+    "next": [
+      "cjn_what_is",
+      "cmp_job_portals",
+      "cand_qr_codes"
+    ],
+    "english": [
+      "Is CJN a job portal?",
+      "Is CJN like Naukri or LinkedIn?",
+      "Is CJN a job board?",
+      "cjn job portal hai kya",
+      "is cgn a job portal",
+      "does cjn work like a regular job site"
+    ]
+  },
+  "cjn_how_it_works": {
+    "pattern": "काम करत|काम कैसे|कसे चाल|लाइव|थेट",
+    "hi": [
+      "कैसे काम करता है?",
+      "cjnnow.com पर भर्ती के अलग-अलग चरणों के वीडियो देखें और शो का QR कोड स्कैन करें।"
+    ],
+    "mr": [
+      "कसे चालते?",
+      "cjnnow.com वर भरतीच्या वेगवेगळ्या टप्प्यांचे व्हिडिओ पाहा आणि कार्यक्रमातील QR कोड स्कॅन करा."
+    ],
+    "next": [
+      "cjn_tour_30s",
+      "cand_qr_codes",
+      "cjn_who_for"
+    ],
+    "english": [
+      "How does CJN work?",
+      "How does Continuous Job Network operate?",
+      "cjn kaise kaam karta hai",
+      "explain how cjn works",
+      "what happens on cjn platform",
+      "is cjn a tv channel or a website"
+    ]
+  },
+  "cjn_who_for": {
+    "pattern": "किसके लिए|कोणासाठी",
+    "hi": [
+      "किसके लिए है?",
+      "छात्र, उम्मीदवार, कॉलेज, कंपनियाँ, पूर्व छात्र और प्रशिक्षक जुड़ सकते हैं।"
+    ],
+    "mr": [
+      "कोणासाठी आहे?",
+      "विद्यार्थी, उमेदवार, महाविद्यालये, कंपन्या, माजी विद्यार्थी आणि प्रशिक्षक सहभागी होऊ शकतात."
+    ],
+    "next": [
+      "rec_candidate",
+      "rec_college",
+      "rec_employer"
+    ],
+    "english": [
+      "Who uses CJN?",
+      "Who is CJN for?",
+      "Which people can use Continuous Job Network?",
+      "kis ke liye hai cjn",
+      "who benefits from cgn",
+      "what audiences does cjn serve"
+    ]
+  },
+  "cjn_why_exists": {
+    "pattern": "उद्देश|मकसद",
+    "hi": [
+      "CJN का उद्देश्य",
+      "उम्मीदवार तैयारी करते हैं और कंपनियाँ वीडियो में उनका काम देख सकती हैं।"
+    ],
+    "mr": [
+      "CJN चा उद्देश",
+      "उमेदवार तयारी करतात आणि कंपन्यांना व्हिडिओतून त्यांचे काम पाहता येते."
+    ],
+    "next": [
+      "cjn_what_is",
+      "cjn_origin",
+      "cmp_job_portals"
+    ],
+    "english": [
+      "Why does CJN exist?",
+      "What problem does CJN solve?",
+      "Why was Continuous Job Network created?",
+      "cjn kyu banaya gaya",
+      "why use cjn",
+      "purpose of cjn"
+    ]
+  },
+  "cjn_origin": {
+    "pattern": "प्रेरणा|शुरुआत|सुरुवात",
+    "hi": [
+      "शुरुआत कैसे हुई?",
+      "CJN की प्रेरणा 24 घंटे खबरें दिखाने वाले CNN से मिली।"
+    ],
+    "mr": [
+      "कल्पना कुठून आली?",
+      "CJN ची कल्पना CNN च्या चोवीस तास चालणाऱ्या बातम्यांवरून आली."
+    ],
+    "next": [
+      "cjn_what_is",
+      "cjn_how_it_works",
+      "cjn_not_only_tech"
+    ],
+    "english": [
+      "Where did the idea for CJN come from?",
+      "What inspired CJN?",
+      "How did Continuous Job Network start?",
+      "cjn ka idea kahan se aaya",
+      "is cjn inspired by cnn",
+      "origin of cgn"
+    ]
+  },
+  "cjn_tour_30s": {
+    "pattern": "परिचय|थोडक्यात|टूर",
+    "hi": [
+      "छोटा परिचय",
+      "CJN पर कंपनियाँ नौकरियाँ बताती हैं, कॉलेज अपना कैंपस दिखाते हैं और उम्मीदवार अपने कौशल दिखाते हैं।"
+    ],
+    "mr": [
+      "थोडक्यात ओळख",
+      "CJN वर कंपन्या नोकऱ्यांची माहिती देतात, महाविद्यालये परिसर दाखवतात आणि उमेदवार कौशल्ये सादर करतात."
+    ],
+    "next": [
+      "cand_prepare_jobs",
+      "col_placements",
+      "emp_reach_students"
+    ],
+    "english": [
+      "Give me a quick 30-second tour of CJN",
+      "Give me a 30-second tour",
+      "Quick tour of CJN",
+      "What are the CJN shows?",
+      "Which channels are on the CJN site?",
+      "cjn shows overview"
+    ]
+  },
+  "cjn_not_only_tech": {
+    "pattern": "आईटी|आयटी|तकनीकी|तांत्रिक",
+    "hi": [
+      "सिर्फ IT?",
+      "CJN में IT के अलावा भी कई क्षेत्रों की नौकरियाँ शामिल हैं।"
+    ],
+    "mr": [
+      "फक्त IT साठी?",
+      "CJN वर IT सोबत इतर क्षेत्रांतील नोकऱ्यांची माहितीही मिळते."
+    ],
+    "next": [
+      "cand_prepare_jobs",
+      "emp_reach_students",
+      "cjn_what_is"
+    ],
+    "english": [
+      "Is CJN only for IT or tech people?",
+      "What kinds of jobs does CJN cover?",
+      "Can non-tech students use CJN?",
+      "I am a CA or an accountant. Is there anything for me on CJN?",
+      "non tech jobs hai kya cjn pe",
+      "does cgn only support software engineers"
+    ]
+  },
+  "cand_prepare_jobs": {
+    "pattern": "नौकर|नोक|जॉब|करियर|करिअर|job|career|naukri|vidyarthi|काम पाहिजे|काम चाहिए|रोजगार|nokri",
+    "hi": [
+      "नौकरी की तैयारी",
+      "ट्रेनिंग शो से शुरुआत करें। अभ्यास के बाद Talent Parade या Project Showcase में अपना काम दिखाएँ। नौकरियों के लिए उम्मीदवार पोर्टल में Browse Jobs खोलें।"
+    ],
+    "mr": [
+      "नोकरीची तयारी",
+      "प्रशिक्षण कार्यक्रमांपासून सुरुवात करा. सरावानंतर Talent Parade किंवा Project Showcase मध्ये तुमचे काम दाखवा. नोकऱ्या शोधण्यासाठी उमेदवार पोर्टलवर Browse Jobs उघडा."
+    ],
+    "next": [
+      "cand_talent_parade",
+      "cand_shark_tank",
+      "cand_offer_room"
+    ],
+    "english": [
+      "How can CJN help me prepare for jobs?",
+      "I am in my final year. How can CJN help me?",
+      "How does CJN help freshers prepare?",
+      "placement preparation on cjn",
+      "fresher kaise start kare cgn pe",
+      "I am a fresher with no experience. Where do I start on CJN?"
+    ]
+  },
+  "cand_internship_search": {
+    "pattern": "इंटर्न|इंटरन|आंतरवास|intern",
+    "hi": [
+      "इंटर्नशिप कैसे खोजें?",
+      "उम्मीदवार पोर्टल में Browse Jobs खोलें और Internship फ़िल्टर चुनें। अपने प्रोजेक्ट प्रोफ़ाइल में जोड़ें।"
+    ],
+    "mr": [
+      "इंटर्नशिप कशी शोधू?",
+      "उमेदवार पोर्टलवर Browse Jobs उघडा आणि Internship हा पर्याय निवडा. तुमचे प्रकल्प प्रोफाइलमध्ये जोडा."
+    ],
+    "next": [
+      "cand_project_showcase",
+      "cand_practice_coding",
+      "cand_alumni_mentoring"
+    ],
+    "english": [
+      "I am a third-year BTech student searching for an internship. How can CJN help me?",
+      "Can pre-final year students find internships on CJN?",
+      "third year student internship cjn",
+      "how does cgn help for summer internship",
+      "filter internship jobs on cjn",
+      "btech 3rd year cjn features"
+    ]
+  },
+  "cand_not_shortlisted": {
+    "pattern": "शॉर्टलिस्ट|निवड होत",
+    "hi": [
+      "शॉर्टलिस्ट नहीं हुआ",
+      "Project Showcase में अपना योगदान और नतीजे दिखाएँ ताकि कंपनी आपका काम देख सके।"
+    ],
+    "mr": [
+      "निवड होत नाही",
+      "कंपनीला तुमचे काम समजण्यासाठी Project Showcase मध्ये तुमचे योगदान आणि परिणाम दाखवा."
+    ],
+    "next": [
+      "cand_project_showcase",
+      "cand_video_resume",
+      "cand_alumni_mentoring"
+    ],
+    "english": [
+      "I apply for jobs but do not get shortlisted. What can I do on CJN?",
+      "Why am I not getting shortlisted and how can CJN help?",
+      "shortlist nahi ho raha cjn",
+      "resume shortlist help cjn",
+      "stand out when resume gets rejected",
+      "how to prove skills beyond paper resume"
+    ]
+  },
+  "cand_talent_parade": {
+    "pattern": "टैलेंट|टॅलेंट|talent",
+    "hi": [
+      "Talent Parade क्या है?",
+      "इस शो में आप सीधे शिक्षकों और कंपनियों के सामने अपना कौशल दिखाते हैं।"
+    ],
+    "mr": [
+      "Talent Parade म्हणजे काय?",
+      "या कार्यक्रमात तुम्ही शिक्षक आणि कंपन्यांसमोर तुमची कौशल्ये दाखवता."
+    ],
+    "next": [
+      "cand_project_showcase",
+      "cand_shark_tank",
+      "cjn_tour_30s"
+    ],
+    "english": [
+      "What is Talent Parade?",
+      "Tell me about Talent Parade on CJN",
+      "talent parade kya hai",
+      "how does tp show work on cgn",
+      "who watches talent parade",
+      "channel 5 cjn show"
+    ]
+  },
+  "cand_shark_tank": {
+    "pattern": "शार्क|shark",
+    "hi": [
+      "Shark Tank शो",
+      "उम्मीदवार कंपनियों के पैनल के सामने लाइव प्रस्तुति देते हैं। ऑफर की गारंटी नहीं है।"
+    ],
+    "mr": [
+      "Shark Tank कार्यक्रम",
+      "उमेदवार कंपन्यांच्या समितीसमोर थेट सादरीकरण करतात. ऑफरची हमी नाही."
+    ],
+    "next": [
+      "cand_offer_room",
+      "cand_project_showcase",
+      "cmp_video_meetings"
+    ],
+    "english": [
+      "What is Shark Tank for Placement?",
+      "How does Shark Tank for Placement work?",
+      "How is Shark Tank for Placement different from the TV show?",
+      "shark tank placement cjn kya hai",
+      "live job pitch on cgn",
+      "how many judges in shark tank placement"
+    ]
+  },
+  "cand_offer_room": {
+    "pattern": "ऑफर|ऑफ़र|offer",
+    "hi": [
+      "Offer Room",
+      "यहाँ ऑफर लेटर और कटौती के बाद मिलने वाली सैलरी समझें।"
+    ],
+    "mr": [
+      "Offer Room",
+      "इथे ऑफर लेटर आणि कपातीनंतर हातात येणारा पगार समजून घ्या."
+    ],
+    "next": [
+      "cand_salary_ladder",
+      "cand_shark_tank",
+      "pol_no_guarantee"
+    ],
+    "english": [
+      "What is the Offer Room on CJN?",
+      "Can CJN help me negotiate my salary?",
+      "What does in-hand salary mean?",
+      "What is GET?",
+      "offer room kya hai cjn",
+      "salary negotiation help on cgn"
+    ]
+  },
+  "cand_alumni_mentoring": {
+    "pattern": "पूर्व छात्र|माजी विद्या|मार्गदर्शन|alumni",
+    "hi": [
+      "करियर मार्गदर्शन",
+      "अपने कॉलेज के कामकाजी पूर्व छात्रों से करियर पर सलाह लें।"
+    ],
+    "mr": [
+      "करिअर मार्गदर्शन",
+      "तुमच्या महाविद्यालयातील नोकरी करणाऱ्या माजी विद्यार्थ्यांकडून करिअरचा सल्ला घ्या."
+    ],
+    "next": [
+      "cand_prepare_jobs",
+      "cand_ai_interview",
+      "col_student_data"
+    ],
+    "english": [
+      "What is the alumni mentoring session on CJN?",
+      "Who can guide me on CJN?",
+      "How do I find a mentor on CJN?",
+      "alumni mentor kaise milega cjn",
+      "find a mentor cgn",
+      "alumni career guidance"
+    ]
+  },
+  "cand_project_showcase": {
+    "pattern": "प्रोजेक्ट|प्रकल्प|project",
+    "hi": [
+      "प्रोजेक्ट कैसे दिखाएँ?",
+      "Project Showcase में वीडियो पर समस्या, आपका समाधान और अपना योगदान दिखाएँ।"
+    ],
+    "mr": [
+      "प्रकल्प कसा दाखवू?",
+      "Project Showcase च्या व्हिडिओत समस्या, त्यावरील उपाय आणि तुमचे योगदान दाखवा."
+    ],
+    "next": [
+      "cand_not_shortlisted",
+      "cand_talent_parade",
+      "cand_video_resume"
+    ],
+    "english": [
+      "What is Project Showcase on CJN?",
+      "Can I show my projects on CJN?",
+      "project showcase kya hai",
+      "explain my project in video cjn",
+      "how does project showcase help candidates",
+      "project video on cgn"
+    ]
+  },
+  "cand_video_resume": {
+    "pattern": "रिज्यू|रिझ्य|रेज्यू|रेझ्य|रिज़्यू|resume|सीवी|बायोडाटा|रेजुमे|रेझुमे|रिजुम|रेज़्यू|बायोडेटा",
+    "hi": [
+      "वीडियो रिज्यूमे",
+      "उम्मीदवार पोर्टल के AI वीडियो रिज्यूमे टूल से अपने कौशल और प्रोजेक्ट का वीडियो परिचय बनाएँ।"
+    ],
+    "mr": [
+      "व्हिडिओ रिझ्युमे",
+      "उमेदवार पोर्टलवरील AI व्हिडिओ रिझ्युमे साधन वापरून तुमची कौशल्ये आणि प्रकल्प यांची व्हिडिओत ओळख करून द्या."
+    ],
+    "next": [
+      "emp_video_resumes",
+      "cand_project_showcase",
+      "cand_signup_portal"
+    ],
+    "english": [
+      "What is a video resume on CJN?",
+      "Can I build an AI video resume on CJN?",
+      "video resume kya hota hai cjn",
+      "ai video resume builder cgn",
+      "how do employers receive my resume on cjn",
+      "upload resume and video resume cjn"
+    ]
+  },
+  "cand_ai_interview": {
+    "pattern": "मुलाखत|साक्षात्कार|इंटरव्यू|इंटरव्ह्यू|interview|मुलाखती|इंटरवियू",
+    "hi": [
+      "इंटरव्यू अभ्यास",
+      "पोर्टल में AI Interview चुनें। इस सशुल्क अभ्यास में जवाबों पर तुरंत प्रतिक्रिया मिलती है।"
+    ],
+    "mr": [
+      "मुलाखतीचा सराव",
+      "पोर्टलवर AI Interview निवडा. या सशुल्क सरावात उत्तरांवर लगेच अभिप्राय मिळतो."
+    ],
+    "next": [
+      "cand_alumni_mentoring",
+      "cand_weekly_aptitude",
+      "cand_practice_coding"
+    ],
+    "english": [
+      "What is the AI Interview on CJN?",
+      "Is the AI Interview on CJN free?",
+      "What do I need for the CJN AI Interview?",
+      "How much does the AI Interview cost?",
+      "ai interview cjn price and details",
+      "cjn ai mock interview paid hai kya"
+    ]
+  },
+  "cand_practice_coding": {
+    "pattern": "कोडिंग|coding",
+    "hi": [
+      "कोडिंग अभ्यास",
+      "उम्मीदवार पोर्टल के Practice भाग में कोडिंग के सवाल हल करें।"
+    ],
+    "mr": [
+      "कोडिंगचा सराव",
+      "उमेदवार पोर्टलच्या Practice विभागात कोडिंगचे प्रश्न सोडवा."
+    ],
+    "next": [
+      "cand_weekly_aptitude",
+      "cand_internship_search",
+      "cand_ai_interview"
+    ],
+    "english": [
+      "Can I practise coding on CJN?",
+      "What is the Practice section on CJN?",
+      "coding practice on cjn portal",
+      "cjn practice leaderboard invite code",
+      "programming rounds practice cgn",
+      "technical coding tests on cjn"
+    ]
+  },
+  "cand_weekly_aptitude": {
+    "pattern": "एप्टी|अ‍ॅप्टि|कल चाचणी|aptitude",
+    "hi": [
+      "Aptitude टेस्ट",
+      "साप्ताहिक योग्यता परीक्षा से पहले डेमो आज़माएँ।"
+    ],
+    "mr": [
+      "साप्ताहिक चाचणी",
+      "साप्ताहिक क्षमता चाचणीपूर्वी डेमो वापरून पाहा."
+    ],
+    "next": [
+      "cand_practice_coding",
+      "cand_prepare_jobs",
+      "cmp_course_platforms"
+    ],
+    "english": [
+      "What is the weekly aptitude test on CJN?",
+      "Is CJN a quiz platform?",
+      "Does CJN have aptitude tests?",
+      "aptitude test cjn kya hai",
+      "weekly test demo on cgn",
+      "aptitude practice on cjn"
+    ]
+  },
+  "cand_group_discussion": {
+    "pattern": "समूह चर्चा|गटचर्चा|जीडी",
+    "hi": [
+      "समूह चर्चा",
+      "घर या कॉलेज से वीडियो चर्चा में भाग लें। कंपनियाँ यह चर्चा देख सकती हैं।"
+    ],
+    "mr": [
+      "गटचर्चा",
+      "घरून किंवा महाविद्यालयातून व्हिडिओ गटचर्चेत भाग घ्या. कंपन्या ही चर्चा पाहू शकतात."
+    ],
+    "next": [
+      "cmp_video_meetings",
+      "emp_gd_reports",
+      "cand_shark_tank"
+    ],
+    "english": [
+      "How do group discussions work for candidates on CJN?",
+      "Can I attend group discussions from home on CJN?",
+      "What is the Group Discussion show on CJN?",
+      "gd round kaise hota hai cjn pe",
+      "proctoring in cgn group discussion",
+      "channel 3 gd cjn"
+    ]
+  },
+  "cand_qr_codes": {
+    "pattern": "qr|क्यूआर",
+    "hi": [
+      "QR कोड",
+      "शो के नीचे का QR कोड स्कैन करके अगला कदम देखें।"
+    ],
+    "mr": [
+      "QR कोड",
+      "पुढील टप्पा पाहण्यासाठी कार्यक्रमाखालचा QR कोड स्कॅन करा."
+    ],
+    "next": [
+      "cand_talent_parade",
+      "cand_signup_portal",
+      "cjn_how_it_works"
+    ],
+    "english": [
+      "What happens when I scan the QR code under a CJN show?",
+      "What is the QR code under a CJN show?",
+      "What does Scan and Apply mean on CJN?",
+      "qr code scan karne se kya hota hai cjn",
+      "how to apply from cgn video show",
+      "scan to apply qr code"
+    ]
+  },
+  "cand_salary_ladder": {
+    "pattern": "वेतन|पगार|सैलरी|salary|अनुभवी",
+    "hi": [
+      "Salary Ladder",
+      "अनुभवी पेशेवरों के लिए Salary Ladder में करियर में आगे बढ़ने के विकल्प देखें।"
+    ],
+    "mr": [
+      "Salary Ladder",
+      "अनुभवी उमेदवारांनी करिअरमधील प्रगतीचे पर्याय Salary Ladder मध्ये पाहावेत."
+    ],
+    "next": [
+      "cand_offer_room",
+      "cjn_what_it_offers",
+      "pol_no_guarantee"
+    ],
+    "english": [
+      "What is Salary Ladder on CJN?",
+      "Is there anything on CJN for experienced professionals?",
+      "Is CJN only for freshers?",
+      "salary ladder show kya hai",
+      "cjn for working professionals promotion",
+      "switching jobs growth on cgn"
+    ]
+  },
+  "cand_signup_portal": {
+    "pattern": "पंजी|रजिस|नोंद|लॉगिन|साइन|अर्ज|आवेदन|apply|register|sign up|login|अप्लाई|रजिस्टर|खाते|खाता|signup|कसे जोड",
+    "hi": [
+      "पंजीकरण कैसे करें?",
+      "https://cjnnow.com/candidate-login पर Join as a candidate चुनें। प्रोफ़ाइल भरें और Browse Jobs में पद चुनकर Apply Now दबाएँ।"
+    ],
+    "mr": [
+      "नोंदणी कशी करू?",
+      "https://cjnnow.com/candidate-login वर Join as a candidate निवडा. प्रोफाइल भरा आणि Browse Jobs मध्ये पद निवडून Apply Now दाबा."
+    ],
+    "next": [
+      "cand_video_resume",
+      "cand_ai_interview",
+      "cand_practice_coding"
+    ],
+    "english": [
+      "How do I sign up on CJN?",
+      "Can I apply for jobs on CJN?",
+      "What can I see on my CJN dashboard?",
+      "What is My Drives on CJN?",
+      "candidate login kaise kare cjn",
+      "join as a candidate steps cgn"
+    ]
+  },
+  "cjn_what_it_offers": {
+    "pattern": "सुविधा|डैशबोर्ड",
+    "hi": [
+      "पोर्टल की सुविधाएँ",
+      "पोर्टल पर नौकरियाँ, अभ्यास, कैंपस ड्राइव और इंटरव्यू एक जगह मिलते हैं।"
+    ],
+    "mr": [
+      "पोर्टलवरील सुविधा",
+      "पोर्टलवर नोकऱ्या, सराव, कॅम्पस ड्राइव्ह आणि मुलाखती एकाच ठिकाणी मिळतात."
+    ],
+    "next": [
+      "cand_signup_portal",
+      "pol_contact_team",
+      "cand_alumni_mentoring"
+    ],
+    "english": [
+      "What features are in the candidate portal sidebar?",
+      "What are Alumni Stories, Alumni Directory and Volunteer for CJN?",
+      "Can I save and filter jobs on CJN?",
+      "What does the Interviews section on CJN show?",
+      "dashboard quick actions cjn",
+      "candidate portal features cgn"
+    ]
+  },
+  "col_placements": {
+    "pattern": "कॉलेज|महाविद्यालय|प्लेसमेंट|placement|college",
+    "hi": [
+      "कॉलेज प्लेसमेंट",
+      "कॉलेज प्रशिक्षण दिखा सकते हैं, छात्रों की जानकारी व्यवस्थित कर सकते हैं और कैंपस भर्ती चला सकते हैं।"
+    ],
+    "mr": [
+      "महाविद्यालयातील प्लेसमेंट",
+      "महाविद्यालये प्रशिक्षण दाखवू शकतात, विद्यार्थ्यांची माहिती एकत्र ठेवू शकतात आणि कॅम्पस भरती आयोजित करू शकतात."
+    ],
+    "next": [
+      "col_infomercial",
+      "col_tpo_showcase",
+      "col_stand_out"
+    ],
+    "english": [
+      "How will CJN help our college placements?",
+      "What does CJN do for colleges and TPOs?",
+      "Does CJN have a placement office feature?",
+      "college placement me cjn kaise help karega",
+      "tpo ke liye cgn me kya hai",
+      "benefits of cjn for colleges"
+    ]
+  },
+  "col_infomercial": {
+    "pattern": "कॉलेज परिचय|cinf",
+    "hi": [
+      "कॉलेज का परिचय",
+      "चैनल 1 के College Infomercial में अपना कैंपस दिखाएँ।"
+    ],
+    "mr": [
+      "महाविद्यालयाची ओळख",
+      "चॅनेल १ वरील College Infomercial मध्ये तुमचा परिसर दाखवा."
+    ],
+    "next": [
+      "col_tpo_showcase",
+      "col_custom_shows",
+      "col_placements"
+    ],
+    "english": [
+      "What is a College Infomercial on CJN?",
+      "What should our College Infomercial include?",
+      "Who watches our college's show on CJN?",
+      "college infomercial kya hota hai",
+      "cinf channel 1 cjn",
+      "how does college introduce itself to employers"
+    ]
+  },
+  "col_tpo_showcase": {
+    "pattern": "tpo|टीपीओ",
+    "hi": [
+      "TPO Showcase",
+      "प्लेसमेंट अधिकारी बताते हैं कि कॉलेज छात्रों को नौकरी के लिए कैसे तैयार करता है।"
+    ],
+    "mr": [
+      "TPO Showcase",
+      "प्लेसमेंट अधिकारी महाविद्यालय विद्यार्थ्यांची तयारी कशी करून घेते हे सांगतात."
+    ],
+    "next": [
+      "col_stand_out",
+      "col_infomercial",
+      "col_campus_drives"
+    ],
+    "english": [
+      "What is the TPO Showcase on CJN?",
+      "Can our TPO talk about future training on CJN?",
+      "What is PPU Showcase on CJN?",
+      "tpo showcase kya hai cjn",
+      "ppu showcase ppo showcase",
+      "how tpo explains preparation to employers"
+    ]
+  },
+  "col_stand_out": {
+    "pattern": "अलग पहचान|वेगळेपण",
+    "hi": [
+      "कॉलेज की अलग पहचान",
+      "कैंपस वीडियो में प्रशिक्षण और छात्रों का काम दिखाएँ।"
+    ],
+    "mr": [
+      "महाविद्यालयाचे वेगळेपण",
+      "कॅम्पस व्हिडिओत प्रशिक्षण आणि विद्यार्थ्यांचे काम दाखवा."
+    ],
+    "next": [
+      "col_infomercial",
+      "col_tpo_showcase",
+      "col_custom_shows"
+    ],
+    "english": [
+      "How does our college stand out among many colleges?",
+      "How does my college stand out among many colleges?",
+      "How does CJN differentiate our college to recruiters?",
+      "100 colleges me apna college alag kaise dikhe",
+      "stand out among 100 colleges cjn",
+      "why should our college join cjn"
+    ]
+  },
+  "col_custom_shows": {
+    "pattern": "अपना शो|स्वतःचा कार्यक्रम",
+    "hi": [
+      "अपना शो",
+      "कॉलेज अपने कार्यक्रम बनाकर CJN पर अपलोड कर सकते हैं।"
+    ],
+    "mr": [
+      "स्वतःचा कार्यक्रम",
+      "महाविद्यालये स्वतःचे कार्यक्रम तयार करून CJN वर अपलोड करू शकतात."
+    ],
+    "next": [
+      "col_placements",
+      "col_student_data",
+      "col_infomercial"
+    ],
+    "english": [
+      "Can our college create its own show on CJN?",
+      "Where will our college's show appear on CJN?",
+      "Can colleges upload custom videos to CJN?",
+      "college apna show upload kar sakta hai kya",
+      "my shows view cjn tv",
+      "custom college show on cgn"
+    ]
+  },
+  "col_student_data": {
+    "pattern": "छात्र डेटा|विद्यार्थ्यांची माहिती",
+    "hi": [
+      "छात्र डेटा",
+      "प्लेसमेंट टीम छात्रों की जानकारी एक जगह देख सकती है।"
+    ],
+    "mr": [
+      "विद्यार्थ्यांची माहिती",
+      "प्लेसमेंट संघाला विद्यार्थ्यांची माहिती एकाच ठिकाणी पाहता येते."
+    ],
+    "next": [
+      "col_campus_drives",
+      "col_placements",
+      "cand_alumni_mentoring"
+    ],
+    "english": [
+      "Can we see all our students' data in one place on CJN?",
+      "How does CJN organize student records for colleges?",
+      "student data ek jagah kaise dekhe cjn",
+      "centralized student data for tpo",
+      "college student tracking cgn",
+      "how does cjns placement office manage student data"
+    ]
+  },
+  "col_campus_drives": {
+    "pattern": "ड्राइव|ड्राइव्ह|कॅम्पस",
+    "hi": [
+      "कैंपस ड्राइव",
+      "प्लेसमेंट कार्यालय कंपनियों की सूची रखकर भर्ती ड्राइव संभाल सकता है।"
+    ],
+    "mr": [
+      "कॅम्पस ड्राइव्ह",
+      "प्लेसमेंट कार्यालय कंपन्यांची यादी ठेवून भरती मोहिमा आयोजित करू शकते."
+    ],
+    "next": [
+      "col_placements",
+      "emp_jnn",
+      "pol_contact_team"
+    ],
+    "english": [
+      "How do campus drives work on CJN?",
+      "Can our college keep a list of employers on CJN?",
+      "How can our college join CJN?",
+      "How does CJN change the way job descriptions reach our students?",
+      "campus drive employer roster cjn",
+      "college onboarding cgn"
+    ]
+  },
+  "emp_reach_students": {
+    "pattern": "भर्ती|भरती|कंपनी|नियोक्ता|employer|hiring",
+    "hi": [
+      "भर्ती कैसे करें?",
+      "कंपनी का परिचय और नौकरी का वीडियो प्रसारित करके छात्रों तक पहुँचें।"
+    ],
+    "mr": [
+      "भरती कशी करावी?",
+      "कंपनीचा परिचय आणि नोकरीचा व्हिडिओ प्रसारित करून विद्यार्थ्यांपर्यंत पोहोचा."
+    ],
+    "next": [
+      "emp_company_infomercial",
+      "emp_video_resumes",
+      "emp_gd_reports"
+    ],
+    "english": [
+      "How can an employer reach students on CJN?",
+      "How do companies hire on CJN?",
+      "Which industries do employers on CJN come from?",
+      "Can a company advertise on CJN?",
+      "employer recruitment on cjn",
+      "company kaise hire kare cgn pe"
+    ]
+  },
+  "emp_company_infomercial": {
+    "pattern": "कंपनी परिचय",
+    "hi": [
+      "कंपनी का परिचय",
+      "चैनल 2 के Company Infomercial में अपनी कंपनी के बारे में बताएँ।"
+    ],
+    "mr": [
+      "कंपनीची ओळख",
+      "चॅनेल २ वरील Company Infomercial मध्ये आपल्या कंपनीची ओळख करून द्या."
+    ],
+    "next": [
+      "emp_gd_reports",
+      "emp_judge_candidates",
+      "emp_reach_students"
+    ],
+    "english": [
+      "What is a Company Infomercial on CJN?",
+      "Why are vision and mission compulsory in a CJN Company Infomercial?",
+      "How can an employer show its culture on CJN?",
+      "company infomercial kya hai",
+      "comp channel 2 cjn",
+      "branded company show on cgn"
+    ]
+  },
+  "emp_jnn": {
+    "pattern": "jnn|जॉब न्यूज",
+    "hi": [
+      "Job News",
+      "Job News में लिखित नौकरी विवरण को QR कोड वाले वीडियो में बदला जाता है।"
+    ],
+    "mr": [
+      "Job News",
+      "Job News मध्ये पदाच्या लेखी वर्णनाचा QR कोडसह व्हिडिओ तयार होतो."
+    ],
+    "next": [
+      "emp_reach_students",
+      "emp_gd_reports",
+      "cand_qr_codes"
+    ],
+    "english": [
+      "What is JNN?",
+      "How does JNN help employers?",
+      "What does Job News Network mean?",
+      "jnn kya hai cjn",
+      "job description to video show",
+      "channel 4 job news cgn"
+    ]
+  },
+  "emp_gd_reports": {
+    "pattern": "रिपोर्ट|अहवाल",
+    "hi": [
+      "GD रिपोर्ट",
+      "कंपनियाँ लाइव या रिकॉर्ड की गई चर्चा देखकर रिपोर्ट पा सकती हैं।"
+    ],
+    "mr": [
+      "GD अहवाल",
+      "कंपन्या थेट किंवा ध्वनिचित्रित चर्चा पाहून अहवाल मिळवू शकतात."
+    ],
+    "next": [
+      "cmp_video_meetings",
+      "emp_judge_candidates",
+      "emp_video_resumes"
+    ],
+    "english": [
+      "What does an employer learn from a CJN group discussion?",
+      "Can employers watch group discussions on CJN?",
+      "How can an employer find out who really knows the subject?",
+      "gd proctoring reports for employers",
+      "watch group discussion from cabin",
+      "employer analytics in cjn gd"
+    ]
+  },
+  "emp_judge_candidates": {
+    "pattern": "मूल्यांकन|मूल्यमापन",
+    "hi": [
+      "उम्मीदवार का मूल्यांकन",
+      "कॉलेज शो की तुलना करें और Shark Tank for Placement में उम्मीदवारों की प्रस्तुति देखें।"
+    ],
+    "mr": [
+      "उमेदवाराचे मूल्यमापन",
+      "महाविद्यालयांच्या कार्यक्रमांची तुलना करा आणि Shark Tank for Placement मध्ये उमेदवारांचे सादरीकरण पाहा."
+    ],
+    "next": [
+      "emp_gd_reports",
+      "cand_shark_tank",
+      "col_stand_out"
+    ],
+    "english": [
+      "Can employers judge candidates on CJN?",
+      "Can an employer make an offer on CJN?",
+      "Does CJN help employers compare colleges?",
+      "how employers select candidates in shark tank",
+      "employer hiring offers on cgn",
+      "compare colleges before hiring cjn"
+    ]
+  },
+  "emp_video_resumes": {
+    "pattern": "दूर से|दूरून",
+    "hi": [
+      "दूर से चयन",
+      "कंपनियाँ कहीं से भी वीडियो रिज्यूमे, Project Showcase और Talent Parade देख सकती हैं।"
+    ],
+    "mr": [
+      "दूरून निवड",
+      "कंपन्या कुठूनही व्हिडिओ रिझ्युमे, Project Showcase आणि Talent Parade पाहू शकतात."
+    ],
+    "next": [
+      "emp_gd_reports",
+      "emp_judge_candidates",
+      "cand_video_resume"
+    ],
+    "english": [
+      "Can employers watch student video resumes on CJN?",
+      "Do employers need to come to a studio?",
+      "watch student video resumes cjn",
+      "talent parade for recruiters",
+      "remote employer hiring on cjn",
+      "how resumes reach employers on cgn"
+    ]
+  },
+  "cmp_job_portals": {
+    "pattern": "जॉब बोर्ड",
+    "hi": [
+      "जॉब बोर्ड से अंतर",
+      "CJN में नौकरी के विवरण वीडियो शो के रूप में प्रसारित होते हैं।"
+    ],
+    "mr": [
+      "जॉब बोर्डशी तुलना",
+      "CJN वर नोकरीचे तपशील व्हिडिओ कार्यक्रमातून दाखवले जातात."
+    ],
+    "next": [
+      "cjn_is_job_portal",
+      "cmp_course_platforms",
+      "cjn_tour_30s"
+    ],
+    "english": [
+      "How is CJN different from job portals?",
+      "Why use CJN instead of a job board?",
+      "Why use CJN if my college already emails job descriptions?",
+      "difference between cjn and job portals",
+      "cjn vs regular job sites",
+      "video network vs job board"
+    ]
+  },
+  "cmp_course_platforms": {
+    "pattern": "कोर्स|पाठ्यक्रम|अभ्यासक्रम|course",
+    "hi": [
+      "क्या कोर्स मिलते हैं?",
+      "CJN कोर्स नहीं बेचता। स्वतंत्र प्रशिक्षकों के सत्र प्रसारित करता है।"
+    ],
+    "mr": [
+      "कोर्स आहेत का?",
+      "CJN कोर्स विकत नाही. स्वतंत्र प्रशिक्षकांची सत्रे प्रसारित करते."
+    ],
+    "next": [
+      "cand_prepare_jobs",
+      "cand_weekly_aptitude",
+      "cjn_what_is"
+    ],
+    "english": [
+      "Does CJN offer courses?",
+      "How is CJN different from course platforms and video lecture channels?",
+      "Is CJN like a lecture channel?",
+      "Is CJN like Udemy or Coursera?",
+      "cjn training courses deta hai kya",
+      "trainers on cgn vs online courses"
+    ]
+  },
+  "cmp_video_meetings": {
+    "pattern": "मीटिंग",
+    "hi": [
+      "वीडियो मीटिंग से अंतर",
+      "CJN की भर्ती प्रक्रिया में निगरानी और मूल्यांकन की सुविधाएँ हैं।"
+    ],
+    "mr": [
+      "व्हिडिओ मीटिंगशी तुलना",
+      "CJN च्या भरती प्रक्रियेत देखरेख आणि मूल्यमापनाच्या सुविधा आहेत."
+    ],
+    "next": [
+      "emp_gd_reports",
+      "cand_group_discussion",
+      "emp_judge_candidates"
+    ],
+    "english": [
+      "Why not use a video-meeting tool for group discussions?",
+      "Why not Google Meet for group discussions?",
+      "Why not just use Google Meet for group discussions?",
+      "cjn gd vs video conferencing",
+      "difference between cjn group discussion and meeting apps",
+      "why cjn gd is better than standard video calls"
+    ]
+  },
+  "rec_candidate": {
+    "pattern": "कौशल|कौशल्य|छात्र|विद्यार्थी|skill",
+    "hi": [
+      "कौशल कैसे बढ़ाएँ?",
+      "अभ्यास के लिए Practice और AI Interview देखें। अपनी उपलब्धियाँ Project Showcase में दिखाएँ।"
+    ],
+    "mr": [
+      "कौशल्ये कशी वाढवू?",
+      "सरावासाठी Practice आणि AI Interview पाहा. तुमचे काम Project Showcase मध्ये दाखवा."
+    ],
+    "next": [
+      "cand_prepare_jobs",
+      "cand_project_showcase",
+      "cand_offer_room"
+    ],
+    "english": [
+      "Which CJN show should I watch first?",
+      "Which CJN feature should I use?",
+      "Which CJN feature helps if I do not get shortlisted?",
+      "Which CJN feature helps with salary talks?",
+      "Which CJN feature helps me practise interviews?",
+      "candidate kahan se start kare cjn"
+    ]
+  },
+  "rec_college": {
+    "pattern": "कॉलेज की शुरुआत",
+    "hi": [
+      "कॉलेज कहाँ से शुरू करे?",
+      "College Infomercial और TPO Showcase से शुरुआत करें।"
+    ],
+    "mr": [
+      "महाविद्यालयाने कुठून सुरुवात करावी?",
+      "College Infomercial आणि TPO Showcase पासून सुरुवात करा."
+    ],
+    "next": [
+      "col_infomercial",
+      "col_tpo_showcase",
+      "col_placements"
+    ],
+    "english": [
+      "I am a TPO. Where should I start on CJN?",
+      "Which CJN features should our college start with?",
+      "How should a college begin using CJN?",
+      "college tpo start guide cjn",
+      "best first step for college on cgn",
+      "tpo onboarding roadmap cjn"
+    ]
+  },
+  "rec_employer": {
+    "pattern": "कंपनी की शुरुआत",
+    "hi": [
+      "कंपनी कहाँ से शुरू करे?",
+      "Company Infomercial के बाद Job News पर पदों की जानकारी दें।"
+    ],
+    "mr": [
+      "कंपनीने कुठून सुरुवात करावी?",
+      "Company Infomercial नंतर Job News वर पदांची माहिती द्या."
+    ],
+    "next": [
+      "emp_company_infomercial",
+      "emp_video_resumes",
+      "emp_gd_reports"
+    ],
+    "english": [
+      "I am an HR manager. Where should I start on CJN?",
+      "Which CJN feature should an employer use first?",
+      "How should a recruiter begin hiring on CJN?",
+      "hr manager start guide cjn",
+      "recruiter first step on cgn",
+      "employer onboarding roadmap cjn"
+    ]
+  },
+  "pol_no_guarantee": {
+    "pattern": "गारंटी|गॅरंटी|हमी|पक्की|नक्की|guarantee",
+    "hi": [
+      "नौकरी की गारंटी?",
+      "CJN नौकरी या तय वेतन की गारंटी नहीं देता। आप तैयारी कर सकते हैं और कंपनियों को काम दिखा सकते हैं।"
+    ],
+    "mr": [
+      "नोकरीची हमी आहे का?",
+      "CJN नोकरीची किंवा ठरावीक पगाराची हमी देत नाही. तुम्ही तयारी करून कंपन्यांना काम दाखवू शकता."
+    ],
+    "next": [
+      "cand_prepare_jobs",
+      "cand_offer_room",
+      "pol_contact_team"
+    ],
+    "english": [
+      "Will CJN guarantee me a job?",
+      "Does CJN guarantee a salary?",
+      "Can I trust the numbers on the CJN home page?",
+      "job guarantee hai kya cjn me",
+      "salary package guarantee cgn",
+      "are homepage hero counters real statistics"
+    ]
+  },
+  "pol_privacy_safety": {
+    "pattern": "गोपनीय|सुरक्षा|privacy",
+    "hi": [
+      "गोपनीयता",
+      "डेटा सुरक्षा की जानकारी के लिए cjnnow.com की गोपनीयता नीति देखें।"
+    ],
+    "mr": [
+      "गोपनीयता",
+      "डेटा सुरक्षेसाठी cjnnow.com वरील गोपनीयता धोरण पाहा."
+    ],
+    "next": [
+      "pol_contact_team",
+      "cjn_how_it_works",
+      "cand_signup_portal"
+    ],
+    "english": [
+      "Is my data safe on CJN?",
+      "Does CJN have a mobile app?",
+      "Can I watch CJN shows on my phone?",
+      "cjn data privacy dpdp safe hai",
+      "cjn mobile app download android ios",
+      "cgn privacy policy and mobile access"
+    ]
+  },
+  "pol_contact_team": {
+    "pattern": "संपर्क|सहायता|मदद|मदत|contact|support",
+    "hi": [
+      "संपर्क करें",
+      "CJN टीम को संदेश भेजने के लिए cjnnow.com पर Contact चुनें।"
+    ],
+    "mr": [
+      "संपर्क साधा",
+      "CJN टीमला संदेश पाठवण्यासाठी cjnnow.com वर Contact निवडा."
+    ],
+    "next": [
+      "cand_ai_interview",
+      "col_placements",
+      "emp_reach_students"
+    ],
+    "english": [
+      "How can I contact the CJN team?",
+      "Who should I ask about CJN pricing, joining steps or partnerships?",
+      "Is CJN free for candidates?",
+      "cjn team se kaise baat kare",
+      "college and employer pricing cjn",
+      "contact cgn support"
+    ]
+  }
+}
