@@ -54,6 +54,13 @@ class Settings(BaseSettings):
     # Product URLs & Destination Links
     CJN_URL: str = "https://cjnnow.com/"
     CJN_SIGNUP_URL: str = "https://cjnnow.com/candidate-login"
+    CJN_PORTAL_CANDIDATE: str = "https://cjnnow.com/candidate-login"
+    CJN_PORTAL_ALL: str = "https://cjnnow.com/"
+    CJN_PORTAL_COLLEGE: str = "https://cjnnow.com/school-admin-login"
+    CJN_PORTAL_EMPLOYER: str = "https://cjnnow.com/employer-login"
+    CJN_PORTAL_ALUMNI: str = "https://cjnnow.com/alumni-login"
+    CJN_PORTAL_GROUP: str = "https://cjnnow.com/group-admin-login"
+    CJN_PORTAL_ADVERTISER: str = "https://cjnnow.com/advertiser-login"
     CJN_APP_URL: str = ""
     CJN_COLLEGE_URL: str = ""
     CJN_EMPLOYER_URL: str = ""

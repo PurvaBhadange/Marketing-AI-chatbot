@@ -1,3 +1,4 @@
+import {manualReply,translatedManual} from './manual.js'
 import {compose,speaker} from './coverage.js'
 import records from './answers.json' with {type:'json'}
 
@@ -133,7 +134,9 @@ export function advise(text,lang,history){
     const count=days||last?.planDays||daysIn(context)||30
     if(count>=1&&count<=365)roadmap=buildPlan(q,count,lang,context)
   }
-  if(lang!=='en')return roadmap
+  if(lang!=='en')return roadmap||translatedManual(text,lang)
+  const manual=!roadmap && manualReply(text,history)
+  if(manual)return manual
   if(/^(where (?:should|do) i start|how do i get started|help me|i.m confused|what can you do|what can you help me with|i need help|how can you help me|how (?:can|does|will) cjn help me)$/.test(q))
     return reply('What would make the biggest difference this week? You can watch a job show to discover a role, make your work visible with Project Showcase or use Find a Mentor to get a second opinion.','live',['Find a role that fits','Draft my project pitch','Write a mentor message'])
   if(!roadmap&&!/ and |[?].+/.test(q)&&/(?:remember|what are my|what is my).*(?:skills|specialization|background)/.test(q)){

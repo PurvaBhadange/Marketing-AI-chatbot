@@ -210,6 +210,10 @@ python -m backend.app.reports.leads_export --output docs/test-reports/leads_expo
 
 Choose English, हिंदी or मराठी above the conversation. The selection survives a reload in the same tab when session storage is available. Switching preserves earlier turns. English uses the normal API. Hindi and Marathi use 47 curated topics in `frontend/src/guide.json` locally, with keyword matching, suggested questions and a fallback for unknown topics. Those turns are not added to server memory. The quiz, copy review and other tools remain in English. Run `npm test -- language.spec.js` from frontend with the API running for the mobile and desktop language checks.
 
+### CJN manual guidance
+
+Ask how CJN helps students, how to list a vacancy, or which job statistics each dashboard shows. Try “I know HTML and CSS. What should I learn next?” followed by “Which feature should I use?” Expand **CJN guide sources** for the relevant pages. The [manual retrieval guide](docs/manual-retrieval.md) explains coverage, privacy exclusions, testing and updates.
+
 ### Multi-part questions
 
 The widget and browser demo use `frontend/src/coverage.js` to combine guidance by subject. The current question determines the audience. Short follow-ups can reuse the previous audience. For example, a college looking to attract employers should get campus guidance. The widget limits suggested buttons separately from answer sections. Hindi and Marathi can combine matching translated guide cards.

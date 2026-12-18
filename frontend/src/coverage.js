@@ -87,6 +87,7 @@ export function compose(q,history,{role,concern,retrieve,plan}){
     const days=q.match(/(\d+)[ -]days?/)?.[1]
     const goal=count?'For '+count+' hires'+(days?' in '+days+' days':'')+', start with one role. ':''
     add('employer','Advertise',goal+'Turn a job description into a video job show with a QR application. State location and essential skills up front.','Hire on CJN')
+    if(/post|list|advertise|publish/.test(q))add('posting','Publish','In the Employer portal open Jobs → + Post. Enter the role, type, location, salary, vacancies, description and skills. Set eligibility if needed, then click Post Job and open Pipeline.')
     add('screen','Screen and assess','Compare video résumés against the same criteria. Use AI interviews or coding assessments and have a recruiter review the shortlist.','Compare candidates')
     add('cost','Measure results','Compare recruiter hours and cost per qualified applicant with the last campaign. Hiring volume, timing and savings aren’t guaranteed.')
   }

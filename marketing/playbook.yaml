@@ -86,6 +86,27 @@ opening:
         - "How do colleges benefit from CJN?"
 
 ctas:
+  portal_advertiser:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_ADVERTISER
+  portal_group:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_GROUP
+  portal_alumni:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_ALUMNI
+  portal_employer:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_EMPLOYER
+  portal_college:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_COLLEGE
+  portal_all:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_ALL
+  portal_candidate:
+    variants: {A: "Open CJN", B: "Open CJN"}
+    destination_key: CJN_PORTAL_CANDIDATE
   candidate_signup:
     variants:
       A: "Join as a candidate"

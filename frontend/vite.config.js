@@ -7,6 +7,9 @@ export default defineConfig(({mode}) => ({
     'cjn-entry': fileURLToPath(new URL(mode === 'demo' ? './src/demo/App.jsx' : './src/App.jsx', import.meta.url))
   }},
   plugins: [react()],
+  build: { rollupOptions: { output: { manualChunks(id) {
+    if (/\/src\/(manual|answers|guide|trails)\.json$/.test(id)) return "cjn-guide";
+  } } } },
   server: {
     port: 5173,
     proxy: {

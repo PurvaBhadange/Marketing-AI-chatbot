@@ -52,6 +52,9 @@ export default function ChatInput({ onSendMessage, language, disabled }) {
           <Send size={16}/>
         </button>
       </form>
+      <div className="text-[10px] text-slate-500 text-center pt-1">
+        {({hi:'CJN की जानकारी पर आधारित एआई सहायक।',mr:'CJN च्या माहितीवर आधारित एआय सहाय्यक.'})[language.lang] || 'AI assistant for CJN. Answers are based on CJN information.'}
+      </div>
     </div>
   );
 }

@@ -282,6 +282,7 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         await db.commit()
 
     return ChatResponse(
+        evidence=engine_result.get("evidence", []),
         deletion_token=token,
         session_id=session_id,
         answer=composed["answer"],

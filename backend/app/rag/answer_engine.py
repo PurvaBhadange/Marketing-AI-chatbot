@@ -19,6 +19,7 @@ from backend.app.core.intent_router import intent_router
 from backend.app.core.normalizer import normalize_text
 from backend.app.llm.ollama import ollama_client
 from backend.app.marketing.playbook import playbook
+from backend.app.rag.manual import lookup as manual_lookup
 from backend.app.rag.bm25 import normalize_query_text
 from backend.app.rag.embeddings import embedding_service
 from backend.app.rag.grounding_verifier import sanitize_wording, verify_grounding
@@ -759,6 +760,16 @@ class AnswerEngineV2:
                 "follow_up_chips": self._build_followup_chips(["pol_contact_team", "cjn_what_is"], audience, clean_q, session_id),
             }
 
+        def finish_manual(result):
+            logger.debug("RETRIEVED_SOURCE_IDS: %s", result["retrieved_ids"])
+            if session_id:
+                intent_router.add_turn(session_id, "assistant", result["answer"])
+            return result
+
+        manual = manual_lookup(raw_q, last_turns)
+        if manual:
+            return finish_manual(manual)
+
         # 5. Flagship Answers (hand-authored, verified, exact/semantic + compound combiner)
         flagship_hit, flag_sim = await asyncio.to_thread(self._match_flagship, clean_q, preferred_audience=audience)
         if not flagship_hit and rewritten_q != clean_q:
@@ -795,6 +806,14 @@ class AnswerEngineV2:
             if session_id:
                 intent_router.add_turn(session_id, "assistant", res["answer"])
             return res
+
+        if len(clean_q.split()) >= 3:
+            try:
+                manual = await asyncio.to_thread(manual_lookup, raw_q, last_turns, semantic=True)
+                if manual:
+                    return finish_manual(manual)
+            except Exception:
+                logger.warning("Manual embedding search unavailable, continuing with hybrid retrieval", exc_info=True)
 
         # 6. Hybrid Retrieval (Dense + BM25 + RRF + Audience Boost -> top 5)
         chunks = await asyncio.to_thread(rag_retriever.retrieve, norm_q, top_k=5, audience=audience)

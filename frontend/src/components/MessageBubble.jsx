@@ -151,7 +151,15 @@ export default function MessageBubble({ message, onFeedback, onSelectAction, onS
             </span>
           </div>
         ) : (
-          <StructuredAnswer content={message.content} />
+          <><StructuredAnswer content={message.content} />
+          {message.evidence?.length > 0 && (
+            <details className="mt-3 text-xs text-slate-600">
+              <summary className="cursor-pointer text-blue-700">CJN guide sources</summary>
+              <div className="pt-1">October 2026 manuals · P = Platform, A = Alumni</div>
+              <div>{message.evidence.join(' · ')}</div>
+              <div>Career suggestions are guidance. The manuals document portal features.</div>
+            </details>
+          )}</>
         )}
 
         {/* Reply Contract: Bridge sentence */}

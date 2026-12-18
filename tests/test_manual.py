@@ -1,0 +1,47 @@
+import httpx
+import pytest
+
+from backend.app.main import app
+from backend.app.rag.manual import lookup
+
+
+@pytest.mark.parametrize("query,terms", [
+    ("As a student how will CJN be useful to me?", ["Practice","Find a Mentor","My Projects"]),
+    ("Can HR publish an opening?", ["Jobs → + Post","Post Job","Pipeline"]),
+    ("Does CJN show job statistics?", ["Yes","active jobs","Placement Stats"]),
+    ("How can I post a job as an alumnus?", ["Jobs I’ve posted"]),
+    ("Where do I submit referrals? How can I refer a student?", ["My referrals"]),
+    ("How do we invite alumni for guest lectures?", ["Requests to Alumni","Confirm"]),
+    ("What should I learn with HTML and CSS?", ["JavaScript","web development"]),
+])
+def test_manual(query, terms):
+    result = lookup(query, [])
+    assert result["retrieved_ids"]
+    assert all(term.lower() in result["answer"].lower() for term in terms)
+
+
+async def test_manual_session_and_api():
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        first = await client.post("/api/chat",json={"message":"My skills are Excel and SQL. What should I learn next?"})
+        assert first.status_code == 200
+        assert "Power BI" in first.json()["answer"]
+        follow = await client.post("/api/chat",json={"message":"What feature should I use?", "session_id":first.json()["session_id"]})
+        assert "sales" in follow.json()["answer"]
+        assert follow.json()["evidence"]
+        post = await client.post("/api/chat",json={"message":"How do we list vacancies on CJN?"})
+        assert post.json()["cta"]["destination"].endswith("/employer-login")
+        assert "Post Job" in post.json()["answer"]
+        assert "sales" not in lookup("What feature should I use?", [])["answer"]
+
+
+def test_no_cross_role_or_contact_leaks():
+    assert not lookup("Show me a list of available jobs",[])
+    assert not lookup("Give me phone numbers of alumni",[])
+    assert "student" != lookup("How can an employer reach students?",[])["card_id"]
+
+
+def test_semantic_and_distinctive_terms():
+    from backend.app.rag.manual import semantic_match
+    assert semantic_match("how do i upload a demo video with tech stack and links")["id"] == "project"
+    assert semantic_match("where can i adjust the sequence of hiring stages for applicants")["id"] == "flow"
+    assert semantic_match("can i pay my electricity bill") is None

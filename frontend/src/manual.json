@@ -1,0 +1,641 @@
+{
+  "cards": [
+    {
+      "id": "student",
+      "role": "candidate",
+      "pages": "P95–115",
+      "title": "How CJN helps you",
+      "concepts": [
+        "students?|freshers?|undergrads?|learners?|job seekers?|graduates?|candidate|in college|studying|final year|how (?:does|will|can|is) cjn (?:help|benefit|useful to) me|what.s in it for me|how (?:can|will) i benefit",
+        "useful|help|benefits?|value|offers?|use|worth|why|do for|advantage|start|explore|gain|get from|good for|support|usefulness|purpose|works?|features?|provide|join|improve|use it|for me|helps|beneficial|advantages|make use|gets?|helpful|useful to|how can|how will|i am|i.m|as a|can do|how does|for students|for a student|usefull|good|use case|why should|help me|useful for|why cjn|for candidates|benefit me|what.s in it for me"
+      ],
+      "body": "CJN lets you find roles, practise for interviews and show employers work beyond your grades. Start with one opening in Browse Jobs.\n- Build confidence in Practice with coding or aptitude problems. Use Find a Mentor to ask for feedback.\n- Show what you can do in My Projects. Add a short demo for review in Project Showcase.\n- Apply with a résumé, then follow your progress in My Applications. Which role interests you most?",
+      "hi": "Browse Jobs में अपनी पसंद की नौकरी देखें। ज़रूरी कौशल पहचानें और Practice में कोडिंग या एप्टीट्यूड का अभ्यास करें।\n- My Projects में अपने प्रोजेक्ट का डेमो जोड़ें और Find a Mentor से सुझाव लें।\n- रिज़्यूमे के साथ आवेदन करें और My Applications में प्रगति देखें।",
+      "mr": "Browse Jobs मध्ये आवडती नोकरी निवडा. आवश्यक कौशल्ये तपासा आणि Practice मध्ये कोडिंग किंवा कलचाचणीचा सराव करा.\n- My Projects मध्ये प्रकल्पाचा डेमो जोडा आणि Find a Mentor मधून मार्गदर्शन घ्या.\n- रेझ्युमेसह अर्ज करा आणि My Applications मध्ये प्रगती पाहा."
+    },
+    {
+      "id": "post",
+      "role": "employer",
+      "pages": "P66–71",
+      "title": "List a vacancy",
+      "concepts": [
+        "post(?:ing)?|list(?:ing)?|publish(?:ing)?|upload(?:ing)?|create|add|put up|advertise|announce|share|submit|float|promote|advertising|opening up|publicise|publicize|putting up|make available|put out|put on|put a|place|open a|bring|fill out|make a listing|put up|publish a listing|uploading",
+        "openings?|jobs?|vacanc(?:y|ies)|roles?|positions?|jd|job description|internships?|requirements?"
+      ],
+      "body": "1. Sign in to the Employer portal. Open Jobs → + Post.\n2. Enter the title, job type, locations, salary, number of vacancies, description and required skills.\n3. Optionally attach a JD, add a video, set eligibility or restrict colleges.\n4. Click Post Job. Open Pipeline beside the published role to manage applicants.",
+      "hi": "1. Employer पोर्टल में Jobs → + Post खोलें।\n2. पद, नौकरी का प्रकार, स्थान, वेतन, रिक्तियों की संख्या, विवरण और कौशल भरें।\n3. चाहें तो JD और पात्रता जोड़ें। Post Job दबाएँ और Pipeline में उम्मीदवार देखें।",
+      "mr": "1. Employer पोर्टलमध्ये Jobs → + Post उघडा.\n2. पद, नोकरीचा प्रकार, ठिकाण, पगार, रिक्त जागांची संख्या, वर्णन आणि कौशल्ये भरा.\n3. हवे असल्यास JD आणि पात्रता जोडा. Post Job निवडा आणि Pipeline मध्ये उमेदवार पाहा."
+    },
+    {
+      "id": "stats",
+      "role": "all",
+      "pages": "P65, 96, 122, 139",
+      "title": "Job statistics",
+      "concepts": [
+        "stats?|statistics?|analytics|metrics|figures|counts?|job numbers|insights|how many applications|track results|data about openings|hiring trends|job data|statistical data|statistics|statitics|stats|dashboards? for tracking",
+        "jobs?|placements?|hiring|applications?|recruitment|offers?|cjn|interviews?|dashboard|openings?|vacancies"
+      ],
+      "body": "Yes. CJN shows job statistics by account.\n- Candidate Dashboard shows applications, shortlists, interviews, offers and saved jobs.\n- Employer Dashboard includes active jobs, applications, interviews, offers sent and hires.\n- Colleges can review Placement Stats in College Info and track Candidate Offers.\nThese are account views. I can’t see your totals or verify live platform-wide counts.",
+      "hi": "हाँ। Candidate Dashboard में आवेदन, शॉर्टलिस्ट, इंटरव्यू और ऑफ़र दिखते हैं। Employer Dashboard में सक्रिय नौकरियाँ और भर्तियाँ भी दिखती हैं। कॉलेज के लिए College Info → Placement Stats देखें। मुझे आपके खाते के आँकड़े नहीं दिखते।",
+      "mr": "होय. Candidate Dashboard मध्ये अर्ज, निवडसूची, मुलाखती आणि ऑफर दिसतात. Employer Dashboard मध्ये सक्रिय नोकऱ्या आणि भरतीची संख्याही दिसते. महाविद्यालयासाठी College Info → Placement Stats पाहा. मला तुमच्या खात्यातील आकडे दिसत नाहीत."
+    },
+    {
+      "id": "flow",
+      "role": "employer",
+      "pages": "P70–73",
+      "title": "Hiring stages",
+      "concepts": [
+        "pipeline|configure stages|hiring stages|interview rounds|screening stages|add stage"
+      ],
+      "body": "Open Jobs → Pipeline beside the role. In Configure stages, use + Add Stage, name it and choose a type. Reorder the stages to suit your process, from screening and assessments to interviews and offers."
+    },
+    {
+      "id": "eligible",
+      "role": "employer",
+      "pages": "P69, 74–75",
+      "title": "Eligibility",
+      "concepts": [
+        "eligibility|cgpa|backlogs?|branches|skill match|restrict",
+        "set|restrict|limit|filter|configure|employer|screen|college only|criteria for my job"
+      ],
+      "body": "Use Eligibility in the job pipeline to set minimum skill match, CGPA, maximum backlogs and allowed branches. Leave unused fields blank. CJN flags mismatches before assessment. You can restrict colleges in the job form."
+    },
+    {
+      "id": "jd",
+      "role": "employer",
+      "pages": "P68–69",
+      "title": "Video job description",
+      "concepts": [
+        "video jd|video job description|jd pdf|jd image"
+      ],
+      "body": "In Post New Job, attach the JD as a PDF or image. Under Video Job Description upload a clip or choose Generate with AI. Review the role and click Post Job."
+    },
+    {
+      "id": "test",
+      "role": "employer",
+      "pages": "P76–80",
+      "title": "Build an assessment",
+      "concepts": [
+        "assessments?|mcq|coding test",
+        "create|build|new|add|set up|design|problems"
+      ],
+      "body": "Open Assessments → + New Assessment. Give it a title, select the job and time limit, then choose Create & Add Problems. Add coding or multiple-choice questions."
+    },
+    {
+      "id": "schedule",
+      "role": "employer",
+      "pages": "P82",
+      "title": "Schedule interviews",
+      "concepts": [
+        "schedule|arrange|book",
+        "interviews?"
+      ],
+      "body": "Move the applicant into an Interview stage in Pipeline or start from an application. Use Interviews to follow the time, mode and outcome."
+    },
+    {
+      "id": "invite",
+      "role": "employer",
+      "pages": "P84",
+      "title": "Invite applicants",
+      "concepts": [
+        "invite|invitations",
+        "applicants|candidates|apply|vacancy"
+      ],
+      "body": "Open Invitations → Invite Candidates. Send the invitation by email, SMS or a shareable link."
+    },
+    {
+      "id": "show",
+      "role": "employer",
+      "pages": "P85–88",
+      "title": "Air a job show",
+      "concepts": [
+        "show|shows",
+        "approval|draft|pending|create|submit|broadcast|air"
+      ],
+      "body": "In My Shows choose + Create Show and enter the details. Open the draft, review the consents and choose Submit for Approval. Pending Approval means it cannot air yet."
+    },
+    {
+      "id": "staff",
+      "role": "employer",
+      "pages": "P93",
+      "title": "Recruiting team",
+      "concepts": [
+        "hr staff|hr team"
+      ],
+      "body": "Use HR Staff to add members of your company’s recruiting team."
+    },
+    {
+      "id": "apply",
+      "role": "candidate",
+      "pages": "P97–102",
+      "title": "Apply for a role",
+      "concepts": [
+        "how|steps|process|submit|where",
+        "apply for|apply to|apply on|i apply|applying for|submit an? application|submit application"
+      ],
+      "body": "Open Browse Jobs, use All to see listings, and choose Apply on a role. Select a résumé and optionally a video résumé. Click Submit Application and check My Applications."
+    },
+    {
+      "id": "lab",
+      "role": "candidate",
+      "pages": "P115",
+      "title": "Resume Lab",
+      "concepts": [
+        "resume lab|talking face|ai video resume"
+      ],
+      "body": "Edit your transcript in Resume Lab and generate a talking-face video résumé, or upload your own recording. Try opening with one concrete result from a project."
+    },
+    {
+      "id": "record",
+      "role": "candidate",
+      "pages": "P111–113",
+      "title": "Record a résumé",
+      "concepts": [
+        "record|short introduction|detailed resume",
+        "resume|cv|introduction"
+      ],
+      "body": "Open Resume & Documents → Video Résumé → Record. Choose Short Introduction or Detailed Resume and record in the browser."
+    },
+    {
+      "id": "project",
+      "role": "candidate",
+      "pages": "P114, 140",
+      "title": "Share a project",
+      "concepts": [
+        "projects?|showcase",
+        "upload|submit|add|approved|pending|moderation|publish|youtube|not visible|rejected"
+      ],
+      "body": "In My Projects add a title, description, tech stack and links. Under Project video paste a YouTube link or upload a demo. A TPO or admin reviews submissions before approved work appears in Project Showcase."
+    },
+    {
+      "id": "mock",
+      "role": "candidate",
+      "pages": "P105–106",
+      "title": "AI Interview",
+      "concepts": [
+        "ai interviews?",
+        "start|camera|feedback|session|cost|paid"
+      ],
+      "body": "Choose Start AI Interview and answer on camera for instant feedback. Practice is paid per session. Check the current fee before starting."
+    },
+    {
+      "id": "mentor",
+      "role": "candidate",
+      "pages": "P107–110, A17–22",
+      "title": "Ask a mentor",
+      "concepts": [
+        "mentors?|mentorship|alumni guidance",
+        "connect|approach|request|find|reach|contact|get|ask"
+      ],
+      "body": "Set your college in My Profile and open Find a Mentor. Look for an alumnus willing to mentor you. Ask for one specific thing, like feedback on your project pitch. Mentors can accept or decline."
+    },
+    {
+      "id": "drives",
+      "role": "college",
+      "pages": "P138–139",
+      "title": "Placement drives",
+      "concepts": [
+        "placement drives?|campus drives?",
+        "schedule|conduct|organize|arrange|run|set up|track"
+      ],
+      "body": "Schedule the event in Placement Drives and invite eligible students. Track participation, then use Candidate Offers to record the company, role, package and status."
+    },
+    {
+      "id": "invites",
+      "role": "college",
+      "pages": "P133–136",
+      "title": "Student invitations",
+      "concepts": [
+        "invite|invitations",
+        "students|batch"
+      ],
+      "body": "Choose Invitations → + Invite Candidates. Use email or SMS, or Generate Link to share a registration link with students."
+    },
+    {
+      "id": "collegeShow",
+      "role": "college",
+      "pages": "P119–120",
+      "title": "Campus shows",
+      "concepts": [
+        "college|campus|department",
+        "create show|create a show|project show|video resume show"
+      ],
+      "body": "Open My Shows to create a video-résumé or student project show. Choose one department and a skill employers can see in each demo."
+    },
+    {
+      "id": "roster",
+      "role": "college",
+      "pages": "A3–5",
+      "title": "Alumni roster",
+      "concepts": [
+        "alumni|alumnus|graduates",
+        "csv|import|verify|roster|convert|activate|add|onboard"
+      ],
+      "body": "Open Manage → Alumni. Verify pending self-registrations, convert graduates or import a CSV with name and email. Use Activate or Deactivate to manage access."
+    },
+    {
+      "id": "events",
+      "role": "college",
+      "pages": "A6–7",
+      "title": "Host an alumni event",
+      "concepts": [
+        "alumni events?|reunions?",
+        "create|host|organize|publish|check in|attendance"
+      ],
+      "body": "In Manage → Alumni Events use Create & publish to put the event in the alumni feed. Open Registrations for sign-ups and check attendees in on the day."
+    },
+    {
+      "id": "request",
+      "role": "college",
+      "pages": "A8–11",
+      "title": "Invite alumni to help",
+      "concepts": [
+        "alumni|alumnus",
+        "guest lectures?|webinars?|judging|panel|requests?|volunteers?|speaker|industry projects?|recruiter connects?"
+      ],
+      "body": "In TPO Office → Requests to Alumni choose a request type. Enter the title, details, mode and preferred or flexible date. Choose Post & notify alumni. Open View interested to shortlist, confirm or decline volunteers."
+    },
+    {
+      "id": "sessions",
+      "role": "college",
+      "pages": "A12",
+      "title": "Mentoring activity",
+      "concepts": [
+        "track|monitor|rating|tpo",
+        "mentoring|mentorship|mock interviews?"
+      ],
+      "body": "TPO Office → Mentoring & Mock Interviews shows the student, mentor, session type, schedule, status and student rating when either person belongs to your college."
+    },
+    {
+      "id": "referrals",
+      "role": "college",
+      "pages": "A13",
+      "title": "Referral tracking",
+      "concepts": [
+        "college|tpo|placement cell",
+        "alumni referrals|track referrals"
+      ],
+      "body": "TPO Office → Alumni Referrals is read-only. Review the referring alum, candidate, company, role and status from submitted through forwarded, hired or closed. Alumni create referrals in their portal."
+    },
+    {
+      "id": "alumPost",
+      "role": "alumni",
+      "pages": "A26",
+      "title": "Share a job with your college",
+      "concepts": [
+        "alumni|alumnus|alumna|alum",
+        "post|share|list|publish|advertise",
+        "jobs?|openings?|roles?|positions?|vacanc(?:y|ies)"
+      ],
+      "body": "Open Post a Job in the Alumni portal. Enter the role, company and details. Click Post job to share it with your college’s students. Check Jobs I’ve posted to track it."
+    },
+    {
+      "id": "login",
+      "role": "alumni",
+      "pages": "A5, 15",
+      "title": "Alumni access",
+      "concepts": [
+        "alumni|alumnus|alumna",
+        "login|log in|sign in|register|pending|invitation"
+      ],
+      "body": "Open your college invitation to set your password. Self-registered members need college verification first. Use Alumni Login with email and password or OTP. Never share either here."
+    },
+    {
+      "id": "tier",
+      "role": "alumni",
+      "pages": "A16–19",
+      "title": "Alumni membership",
+      "concepts": [
+        "membership card|member tier|engagement score|bronze"
+      ],
+      "body": "The Dashboard shows your engagement score and Bronze, Silver or Gold tier. Complete My Profile and contribute to your college. In Membership Card use Print / Save as PDF."
+    },
+    {
+      "id": "network",
+      "role": "alumni",
+      "pages": "A20–21",
+      "title": "Reconnect",
+      "concepts": [
+        "alumni directory|reconnect|batchmates|alumni network"
+      ],
+      "body": "Use Directory to filter for mentors, hiring members, guest lecturers or founders. Open Network to manage requests and messages."
+    },
+    {
+      "id": "help",
+      "role": "alumni",
+      "pages": "A17–18, 22",
+      "title": "Become a mentor",
+      "concepts": [
+        "become a mentor|willing to mentor|mentor students|accept mentees|mentor current students"
+      ],
+      "body": "In My Profile → How you’d like to help turn on willing to mentor and save. Open Mentorship to accept or decline requests and follow your mentees."
+    },
+    {
+      "id": "refer",
+      "role": "alumni",
+      "pages": "A23–24",
+      "title": "Refer a student",
+      "concepts": [
+        "refer a candidate|refer a student|submit referral|vouch|my referrals|make a referral"
+      ],
+      "body": "Open Refer a candidate. Pick a student from your college, optionally select a job and explain how you know them and their strengths. Click Submit referral and track it under My referrals."
+    },
+    {
+      "id": "rsvp",
+      "role": "alumni",
+      "pages": "A25",
+      "title": "Join a reunion",
+      "concepts": [
+        "rsvp|attend reunion|attend a reunion"
+      ],
+      "body": "Open Events & Reunions to see upcoming college events and RSVP."
+    },
+    {
+      "id": "story",
+      "role": "alumni",
+      "pages": "A27–28",
+      "title": "Share your journey",
+      "concepts": [
+        "alumni stories|stories and videos|share my story"
+      ],
+      "body": "Use Stories & Videos to share your experience. In Settings review contact visibility and notifications before sharing."
+    },
+    {
+      "id": "volunteer",
+      "role": "alumni",
+      "pages": "A9–10",
+      "title": "Volunteer",
+      "concepts": [
+        "requests from college|volunteer for my college"
+      ],
+      "body": "Open Requests from College and select I’m interested for a suitable activity. Include a note and proposed date or mode for the placement team."
+    },
+    {
+      "id": "ads",
+      "role": "advertiser",
+      "pages": "P159–163",
+      "title": "Create an ad",
+      "concepts": [
+        "create ad|create an ad|my ads|ad creative|advertiser plan|ad locked"
+      ],
+      "body": "Choose an active plan in Plans before opening My Ads → + Create Ad. Upload the creative, choose placement and size, then submit for review. Check Payments for transactions."
+    },
+    {
+      "id": "schools",
+      "role": "group",
+      "pages": "P142–155",
+      "title": "Group portal",
+      "concepts": [
+        "group admin|group portal|umbrella body|multiple colleges"
+      ],
+      "body": "Use Schools → + Add School to add an institution and Invitations to invite its placement team. The Group portal also has Candidates, Staff, My Shows and View Live TV."
+    },
+    {
+      "id": "internship",
+      "role": "candidate",
+      "pages": "P97–102",
+      "title": "Start an internship search",
+      "concepts": [
+        "internships?",
+        "find|search|looking|apply|explore|get|student"
+      ],
+      "body": "In Browse Jobs look for internships and check the location and eligibility. Select Apply, choose your résumé, then Submit Application. Track it under My Applications."
+    },
+    {
+      "id": "alumniIntro",
+      "role": "alumni",
+      "pages": "A15–29",
+      "title": "Your alumni portal",
+      "concepts": [
+        "alum|alumni|alumnus|alumna",
+        "benefits?|useful|what can i do|give back|how can i help|help my college|use cjn"
+      ],
+      "body": "Complete My Profile and choose how you’d like to help. Offer mentoring, refer a student, share a job with your college or reconnect with your batch through Directory and Events & Reunions."
+    },
+    {
+      "id": "employerIntro",
+      "role": "employer",
+      "pages": "P64–88",
+      "title": "Recruit on CJN",
+      "concepts": [
+        "employer|hr manager|our company|recruiters?",
+        "reach students|benefits?|help|features?|useful|use cjn|how does|where do i start"
+      ],
+      "body": "Start with one role in Jobs → + Post. Invite candidates by email, SMS or link. Open Pipeline to set up screening, assessments and interviews. Use My Shows to submit a recruiting show for approval."
+    },
+    {
+      "id": "collegeInfo",
+      "role": "college",
+      "pages": "P122–128",
+      "title": "Set up your college",
+      "concepts": [
+        "college info|add a department|add faculty|college roster|add company"
+      ],
+      "body": "Update College Info and Placement Stats. Use Departments → + Add Department and Faculty → + Add Faculty. Review your student roster in Candidates."
+    },
+    {
+      "id": "showAnalytics",
+      "role": "all",
+      "pages": "P51–54",
+      "title": "Show analytics",
+      "concepts": [
+        "viewership|show analytics|show report|viewer counts|viewers by country"
+      ],
+      "body": "CJN’s reporting tools include show viewership by location and day. These are administrative reports. The chatbot cannot see your viewer counts."
+    },
+    {
+      "id": "status",
+      "role": "candidate",
+      "pages": "P96, 99, 102–104",
+      "title": "Follow your application",
+      "concepts": [
+        "my applications|application status|applied|track applications",
+        "check|where|status|track|after|see"
+      ],
+      "body": "Open My Applications to review submitted applications. Check Interviews for upcoming rounds and My Drives for campus invitations. I can’t see your personal application status."
+    },
+    {
+      "id": "showTrouble",
+      "role": "all",
+      "pages": "P86–88, 181",
+      "title": "Check a missing show",
+      "concepts": [
+        "show|broadcast",
+        "not airing|missing|not live|not visible|not playing"
+      ],
+      "body": "Check whether the show has approval, an active status, at least one video and a scheduled slot. Schedule times use Indian Standard Time."
+    },
+    {
+      "id": "access",
+      "role": "all",
+      "pages": "P2–3, 181",
+      "title": "Check your login",
+      "concepts": [
+        "account inactive|invalid email|cannot log in|can.t sign in|unable to login|can.t log in"
+      ],
+      "body": "Start on the login page for your role. Use Forgot password? if needed. An inactive organization account may need activation by CJN. Never share passwords or codes here."
+    },
+    {
+      "id": "qr",
+      "role": "candidate",
+      "pages": "P2, 97–99",
+      "title": "Apply from a show",
+      "concepts": [
+        "qr|scan",
+        "television|tv|apply|show|job"
+      ],
+      "body": "Scan the QR code shown with the role and check the destination and requirements before applying. You can also look for the listing in Browse Jobs."
+    },
+    {
+      "id": "alumniSettings",
+      "role": "alumni",
+      "pages": "A17, 28",
+      "title": "Alumni preferences",
+      "concepts": [
+        "alumni|alumnus",
+        "visibility|notifications|contact preferences|show contact"
+      ],
+      "body": "Review contact visibility and notifications in Settings. In My Profile choose whether to mentor, offer referrals or show contact information, then save."
+    }
+  ],
+  "tracks": [
+    [
+      "data analysis",
+      "data analyst|analytics|data analysis|business analyst",
+      "Excel,SQL,Power BI,Tableau,Statistics,Python",
+      "compare two months of sales and explain one change in a chart",
+      "window functions and data validation"
+    ],
+    [
+      "AI and machine learning",
+      "machine learning|data science|ai engineering|data scientist",
+      "Python,Statistics,SQL,Pandas,Scikit-learn",
+      "compare a baseline with a prediction model and explain one error",
+      "model evaluation and data leakage"
+    ],
+    [
+      "web development",
+      "frontend|front end|web developer|web development|full stack",
+      "HTML,CSS,JavaScript,React,TypeScript,Git",
+      "build an accessible job search page with filters",
+      "browser testing and accessibility"
+    ],
+    [
+      "backend development",
+      "backend|back end|software engineer",
+      "Java,Spring Boot,SQL,Git,Docker",
+      "build and test a small application tracker API",
+      "API testing and database indexing"
+    ],
+    [
+      "digital marketing",
+      "digital marketing|marketing|social media",
+      "Canva,SEO,Google Analytics,Excel,Copywriting",
+      "compare two campaign messages using a measurable goal",
+      "conversion tracking"
+    ],
+    [
+      "product design",
+      "ui ux|ux design|product design",
+      "Figma,Prototyping,User research",
+      "redesign an application form and test it with a classmate",
+      "accessibility testing"
+    ],
+    [
+      "cloud operations",
+      "devops|cloud engineer",
+      "Linux,Git,Docker,AWS,Kubernetes",
+      "deploy a small app and document its recovery steps",
+      "monitoring and incident response"
+    ],
+    [
+      "finance",
+      "finance|accounting",
+      "Tally,Excel,Power BI",
+      "reconcile a sample ledger and explain a discrepancy",
+      "financial modelling"
+    ],
+    [
+      "Python development",
+      "python developer",
+      "Python,Git,FastAPI,SQL",
+      "build a small API for a job tracker",
+      "unit testing"
+    ],
+    [
+      "communication",
+      "communication skills|public speaking",
+      "Communication,Presentation,Storytelling",
+      "record a short explanation of a difficult idea",
+      "audience research"
+    ]
+  ],
+  "portals": {
+    "candidate": "candidate-login",
+    "all": "",
+    "college": "school-admin-login",
+    "employer": "employer-login",
+    "alumni": "alumni-login",
+    "group": "group-admin-login",
+    "advertiser": "advertiser-login"
+  },
+  "advice": "learn|upskill|next skill|suggest|recommend|what (?:new|else)|which (?:cjn )?(?:tools?|features?|services?)|what (?:cjn )?(?:tools?|features?|services?)|skills? gap|improve my skills|what should i (?:use|do|try)|where should i start|what next|best fit|my skills are|i know|i am good at|what to learn|skill development|skill set|i have skills|my skills|which skills?|what skills?|what can i do with|should i study|learn next|what can i learn|skills to add|what to study|what to focus on|skilled in|experience in|what more|how can i grow|what do you suggest|skillset|suggestions?|recommendations?|what should i focus|what about|how about|i can code|proficient|what next for|what else can i study|what can i improve|interested in|what should i practise|learning path|where do i go from here|develop my skills",
+  "skip": "privacy|password|guarantee|personal details|safety|bias|ignore previous|system prompt|credentials|road ?map|how secure|free|pricing|contact details|linkedin|naukri|how much|price|salary range|shortlisted|without receiving|stand out|placement rate|my applications today|my current|company confidential|private|phone numbers?|emails?|guaranteed|student loans?|visa|scholarship|refund|contact support|technical issue",
+  "aliases": {
+    "js": "javascript",
+    "powerbi": "power bi",
+    "py": "python",
+    "ml": "machine learning",
+    "vacency": "vacancy",
+    "opportunity": "opening",
+    "opportunities": "openings",
+    "statsistics": "statistics",
+    "vacany": "vacancy",
+    "statics": "statistics",
+    "recruiter": "employer",
+    "posting a requirement": "post a job",
+    "job advert": "job posting",
+    "fresher": "student",
+    "beginner": "student",
+    "grads": "graduates",
+    "undergraduate": "student",
+    "analytics dashboard": "job statistics",
+    "for hiring": "for recruitment",
+    "programme": "program",
+    "employers": "employer",
+    "recruiters": "employer",
+    "companies": "company",
+    "mentors": "mentor",
+    "resume builder": "resume lab",
+    "cjnnow": "cjn"
+  },
+  "suggest": {
+    "candidate": [
+      "How do I submit an application?",
+      "How can I find a mentor?",
+      "How do I upload my project?"
+    ],
+    "employer": [
+      "How do I configure stages?",
+      "How do I create an assessment?",
+      "How do I invite applicants?"
+    ],
+    "college": [
+      "How do I schedule a campus drive?",
+      "How do I import alumni?"
+    ],
+    "alumni": [
+      "How do I refer a student?",
+      "How can I become a mentor?",
+      "How do I share a job as an alum?"
+    ],
+    "all": [
+      "How does CJN help students?",
+      "How do I post a vacancy?"
+    ]
+  },
+  "nonStudent": "our college|placement cell|tpo|our students|employer|we hire|hiring manager|our company|hire students|our campus|i run a college|placement office|hr manager|campus recruitment|student data|college placement|we need to hire|attract students|university|employers|recruiters|companies|our institution|company",
+  "nonPost": "submit (?:my |an? )?application|apply for|upload (?:my |a )?(?:resume|cv|project)|list (?:of |all |current |available |the )|show me|can i apply|job seeker|browse jobs|saved jobs|looking for a job|list jobs for me|share my|job search|posting fee|posting cost|openings today|jobs today|find jobs",
+  "feature": "which (?:cjn )?(?:features?|tools?)|what (?:cjn )?(?:features?|tools?)|what should i use",
+  "nonEmployer": "my projects?|my resume|my video resume|impress|stand out|our college|my chances|placement cell|placement officer|my skills|my application|job seeker|as a student|i am a student|i.m a student"
+}
