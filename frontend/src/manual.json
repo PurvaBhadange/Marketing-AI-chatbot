@@ -1,6 +1,42 @@
 {
   "cards": [
     {
+      "id": "outreach",
+      "role": "college",
+      "pages": "P122, 138–139",
+      "title": "Invite an employer to your campus",
+      "concepts": [
+        "employer|company|hr|hiring (?:team|manager|partners?)|industry partners?|recruiters?|them",
+        "interact|reach out|contact|approach|connect|invite|write|draft|message|email|say|talk|speak|communicate|follow up|ask them|send them|pitch|engage|interaction|outreach|collaborate|liaise|coordinate|approaching|connecting|contacting|inviting|help|what (?:should|can|do) (?:i|we) (?:say|send|ask|write)"
+      ],
+      "body": "In College Info → Company Records, check whether the employer is listed. Use + Add Company if needed.\nSend a short invitation through your usual work email. For example,\n“Hi [Name], I’m the TPO at [College]. Our [batch] students have experience in [skills]. Are you hiring for [role]? Could we discuss eligibility and a campus drive on [date]?”\nOnce you agree on a date, schedule it in Placement Drives and invite eligible students.",
+      "speaker": "campus"
+    },
+    {
+      "id": "draftInvite",
+      "role": "college",
+      "pages": "P138–139",
+      "title": "Sample employer email",
+      "concepts": [
+        "draft|write|sample|template|what (?:should|can|do) (?:i|we) (?:say|send|ask|write)|compose",
+        "employer|company|hr|them|message|email|invitation"
+      ],
+      "body": "Subject — Campus hiring invitation from [College]\nHello [Name], I coordinate placements at [College]. Our [batch] students have built [project] using [skills]. Would you be open to a campus drive for [role]? Please share your eligibility criteria, selection rounds and preferred dates. Could we speak for 15 minutes this week?\nRegards, [Name], Placement Office",
+      "speaker": "campus"
+    },
+    {
+      "id": "contactTpo",
+      "role": "employer",
+      "pages": "P64–88",
+      "title": "Approach a placement office",
+      "concepts": [
+        "tpo|placement (?:cell|office|officer)",
+        "contact|connect|reach|talk|interact|approach|invite"
+      ],
+      "body": "Use the college’s public placement contact to introduce your company and the role. Share eligibility, location, selection rounds and two possible dates. Ask the TPO which batches are eligible. You can prepare the listing in Jobs → + Post.",
+      "speaker": "employer"
+    },
+    {
       "id": "demo",
       "role": "employer",
       "pages": "Web demo",
@@ -743,5 +779,9 @@
   "nonStudent": "our college|placement cell|tpo|our students|employer|we hire|hiring manager|our company|hire students|our campus|i run a college|placement office|hr manager|campus recruitment|student data|college placement|we need to hire|attract students|university|employers|recruiters|companies|our institution|company",
   "nonPost": "submit (?:my |an? )?application|apply for|upload (?:my |a )?(?:resume|cv|project)|list (?:of |all |current |available |the )|show me|can i apply|job seeker|browse jobs|saved jobs|looking for a job|list jobs for me|share my|job search|posting fee|posting cost|openings today|jobs today|find jobs",
   "feature": "which (?:cjn )?(?:features?|tools?)|what (?:cjn )?(?:features?|tools?)|what should i use",
-  "nonEmployer": "my projects?|my resume|my video resume|impress|stand out|our college|my chances|placement cell|placement officer|my skills|my application|job seeker|as a student|i am a student|i.m a student"
+  "nonEmployer": "my projects?|my resume|my video resume|impress|stand out|our college|my chances|placement cell|placement officer|my skills|my application|job seeker|as a student|i am a student|i.m a student",
+  "campusSpeaker": "tpos?|placement (?:cell|office|officer|coordinator|head|team)|training (?:and|&) placement officer|our (?:college|university|students|campus|institute)|as a college",
+  "otherSpeaker": "(?:i am|i.m|as|we are|we.re) (?:an? |the )?(?:employer|hr|student|candidate|job seeker|hiring manager|alumnus)|our company|my company|we (?:want to |need to |are )?(?:hire|recruit|hiring)|my (?:resume|application|skills)",
+  "campusFollow": "interact|reach out|contact|approach|connect|invite|write|draft|message|email|say|talk|speak|communicate|follow up|ask them|send them|pitch",
+  "employerSpeaker": "(?:i am|i.m|as|we are|we.re) (?:an? |the )?(?:employer|hr|hiring manager)|our company|my company|we (?:want to |need to |are )?(?:hire|recruit|hiring)"
 }

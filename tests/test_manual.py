@@ -80,3 +80,19 @@ async def test_public_form_api_destinations():
             response = await client.post("/api/chat", json={"message": message})
             assert response.status_code == 200
             assert response.json()["cta"]["destination"].endswith("/" + path), message
+
+
+async def test_tpo_outreach_conversation():
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        session = None
+        for question, term, path in [
+            ("I am The TPO I have to interact with employer can you help me with that", "Company Records", "school-admin-login"),
+            ("Draft an employer email", "Subject", "school-admin-login"),
+            ("I am an employer and want to contact the TPO", "placement contact", "employer-login"),
+        ]:
+            response = await client.post("/api/chat", json={"message": question, "session_id": session})
+            assert response.status_code == 200
+            data = response.json()
+            session = data["session_id"]
+            assert term in data["answer"], data["answer"]
+            assert data["cta"]["destination"].endswith("/" + path)

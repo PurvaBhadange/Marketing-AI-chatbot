@@ -125,16 +125,44 @@ def channel_guide(q):
     }
 
 
+CAMPUS = pattern(DATA["campusSpeaker"])
+EMPLOYER = pattern(DATA["employerSpeaker"])
+OTHER = pattern(DATA["otherSpeaker"])
+FOLLOW = pattern(DATA["campusFollow"])
+
+
+def campus_context(q, history):
+    if OTHER.search(q):
+        return False
+    if CAMPUS.search(q):
+        return True
+    if FOLLOW.search(q):
+        for turn in reversed(history[-6:]):
+            if turn["role"] != "user":
+                continue
+            previous = normalize(turn["content"])
+            if OTHER.search(previous):
+                return False
+            if CAMPUS.search(previous):
+                return True
+    return False
+
+
 def lookup(query, history, *, semantic=False):
-    q = normalize(query)
+    q = re.sub(r"\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b", r"\1 \2message", normalize(query))
     if SKIP.search(q):
         return
     if guide := channel_guide(q):
         return guide
-    tip = guidance(q, history)
+    campus = campus_context(q, history or [])
+    tip = None if campus else guidance(q, history)
+    speaker = "campus" if campus else "employer" if EMPLOYER.search(q) else ""
     matches = [c for c, tests in RULES if all(t.search(q) for t in tests)]
     ids = {c["id"] for c in matches}
-    exclude = set()
+    exclude = {c["id"] for c in CARDS if (campus and c["role"] == "employer")
+               or c.get("speaker", speaker) != speaker}
+    if "draftInvite" in ids:
+        exclude.add("outreach")
     if pattern(DATA["nonEmployer"]).search(q):
         exclude.add("employerIntro")
     if pattern(DATA["nonStudent"]).search(q):
@@ -162,6 +190,7 @@ def lookup(query, history, *, semantic=False):
         "retrieved_ids": ["manual:" + ref for ref in refs],
         "sources": ["https://cjnnow.com/" + DATA["portals"][destination]],
         "cta_id": "portal_" + destination, "cta_label": label,
-        "bridge": "", "follow_up_chips": DATA["suggest"].get(role, []),
+        "bridge": "", "follow_up_chips": (["Draft an employer email", "How do I schedule a campus drive?"]
+                            if any(c["id"] == "outreach" for c in matches) else DATA["suggest"].get(role, [])),
         "guardrail_triggered": None, "evidence": refs,
     }

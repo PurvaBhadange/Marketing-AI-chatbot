@@ -10,6 +10,24 @@ const nonEmployer=pattern(data.nonEmployer)
 const nonPost=pattern(data.nonPost)
 const feature=pattern(data.feature)
 const advice = pattern(data.advice)
+const campusSpeaker=pattern(data.campusSpeaker)
+const employerSpeaker=pattern(data.employerSpeaker)
+const otherSpeaker=pattern(data.otherSpeaker)
+const campusFollow=pattern(data.campusFollow)
+
+// Only carry a college role into outreach follow-ups. A new speaker takes precedence.
+function campusContext(q,history){
+  if(otherSpeaker.test(q))return false
+  if(campusSpeaker.test(q))return true
+  if(!campusFollow.test(q))return false
+  for(const turn of history.slice(-6).reverse()){
+    if(turn.sender!=='user')continue
+    const previous=normalize(turn.content)
+    if(otherSpeaker.test(previous))return false
+    if(campusSpeaker.test(previous))return true
+  }
+  return false
+}
 const skip = pattern(data.skip)
 const tracks = data.tracks.map(([name,goal,skills,example,advanced])=>({
   name, goal:pattern(goal), skills:skills.split(','), example, advanced
@@ -61,17 +79,20 @@ function passage(q){
 }
 
 export function manualReply(text,history=[]){
-  const q=normalize(text)
+  const q=normalize(text).replace(/\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b/g,'$1 $2message')
   if(skip.test(q)||/hire [0-9]+|recruitment costs/.test(q)||/what is cjn.*who|how many .*right now|track.*application status/.test(q))return
-  const tip=recommendation(q,history)
-  let hits=concepts.filter(c=>c.tests.every(re=>re.test(q)))
+  const campus=campusContext(q,history)
+  const tip=!campus&&recommendation(q,history)
+  const speaker=campus?'campus':employerSpeaker.test(q)?'employer':''
+  let hits=concepts.filter(c=>(!campus||c.role!=='employer')&&(!c.speaker||c.speaker===speaker)&&c.tests.every(re=>re.test(q)))
+  if(hits.some(c=>c.id==='draftInvite'))hits=hits.filter(c=>c.id!=='outreach')
   const alumni=hits.some(c=>c.id==='alumPost')
   hits=hits.filter(c=>!(c.id==='employerIntro'&&nonEmployer.test(q))&&!(c.id==='student'&&nonStudent.test(q))&&!(c.id==='post'&&(nonPost.test(q)||alumni)))
   if(hits.length>1)hits=hits.filter(c=>!['employerIntro','alumniIntro'].includes(c.id))
   if(hits.length>1||tip)hits=hits.filter(c=>c.id!=='student')
   if(!hits.length&&!tip){
     const extra=passage(q)
-    if(!extra||extra.id==='employerIntro'&&nonEmployer.test(q)||extra.id==='post'&&nonPost.test(q)||extra.id==='student'&&nonStudent.test(q))return
+    if(!extra||extra.speaker&&extra.speaker!==speaker||campus&&extra.role==="employer"||extra.id==='employerIntro'&&nonEmployer.test(q)||extra.id==='post'&&nonPost.test(q)||extra.id==='student'&&nonStudent.test(q))return
     hits=[extra]
   }
   const role=hits.find(c=>c.role!=='all')?.role||(tip?'candidate':'all')
@@ -84,7 +105,7 @@ export function manualReply(text,history=[]){
   return {sender:'assistant',lang:'en',content:sections.join('\n'),audience:role,
     evidence:refs,explored:hits.map(c=>c.id),
     cta:{url,label:action?.label||(role==='all'?'Explore CJN':'Open '+role+' portal')},
-    follow_up_chips:(data.suggest[role]||[]).filter(chip=>!hits.some(c=>c.tests.every(re=>re.test(normalize(chip)))))}
+    follow_up_chips:hits.some(c=>c.id==='outreach')?['Draft an employer email','How do I schedule a campus drive?']:(data.suggest[role]||[]).filter(chip=>!hits.some(c=>c.tests.every(re=>re.test(normalize(chip)))))}
 }
 
 // Keep the exact English menu labels visible when guiding a translated visit.
