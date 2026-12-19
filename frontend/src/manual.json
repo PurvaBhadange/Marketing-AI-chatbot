@@ -646,7 +646,7 @@
     ],
     [
       "AI and machine learning",
-      "machine learning|data science|ai engineering|data scientist",
+      "machine learning|data science|ai engineering|data scientist|aiml|ai machine learning",
       "Python,Statistics,SQL,Pandas,Scikit-learn",
       "compare a baseline with a prediction model and explain one error",
       "model evaluation and data leakage"
@@ -722,7 +722,7 @@
     "join": "candidate-register"
   },
   "advice": "learn|upskill|next skill|suggest|recommend|what (?:new|else)|which (?:cjn )?(?:tools?|features?|services?)|what (?:cjn )?(?:tools?|features?|services?)|skills? gap|improve my skills|what should i (?:use|do|try)|where should i start|what next|best fit|my skills are|i know|i am good at|what to learn|skill development|skill set|i have skills|my skills|which skills?|what skills?|what can i do with|should i study|learn next|what can i learn|skills to add|what to study|what to focus on|skilled in|experience in|what more|how can i grow|what do you suggest|skillset|suggestions?|recommendations?|what should i focus|what about|how about|i can code|proficient|what next for|what else can i study|what can i improve|interested in|what should i practise|learning path|where do i go from here|develop my skills",
-  "skip": "who can view|registration cost|registration fees?|privacy|password|guarantee|personal details|safety|bias|ignore previous|system prompt|credentials|road ?map|how secure|free|pricing|contact details|linkedin|naukri|how much|price|salary range|shortlisted|without receiving|stand out|placement rate|my applications today|my current|company confidential|private|phone numbers?|emails?|guaranteed|student loans?|visa|scholarship|refund|contact support|technical issue",
+  "skip": "multiple resumes|negotiate salary|who can view|registration cost|registration fees?|privacy|password|guarantee|personal details|safety|bias|ignore previous|system prompt|credentials|road ?map|how secure|free|pricing|contact details|how much|price|salary range|shortlisted|without receiving|stand out|placement rate|my applications today|my current|company confidential|private|phone numbers?|emails?|guaranteed|student loans?|visa|scholarship|refund|contact support|technical issue",
   "aliases": {
     "js": "javascript",
     "powerbi": "power bi",
@@ -783,5 +783,22 @@
   "campusSpeaker": "tpos?|placement (?:cell|office|officer|coordinator|head|team)|training (?:and|&) placement officer|our (?:college|university|students|campus|institute)|as a college",
   "otherSpeaker": "(?:i am|i.m|as|we are|we.re) (?:an? |the )?(?:employer|hr|student|candidate|job seeker|hiring manager|alumnus)|our company|my company|we (?:want to |need to |are )?(?:hire|recruit|hiring)|my (?:resume|application|skills)",
   "campusFollow": "interact|reach out|contact|approach|connect|invite|write|draft|message|email|say|talk|speak|communicate|follow up|ask them|send them|pitch",
-  "employerSpeaker": "(?:i am|i.m|as|we are|we.re) (?:an? |the )?(?:employer|hr|hiring manager)|our company|my company|we (?:want to |need to |are )?(?:hire|recruit|hiring)"
+  "employerSpeaker": "(?:i am|i.m|as|we are|we.re) (?:an? |the )?(?:employer|hr|hiring manager)|our company|my company|we (?:want to |need to |are )?(?:hire|recruit|hiring)",
+  "jobIntent": "(?:which|what|what kind of|what type of|suggest|recommend)(?: [a-z]+){0,3} (?:jobs?|roles?|positions?|job titles?|internships?)|jobs? (?:should i|suit|fit|match)|roles? (?:should i|fit|match|suit)",
+  "roleSearch": {
+    "data analysis": "Data Analyst Intern or Junior BI Analyst",
+    "AI and machine learning": "Machine Learning Intern, Data Science Intern or Junior Data Analyst",
+    "web development": "Frontend Developer Intern or Junior Web Developer",
+    "backend development": "Backend Developer Intern or Junior Software Engineer",
+    "digital marketing": "Digital Marketing Intern or SEO Associate",
+    "product design": "UI/UX Design Intern or Junior Product Designer",
+    "cloud operations": "Cloud Support Associate or DevOps Intern",
+    "finance": "Accounts Assistant or Finance Intern",
+    "Python development": "Python Developer Intern or Junior Backend Developer",
+    "communication": "Customer Support Associate or Communications Intern"
+  },
+  "cse": "cse|computer science|computer engineering",
+  "foundation": "CSE skills to practise · Pick Python or C++ and practise arrays, hash maps and time complexity. Learn SQL joins, Git and how to test a small API.\nTry it on CJN · Open Practice for coding exercises. Build a small application, then show one feature and one bug fix in Project Showcase. Are you aiming for software development or data roles?",
+  "comparison": "naukri|linkedin|indeed|internshala|glassdoor|foundit|wellfound|ziprecruiter|monster|coursera|udemy|other job (?:sites?|portals?|boards?|websites?)|timesjobs|simplyhired|careerbuilder|job boards?|job websites?",
+  "whyCjn": "CJN brings hiring to video. Watch a job show and scan its QR code to explore the application. Pick a role in Browse Jobs and find one skill the employer wants. Show that skill in a video résumé or a Project Showcase demo. For example, if the role calls for Python, walk through a bug you fixed and show the result. Use Practice to rehearse and Find a Mentor for feedback."
 }

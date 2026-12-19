@@ -10,6 +10,8 @@ const nonEmployer=pattern(data.nonEmployer)
 const nonPost=pattern(data.nonPost)
 const feature=pattern(data.feature)
 const advice = pattern(data.advice)
+const jobIntent = pattern(data.jobIntent)
+const cse = pattern(data.cse)
 const campusSpeaker=pattern(data.campusSpeaker)
 const employerSpeaker=pattern(data.employerSpeaker)
 const otherSpeaker=pattern(data.otherSpeaker)
@@ -28,13 +30,13 @@ function campusContext(q,history){
   }
   return false
 }
-const skip = pattern(data.skip)
+const skip = pattern(data.skip+"|"+data.comparison)
 const tracks = data.tracks.map(([name,goal,skills,example,advanced])=>({
   name, goal:pattern(goal), skills:skills.split(','), example, advanced
 }))
 
 function recommendation(q,history){
-  if(!advice.test(q)||nonStudent.test(q)||/employer|our college|hiring manager|remember|what are my skills/.test(q))return
+  if((!advice.test(q)&&!jobIntent.test(q))||nonStudent.test(q)||/employer|our college|hiring manager|remember|what are my skills/.test(q))return
   const turns = history.filter(m=>m.sender==='user').slice(-5).reverse().map(m=>normalize(m.content))
   const explicit = tracks.some(t=>t.goal.test(q)||t.skills.some(s=>pattern(s).test(q)))
   const recent=turns.find(t=>!/our college|employer|hiring manager/.test(t)&&
@@ -46,6 +48,7 @@ function recommendation(q,history){
     return {...track,known,score}
   }).sort((a,b)=>b.score-a.score)
   const best=scored[0]
+  if(!best.score&&cse.test(q))return data.foundation
   if(!best.score){
     if(!/skill|which feature|what feature|learn|upskill|study/.test(q)||/student|candidate|fresher/.test(q))return
     return 'Choose a direction · What role interests you, and which two skills do you already use? In Browse Jobs, compare two roles and look for a requirement they share.'
@@ -56,6 +59,7 @@ function recommendation(q,history){
   }
   const step=next.slice(0,2).join(' and ')||best.advanced
   return [
+    jobIntent.test(q)?'Search in CJN Browse Jobs · Try '+data.roleSearch[best.name]+'. Check eligibility on each listing.':
     'One direction · '+(best.known.length?'With '+best.known.join(', ')+', try ':'Explore ')+best.name+'.',
     'Learn next · '+step+'. Check two listings in Browse Jobs to see which skill matters most for your target role.',
     'Try it · As a small project, '+best.example+'. Add a demo in My Projects, then use Find a Mentor to ask what would make it stronger.'

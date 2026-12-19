@@ -53,13 +53,15 @@ def test_wording_filter_and_verifier_rules():
         assert not passed, f"Expected failure for: {txt}"
         assert prefix in reason
 
-    # Competitor brand IS allowed if user named it
+    # A visitor naming a competitor does not authorize a referral.
     ok_comp, _ = verify_grounding(
         "CJN is not like Naukri because CJN works through video shows.",
         ctx,
         user_query="Is CJN like Naukri?",
     )
-    assert ok_comp
+    assert not ok_comp
+    for referral in ["Use Indeed for leads.", "Try other job websites.", "Apply on Glassdoor."]:
+        assert not verify_grounding(referral, ctx, user_query=referral)[0]
 
 
 @pytest.mark.asyncio

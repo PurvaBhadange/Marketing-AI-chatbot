@@ -3,7 +3,7 @@ import {discover} from '../src/discovery.js'
 
 const cases=[
   ['What is CJN, how does it work, who can use it, and why should I choose it when I already use LinkedIn, Naukri and Indeed?',
-    ['Continuous Job Network','QR code','job seekers','employers','colleges','LinkedIn','Project Showcase'],'live'],
+    ['Continuous Job Network','QR code','job seekers','employers','colleges','Browse Jobs','Project Showcase'],'live'],
   ["I'm a final-year AI engineering student with Python and SQL skills, no internship experience and weak communication skills. I have 30 days before graduation. Can you create a personalized career roadmap and recommend relevant CJN features?",
     ['AI roles','Python + SQL','30-day roadmap','Find a Mentor','Day 23–30'],'candidate-login'],
   ["I've applied to 50 companies without receiving any interview calls. How can Resume Lab, AI Video Resume, Talent Parade and Project Showcase help me stand out to recruiters?",

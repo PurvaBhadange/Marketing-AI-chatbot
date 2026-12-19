@@ -19,6 +19,8 @@ RULES = [(c, [pattern(s) for s in c["concepts"]]) for c in CARDS]
 ALIASES = pattern("|".join(DATA["aliases"]))
 SKIP = pattern(DATA["skip"])
 ADVICE = pattern(DATA["advice"])
+JOB_INTENT = pattern(DATA["jobIntent"])
+COMPARISON = pattern(DATA["comparison"])
 
 
 def normalize(text):
@@ -27,7 +29,7 @@ def normalize(text):
 
 
 def guidance(q, history):
-    if not ADVICE.search(q) or pattern(DATA["nonStudent"]).search(q) or re.search("employer|our college|hiring manager|remember|what are my skills", q):
+    if not (ADVICE.search(q) or JOB_INTENT.search(q)) or pattern(DATA["nonStudent"]).search(q) or re.search("employer|our college|hiring manager|remember|what are my skills", q):
         return
     turns = [normalize(m["content"]) for m in history if m["role"] == "user"][-5:]
     profile = q
@@ -49,10 +51,15 @@ def guidance(q, history):
         best = score
         step = " and ".join([s for s in skills if s not in known][:2]) or advanced
         start = "With " + ", ".join(known) + ", try " if known else "Explore "
-        result = (f"One direction · {start}{name}.\nLearn next · {step}. Compare two listings in Browse Jobs to check demand."
+        lead = f"One direction · {start}{name}."
+        if JOB_INTENT.search(q):
+            lead = f"Search in CJN Browse Jobs · Try {DATA['roleSearch'][name]}. Check eligibility on each listing."
+        result = (f"{lead}\nLearn next · {step}. Compare two listings in Browse Jobs to check demand."
                   f"\nTry it · As a small project, {example}. Add a demo in My Projects and use Find a Mentor for feedback.")
     if result and pattern(DATA["feature"]).search(q) and not re.search("learn|upskill|new skill", q):
         return result.split("\n")[0] + "\n" + result.split("\n")[-1] + " Approved projects appear in Project Showcase."
+    if not result and pattern(DATA["cse"]).search(q):
+        return DATA["foundation"]
     if not result and not re.search("student|candidate|fresher", q) and re.search("skill|which feature|what feature|learn|upskill|study", q):
         return "Which role interests you, and which two skills do you already use? Compare two listings in Browse Jobs for a shared requirement."
     return result
@@ -150,6 +157,14 @@ def campus_context(q, history):
 
 def lookup(query, history, *, semantic=False):
     q = re.sub(r"\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b", r"\1 \2message", normalize(query))
+    if COMPARISON.search(q) and not SKIP.search(q):
+        return {
+            "answer": DATA["whyCjn"], "tier": "tier_manual", "card_id": "whyCjn",
+            "retrieved_ids": ["whyCjn"], "sources": ["https://cjnnow.com/live"],
+            "cta_id": "tv_guide", "cta_label": "Open CJN TV", "bridge": "",
+            "follow_up_chips": ["How do I upload my project?", "How can I find a mentor?"],
+            "guardrail_triggered": None,
+        }
     if SKIP.search(q):
         return
     if guide := channel_guide(q):

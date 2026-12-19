@@ -89,7 +89,7 @@ function buildPlan(q,days,lang,context){
     'Tailor your résumé to one opening, apply and track it in My Applications. If you get no replies, revise the first example before applying again.'
   ]
   let hook='Start with one project you can explain in under a minute. CJN lets you show a recruiter what your résumé leaves out.'
-  if(/linkedin|naukri/.test(context))hook='Keep LinkedIn or Naukri for leads. CJN adds a way to show your work on video and ask alumni for feedback before you apply.'
+
   let caveat='AI Interview is paid per session. To avoid spending, rehearse with a friend using your phone. No job or salary is guaranteed.'
   let title=days+'-day roadmap'
   if(lang==='hi'){

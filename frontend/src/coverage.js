@@ -1,3 +1,4 @@
+import data from './manual.json' with {type:'json'}
 // Audience is the person asking. An employer mentioned as a reader or a
 // college's recruiting partner is not necessarily the speaker.
 export function speaker(q,history){
@@ -14,7 +15,7 @@ const confidential=/deepfake|secur(?:e|ity)|safety|data safe|data protect|privac
 const signup=/register|registration|sign[ -]?up|create (?:my |an? )?account|how (?:do|can) i join|पंजीकरण|नोंदणी/
 const guarantees=/guarantee|assured|promises?|\blpa\b|will i (?:get hired|be hired|get a job)|हमी|गारंटी/
 const money=/\b(free|pricing|fees?|costs?|paid|charges?|price|afford|budget|how much|payment|pay for)\b|शुल्क|मुफ्त|मोफत|फ्री|पैसे/
-const comparison=/linkedin|naukri|indeed|internshala|other (?:job )?(?:sites|portals|platforms)|why (?:should .*?|use |choose |join )cjn|convince me|worth (?:it|joining)|what makes (?:you|it|cjn) different/
+const comparison=new RegExp(data.comparison+'|other (?:job )?(?:sites|portals|platforms)|why (?:should .*?|use |choose |join )cjn|convince me|worth (?:it|joining)|what makes (?:you|it|cjn) different')
 const explicitAI=/\bai[- ]?(?:mock )?interview|interview (?:with|using) ai|एआई इंटरव्यू/
 const genericInterest=/\b(cjn|platform|service|features?|registration|candidate|joining|everything|sign up)\b/
 const audienceChips={
@@ -65,7 +66,8 @@ export function compose(q,history,{role,concern,retrieve,plan}){
   if(intro&&q!=="what is cjn"){
     add('overview','CJN','Continuous Job Network is a 24/7 video channel for careers. Watch a job show and scan its QR code to see the next step, such as an application or assessment.','Try CJN TV')
     if(audiences.test(q)||overview.test(q))add('audience','Who uses it','Students and job seekers can show their work, employers can present roles, colleges can run drives, and alumni can mentor candidates.')
-    if(compare)add('difference','Why try it','Use LinkedIn, Naukri or Indeed to find a role. On CJN, show how you meet one requirement with a video résumé or a Project Showcase demo.','Show a project')
+    if(compare&&/coursera|udemy|learning|courses?/.test(q))add('learning','Use what you learned','Try a coding or aptitude exercise in Practice, then use Find a Mentor to ask for feedback on your solution.','Find a mentor')
+    if(compare)add('difference','Why try it','Pick a role in Browse Jobs and find one skill the employer wants. Show that skill in a video résumé or a Project Showcase demo. For example, if the role calls for Python, walk through a bug you fixed and show the result.','Show a project')
   }
   if(/contact (?:the )?(?:cjn|team|support)|technical issue|complaint|can.t log in/.test(q))
     add('help','Support','Open the CJN contact form and describe the page and issue. Never send a password or verification code.')

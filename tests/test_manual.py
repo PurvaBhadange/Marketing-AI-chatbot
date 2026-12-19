@@ -96,3 +96,18 @@ async def test_tpo_outreach_conversation():
             session = data["session_id"]
             assert term in data["answer"], data["answer"]
             assert data["cta"]["destination"].endswith("/" + path)
+
+
+async def test_cjn_only_career_advice():
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        for question, expected in [
+            ("Why should I use CJN when I have Naukri, Indeed and Coursera?", "Browse Jobs"),
+            ("I am a final year student of CSE what skills should I learn", "SQL"),
+            ("I know python, C++, AIML and Data science what kind of job should I search for", "Machine Learning Intern"),
+        ]:
+            response = await client.post("/api/chat", json={"message": question})
+            assert response.status_code == 200
+            result = response.json()
+            assert expected in result["answer"]
+            public = str([result["answer"], result["follow_up_chips"], result["cta"]]).lower()
+            assert not any(site in public for site in ("naukri", "linkedin", "indeed", "coursera"))
