@@ -19,7 +19,6 @@ const DEFAULT_WELCOME = {
     { id: 'btn_cand', label: "I'm a student or job seeker", path: 'candidate' },
     { id: 'btn_col', label: "I'm a college or TPO", path: 'college' },
     { id: 'btn_emp', label: "I'm an employer", path: 'employer' },
-    { id: 'btn_exp', label: 'Just exploring CJN', path: 'exploring' },
     { id: 'btn_tour', label: 'Give me a 30-second tour', path: 'tour' }
   ]
 };

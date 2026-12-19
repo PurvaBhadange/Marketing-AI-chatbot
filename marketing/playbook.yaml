@@ -58,19 +58,6 @@ opening:
         - "How can an employer reach students on CJN?"
         - "What does an employer learn from a CJN group discussion?"
         - "Can employers watch student video resumes on CJN?"
-    - label: "Just exploring CJN"
-      path: "exploring"
-      icon: "compass"
-      intro: |
-        CJN is a 24x7 TV and streaming channel where every step of hiring runs as interactive video shows.
-        How the network works:
-        - Live shows serve candidates, colleges and employers under one channel.
-        - Scan the QR code under any show to jump into assessments, training or interviews.
-        - CJN complements trainers and portals instead of acting as a plain job board or course site.
-      chips:
-        - "What is CJN?"
-        - "Is CJN a job portal?"
-        - "What shows are on CJN?"
     - label: "Give me a 30-second tour"
       path: "tour"
       icon: "compass"

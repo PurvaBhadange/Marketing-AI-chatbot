@@ -4,18 +4,18 @@ import { Globe, ChevronDown } from 'lucide-react'
 import React, { useState } from 'react'
 import guide from './guide.json'
 
-export const paths = {candidate:'cand_prepare_jobs', college:'col_placements', employer:'emp_reach_students', exploring:'cjn_what_is', tour:'cjn_tour_30s'}
+export const paths = {candidate:'cand_prepare_jobs', college:'col_placements', employer:'emp_reach_students', tour:'cjn_tour_30s'}
 const labels = {en:'English', hi:'हिंदी', mr:'मराठी'}
 const copy = {
   hi: {
     greeting: 'नमस्ते! 👋 CJN (Continuous Job Network) में आपका स्वागत है।\n\nमैं आपका CJN सहायक हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?\n\nनौकरी, इंटर्नशिप, करियर या कौशल विकास के बारे में पूछें। 😊',
-    roles: ['छात्र या नौकरी की तलाश','मैं कॉलेज से हूँ','कंपनी के लिए भर्ती','CJN को जानें','30 सेकंड में समझें'],
+    roles: ['छात्र या नौकरी की तलाश','मैं कॉलेज से हूँ','कंपनी के लिए भर्ती','30 सेकंड में समझें'],
     missing: 'मुझे CJN की जानकारी में इसका जवाब नहीं मिला। नीचे कोई विषय चुनें या cjnnow.com पर Contact खोलें।',
     placeholder: 'CJN से सवाल पूछें…', suggestions:'सुझाव', note:'CJN गाइड के जवाब इस टैब में मिलते हैं।',
   },
   mr: {
     greeting: 'नमस्कार! 👋 CJN (Continuous Job Network) मध्ये तुमचे स्वागत आहे.\n\nमी तुमचा CJN सहाय्यक आहे. आज मी तुमची कशी मदत करू शकतो?\n\nनोकरी, इंटर्नशिप, करिअर किंवा कौशल्य विकासाबद्दल विचारा. 😊',
-    roles: ['मी विद्यार्थी आहे किंवा नोकरी शोधत आहे','महाविद्यालय प्रतिनिधी','मला भरती करायची आहे','CJN जाणून घ्या','३० सेकंदांत ओळख'],
+    roles: ['मी विद्यार्थी आहे किंवा नोकरी शोधत आहे','महाविद्यालय प्रतिनिधी','मला भरती करायची आहे','३० सेकंदांत ओळख'],
     missing:'CJN च्या मार्गदर्शिकेत याचे उत्तर सापडले नाही. खालील विषय निवडा किंवा cjnnow.com वर Contact उघडा.',
     placeholder:'CJN ला प्रश्न विचारा…', suggestions:'सूचना', note:'CJN मार्गदर्शिकेतील उत्तरे या टॅबमध्ये मिळतात.',
   }
