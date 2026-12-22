@@ -14,6 +14,7 @@ def pattern(s):
     return re.compile(r"\b(?:" + s + r")\b", re.I)
 
 
+SAFE_PHRASES = [(pattern(key), value) for key, value in DATA["safePhrases"].items()]
 CARDS = DATA["cards"]
 RULES = [(c, [pattern(s) for s in c["concepts"]]) for c in CARDS]
 ALIASES = pattern("|".join(DATA["aliases"]))
@@ -157,6 +158,9 @@ def campus_context(q, history):
 
 def lookup(query, history, *, semantic=False):
     q = re.sub(r"\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b", r"\1 \2message", normalize(query))
+    q = q.rstrip("?.!")
+    for expression, replacement in SAFE_PHRASES:
+        q = expression.sub(replacement, q)
     if COMPARISON.search(q) and not SKIP.search(q):
         return {
             "answer": DATA["whyCjn"], "tier": "tier_manual", "card_id": "whyCjn",
@@ -176,8 +180,10 @@ def lookup(query, history, *, semantic=False):
     ids = {c["id"] for c in matches}
     exclude = {c["id"] for c in CARDS if (campus and c["role"] == "employer")
                or c.get("speaker", speaker) != speaker}
-    if "draftInvite" in ids:
-        exclude.add("outreach")
+    for card_id in ids - exclude:
+        exclude.update(DATA["suppress"].get(card_id, []))
+    if any(c["role"] == "group" and c["id"] not in exclude for c in matches):
+        exclude.add("school")
     if pattern(DATA["nonEmployer"]).search(q):
         exclude.add("employerIntro")
     if pattern(DATA["nonStudent"]).search(q):
@@ -190,7 +196,11 @@ def lookup(query, history, *, semantic=False):
     if len(matches) > 1 or tip:
         matches = [c for c in matches if c["id"] != "student"]
     if not matches and not tip:
-        if semantic and (extra := semantic_match(q)) and extra["id"] not in exclude:
+        subject = re.sub(r"^(?:tell me about|explain|what is|what are|how does) (?:the )?", "", q).removesuffix(" work")
+        extra = next((c for c in CARDS if normalize(c["title"]) == subject), None)
+        if not extra and semantic:
+            extra = semantic_match(q)
+        if extra and extra["id"] not in exclude:
             matches = [extra]
         else:
             return

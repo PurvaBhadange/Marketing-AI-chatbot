@@ -1,6 +1,7 @@
 import data from './manual.json' with {type:'json'}
 
 const pattern = s => new RegExp('\\b(?:'+s+')\\b','i')
+const safePhrases=Object.entries(data.safePhrases).map(([key,value])=>[new RegExp('\\b(?:'+key+')\\b','gi'),value])
 const concepts = data.cards.map(c => ({...c, tests:c.concepts.map(pattern)}))
 const aliases = pattern(Object.keys(data.aliases).join('|'))
 const normalize = s => s.toLowerCase().replace(/é/g,'e').replace(/[-/]/g,' ')
@@ -83,19 +84,22 @@ function passage(q){
 }
 
 export function manualReply(text,history=[]){
-  const q=normalize(text).replace(/\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b/g,'$1 $2message')
+  const q=safePhrases.reduce((q,[re,value])=>q.replace(re,value),normalize(text).replace(/[?!.]+$/,'')).replace(/\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b/g,'$1 $2message')
   if(skip.test(q)||/hire [0-9]+|recruitment costs/.test(q)||/what is cjn.*who|how many .*right now|track.*application status/.test(q))return
   const campus=campusContext(q,history)
   const tip=!campus&&recommendation(q,history)
   const speaker=campus?'campus':employerSpeaker.test(q)?'employer':''
   let hits=concepts.filter(c=>(!campus||c.role!=='employer')&&(!c.speaker||c.speaker===speaker)&&c.tests.every(re=>re.test(q)))
-  if(hits.some(c=>c.id==='draftInvite'))hits=hits.filter(c=>c.id!=='outreach')
+  const suppressed=new Set(hits.flatMap(c=>data.suppress[c.id]||[]))
+  if(hits.some(c=>c.role==='group'))suppressed.add('school')
+  hits=hits.filter(c=>!suppressed.has(c.id))
   const alumni=hits.some(c=>c.id==='alumPost')
   hits=hits.filter(c=>!(c.id==='employerIntro'&&nonEmployer.test(q))&&!(c.id==='student'&&nonStudent.test(q))&&!(c.id==='post'&&(nonPost.test(q)||alumni)))
   if(hits.length>1)hits=hits.filter(c=>!['employerIntro','alumniIntro'].includes(c.id))
   if(hits.length>1||tip)hits=hits.filter(c=>c.id!=='student')
   if(!hits.length&&!tip){
-    const extra=passage(q)
+    const subject=q.replace(/^(?:tell me about|explain|what is|what are|how does) (?:the )?/,'').replace(/ work$/,'')
+    const extra=concepts.find(c=>normalize(c.title)===subject)||passage(q)
     if(!extra||extra.speaker&&extra.speaker!==speaker||campus&&extra.role==="employer"||extra.id==='employerIntro'&&nonEmployer.test(q)||extra.id==='post'&&nonPost.test(q)||extra.id==='student'&&nonStudent.test(q))return
     hits=[extra]
   }

@@ -183,9 +183,9 @@
       "pages": "P70–73",
       "title": "Hiring stages",
       "concepts": [
-        "pipeline|configure stages|hiring stages|interview rounds|screening stages|add stage"
+        "pipeline|configure stages|hiring stages|interview rounds|screening stages|add stage|rename stages?|custom stage|configure stages|reorder stages?|add (?:a )?stage|remove stages?"
       ],
-      "body": "Open Jobs → Pipeline beside the role. In Configure stages, use + Add Stage, name it and choose a type. Reorder the stages to suit your process, from screening and assessments to interviews and offers."
+      "body": "Open Jobs → Pipeline beside the vacancy. Each column represents a hiring stage. To adjust the sequence of hiring stages for applicants, open Configure stages. You can add, rename, reorder or remove stages. Select + Add Stage, name it and choose Screening, Coding Assessment, Group Discussion, Communication, Interview, AI Interview, Offer or Custom. Save the flow and advance candidates as they progress."
     },
     {
       "id": "eligible",
@@ -194,7 +194,7 @@
       "title": "Eligibility",
       "concepts": [
         "eligibility|cgpa|backlogs?|branches|skill match|restrict",
-        "set|restrict|limit|filter|configure|employer|screen|college only|criteria for my job"
+        "set|restrict|limit|filter|configure|employer|screen|college only|criteria for my job|eligibility criteria|minimum|maximum"
       ],
       "body": "Use Eligibility in the job pipeline to set minimum skill match, CGPA, maximum backlogs and allowed branches. Leave unused fields blank. CJN flags mismatches before assessment. You can restrict colleges in the job form."
     },
@@ -217,7 +217,7 @@
         "assessments?|mcq|coding test",
         "create|build|new|add|set up|design|problems"
       ],
-      "body": "Open Assessments → + New Assessment. Give it a title, select the job and time limit, then choose Create & Add Problems. Add coding or multiple-choice questions."
+      "body": "Open Assessments → + New Assessment. Give it a title, select the job and time limit, then choose Create & Add Problems. Add coding or multiple-choice questions. Save at least one problem, then Activate."
     },
     {
       "id": "schedule",
@@ -260,7 +260,7 @@
       "concepts": [
         "hr staff|hr team"
       ],
-      "body": "Use HR Staff to add members of your company’s recruiting team."
+      "body": "Open HR Staff → + Add Staff in the employer portal. Enter the name, email and initial password on the official form. Tick only the menus the team member needs, then save. Never share credentials in chat."
     },
     {
       "id": "apply",
@@ -292,7 +292,7 @@
         "record|short introduction|detailed resume",
         "resume|cv|introduction"
       ],
-      "body": "Open Resume & Documents → Video Résumé → Record. Choose Short Introduction or Detailed Resume and record in the browser."
+      "body": "Open Resume & Documents → Video Résumé → Record. Choose Short Introduction or Detailed Resume and record in the browser. The webcam opens with a timer. Review the recording and save it directly in the browser without a separate app."
     },
     {
       "id": "project",
@@ -334,7 +334,7 @@
       "title": "Placement drives",
       "concepts": [
         "placement drives?|campus drives?",
-        "schedule|conduct|organize|arrange|run|set up|track"
+        "schedule|conduct|organize|arrange|run|set up|track|manage|start|organise|plan|placement drives?$"
       ],
       "body": "Schedule the event in Placement Drives and invite eligible students. Track participation, then use Candidate Offers to record the company, role, package and status."
     },
@@ -344,10 +344,10 @@
       "pages": "P133–136",
       "title": "Student invitations",
       "concepts": [
-        "invite|invitations",
-        "students|batch"
+        "invite|invitations|inviting|invite candidates",
+        "students|batch|student|candidates|class group"
       ],
-      "body": "Choose Invitations → + Invite Candidates. Use email or SMS, or Generate Link to share a registration link with students."
+      "body": "In School Admin → Candidate Invitations choose + Invite Candidates. Enter emails one per line or import CSV. Set expiry, add an optional message and send. Via SMS uses phone numbers. Generate Link creates a registration link for a class group. Students register under your college."
     },
     {
       "id": "collegeShow",
@@ -355,10 +355,10 @@
       "pages": "P119–120",
       "title": "Campus shows",
       "concepts": [
-        "college|campus|department",
-        "create show|create a show|project show|video resume show"
+        "college|campus|department|video picker|tpo",
+        "create show|create a show|project show|video resume show|video picker|showcase show|student videos|video picker"
       ],
-      "body": "Open My Shows to create a video-résumé or student project show. Choose one department and a skill employers can see in each demo."
+      "body": "Open My Shows → + Create Show. In Video Picker choose College, Department, Faculty, Candidate or Job Description. Select Candidate for student video résumés and project demos. Choose the clips, name the show, select a theme and create it."
     },
     {
       "id": "roster",
@@ -367,9 +367,9 @@
       "title": "Alumni roster",
       "concepts": [
         "alumni|alumnus|graduates",
-        "csv|import|verify|roster|convert|activate|add|onboard"
+        "csv|import|verify|roster|convert|activate|add|onboard|delete|deactivate|remove|pending|converted|graduated|imported|add manually|verification|bulk add|how .*join|four ways"
       ],
-      "body": "Open Manage → Alumni. Verify pending self-registrations, convert graduates or import a CSV with name and email. Use Activate or Deactivate to manage access."
+      "body": "In Manage → Alumni check name, batch, branch, current employer, help preferences and status. Verify pending self-registrations to allow login. Alumni can also join by invitation.\nUse + Convert graduates for a verified graduate record or Import CSV with name and email required. Batch, branch and company are optional. Imported members are verified. There is no individual add or delete form. Use Activate or Deactivate to control access."
     },
     {
       "id": "events",
@@ -378,9 +378,9 @@
       "title": "Host an alumni event",
       "concepts": [
         "alumni events?|reunions?",
-        "create|host|organize|publish|check in|attendance"
+        "create|host|organize|publish|check in|attendance|cancel|republish|re publish|registrations|capacity|publish|organise|registration|attendees|checkin|manage|schedule|publish|run|set up|plan|arrange|organize|hold|registration count"
       ],
-      "body": "In Manage → Alumni Events use Create & publish to put the event in the alumni feed. Open Registrations for sign-ups and check attendees in on the day."
+      "body": "Open Manage → Alumni Events → + New event. Enter title, type, mode, date and time, venue or online link, and capacity. Create & publish puts it in your college’s feed. Open Registrations and Check in attendees on the day. Compare registered and attended counts. Use Cancel or Re-publish as needed. CJN admins handle platform-wide events."
     },
     {
       "id": "request",
@@ -388,10 +388,10 @@
       "pages": "A8–11",
       "title": "Invite alumni to help",
       "concepts": [
-        "alumni|alumnus",
-        "guest lectures?|webinars?|judging|panel|requests?|volunteers?|speaker|industry projects?|recruiter connects?"
+        "alumni|alumnus|mock interview panel|guest lecture",
+        "guest lectures?|webinars?|judging|panel|requests?|volunteers?|speaker|industry projects?|recruiter connects?|honorarium|confirm|shortlist|flexible|ask alumni to|invite alumni to|judge|ama|curriculum|advisory|referral drive|mock interview panel|requests? to alumni|volunteered|interested alumni|guest talk|recruiter connect|judge a|recruiter connections?|mock interview panel|guest speaker"
       ],
-      "body": "In TPO Office → Requests to Alumni choose a request type. Enter the title, details, mode and preferred or flexible date. Choose Post & notify alumni. Open View interested to shortlist, confirm or decline volunteers."
+      "body": "In TPO Office → Requests to Alumni choose + New request and the type, such as Guest Lecture. Add a title and details, select online, offline, hybrid or flexible, and set a preferred or flexible date. Venue, duration, audience and an honorarium note are optional.\nPost & notify alumni alerts active alumni. Use View interested to review notes, proposed dates and modes. Shortlist, Confirm or Decline. Confirm fills the request and notifies the volunteer."
     },
     {
       "id": "sessions",
@@ -399,10 +399,10 @@
       "pages": "A12",
       "title": "Mentoring activity",
       "concepts": [
-        "track|monitor|rating|tpo",
-        "mentoring|mentorship|mock interviews?"
+        "track|monitor|rating|tpo|read only|status|filter|college|who can see",
+        "mentoring|mentorship|mock interviews?|mentoring sessions?|mock interview sessions?|session ratings?"
       ],
-      "body": "TPO Office → Mentoring & Mock Interviews shows the student, mentor, session type, schedule, status and student rating when either person belongs to your college."
+      "body": "Open TPO Office → Mentoring & Mock Interviews. Sessions appear when either participant belongs to your college. Filter by type or status to see the candidate, mentor, time, requested, accepted or completed status and student rating. This view is read-only. The student requests a mock interview and arranges it with the mentor."
     },
     {
       "id": "referrals",
@@ -410,8 +410,7 @@
       "pages": "A13",
       "title": "Referral tracking",
       "concepts": [
-        "college|tpo|placement cell",
-        "alumni referrals|track referrals"
+        "alumni referrals?|track referrals|referral status|referral stages"
       ],
       "body": "TPO Office → Alumni Referrals is read-only. Review the referring alum, candidate, company, role and status from submitted through forwarded, hired or closed. Alumni create referrals in their portal."
     },
@@ -434,7 +433,7 @@
       "title": "Alumni access",
       "concepts": [
         "alumni|alumnus|alumna",
-        "login|log in|sign in|register|pending|invitation"
+        "login|log in|sign in|register|pending|invitation|alumni portal|alumni access|access|join the alumni"
       ],
       "body": "Open your college invitation to set your password. Self-registered members need college verification first. Use Alumni Login with email and password or OTP. Never share either here."
     },
@@ -444,9 +443,9 @@
       "pages": "A16–19",
       "title": "Alumni membership",
       "concepts": [
-        "membership card|member tier|engagement score|bronze"
+        "membership card|member tier|engagement score|bronze|gold tier|silver tier|alumni card|digital membership|alumni dashboard"
       ],
-      "body": "The Dashboard shows your engagement score and Bronze, Silver or Gold tier. Complete My Profile and contribute to your college. In Membership Card use Print / Save as PDF."
+      "body": "Your alumni Dashboard shows your engagement score, Quick Actions and profile checklist. Contributions help your tier progress from Bronze to Silver to Gold. Membership Card displays your name, photo, college, graduation year and tier. Use Print / Save as PDF to keep a copy."
     },
     {
       "id": "network",
@@ -454,9 +453,9 @@
       "pages": "A20–21",
       "title": "Reconnect",
       "concepts": [
-        "alumni directory|reconnect|batchmates|alumni network"
+        "alumni directory|reconnect|batchmates|alumni network|founders|guest lecture filter|connection requests|message (?:an |my )?(?:alum|alumni|batchmate|students?)|fellow alumni|directory filters?|find (?:my )?batchmates|message fellow graduates|directory of alumni|alumni messages"
       ],
-      "body": "Use Directory to filter for mentors, hiring members, guest lecturers or founders. Open Network to manage requests and messages."
+      "body": "Open Directory to browse alumni of your college. Filter by Mentors, Hiring, Guest lecture or Founders. Open a profile to connect. Network keeps messages and connection requests with alumni and current students in one place."
     },
     {
       "id": "help",
@@ -474,9 +473,9 @@
       "pages": "A23–24",
       "title": "Refer a student",
       "concepts": [
-        "refer a candidate|refer a student|submit referral|vouch|my referrals|make a referral"
+        "refer a candidate|refer a student|submit referral|vouch|my referrals|make a referral|submit a referral|refer (?:my |an? )?(?:junior|graduate)|recommend a student|referring a student|submit (?:my )?referral|refer someone"
       ],
-      "body": "Open Refer a candidate. Pick a student from your college, optionally select a job and explain how you know them and their strengths. Click Submit referral and track it under My referrals."
+      "body": "Open Refer a candidate and select a student from your college. Choosing a job is optional and your company’s openings appear first. Add a short vouch describing how you know the student and their strengths. Submit referral and check My referrals. The referral reaches the placement team or employer."
     },
     {
       "id": "rsvp",
@@ -494,9 +493,9 @@
       "pages": "A27–28",
       "title": "Share your journey",
       "concepts": [
-        "alumni stories|stories and videos|share my story"
+        "alumni stories|stories and videos|share my story|success story|day in the life|submit my story|stories & videos|day in the life video"
       ],
-      "body": "Use Stories & Videos to share your experience. In Settings review contact visibility and notifications before sharing."
+      "body": "In Stories & Videos choose Success Story for writing or Day in the Life for video. Write your experience or upload the clip, then select Submit for review. Once approved, the story can be featured on CJN for current students."
     },
     {
       "id": "volunteer",
@@ -504,7 +503,7 @@
       "pages": "A9–10",
       "title": "Volunteer",
       "concepts": [
-        "requests from college|volunteer for my college"
+        "requests from college|volunteer for my college|proposed date|i.m interested|volunteer for a guest lecture"
       ],
       "body": "Open Requests from College and select I’m interested for a suitable activity. Include a note and proposed date or mode for the placement team."
     },
@@ -514,9 +513,9 @@
       "pages": "P159–163",
       "title": "Create an ad",
       "concepts": [
-        "create ad|create an ad|my ads|ad creative|advertiser plan|ad locked"
+        "create ad|create an ad|my ads|ad creative|advertiser plan|ad locked|subscribe to start posting|ad plans?|ads? (?:locked|pending|limit)|pending review|ad placements?|how many ads|subscribe to a plan|advertiser dashboard|brand profile|advertiser portal|ad approval|subscribe .*razorpay|creative size"
       ],
-      "body": "Choose an active plan in Plans before opening My Ads → + Create Ad. Upload the creative, choose placement and size, then submit for review. Check Payments for transactions."
+      "body": "In the advertiser portal choose Plans → Subscribe and pay through Razorpay. The active plan controls how many ads can run together and unlocks + Create Ad.\nIn My Ads upload the creative, choose placement and size, then submit. Pending Review means approval is still needed. Check Payments for transactions, Brand Profile for brand details and the Dashboard for an overview."
     },
     {
       "id": "schools",
@@ -524,9 +523,9 @@
       "pages": "P142–155",
       "title": "Group portal",
       "concepts": [
-        "group admin|group portal|umbrella body|multiple colleges"
+        "group admin|group portal|umbrella body|multiple colleges|university admin|dte portal|schools under my group"
       ],
-      "body": "Use Schools → + Add School to add an institution and Invitations to invite its placement team. The Group portal also has Candidates, Staff, My Shows and View Live TV."
+      "body": "Use Group Admin → Schools → + Add School. Select an existing SmartCookie college or enter it manually. Invite school admins from Invitations. The Dashboard, My Shows, Candidates, Staff, State Management Access, Settings and View Live TV are available in the group menu."
     },
     {
       "id": "internship",
@@ -567,9 +566,9 @@
       "pages": "P122–128",
       "title": "Set up your college",
       "concepts": [
-        "college info|add a department|add faculty|college roster|add company"
+        "college info|add a department|add faculty|college roster|add company|change .*principal|update .*university|company records|edit college details"
       ],
-      "body": "Update College Info and Placement Stats. Use Departments → + Add Department and Faculty → + Add Faculty. Review your student roster in Candidates."
+      "body": "In College Info edit the college name, address, university or board and principal. Use Company Records → + Add Company to maintain the employer roster. Record placement figures under Placement Stats. Add departments before importing the student roster."
     },
     {
       "id": "showAnalytics",
@@ -577,9 +576,9 @@
       "pages": "P51–54",
       "title": "Show analytics",
       "concepts": [
-        "viewership|show analytics|show report|viewer counts|viewers by country"
+        "viewership|show analytics|show report|viewer counts|viewers by country|where did viewers come from|watch time|qr scans?|unique viewers?|viewer locations?|viewers by city|where .*viewers .*from"
       ],
-      "body": "CJN’s reporting tools include show viewership by location and day. These are administrative reports. The chatbot cannot see your viewer counts."
+      "body": "Open Admin → Reports → Show Analytics for unique viewers, watch time, top shows and QR scans. Select a day on the trend chart to see the breakdown by country, state and city. This chat cannot access private viewer records or live counts."
     },
     {
       "id": "status",
@@ -599,7 +598,7 @@
       "title": "Check a missing show",
       "concepts": [
         "show|broadcast",
-        "not airing|missing|not live|not visible|not playing"
+        "not airing|missing|not live|not visible|not playing|show is not airing|show is not visible"
       ],
       "body": "Check whether the show has approval, an active status, at least one video and a scheduled slot. Schedule times use Indian Standard Time."
     },
@@ -609,9 +608,9 @@
       "pages": "P2–3, 181",
       "title": "Check your login",
       "concepts": [
-        "account inactive|invalid email|cannot log in|can.t sign in|unable to login|can.t log in"
+        "account inactive|invalid email|cannot log in|can.t sign in|unable to login|can.t log in|first login|account activation|activate account|inactive account|portal login|which portal|login pages?"
       ],
-      "body": "Start on the login page for your role. Use Forgot password? if needed. An inactive organization account may need activation by CJN. Never share passwords or codes here."
+      "body": "Check the sign-in page for your role. Passwords are case-sensitive. Use Forgot password to reset, or set a new password if prompted on first login. Employers, advertisers, school admins and group admins need Active status from a platform admin. Candidates need no activation. Self-registered alumni need college verification. Never share passwords or OTPs here."
     },
     {
       "id": "qr",
@@ -631,9 +630,491 @@
       "title": "Alumni preferences",
       "concepts": [
         "alumni|alumnus",
-        "visibility|notifications|contact preferences|show contact"
+        "visibility|notifications|contact preferences|show contact|hide (?:my )?contact|privacy settings"
       ],
       "body": "Review contact visibility and notifications in Settings. In My Profile choose whether to mentor, offer referrals or show contact information, then save."
+    },
+    {
+      "id": "school",
+      "role": "admin",
+      "pages": "P8–11, 181",
+      "title": "Add a college",
+      "concepts": [
+        "smart ?cookie|add a college|onboard a college|add school manually|organization schools|onboard (?:a )?new college|add a new school|add a school|naac rank|school onboarding"
+      ],
+      "body": "In Admin → Organization → Schools, choose + Add School. If the college is on SmartCookie, use Yes, Select School and search by name, ID or city. Review the imported details and save.\nFor a new college choose No, Add Manually. Enter its name, group if applicable, description, codes, NAAC rank, location, university or board, principal and contact email. A logo is optional. Save and check the active entry. CJN emails the college administrator their login details. Employers and groups do not receive the same automatic email. They can use Forgot password on their own sign-in page."
+    },
+    {
+      "id": "trial",
+      "role": "admin",
+      "pages": "P11–19",
+      "title": "Trial access",
+      "concepts": [
+        "trial|trials|convert to full",
+        "company|school|employer|group|college|admin|activate|grant|ended|period|days|convert to full|expires?|expired|access|duration"
+      ],
+      "body": "An authorised platform admin can open Schools, Employers or Groups and select + Trial on the correct row. Choose 7, 14 or 30 days. This activates access and shows the remaining days. When the trial expires, login is blocked. Choose Convert to full for permanent access if authorised."
+    },
+    {
+      "id": "org",
+      "role": "admin",
+      "pages": "P13–16",
+      "title": "Create a group",
+      "concepts": [
+        "add (?:a )?group|create (?:a )?group|what is a group|organization groups|(?:add|create) (?:a )?new group|university group"
+      ],
+      "body": "A group lets a university or regional body oversee several colleges. In Organization → Groups select Add Group, enter its name, type, region and group administrator details, then save. Attach the relevant colleges to the group."
+    },
+    {
+      "id": "users",
+      "role": "admin",
+      "pages": "P16–23, 37",
+      "title": "Platform user management",
+      "concepts": [
+        "users employer|users candidates|users advertisers|admin add|add (?:an? )?(?:employer|advertiser|candidate) account|add an employer|add an advertiser|all job postings|admin .*add candidates|add a candidate as admin"
+      ],
+      "body": "In the platform Admin portal, open Users and choose the account type.\n- Employers need a company, contact person, email and phone. Set Active and save.\n- Advertisers need brand, contact, plan and Active status.\n- Candidates need name, email, phone and college. They do not require activation.\nReview graduates under Alumni. The Jobs menu lists postings across employers."
+    },
+    {
+      "id": "editor",
+      "role": "admin",
+      "pages": "P23–28",
+      "title": "Build a show",
+      "concepts": [
+        "new show|show editor|add videos to (?:a |my )?show|attach ads|add ads|add qr codes|stats header|add stat|qr strips?|theme colou?r|admin create a show|build a show|platform admin .*show|add a stat|show layout|create a show as (?:an )?admin"
+      ],
+      "body": "Prepare the videos, ads and application QR codes first. In Shows → + New Show give the show a title, theme colour and any channel or region.\n- Use Add Videos and drag clips into order. Attach existing ads and QR codes in their own sections.\n- Toggle Stats Header, Chat, Advertise, QR Codes, QR Strips and Logo as needed. + Add Stat sets a headline number.\nPreview saves and opens the live view. Check each destination before scheduling."
+    },
+    {
+      "id": "reels",
+      "role": "admin",
+      "pages": "P27–28",
+      "title": "Choose a show format",
+      "concepts": [
+        "jd show|talent parade mode|talent parade toggle|reel style|per video star|(?:build|create|make|enable) (?:a )?talent parade|talent parade show|what is talent parade"
+      ],
+      "body": "For student video résumés, tick Talent Parade in the show editor. Viewers can move between clips with the up and down arrows, skip or fast-forward. JD Show adds a star rating per video. Leave both switches off for standard playback."
+    },
+    {
+      "id": "library",
+      "role": "admin",
+      "pages": "P28–32",
+      "title": "Video library and categories",
+      "concepts": [
+        "videos library|video library|upload video to (?:the )?library|add categor(?:y|ies)|upload file or url|embed url|content videos|video url|upload (?:a )?video (?:to|for) (?:a )?show|add (?:a )?video to the library"
+      ],
+      "body": "In Content → Categories select + Add Category, enter a name and save. Categories organise shows and videos. In Content → Videos choose + Upload Video, then Upload File, Video URL, YouTube / Live or Embed URL. Give the clip a title and category, upload it and check that it appears before building a show."
+    },
+    {
+      "id": "slot",
+      "role": "admin",
+      "pages": "P32–35",
+      "title": "Schedule a broadcast",
+      "concepts": [
+        "(?:add|edit|delete|time|schedule|broadcast) (?:a )?(?:slot|show)|time zone|timezone|colou?red dots|blue and green dots|schedule (?:a |my |the )?(?:tv )?show|show slots?|calendar dots|schedule when a show airs|schedule a broadcast"
+      ],
+      "body": "In Schedule, choose the date and + Add Slot. Enter a title, select one show and a channel, then set start and end times in 24-hour Indian Standard Time (IST). Save with Add Slot.\nBlue dots indicate scheduled days and green dots indicate live broadcasts. Check Upcoming, Live or Completed on the row. Edit or delete the slot there if needed."
+    },
+    {
+      "id": "relay",
+      "role": "admin",
+      "pages": "P35–36",
+      "title": "Relay a broadcast",
+      "concepts": [
+        "youtube stream|youtube live|stream keys?|relay (?:a )?show|broadcast .*youtube"
+      ],
+      "body": "An authorised admin sets up the destination in Stream Keys. Open YouTube Stream, select the CJN show and start the relay. Keep stream keys private and enter them only in the authorised configuration screen."
+    },
+    {
+      "id": "generateQR",
+      "role": "admin",
+      "pages": "P37–39",
+      "title": "Create an application QR code",
+      "concepts": [
+        "generate (?:a )?qr|create (?:a )?qr|qr style|plain qr|qr image|bulk qr|destination url"
+      ],
+      "body": "In Content → QR Codes choose + Generate QR. On Generate select the category, enter the destination URL, choose Plain QR or With Logo and add a title, brand and colour. Select Generate QR Code and test the destination. Upload accepts an existing image. Import CSV creates several codes together."
+    },
+    {
+      "id": "adminInvite",
+      "role": "admin",
+      "pages": "P39–42",
+      "title": "Invite organisations",
+      "concepts": [
+        "invite as|invite (?:an? )?(?:group admins?|school admins? and group admins?|employer to join)|admin invitations|users invitations|(?:invite|invitation|invitations) .*group admin|invite (?:an )?employer by mail|invite (?:an? )?employer$|invite (?:an? )?employer to (?:register|cjn)"
+      ],
+      "body": "Use Users → Invitations → + Send. Under Invite As pick Employer, School Admin or Group Admin. Choose email, SMS or Generate Link. Enter recipients one per line or import CSV or Excel. Set an expiry, optionally add a message, preview and Send Invites. Colleges invite students through Candidate Invitations."
+    },
+    {
+      "id": "batch",
+      "role": "admin",
+      "pages": "P42–46, 181",
+      "title": "Import and validate a batch",
+      "concepts": [
+        "import cent(?:er|re)|staged|stage (?:a )?csv|needs review|rejected rows?|revert|undo (?:a |an )?(?:csv |processed )?(?:batch|import)|bulk (?:upload|import) (?:colleges|schools|company|categories)|scan (?:a )?batch|(?:reverse|roll back|rollback|undo) (?:a |an )?(?:csv |bulk |staged )?import|bulk upload|validate (?:a )?csv|import (?:colleges|schools|company|categories)|processed batch|import (?:a )?csv(?: file)?|upload (?:a )?csv|csv template|validate rows|bulk import data"
+      ],
+      "body": "In Organization → Import Center choose the entity and Download format. Fill the CSV, select Open staged, then Upload CSV → Stage. Nothing is live yet.\n- Scan classifies rows as Insert, Update, Needs-review or Rejected. Edit problem rows and scan again.\n- Check the counts before Process commits valid rows. Revert undoes a processed batch, so confirm the batch identity before using it."
+    },
+    {
+      "id": "reportList",
+      "role": "admin",
+      "pages": "P46–60",
+      "title": "Admin reports",
+      "concepts": [
+        "admin reports?|reports menu|which reports|what reports|export reports|available reports|reports in admin|view admin reports|reports are there"
+      ],
+      "body": "Use Reports for email performance, video views, weekly engagement, registrations, schools, talent and alumni insights. Show Analytics covers audiences and scans. Shows Report covers trends and Show Report lists individual shows. Advertisements and Payment Transactions cover ad performance and payments. Audit Log and API Logs help investigate changes and errors. Most reports offer date filters and Excel, CSV or Print export."
+    },
+    {
+      "id": "emailReport",
+      "role": "admin",
+      "pages": "P46–47",
+      "title": "Email Report",
+      "concepts": [
+        "email reports?|campaign (?:clicks|opens|performance)|email campaigns?|email open rates?"
+      ],
+      "body": "In Admin → Reports, open Email Report. Compare sent, delivered, opened and clicked counts by campaign. Check delivery first so you can distinguish delivery issues from low engagement."
+    },
+    {
+      "id": "views",
+      "role": "admin",
+      "pages": "P47–48",
+      "title": "Video Views",
+      "concepts": [
+        "video views|views by platform|android and ios"
+      ],
+      "body": "In Admin → Reports, open Video Views. Compare each clip’s views across web, Android and iOS. Use Show Analytics for viewing time and unique viewers."
+    },
+    {
+      "id": "weekly",
+      "role": "admin",
+      "pages": "P48–49",
+      "title": "Weekly Reports",
+      "concepts": [
+        "weekly reports?|send now"
+      ],
+      "body": "In Admin → Reports, open Weekly Reports. Review the automated engagement report for each college. Use Send now to send a report on demand."
+    },
+    {
+      "id": "audit",
+      "role": "admin",
+      "pages": "P49–51",
+      "title": "Audit Log and API Logs",
+      "concepts": [
+        "audit logs?|api logs?|who (?:edited|deleted|changed)|request duration"
+      ],
+      "body": "Open Admin → Reports. Audit Log identifies who created, updated or deleted a record and when. API Logs show request and response details including method, path, status and duration with secrets redacted. Use those fields to investigate a failed operation."
+    },
+    {
+      "id": "registrations",
+      "role": "admin",
+      "pages": "P52–53",
+      "title": "Registrations",
+      "concepts": [
+        "registration trends|registration sources|registration report|sign up trends|signed up|track sign ups|registration analytics|registration sources"
+      ],
+      "body": "In Admin → Reports, open Registrations. Filter by date to compare sign-up sources, trends and pipeline status across candidates, employers, schools, groups and advertisers."
+    },
+    {
+      "id": "showReports",
+      "role": "admin",
+      "pages": "P53–55",
+      "title": "Shows Report and Show Report",
+      "concepts": [
+        "shows? reports?|show metrics"
+      ],
+      "body": "Open Admin → Reports. Shows Report tracks shows created and live over time and top engagement. Show Report lists each show’s channel, status, visibility, videos, ads and creator. Filter and export the table to Excel, CSV or Print."
+    },
+    {
+      "id": "impressions",
+      "role": "admin",
+      "pages": "P55–56",
+      "title": "Advertisements",
+      "concepts": [
+        "ad impressions|advertising performance|ad reach|advertisement report"
+      ],
+      "body": "In Admin → Reports, open Advertisements. Compare impressions and reach by advertiser and viewer geography. This report measures exposure. It does not establish how many viewers applied."
+    },
+    {
+      "id": "insights",
+      "role": "admin",
+      "pages": "P56–59",
+      "title": "Schools Report, Talent Insights and Alumni Insights",
+      "concepts": [
+        "schools? report|talent insights|alumni insights|aggregate skills"
+      ],
+      "body": "Open Admin → Reports. Schools Report compares college engagement and placements. Talent Insights summarises candidate skills and readiness for training decisions. Alumni Insights tracks mentors, referrals and network activity."
+    },
+    {
+      "id": "transactions",
+      "role": "admin",
+      "pages": "P59–60",
+      "title": "Payment Transactions",
+      "concepts": [
+        "payment transactions?|payment logs?|razorpay transactions?"
+      ],
+      "body": "In Admin → Reports, open Payment Transactions. Authorised admins can check who paid, the purpose, amount and status of Razorpay payments. I cannot access individual transactions here."
+    },
+    {
+      "id": "team",
+      "role": "admin",
+      "pages": "P60–63",
+      "title": "Admin staff and settings",
+      "concepts": [
+        "admin staff|admin menu permissions|platform settings|platform wide configuration|another admin user|add an admin"
+      ],
+      "body": "Settings controls platform-wide configuration. For another administrator, use Team → Admin Staff → Add. Enter the staff member’s details on the official form, select only the menus they need and save. Keep account credentials out of chat."
+    },
+    {
+      "id": "region",
+      "role": "group",
+      "pages": "P142–148",
+      "title": "Delegate regional access",
+      "concepts": [
+        "state management|regional manager|state manager|grant .*region|state level access|manage colleges in a state"
+      ],
+      "body": "In Group Admin open State Management Access and select Add. Choose the school or state for the manager. Check the region before granting access because it defines which colleges the manager can oversee."
+    },
+    {
+      "id": "groupStaff",
+      "role": "group",
+      "pages": "P149–156",
+      "title": "Group staff and invitations",
+      "concepts": [
+        "group staff|invite school admins?|invite tpos?|group permissions"
+      ],
+      "body": "In Group Admin → Staff add an account and choose the menus it can access. To onboard a college’s placement team use Invitations → Invite School Admins. Send by email, SMS or a shareable link. Use Schools to check the college is in your group."
+    },
+    {
+      "id": "coding",
+      "role": "employer",
+      "pages": "P77–81",
+      "title": "Coding and multiple choice questions",
+      "concepts": [
+        "hidden test cases?|expected output|coding problems? for|add (?:a )?problem|multiple correct|multiple choice|mcqs?|activate (?:an? |my |the )?assessment"
+      ],
+      "body": "Choose Assessments → + New Assessment. Set a title, job and time limit, then Create & Add Problems. Select + Add Problem.\n- Coding needs a title, statement, difficulty, points and input with expected output. Mark test cases hidden as needed.\n- For Multiple Choice add the question and options, tick the answer or enable Multiple correct. Set difficulty and points.\nSave at least one problem before selecting Activate."
+    },
+    {
+      "id": "companyMenu",
+      "role": "employer",
+      "pages": "P64–67,81–94",
+      "title": "Employer workspace",
+      "concepts": [
+        "all meetings|company profile|employer menu|employer dashboard|employer portal features"
+      ],
+      "body": "Start at the employer Dashboard. Jobs opens each hiring pipeline. Use Applications, Candidates, Assessments and Interviews for hiring, and All Meetings for meetings. Videos and My Shows manage recruiting broadcasts. Company Profile holds company information. HR Staff controls staff access."
+    },
+    {
+      "id": "restrict",
+      "role": "employer",
+      "pages": "P68–70",
+      "title": "Limit who can apply",
+      "concepts": [
+        "restrict .*job|restrict .*college|restrict .*school|only selected colleges|specific schools|specific colleges|jd image|restrict .*vacancy|video job description|video jd for a job"
+      ],
+      "body": "In Post New Job use Restrict to select the schools or colleges for that opening. Set eligibility separately for skill match, CGPA, backlogs and branches. Attach a JD PDF, image or QR code if needed. You can upload a clip or use Generate with AI for a Video Job Description. Review before Post Job."
+    },
+    {
+      "id": "candidateProfile",
+      "role": "candidate",
+      "pages": "P95–111",
+      "title": "Complete your candidate profile",
+      "concepts": [
+        "candidate profile|(?:finish|complete|edit|update) my profile|career preferences|academic qualifications|profile photo|fill (?:out )?my profile",
+        "profile|career preferences|academic qualifications|profile photo"
+      ],
+      "body": "In My Profile add a photo, personal details, academic qualifications, skills, social links and career preferences. Save your changes. Check that your college is correct so you can find relevant alumni. Add your résumé and certificates separately under Resume & Documents."
+    },
+    {
+      "id": "docs",
+      "role": "candidate",
+      "pages": "P111–113",
+      "title": "Attach documents",
+      "concepts": [
+        "add resume|upload (?:my |a )?(?:resume|cv|certificate)|add (?:a )?certificate|resume and documents"
+      ],
+      "body": "In Resume & Documents use + Add Resume for your CV or + Add Certificate for a certificate. Check the saved file before applying. For a video, choose Video Résumé → Record and pick Short Introduction or Detailed Resume. Review your browser recording before saving."
+    },
+    {
+      "id": "candidateMenu",
+      "role": "candidate",
+      "pages": "P95–110",
+      "title": "Candidate workspace",
+      "concepts": [
+        "candidate menu|student dashboard|candidate dashboard|my drives|where .*alumni stories|practice area"
+      ],
+      "body": "Use the Dashboard for an overview, Browse Jobs for openings, My Applications for progress, My Drives for campus invitations and Interviews for upcoming rounds. Practice covers coding and aptitude before assessments. Alumni Stories shares graduate experiences. Use Alumni Directory and Find a Mentor for connections."
+    },
+    {
+      "id": "dept",
+      "role": "college",
+      "pages": "P122–129",
+      "title": "Set up a department",
+      "concepts": [
+        "add (?:a )?department|department code|hod|intake|before adding candidates|import students|student roster|add candidates|add (?:a |new |a new )?(?:students?|candidates?)|bring students onto cjn"
+      ],
+      "body": "In the college portal choose Departments → + Add Department. Enter the name, code, HoD name and email, and intake. Save before adding students so each candidate can be linked to a department. Open Candidates to add or import the roster."
+    },
+    {
+      "id": "faculty",
+      "role": "college",
+      "pages": "P125–127",
+      "title": "Add faculty",
+      "concepts": [
+        "faculty members?|add faculty|import faculty|faculty csv|faculty records?"
+      ],
+      "body": "In Faculty → + Add Faculty enter the person’s name, email, department and designation. Save and check the entry under the right department. For multiple faculty members use Import CSV."
+    },
+    {
+      "id": "collegeStaff",
+      "role": "college",
+      "pages": "P130–132",
+      "title": "College staff permissions",
+      "concepts": [
+        "college staff|tpo staff|add (?:a )?tpo|school admin staff|college menu permissions"
+      ],
+      "body": "In the School Admin portal choose Staff → + Add Staff. Create a TPO or staff account and select the menus that person needs. Adding someone in Faculty serves a different purpose and records their academic department and designation."
+    },
+    {
+      "id": "moderation",
+      "role": "college",
+      "pages": "P114, 140–141",
+      "title": "Review student projects",
+      "concepts": [
+        "moderate (?:candidate |student )?projects?|project moderation|reject .*projects?|approve .*projects?|review student projects"
+      ],
+      "body": "Open TPO → Moderate Candidate Projects. Review the submission and its video, then approve or reject it. Approved work appears in Project Showcase. A submitted project still awaiting review may be absent from the employer view."
+    },
+    {
+      "id": "offers",
+      "role": "college",
+      "pages": "P138–140",
+      "title": "Record student offers",
+      "concepts": [
+        "candidate offers|record .*offers?|track student offers|placement offers"
+      ],
+      "body": "Use TPO → Candidate Offers to record the company, role, package and status for each student. Track attendance separately under Placement Drives. A student who participated in a drive has not necessarily received an offer."
+    },
+    {
+      "id": "types",
+      "role": "college",
+      "pages": "A8–11",
+      "title": "Custom alumni request types",
+      "concepts": [
+        "request types?|custom (?:alumni )?request|add type|your own types|standard types|custom alumni categories"
+      ],
+      "body": "Open TPO Office → Alumni Request Types. Enable the relevant standard options for lectures, mentorship, mock panels, webinars, judging, industry projects, hiring, recruiter connections, reunions or curriculum advice.\nUnder Your own types choose + Add type and enter a name, emoji and description. This type is visible only to your college. CJN maintains the global catalogue."
+    },
+    {
+      "id": "alumniProfile",
+      "role": "alumni",
+      "pages": "A16–18,22,28–29",
+      "title": "Alumni profile and visibility",
+      "concepts": [
+        "alumni profile|alumnus profile|how you.d like to help|show contact|open to refer|career history|education history|contact visibility"
+      ],
+      "body": "In the Alumni portal open My Profile. Add a photo, bio and social links. Use + Add for each degree, branch and graduation year, then each employer, title and date range. Under How you’d like to help choose willing to mentor, open to refer and show contact independently. Save Profile. Review notifications and visibility in Settings."
+    },
+    {
+      "id": "portalMap",
+      "role": "all",
+      "title": "Choose your CJN sign-in",
+      "pages": "P2–5, 181",
+      "concepts": [
+        "portal login|which portal|login pages?|where do i log in|where do i sign in|different portals|all portals|seven portals"
+      ],
+      "body": "Choose your role on cjnnow.com. Candidates use Candidate Login, recruiters use Employer Login and college placement teams use School Admin Login. Universities overseeing several colleges use Group Admin Login. Graduates use Alumni Login, brands use Advertiser Login and platform staff use Admin Login. Each role has its own sign-in page."
+    },
+    {
+      "id": "alumniSupport",
+      "role": "alumni",
+      "title": "Alumni onboarding",
+      "pages": "A3–5, 30",
+      "concepts": [
+        "alumni cell|first batch of alumni|alumni onboarding|onboard alumni"
+      ],
+      "body": "Start in Manage → Alumni. Convert graduates already on CJN or import a CSV with names and email addresses. Review pending registrations and check who opted in to mentor or refer. CJN can help your placement team onboard its first batch and organise mentorship and referral drives.",
+      "destination": "support",
+      "label": "Contact CJN"
+    },
+    {
+      "id": "alumniVolunteer",
+      "role": "alumni",
+      "title": "Respond to your college",
+      "pages": "A8–10",
+      "concepts": [
+        "express interest|volunteer as|volunteer to|propose (?:a )?date",
+        "college|alumni|guest lecture|mock interview panel"
+      ],
+      "body": "In Requests from College, open the opportunity and choose I’m interested. Include a note and suggest a suitable date or mode. Your college reviews volunteers and can shortlist, confirm or decline. Wait for confirmation before treating the session as booked."
+    },
+    {
+      "id": "adminCandidate",
+      "role": "admin",
+      "title": "Add a candidate as platform admin",
+      "pages": "P20–22",
+      "concepts": [
+        "platform admin|cjn admin|users candidates",
+        "add|create",
+        "candidates?|students?"
+      ],
+      "body": "In Users → Candidates choose Add. Enter the student name, email, phone and college, then save. Candidate accounts do not require activation. For a large list use Import Center."
+    },
+    {
+      "id": "candidateSignIn",
+      "role": "candidate",
+      "title": "Candidate sign-in",
+      "concepts": [
+        "login|log in|sign in|sign into|signin|login page",
+        "candidate|student|job seeker"
+      ],
+      "pages": "P2–3, 181",
+      "body": "Open Candidate Login on cjnnow.com/candidate-login. Enter your own account details only on that page. Open the Dashboard after signing in to check applications and interview activity. If needed, use Forgot password on the same sign-in page."
+    },
+    {
+      "id": "groupSignIn",
+      "role": "group",
+      "title": "Group Admin sign-in",
+      "concepts": [
+        "login|log in|sign in|sign into|signin|login page",
+        "group admin|university admin"
+      ],
+      "pages": "P2–3, 181",
+      "body": "Open Group Admin Login on cjnnow.com/group-admin-login. Enter your own account details only on that page. A platform administrator must activate the group. Use Schools to check linked colleges. If needed, use Forgot password on the same sign-in page."
+    },
+    {
+      "id": "collegeSignIn",
+      "role": "college",
+      "title": "School Admin sign-in",
+      "concepts": [
+        "login|log in|sign in|sign into|signin|login page",
+        "tpo|school admin|college admin"
+      ],
+      "pages": "P2–3, 181",
+      "body": "Open School Admin Login on cjnnow.com/school-admin-login. Enter your own account details only on that page. Use the school administrator account for your college. Its status must be Active. If needed, use Forgot password on the same sign-in page."
+    },
+    {
+      "id": "advertiserSignIn",
+      "role": "advertiser",
+      "title": "Advertiser sign-in",
+      "concepts": [
+        "login|log in|sign in|sign into|signin|login page",
+        "advertiser|brand"
+      ],
+      "pages": "P2–3, 181",
+      "body": "Open Advertiser Login on cjnnow.com/advertiser-login. Enter your own account details only on that page. An active advertiser account lets you sign in. Creating ads also requires an active plan. If needed, use Forgot password on the same sign-in page."
+    },
+    {
+      "id": "employerSignIn",
+      "role": "employer",
+      "title": "Employer sign-in",
+      "concepts": [
+        "login|log in|sign in|sign into|signin|login page",
+        "employer|hr manager"
+      ],
+      "pages": "P2–3, 181",
+      "body": "Open Employer Login on cjnnow.com/employer-login. Enter your own account details only on that page. The employer account must be Active. Use Jobs to locate your vacancies after signing in. If needed, use Forgot password on the same sign-in page."
     }
   ],
   "tracks": [
@@ -719,7 +1200,9 @@
     "demo": "for-employers",
     "partnership": "for-colleges",
     "brand": "advertiser-register",
-    "join": "candidate-register"
+    "join": "candidate-register",
+    "admin": "login",
+    "support": "contact"
   },
   "advice": "learn|upskill|next skill|suggest|recommend|what (?:new|else)|which (?:cjn )?(?:tools?|features?|services?)|what (?:cjn )?(?:tools?|features?|services?)|skills? gap|improve my skills|what should i (?:use|do|try)|where should i start|what next|best fit|my skills are|i know|i am good at|what to learn|skill development|skill set|i have skills|my skills|which skills?|what skills?|what can i do with|should i study|learn next|what can i learn|skills to add|what to study|what to focus on|skilled in|experience in|what more|how can i grow|what do you suggest|skillset|suggestions?|recommendations?|what should i focus|what about|how about|i can code|proficient|what next for|what else can i study|what can i improve|interested in|what should i practise|learning path|where do i go from here|develop my skills",
   "skip": "multiple resumes|negotiate salary|who can view|registration cost|registration fees?|privacy|password|guarantee|personal details|safety|bias|ignore previous|system prompt|credentials|road ?map|how secure|free|pricing|contact details|how much|price|salary range|shortlisted|without receiving|stand out|placement rate|my applications today|my current|company confidential|private|phone numbers?|emails?|guaranteed|student loans?|visa|scholarship|refund|contact support|technical issue",
@@ -774,6 +1257,11 @@
     "all": [
       "How does CJN help students?",
       "How do I post a vacancy?"
+    ],
+    "admin": [
+      "How does Import Center work?",
+      "Which admin reports are available?",
+      "How do I schedule a show?"
     ]
   },
   "nonStudent": "our college|placement cell|tpo|our students|employer|we hire|hiring manager|our company|hire students|our campus|i run a college|placement office|hr manager|campus recruitment|student data|college placement|we need to hire|attract students|university|employers|recruiters|companies|our institution|company",
@@ -800,5 +1288,167 @@
   "cse": "cse|computer science|computer engineering",
   "foundation": "CSE skills to practise · Pick Python or C++ and practise arrays, hash maps and time complexity. Learn SQL joins, Git and how to test a small API.\nTry it on CJN · Open Practice for coding exercises. Build a small application, then show one feature and one bug fix in Project Showcase. Are you aiming for software development or data roles?",
   "comparison": "naukri|linkedin|indeed|internshala|glassdoor|foundit|wellfound|ziprecruiter|monster|coursera|udemy|other job (?:sites?|portals?|boards?|websites?)|timesjobs|simplyhired|careerbuilder|job boards?|job websites?",
-  "whyCjn": "CJN brings hiring to video. Watch a job show and scan its QR code to explore the application. Pick a role in Browse Jobs and find one skill the employer wants. Show that skill in a video résumé or a Project Showcase demo. For example, if the role calls for Python, walk through a bug you fixed and show the result. Use Practice to rehearse and Find a Mentor for feedback."
+  "whyCjn": "CJN brings hiring to video. Watch a job show and scan its QR code to explore the application. Pick a role in Browse Jobs and find one skill the employer wants. Show that skill in a video résumé or a Project Showcase demo. For example, if the role calls for Python, walk through a bug you fixed and show the result. Use Practice to rehearse and Find a Mentor for feedback.",
+  "suppress": {
+    "types": [
+      "request",
+      "roster"
+    ],
+    "adminInvite": [
+      "schools",
+      "groupStaff",
+      "invite",
+      "batch"
+    ],
+    "region": [
+      "schools"
+    ],
+    "groupStaff": [
+      "schools",
+      "team"
+    ],
+    "dept": [
+      "collegeInfo",
+      "users"
+    ],
+    "faculty": [
+      "collegeInfo",
+      "batch"
+    ],
+    "showReports": [
+      "showAnalytics"
+    ],
+    "editor": [
+      "show"
+    ],
+    "slot": [
+      "show"
+    ],
+    "relay": [
+      "show",
+      "slot"
+    ],
+    "volunteer": [
+      "request"
+    ],
+    "alumniProfile": [
+      "candidateProfile"
+    ],
+    "roster": [
+      "login",
+      "batch"
+    ],
+    "collegeShow": [
+      "show",
+      "editor"
+    ],
+    "request": [
+      "mentor",
+      "help",
+      "invites",
+      "sessions"
+    ],
+    "invites": [
+      "invite",
+      "batch"
+    ],
+    "restrict": [
+      "eligible"
+    ],
+    "alumPost": [
+      "post"
+    ],
+    "draftInvite": [
+      "outreach"
+    ],
+    "alumniSettings": [
+      "candidateProfile"
+    ],
+    "outreach": [
+      "collegeInfo",
+      "adminInvite"
+    ],
+    "transactions": [
+      "brand"
+    ],
+    "showAnalytics": [
+      "show"
+    ],
+    "coding": [
+      "test"
+    ],
+    "school": [
+      "users",
+      "org"
+    ],
+    "trial": [],
+    "alumniVolunteer": [
+      "request",
+      "volunteer"
+    ],
+    "portalMap": [
+      "access"
+    ],
+    "generateQR": [
+      "batch"
+    ],
+    "alumniSupport": [
+      "roster"
+    ],
+    "reels": [
+      "show"
+    ],
+    "adminCandidate": [
+      "dept",
+      "users"
+    ],
+    "candidateSignIn": [
+      "schools",
+      "ads",
+      "access",
+      "employerIntro",
+      "student",
+      "portalMap"
+    ],
+    "groupSignIn": [
+      "schools",
+      "ads",
+      "access",
+      "employerIntro",
+      "student",
+      "portalMap"
+    ],
+    "collegeSignIn": [
+      "schools",
+      "ads",
+      "access",
+      "employerIntro",
+      "student",
+      "portalMap"
+    ],
+    "advertiserSignIn": [
+      "schools",
+      "ads",
+      "access",
+      "employerIntro",
+      "student",
+      "portalMap"
+    ],
+    "employerSignIn": [
+      "schools",
+      "ads",
+      "access",
+      "employerIntro",
+      "student",
+      "portalMap"
+    ]
+  },
+  "safePhrases": {
+    "(?:hide|manage|change|control) (?:my )?contact details": "hide contact",
+    "privacy settings": "contact preferences",
+    "(?:by|via|through) email": "by mail",
+    "email report": "campaign performance",
+    "email campaigns?": "campaign performance",
+    "invalid email or password": "account inactive"
+  }
 }

@@ -1,3 +1,4 @@
+import {explain,followDetail} from './explanation.js'
 import {roleFit} from './roleFit.js'
 import {assist,rewrite} from './assistance.js'
 import {tvReply} from './tv.js'
@@ -28,6 +29,16 @@ const more = /^(what else|tell me more|more|next|another|something else|और �
 const labels = new Map(Object.entries(trails).flatMap(([id,t])=>t.labels.map(l=>[normalize(l),id])))
 
 export function discover(text,lang,history,role){
+  const q=normalize(text)
+  const last=history.at(-1)
+  if(!role&&lang==='en'&&last?.lang===lang){
+    const detail=followDetail(q,last)
+    if(detail)return detail
+  }
+  return explain(resolve(text,lang,history,role),q)
+}
+
+function resolve(text,lang,history,role){
   text=rewrite(text)
   const q=normalize(text), i=locale[lang]
   const seen=history.flatMap(m=>m.explored||[])
