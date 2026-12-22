@@ -159,6 +159,10 @@ def campus_context(q, history):
 def lookup(query, history, *, semantic=False):
     q = re.sub(r"\b(draft|write|compose) ((?:an? )?(?:employer )?)email\b", r"\1 \2message", normalize(query))
     q = q.rstrip("?.!")
+    # The API has a dedicated Talent Parade overview. Reserve editor instructions
+    # for setup and format questions, including comparisons with JD Show.
+    if q == "what is talent parade":
+        return
     for expression, replacement in SAFE_PHRASES:
         q = expression.sub(replacement, q)
     if COMPARISON.search(q) and not SKIP.search(q):
