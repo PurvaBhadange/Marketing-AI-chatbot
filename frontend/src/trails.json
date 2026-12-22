@@ -35,9 +35,9 @@
     ],
     "answers": [
       [
-        "Sign in and try Browse Jobs. Pick two roles that sound different and compare their required skills. Which skill do you already use in a project?",
-        "Browse Jobs में दो अलग पदों के कौशल मिलाएँ। कौन सा कौशल आप अपने प्रोजेक्ट में इस्तेमाल कर चुके हैं?",
-        "Browse Jobs मध्ये दोन वेगवेगळ्या पदांची कौशल्ये तपासा. त्यापैकी कोणते कौशल्य तुम्ही प्रकल्पात वापरले आहे?"
+        "In Browse Jobs, search by job title and check the location, eligibility and closing date. Save promising openings and follow submitted applications in My Applications.",
+        "Browse Jobs में पद खोजें और पात्रता, जगह और अंतिम तारीख देखें। My Applications में आवेदन की स्थिति देखें।",
+        "Browse Jobs मध्ये पद शोधा आणि पात्रता, ठिकाण व अंतिम तारीख तपासा. My Applications मध्ये अर्जाची स्थिती पाहा."
       ],
       [
         "Compare a listing in Recommended Jobs with one you picked yourself. Save the one you could demonstrate a skill for today.",
@@ -528,14 +528,9 @@
     ],
     "answers": [
       [
-        "Here’s the short tour. An employer turns an opening into a video. You watch the job show, scan its QR code and review the application. A college placement team can track the journey from applications to offers. Want to see the candidate or employer side?",
-        "कंपनी नौकरी का वीडियो दिखाती है। आप शो में QR कोड स्कैन कर आवेदन देख सकते हैं। कॉलेज आवेदन से ऑफर तक प्रगति देख सकता है। आप किस तरफ से शुरुआत करेंगे?",
-        "कंपनी पदाचा व्हिडिओ दाखवते. तुम्ही कार्यक्रमातील QR कोड स्कॅन करून अर्ज पाहू शकता. कॉलेज अर्जापासून ऑफरपर्यंत प्रगती पाहू शकते. कुठून सुरुवात करूया?"
-      ],
-      [
-        "Look for a QR code on a job show. Scan it to read the application details before deciding whether to apply.",
-        "जॉब शो में QR कोड दिखे तो स्कैन करके आवेदन की जानकारी पढ़ें।",
-        "जॉब शोमध्ये QR कोड दिसल्यास तो स्कॅन करून अर्जाचे तपशील वाचा."
+        "CJN is a live video network for jobs and campus placements. Imagine a company hiring a data analyst.\n- The employer shows what the analyst will do and can use AI interviews to screen applicants.\n- You watch on CJN TV, scan the QR code to apply and show a dashboard you built in Project Showcase.\n- Your college can organise a campus drive and track offers in the TPO dashboard.\nWhich part would you like to try?",
+        "CJN पर नौकरी को वीडियो में समझें। मान लीजिए किसी कंपनी को डेटा एनालिस्ट चाहिए।\n- कंपनी वीडियो में काम समझाती है और AI इंटरव्यू से उम्मीदवारों का आकलन कर सकती है।\n- आप CJN TV पर शो देखकर QR कोड से आवेदन कर सकते हैं और Project Showcase में अपना डैशबोर्ड दिखा सकते हैं।\n- कॉलेज कैंपस ड्राइव आयोजित करके TPO डैशबोर्ड में ऑफ़र देख सकता है।\nआप कहाँ से शुरू करना चाहेंगे?",
+        "CJN वर नोकरीची माहिती व्हिडिओतून मिळते. समजा एका कंपनीला डेटा अ‍ॅनालिस्ट हवा आहे.\n- कंपनी व्हिडिओत काम समजावते आणि AI मुलाखतीतून उमेदवारांचे मूल्यमापन करू शकते.\n- तुम्ही CJN TV वर कार्यक्रम पाहून QR कोडने अर्ज करू शकता आणि Project Showcase मध्ये तुमचा डॅशबोर्ड दाखवू शकता.\n- महाविद्यालय कॅम्पस ड्राइव्ह आयोजित करून TPO डॅशबोर्डवर ऑफर पाहू शकते.\nतुम्हाला कुठून सुरुवात करायची आहे?"
       ]
     ],
     "next": [

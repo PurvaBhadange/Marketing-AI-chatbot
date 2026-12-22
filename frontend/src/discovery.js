@@ -1,3 +1,4 @@
+import {roleFit} from './roleFit.js'
 import {assist,rewrite} from './assistance.js'
 import {tvReply} from './tv.js'
 import {localTopics} from './topics.js'
@@ -37,6 +38,11 @@ export function discover(text,lang,history,role){
   const pool=audience==='employer'?['screen','employer','campus','department','live']:
     audience==='college'?['department','campus','employer','live','drives']:['stories','resume','mentor','project','live','volunteer','practice','jobs','video','intern','drives','applications','profile','interview']
   if(decline.test(q)) return {sender:'assistant',lang,content:['Of course. Ask me a question whenever you’re ready.','ठीक है। जब चाहें सवाल पूछें।','ठीक आहे. तयार असाल तेव्हा प्रश्न विचारा.'][i]}
+  const declined=history.some(m=>m.sender==='user'&&decline.test(normalize(m.content)))
+  if(!role&&!surprise&&(!labels.has(q)||labels.get(q)==='jobs')){
+    const fit=roleFit(q,lang,i,history,declined)
+    if(fit)return fit
+  }
   if((!role&&!labels.has(q)&&!surprise)||(lang==='en'&&role==='candidate')){
     const answer=tvReply(q,i,last)||assist(text,lang,history)||advise(text,lang,history)
     if(answer&&/\bai interview\b/.test(q)&&!answer.topic)answer.topic='ai'
@@ -66,15 +72,14 @@ export function discover(text,lang,history,role){
     }
   }
   if(!ids.length) return null
-  const declined=history.some(m=>m.sender==='user'&&decline.test(normalize(m.content)))
   const primary=ids[0], trail=trails[primary]
   const choices=[...new Set(ids.flatMap(id=>trails[id].next))].filter(id=>!ids.includes(id))
-  const next=fresh(choices).slice(0,3)
+  const next=primary==="tour"?choices:fresh(choices).slice(0,3)
   if (!next.length) next.push(...fresh(pool).filter(id=>!ids.includes(id)).slice(0,2))
   const pieces=ids.map(id=>{
     const count=seen.filter(s=>s===id).length
     const t=trails[id]
-    const tip=t.answers[count%2][i]
+    const tip=t.answers[count%t.answers.length][i]
     return ids.length===1?tip:t.labels[i]+' — '+tip
   })
   return {sender:'assistant',lang,audience:role,explored:ids,choices,content:pieces.join('\n'),
