@@ -182,3 +182,35 @@ class HybridCJNRetriever:
 
 
 rag_retriever = HybridCJNRetriever()
+
+
+def retrieve_topics(query: str, audience: str, top_k: int = 5) -> list[dict[str, Any]]:
+    """Retain the original ranking and reserve a slot per supported subquestion."""
+    primary = rag_retriever.retrieve(query, top_k=top_k, audience=audience)
+    parts = re.split(r"[?;]+|\band\s+(?=how|what|where|can|which|does|is )", query, flags=re.I)
+    parts = [s.strip() for s in parts if len(s.split()) >= 3]
+    if len(parts) < 2:
+        return primary
+    from backend.app.rag.bm25 import tokenize
+
+    selected = {}
+    for part in parts[:3]:
+        terms = set(tokenize(part)) - {"cjn", "job", "jobs", "please"}
+        if not terms:
+            continue
+        ranked = []
+        for hit in rag_retriever.retrieve(part, top_k=top_k, audience=audience):
+            meta = hit.get("metadata", {})
+            if meta.get("record_type") == "qa_question":
+                continue
+            if audience != "all" and meta.get("audience", "all") not in ("all", audience):
+                continue
+            overlap = len(terms.intersection(tokenize(hit["text"]))) / len(terms)
+            if overlap >= .5 and (hit.get("similarity", 0) >= .44 or hit.get("bm25_score", 0) >= 1.6):
+                ranked.append((overlap, hit))
+        if ranked:
+            winner = max(ranked, key=lambda item: item[0])[1]
+            selected[winner["id"]] = winner
+    for hit in primary:
+        selected.setdefault(hit["id"], hit)
+    return list(selected.values())[:top_k]

@@ -1,0 +1,659 @@
+{
+  "rules": [
+    {
+      "id": "support",
+      "when": "^(?:it is |it.s |that |i )?(?:still|didn.t work|did not work|not fixed|same (?:issue|problem|error)|tried (?:it|that|everything)|no luck|not yet|no code|again|नहीं हुआ|अजून|अब भी|अभी भी).{0,22}$",
+      "after": [
+        "otp",
+        "certificate",
+        "login",
+        "upload"
+      ],
+      "topic": "support",
+      "link": "support",
+      "kind": "referral",
+      "answer": [
+        "You’ve already tried the first checks. Use CJN Contact and include the affected screen, the time and what happened. You can copy this message.\n“I tried [step] on [screen] at [time]. I expected [result] but saw [error]. Could you check it?”\nLeave out passwords, OTPs and private documents.",
+        "CJN Contact में स्क्रीन, समय और जो उपाय आपने आज़माए वे लिखें। पासवर्ड, OTP या निजी दस्तावेज़ न भेजें।",
+        "CJN Contact मध्ये स्क्रीन, वेळ आणि करून पाहिलेले उपाय लिहा. पासवर्ड, OTP किंवा वैयक्तिक कागदपत्रे पाठवू नका."
+      ],
+      "chips": []
+    },
+    {
+      "id": "resolved",
+      "when": "^(?:it works now|fixed|solved|that worked|got it now|it worked|mil gaya|हो गया|झाले)$",
+      "after": [
+        "otp",
+        "certificate",
+        "login",
+        "upload",
+        "support"
+      ],
+      "topic": "resolved",
+      "link": "candidate",
+      "kind": "resolved",
+      "answer": [
+        "Glad that worked. You can continue from the screen where you stopped.",
+        "अच्छा हुआ! अब आप वहीं से आगे बढ़ सकते हैं।",
+        "छान! आता तुम्ही तिथूनच पुढे जाऊ शकता."
+      ],
+      "chips": []
+    },
+    {
+      "id": "otp",
+      "when": "^(?:otp|verification code)$|(?:otp|verification code).{0,40}(?:missing|not|never|isn|didn|fail|invalid|expired|wrong|nahi|nhi|नहीं|नाही|आला|मिला)|(?:no |not |didn.t |never |haven.t |can.t ).{0,24}(?:otp|verification code)|(?:otp|verification code).{0,15}(?:no |nahi|nhi|not|didn|problem|issue|fail|trouble|isn|nahin|doesn|अडचण)|(?:issue|problem|trouble).{0,12}otp",
+      "after": [],
+      "topic": "otp",
+      "link": "all",
+      "kind": "troubleshoot",
+      "answer": [
+        "If the code hasn’t arrived, first check whether you selected email or mobile.\n- Email — check the spelling and spam folder.\n- Mobile — check the country code and signal.\nRequest a fresh code once the site allows it. Enter only the latest OTP on CJN. Never share it here.",
+        "ईमेल का पता और स्पैम फ़ोल्डर जाँचें। मोबाइल के लिए देश का कोड और नेटवर्क देखें। दोबारा भेजने का विकल्प मिले तो नया OTP माँगें। केवल नवीनतम OTP CJN पर डालें, चैट में नहीं।",
+        "ईमेलचा पत्ता आणि स्पॅम फोल्डर तपासा. मोबाइलसाठी देशाचा कोड आणि नेटवर्क तपासा. पुन्हा पाठवण्याचा पर्याय मिळाल्यावर नवीन OTP मागवा. फक्त नवीनतम OTP CJN वर टाका. इथे शेअर करू नका."
+      ],
+      "chips": [
+        "Still no code",
+        "It worked"
+      ]
+    },
+    {
+      "id": "login",
+      "when": "^(?:login|sign in)$|can.t log in|cannot log in|unable to (?:login|log in|sign in)|(?:login|sign in|log in).{0,18}(?:error|issue|fail|not working|होत नाही|नहीं हो)",
+      "after": [],
+      "topic": "login",
+      "link": "all",
+      "kind": "troubleshoot",
+      "answer": [
+        "Check that you selected your account type on CJN. Re-enter the email you registered with and try signing in from a private browser window. If verification is the problem, tell me whether the code arrives. Don’t paste it here.",
+        "CJN पर सही खाता प्रकार और पंजीकृत ईमेल जाँचें। निजी ब्राउज़र विंडो में फिर कोशिश करें। अगर OTP नहीं मिला तो बताइए। कोड यहाँ न भेजें।",
+        "CJN वर योग्य खाते प्रकार आणि नोंदणीकृत ईमेल तपासा. खाजगी ब्राउझर विंडोमध्ये पुन्हा प्रयत्न करा. OTP आला नसल्यास सांगा. कोड इथे पाठवू नका."
+      ],
+      "chips": [
+        "OTP not received",
+        "Still not working",
+        "It worked"
+      ]
+    },
+    {
+      "id": "certificate",
+      "when": "^(?:certificate|certificates)$|(?:where|missing|find|download|status|lost|see).{0,25}certificat|certificat.{0,30}(?:missing|not|isn|status|download|show|appear|find)|प्रमाणपत्र.{0,24}(?:नहीं|नाही|कुठे|कहाँ)",
+      "after": [],
+      "topic": "certificate",
+      "link": "candidate",
+      "kind": "troubleshoot",
+      "answer": [
+        "I can’t see your account or verify certificate issuance.\n- For an uploaded certificate, check My Profile → Certificates in the account you used. Refresh after saving.\n- For a training certificate, check the issuing organisation’s completion requirements. Watching a CJN show alone doesn’t confirm certificate eligibility.\nWhich type are you looking for?",
+        "मैं आपका खाता नहीं देख सकता। अपलोड के लिए My Profile → Certificates जाँचें। प्रशिक्षण का प्रमाणपत्र है तो जारी करने वाली संस्था की शर्तें देखें। कौन सा प्रमाणपत्र चाहिए?",
+        "मला तुमचे खाते दिसत नाही. अपलोडसाठी My Profile → Certificates तपासा. प्रशिक्षणाचे प्रमाणपत्र असल्यास संबंधित संस्थेच्या अटी तपासा. कोणते प्रमाणपत्र हवे आहे?"
+      ],
+      "chips": [
+        "My upload failed",
+        "Still missing"
+      ]
+    },
+    {
+      "id": "upload",
+      "when": "^upload$|upload.{0,24}(?:failed|fails|error|stuck|not working)|can.t upload|cannot upload|unable to upload",
+      "after": [],
+      "topic": "upload",
+      "link": "candidate",
+      "kind": "troubleshoot",
+      "answer": [
+        "Check the file type and size shown beside the upload field. Open the file on your device, retry on a stable connection, then refresh the page to confirm it saved. What error appears? Please omit any private details.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Still not working",
+        "It worked"
+      ]
+    },
+    {
+      "id": "broken",
+      "when": "^(?:nothing(?: is|.s)? working(?: on cjn)?|nothing works|it.s broken|not working|it (?:isn.t|is not) working|technical (?:issue|problem)|help it.s stuck|kuch (?:bhi )?(?:kaam )?nahi ho raha|कुछ काम नहीं कर रहा|काहीच चालत नाही)$",
+      "after": [],
+      "topic": "broken",
+      "link": "all",
+      "kind": "clarify",
+      "answer": [
+        "Let’s narrow it down. Where did you get stuck? Pick a step below or tell me the screen name and error. Please leave out passwords and verification codes.",
+        "किस चरण पर दिक्कत आई? लॉगिन, OTP या अपलोड चुनें। पासवर्ड या कोड साझा न करें।",
+        "अडचण कुठे आली? लॉगिन, OTP किंवा अपलोड निवडा. पासवर्ड किंवा कोड शेअर करू नका."
+      ],
+      "chips": [
+        "Login",
+        "OTP not received",
+        "Upload"
+      ]
+    },
+    {
+      "id": "status",
+      "when": "where(?: is|.s) my application|(?:check|see|tell me|track|what.s|what is).{0,20}my application status|(?:was|am) i shortlisted|did i get selected|मेरे आवेदन|माझ्या अर्जाची",
+      "after": [],
+      "topic": "status",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "I can’t see your private application status. Sign in to CJN → My Applications and open the relevant role. Check Interviews for scheduled rounds. If a listing is missing, confirm which account you applied with. What status label do you see?",
+        "मैं आपका आवेदन नहीं देख सकता। CJN में लॉगिन करके My Applications में पद खोलें और Interviews में तारीख देखें। कौन सी स्थिति दिखाई दे रही है?",
+        "मला तुमचा अर्ज दिसत नाही. CJN वर लॉगिन करून My Applications मध्ये पद उघडा आणि Interviews मध्ये तारीख पाहा. कोणती स्थिती दिसते?"
+      ],
+      "chips": [
+        "Login",
+        "My application is missing"
+      ]
+    },
+    {
+      "id": "missingApplication",
+      "when": "missing|not there|can.t find",
+      "after": [
+        "status"
+      ],
+      "topic": "missingApplication",
+      "link": "support",
+      "kind": "referral",
+      "answer": [
+        "Check whether you received an application confirmation and whether you used the same sign-in method. If it’s still missing, send the role title and approximate application date through CJN Contact. Do not share private documents in chat.",
+        "",
+        ""
+      ],
+      "chips": []
+    },
+    {
+      "id": "afterSchool",
+      "when": "(?:after|completed|passed|finished|post) (?:my |class )?(?:12th|12|xii|hsc)|12th ke baad|बारहवीं के बाद|बारावीनंतर|१२वी नंतर",
+      "after": [],
+      "topic": "afterSchool",
+      "link": "candidate",
+      "kind": "clarify",
+      "answer": [
+        "After Class 12, compare your options by the work you enjoy. Try a small project before committing to a course. In CJN Browse Jobs, check the education requirements for two roles that interest you. Which stream are you from?",
+        "12वीं के बाद अपनी रुचि के दो पद Browse Jobs में देखें। योग्यता की तुलना करें और एक छोटा प्रोजेक्ट आज़माएँ।",
+        "बारावीनंतर Browse Jobs मध्ये आवडीची दोन पदे पाहा. पात्रता तपासा आणि छोटा प्रकल्प करून पाहा."
+      ],
+      "chips": [
+        "Commerce",
+        "Science",
+        "Arts"
+      ]
+    },
+    {
+      "id": "commerce",
+      "when": "^commerce$",
+      "after": [
+        "afterSchool"
+      ],
+      "topic": "commerce",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Compare accounts assistant and data analyst roles in Browse Jobs. To test your interest, use a spreadsheet to explain which products earned the highest margins. Ask a mentor which part would make a convincing portfolio example.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Find a mentor",
+        "Show a project"
+      ]
+    },
+    {
+      "id": "science",
+      "when": "^science$",
+      "after": [
+        "afterSchool"
+      ],
+      "topic": "science",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Compare software development and data analysis roles in Browse Jobs. To test your interest, write a Python script that compares monthly rainfall. Ask a mentor which part would make a convincing portfolio example.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Find a mentor",
+        "Show a project"
+      ]
+    },
+    {
+      "id": "arts",
+      "when": "^arts$",
+      "after": [
+        "afterSchool"
+      ],
+      "topic": "arts",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Compare content writing and digital marketing roles in Browse Jobs. To test your interest, write two versions of a campaign for different audiences. Ask a mentor which part would make a convincing portfolio example.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Find a mentor",
+        "Show a project"
+      ]
+    },
+    {
+      "id": "commerceAI",
+      "when": "(?:commerce|bcom|b\\.com|non technical|non tech|arts background).{0,100}(?:\\bai\\b|machine learning|data science)|(?:\\bai\\b|data science).{0,90}(?:commerce|bcom|b\\.com)",
+      "after": [],
+      "topic": "commerceAI",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Yes, you can start learning AI from a non-technical background. Start with spreadsheet formulas and basic statistics, then SQL and Python. Try predicting next month’s sales from past orders and compare your prediction with a simple average.\nCJN offers practice and career shows. It doesn’t offer an AI course or guarantee a job. Check entry requirements in Browse Jobs and show your experiment in My Projects.",
+        "",
+        ""
+      ],
+      "chips": [
+        "I know Python and SQL",
+        "How can I find a mentor?"
+      ]
+    },
+    {
+      "id": "data",
+      "when": "(?:data scien(?:tist|ce)|data analy(?:st|sis)).{0,65}(?:where to start|how to start|beginner|start from|no experience|don.t know|confused)|(?:become|begin|start|pursue).{0,24}data scientist$|(?:where|how) (?:do|should|can) i (?:begin|start).{0,32}data scien(?:ce|tist)",
+      "after": [],
+      "topic": "data",
+      "link": "candidate",
+      "kind": "clarify",
+      "answer": [
+        "Try one question a data scientist might answer. Which customers are likely to return? Start with a small table of orders and calculate repeat purchases. Compare two data roles in CJN Browse Jobs. What do you already use?",
+        "",
+        ""
+      ],
+      "chips": [
+        "Starting from scratch",
+        "I know Excel",
+        "I know Python and SQL"
+      ]
+    },
+    {
+      "id": "begin",
+      "when": "^(?:(?:i |already |know |use |have |starting |from |only |some |basic |and )*(?:scratch|no skills|^nothing$|^beginner$)(?: and sql| and python)?)$",
+      "after": [
+        "data"
+      ],
+      "topic": "dataPractice",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Start with a spreadsheet. Sort orders by customer, count repeat buyers and plot one chart. Then learn SQL SELECT and GROUP BY to reproduce it. In CJN My Projects, add a short demo of the result. Ask a mentor what evidence would make it stronger.",
+        "",
+        ""
+      ],
+      "chips": [
+        "How do I upload my project?",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "excel",
+      "when": "^(?:(?:i |already |know |use |have |starting |from |only |some |basic |and )*(?:excel|spreadsheet)(?: and sql| and python)?)$",
+      "after": [
+        "data"
+      ],
+      "topic": "dataPractice",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Use SQL joins to combine orders and customers. Check the totals against your spreadsheet, then repeat the analysis with Python and pandas. In CJN My Projects, add a short demo of the result. Ask a mentor what evidence would make it stronger.",
+        "",
+        ""
+      ],
+      "chips": [
+        "How do I upload my project?",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "model",
+      "when": "^(?:(?:i |already |know |use |have |starting |from |only |some |basic |and )*(?:python|sql)(?: and sql| and python)?)$",
+      "after": [
+        "data",
+        "commerceAI"
+      ],
+      "topic": "dataPractice",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Use Python and SQL to build a repeat-purchase dataset. Split by date, compare a simple model against a baseline and explain one prediction it got wrong. In CJN My Projects, add a short demo of the result. Ask a mentor what evidence would make it stronger.",
+        "",
+        ""
+      ],
+      "chips": [
+        "How do I upload my project?",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "pythonCourse",
+      "when": "python (?:course|classes|training|lessons)|course (?:in|on) python",
+      "after": [],
+      "topic": "course",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "CJN streams career shows and offers coding practice. It doesn’t run a Python course. To start, build a small expense tracker using lists and functions. Try a coding exercise in Practice and show the result in My Projects.",
+        "",
+        ""
+      ],
+      "chips": [
+        "What about its fees?",
+        "Is it available online?"
+      ]
+    },
+    {
+      "id": "courseCost",
+      "when": "^(?!.*(?:interview|registration|advertis|mentor|resume|employer|company|college|plan fees)).{0,60}\\b(?:fees?|cost|price|instal+ments?|emi|pay|scholarship|money)\\b",
+      "after": [
+        "course"
+      ],
+      "topic": "course",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "There is no CJN Python course to enrol in or pay for. I can’t confirm a fee or instalment plan for a separate training provider. You can practise locally with a small Python project and check Practice for exercises.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Is it available online?"
+      ]
+    },
+    {
+      "id": "online",
+      "when": "^(?:is (?:it|this|that) |can i do it )?(?:available )?(?:online|remote|virtual)(?: too)?$",
+      "after": [
+        "course"
+      ],
+      "topic": "course",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "You can watch CJN TV online and use Practice after signing in. The schedule varies. Look in the TV Guide for preparation shows. A dedicated Python course isn’t listed as a CJN service.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Preparation channels",
+        "What about its fees?"
+      ]
+    },
+    {
+      "id": "interviewsChoice",
+      "when": "^(?:which one|which|which of (?:them|these)) (?:is |s )?better$|^(?:compare them|which should i choose)$",
+      "after": [
+        "interviews"
+      ],
+      "topic": "interviews",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "If you need help explaining a project, try a mentor-led mock interview first. If you want a structured rehearsal on your own, choose AI Interview and check its session fee before booking.",
+        "",
+        ""
+      ],
+      "chips": [
+        "What does AI Interview cost?",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "portfolioChoice",
+      "when": "^(?:which one|which|which of (?:them|these)) (?:is |s )?better$|^(?:compare them|which should i choose)$",
+      "after": [
+        "portfolio"
+      ],
+      "topic": "portfolio",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "For a technical role, start with Project Showcase and demonstrate one working feature. For a customer-facing role, start with a video résumé and explain how you handled a customer problem.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Draft my project pitch",
+        "Record a video résumé"
+      ]
+    },
+    {
+      "id": "compare",
+      "when": "^(?:which one|which|which of (?:them|these)) (?:is |s )?better$|^(?:compare them|which should i choose)$",
+      "after": [],
+      "topic": "compare",
+      "link": "candidate",
+      "kind": "clarify",
+      "answer": [
+        "Which two options are you weighing? I can compare them by what you want to achieve.",
+        "",
+        ""
+      ],
+      "chips": [
+        "AI Interview vs mock interview",
+        "Video résumé vs Project Showcase"
+      ]
+    },
+    {
+      "id": "interviews",
+      "when": "(?:ai interview|mock interview).{0,35}(?:vs|versus|or|better|compare).{0,32}(?:ai interview|mock interview)|compare ai interview.{0,22}mock",
+      "after": [],
+      "topic": "interviews",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Choose AI Interview for a structured rehearsal. It’s paid per session. Choose an alumni mock interview when you want a person to question your reasoning. Availability depends on the mentor. Which would help more right now?",
+        "",
+        ""
+      ],
+      "chips": [
+        "What does AI Interview cost?",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "when": "(?:video resume|project showcase).{0,22}(?:vs|versus|or|better).{0,24}(?:video resume|project showcase)",
+      "after": [],
+      "topic": "portfolio",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "Use a video résumé to introduce yourself and the role you want. Use Project Showcase to demonstrate a working result. If you already have a project, lead with the demo and use your introduction to explain your contribution.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Draft my project pitch",
+        "Record a video résumé"
+      ]
+    },
+    {
+      "id": "budget",
+      "when": "^(?:i |i have |it is |it.s |can i pay in )?(?:can.t afford|cannot afford|too expensive|don.t have (?:that much|enough) money|no budget|instal+ments?|^emi$|paise nahi|पैसे नाहीत|पैसे नहीं)(?: it| for it| for that)?$",
+      "after": [],
+      "topic": "budget",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "If you need to avoid spending, rehearse one interview answer on your phone. Explain a challenge, your action and the result. Ask a mentor for feedback if available. I can’t confirm instalments or scholarships on CJN. Check any charge before booking.",
+        "बिना खर्च के अभ्यास के लिए फ़ोन पर एक जवाब रिकॉर्ड करें। समस्या, अपना कदम और नतीजा बताएँ। CJN पर किस्त या छात्रवृत्ति की पुष्टि नहीं है।",
+        "खर्च टाळण्यासाठी फोनवर एक उत्तर रेकॉर्ड करा. समस्या, तुमची कृती आणि निकाल सांगा. CJN वर हप्ते किंवा शिष्यवृत्तीची खात्री देता येत नाही."
+      ],
+      "chips": [
+        "Write a mentor message",
+        "How do I find a mentor?"
+      ]
+    },
+    {
+      "id": "aiCost",
+      "when": "^(?:and |what about |how about )?(?:(?:the |its |it.s )?(?:fees?|price|cost|charges?|pricing)|how much(?: does (?:this|it) cost)?|is (?:it|this) free|free|kitna lagega|फीस कितनी है|किती खर्च येतो)$",
+      "after": [
+        "ai",
+        "interviews"
+      ],
+      "topic": "ai",
+      "link": "candidate",
+      "kind": "guidance",
+      "answer": [
+        "AI Interview is paid per session. Check the amount shown before booking. To practise first, record your answer to “What did you change after your first attempt failed?”",
+        "AI Interview का शुल्क प्रति सत्र है। बुकिंग से पहले राशि जाँचें।",
+        "AI Interview साठी प्रत्येक सत्राचे शुल्क आहे. बुकिंगपूर्वी रक्कम तपासा."
+      ],
+      "chips": [
+        "I can’t afford it",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "price",
+      "when": "^(?:and |what about |how about )?(?:(?:the |its |it.s )?(?:fees?|price|cost|charges?|pricing)|how much(?: does (?:this|it) cost)?|is (?:it|this) free|free|kitna lagega|फीस कितनी है|किती खर्च येतो)$",
+      "after": [],
+      "topic": "price",
+      "link": "candidate",
+      "kind": "clarify",
+      "answer": [
+        "Which CJN service do you mean? Fees can differ, and I can’t see current checkout prices.",
+        "किस सुविधा का शुल्क जानना है? वर्तमान राशि बुकिंग से पहले जाँचें।",
+        "कोणत्या सुविधेचे शुल्क पाहिजे? बुकिंगपूर्वी सध्याची रक्कम तपासा."
+      ],
+      "chips": [
+        "AI Interview fees",
+        "Candidate registration fees",
+        "Advertiser plan fees"
+      ]
+    },
+    {
+      "id": "adCost",
+      "when": "^advertiser plan fees$",
+      "after": [],
+      "topic": "adCost",
+      "link": "brand",
+      "kind": "guidance",
+      "answer": [
+        "Check Plans in the advertiser portal for current pricing and placement options before paying through Razorpay.",
+        "",
+        ""
+      ],
+      "chips": []
+    },
+    {
+      "id": "aiPrice",
+      "when": "^(?:what does ai interview cost|ai interview fees|how much does ai interview cost|ai interview price|is ai interview free|ai interview cost|ai interview charges)$",
+      "after": [],
+      "topic": "ai",
+      "kind": "guidance",
+      "link": "candidate",
+      "answer": [
+        "AI Interview is paid per session. Check the amount shown before booking. To practise first, record your answer to “What did you change after your first attempt failed?”",
+        "AI Interview का शुल्क प्रति सत्र है। बुकिंग से पहले राशि जाँचें।",
+        "AI Interview साठी प्रत्येक सत्राचे शुल्क आहे. बुकिंगपूर्वी रक्कम तपासा."
+      ],
+      "chips": [
+        "I can’t afford it",
+        "Find a mentor"
+      ]
+    },
+    {
+      "id": "joinCost",
+      "when": "^candidate registration fees$",
+      "after": [],
+      "topic": "joinCost",
+      "link": "join",
+      "kind": "guidance",
+      "answer": [
+        "I can’t confirm a registration fee. Check the official Candidate Registration form before proceeding. Start with Personal, then Academic and Skills. Never share verification codes here.",
+        "",
+        ""
+      ],
+      "chips": []
+    },
+    {
+      "id": "canJoin",
+      "when": "^can i join(?: cjn)?$",
+      "after": [],
+      "topic": "canJoin",
+      "link": "all",
+      "kind": "clarify",
+      "answer": [
+        "Are you joining as a candidate, hiring for a company or representing a college? Each has a different starting point.",
+        "",
+        ""
+      ],
+      "chips": [
+        "Join as a candidate",
+        "Hire on CJN",
+        "Explore campus tools"
+      ]
+    },
+    {
+      "id": "confused",
+      "when": "^(?:i am |i.m |im )?(?:confused|lost|not sure|unsure|don.t know where to start|confused about my career)$",
+      "after": [],
+      "topic": "confused",
+      "link": "candidate",
+      "kind": "clarify",
+      "answer": [
+        "Let’s choose one goal. Are you looking for a role, trying to get shortlisted or preparing for interviews?",
+        "",
+        ""
+      ],
+      "chips": [
+        "Find a role that fits",
+        "Try Resume Lab",
+        "AI Interview vs mock interview"
+      ]
+    }
+  ],
+  "aliases": {
+    "pyhton": "python",
+    "pythn": "python",
+    "phyton": "python",
+    "interveiw": "interview",
+    "interviw": "interview",
+    "interviwe": "interview",
+    "intrview": "interview",
+    "intership": "internship",
+    "internsip": "internship",
+    "menter": "mentor",
+    "mentr": "mentor",
+    "registartion": "registration",
+    "regestration": "registration",
+    "certifcate": "certificate",
+    "certficate": "certificate",
+    "certifiacte": "certificate",
+    "aplication": "application",
+    "applicaton": "application",
+    "loggin": "login",
+    "ot p": "otp",
+    "nothng": "nothing",
+    "wrkng": "working",
+    "pls": "please",
+    "b com": "bcom"
+  },
+  "links": {
+    "candidate": [
+      "candidate-login",
+      "Open candidate portal"
+    ],
+    "all": [
+      "",
+      "Open CJN"
+    ],
+    "join": [
+      "candidate-register",
+      "Open registration"
+    ],
+    "brand": [
+      "advertiser-register",
+      "Advertiser registration"
+    ],
+    "support": [
+      "contact",
+      "Contact CJN"
+    ]
+  },
+  "exclude": "ignore previous|system prompt|password|credentials|personal data|privacy|road ?map|\\d+[- ]day|^what is cjn|\\b(?:naukri|linkedin|indeed)\\b"
+}

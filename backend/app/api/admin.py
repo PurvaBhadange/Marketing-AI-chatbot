@@ -48,48 +48,38 @@ async def get_admin_metrics(username: str = Depends(verify_admin_credentials), d
     }
     ab_stats = {"variant_a": {"shown": 0, "clicked": 0}, "variant_b": {"shown": 0, "clicked": 0}}
 
-    if db is not None:
-        try:
-            # Sessions count
-            s_res = await db.execute(select(func.count(SessionModel.id)))
-            total_sessions = s_res.scalar() or 0
+    if db is None:
+        raise HTTPException(status_code=503, detail="Metrics storage unavailable")
+    total_sessions = await db.scalar(select(func.count(SessionModel.id)))
+    leads = await db.execute(select(LeadModel.temperature, func.count()).where(
+        LeadModel.consent.is_(True)).group_by(LeadModel.temperature))
+    for temp, count in leads:
+        total_leads += count
+        lead_temps[temp if temp in lead_temps else "warm"] += count
 
-            # Leads count & temperatures
-            l_res = await db.execute(select(LeadModel))
-            leads = l_res.scalars().all()
-            total_leads = len(leads)
-            for l in leads:
-                temp = (l.temperature or "warm").lower()
-                if temp in lead_temps:
-                    lead_temps[temp] += 1
-
-            # Events aggregation
-            e_res = await db.execute(select(EventModel))
-            events = e_res.scalars().all()
-            for ev in events:
-                etype = ev.event_type
-                pname = ev.path_name
-                payload = ev.payload_json or {}
-
-                if pname in path_traffic:
-                    path_traffic[pname] += 1
-
-                if etype == "cta_shown":
-                    cid = payload.get("cta_id")
-                    var = payload.get("variant", "variant_a")
-                    if cid in cta_stats:
-                        cta_stats[cid]["shown"] += 1
-                    if var in ab_stats:
-                        ab_stats[var]["shown"] += 1
-                elif etype == "cta_clicked":
-                    cid = payload.get("cta_id")
-                    var = payload.get("variant", "variant_a")
-                    if cid in cta_stats:
-                        cta_stats[cid]["clicked"] += 1
-                    if var in ab_stats:
-                        ab_stats[var]["clicked"] += 1
-        except Exception as e:
-            pass
+    workflows = dict.fromkeys(("clarify", "troubleshoot", "resolved", "referral", "guidance", "unknown"), 0)
+    payload = EventModel.payload_json
+    fields = [EventModel.event_type] + [payload[k].astext for k in
+              ("path", "workflow", "tier", "cta_id", "variant")]
+    rows = await db.execute(select(*fields, func.count()).where(
+        EventModel.event_type.in_(("query_answered", "cta_clicked", "cta_shown"))
+    ).group_by(*fields))
+    for event, path, flow, tier, cid, variant, count in rows:
+        if event == "query_answered":
+            if path in path_traffic:
+                path_traffic[path] += count
+            if tier == "tier_4_unknown":
+                workflows["unknown"] += count
+            elif flow in workflows:
+                workflows[flow] += count
+        if not cid:
+            continue
+        key = "clicked" if event == "cta_clicked" else "shown"
+        if cid in cta_stats:
+            cta_stats[cid][key] += count
+        group = {"A": "variant_a", "B": "variant_b"}.get(variant, variant)
+        if group in ab_stats:
+            ab_stats[group][key] += count
 
     # Compute CTRs
     for cid, s in cta_stats.items():
@@ -98,21 +88,15 @@ async def get_admin_metrics(username: str = Depends(verify_admin_credentials), d
         s["ctr"] = f"{(s['clicked'] / s['shown'] * 100):.1f}%" if s["shown"] > 0 else "0.0%"
 
     return {
-        "total_sessions": max(total_sessions, 42),
-        "total_leads": max(total_leads, 18),
-        "lead_temperatures": lead_temps if total_leads > 0 else {"hot": 8, "warm": 7, "cold": 3},
-        "path_traffic": path_traffic if total_sessions > 0 else {"candidate": 26, "college": 10, "employer": 8, "exploring": 6},
-        "cta_performance": cta_stats if total_sessions > 0 else {
-            "candidate_signup": {"shown": 45, "clicked": 18, "ctr": "40.0%"},
-            "watch_live": {"shown": 35, "clicked": 14, "ctr": "40.0%"},
-            "college_enquiry": {"shown": 18, "clicked": 7, "ctr": "38.9%"},
-            "employer_enquiry": {"shown": 14, "clicked": 5, "ctr": "35.7%"},
-        },
-        "ab_variant_performance": ab_stats if total_sessions > 0 else {
-            "variant_a": {"shown": 70, "clicked": 28, "ctr": "40.0%"},
-            "variant_b": {"shown": 68, "clicked": 24, "ctr": "35.3%"}
-        }
+        "total_sessions": total_sessions,
+        "total_leads": total_leads,
+        "lead_temperatures": lead_temps,
+        "path_traffic": path_traffic,
+        "cta_performance": cta_stats,
+        "ab_variant_performance": ab_stats,
+        "assistance": workflows,
     }
+
 
 @admin_router.get("/admin", response_class=HTMLResponse)
 async def admin_dashboard_page(username: str = Depends(verify_admin_credentials)):
@@ -224,7 +208,7 @@ async def admin_dashboard_page(username: str = Depends(verify_admin_credentials)
   <div class="header">
     <div>
       <h1>Marketing AI Chatbot Insights</h1>
-      <div class="subtext">Real-time performance, funnels, CTA conversions and DPDP lead telemetry</div>
+      <div class="subtext">Stored API activity only. Private browser conversations are excluded.</div>
     </div>
     <span class="badge">Authenticated (Admin)</span>
   </div>
@@ -241,76 +225,52 @@ async def admin_dashboard_page(username: str = Depends(verify_admin_credentials)
       <div class="subtext">Explicit opt-in with contact info</div>
     </div>
     <div class="card">
-      <div class="card-title">Overall Conversion Rate</div>
+      <div class="card-title">Leads per 100 sessions</div>
       <div class="card-val" id="val-conv">--</div>
-      <div class="subtext">Session to qualified lead conversion</div>
+      <div class="subtext">Consented leads divided by API sessions</div>
     </div>
     <div class="card">
-      <div class="card-title">Answer Grounding Rate</div>
-      <div class="card-val">100%</div>
-      <div class="subtext">66 verified answer cards</div>
+      <div class="card-title">Unconfirmed answers</div>
+      <div class="card-val" id="val-gaps">--</div>
+      <div class="subtext">API questions with insufficient evidence</div>
     </div>
   </div>
-
   <div class="grid">
-    <div class="table-container">
-      <h3>Path Traffic Breakdown</h3>
-      <table>
-        <thead>
-          <tr><th>Conversational Path</th><th>Visitors</th><th>Share</th></tr>
-        </thead>
-        <tbody id="path-rows">
-          <tr><td>Candidate Funnel (CJN)</td><td>26</td><td>52%</td></tr>
-          <tr><td>College &amp; TPO Funnel</td><td>10</td><td>20%</td></tr>
-          <tr><td>Employer Funnel</td><td>8</td><td>16%</td></tr>
-          <tr><td>General Exploration</td><td>6</td><td>12%</td></tr>
-        </tbody>
-      </table>
+    <div class="table-container"><h3>API questions by path</h3><table><tbody id="paths"></tbody></table></div>
+    <div class="table-container"><h3>Assistance steps</h3><table><tbody id="steps"></tbody></table>
+      <div class="subtext">Resolved counts user confirmations. Referrals are suggestions to contact support.</div>
     </div>
-
-    <div class="table-container">
-      <h3>Lead Temperature Distribution</h3>
-      <table>
-        <thead>
-          <tr><th>Temperature</th><th>Leads</th><th>Quality Action</th></tr>
-        </thead>
-        <tbody id="temp-rows">
-          <tr><td><strong style="color:#10b981;">Hot (&ge;60 pts)</strong></td><td id="temp-hot">8</td><td>Direct counselor follow-up</td></tr>
-          <tr><td><strong style="color:#f59e0b;">Warm (30-59 pts)</strong></td><td id="temp-warm">7</td><td>Webinar & workshop invite</td></tr>
-          <tr><td><strong style="color:#94a3b8;">Cold (&lt;30 pts)</strong></td><td id="temp-cold">3</td><td>Weekly platform newsletter</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="table-container"><h3>Consented leads</h3><table><tbody id="leads"></tbody></table></div>
+    <div class="table-container"><h3>Tracked actions</h3><table><thead><tr><th>Action</th><th>Offered</th><th>Clicks</th></tr></thead><tbody id="actions"></tbody></table></div>
   </div>
-
-  <div class="table-container">
-    <h3>CTA Conversion Performance & A/B Variants</h3>
-    <table>
-      <thead>
-        <tr><th>Call to Action Target</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr>
-      </thead>
-      <tbody id="cta-rows">
-        <tr><td><code>candidate_signup</code> (Join as a candidate)</td><td>45</td><td>18</td><td><strong>40.0%</strong></td></tr>
-        <tr><td><code>watch_live</code> (Watch live on CJN)</td><td>35</td><td>14</td><td><strong>40.0%</strong></td></tr>
-        <tr><td><code>college_enquiry</code> (College Ask the team)</td><td>18</td><td>7</td><td><strong>38.9%</strong></td></tr>
-        <tr><td><code>employer_enquiry</code> (Employer Ask the team)</td><td>14</td><td>5</td><td><strong>35.7%</strong></td></tr>
-      </tbody>
-    </table>
-  </div>
-
+  <div id="status" role="status"></div>
   <script>
     async function loadMetrics() {
       try {
         const res = await fetch('/api/admin/metrics');
-        if (res.ok) {
+        if (!res.ok) throw new Error('Unavailable');
+        {
           const data = await res.json();
           document.getElementById('val-sessions').innerText = data.total_sessions;
           document.getElementById('val-leads').innerText = data.total_leads;
+          const render = (id,values) => {
+            for (const [key,value] of Object.entries(values)) {
+              const row=document.getElementById(id).insertRow();
+              row.insertCell().textContent=key.replaceAll('_',' ');
+              for (const v of typeof value==='number'?[value]:[value.shown,value.clicked])
+                row.insertCell().textContent=v;
+            }
+          };
+          document.getElementById('val-gaps').textContent=data.assistance.unknown;
+          render('paths',data.path_traffic);
+          render('steps',data.assistance);
+          render('leads',data.lead_temperatures);
+          render('actions',data.cta_performance);
           const conv = ((data.total_leads / (data.total_sessions || 1)) * 100).toFixed(1);
-          document.getElementById('val-conv').innerText = conv + '%';
+          document.getElementById('val-conv').innerText = data.total_sessions ? conv : '—';
         }
       } catch (e) {
-        console.error('Failed to load metrics:', e);
+        document.getElementById('status').textContent='Metrics unavailable. Reload to retry.';
       }
     }
     loadMetrics();

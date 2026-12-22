@@ -19,11 +19,12 @@ from backend.app.core.intent_router import intent_router
 from backend.app.core.normalizer import normalize_text
 from backend.app.llm.ollama import ollama_client
 from backend.app.marketing.playbook import playbook
+from backend.app.rag.assistance import assist, rewrite
 from backend.app.rag.manual import lookup as manual_lookup
 from backend.app.rag.bm25 import normalize_query_text
 from backend.app.rag.embeddings import embedding_service
 from backend.app.rag.grounding_verifier import sanitize_wording, verify_grounding
-from backend.app.rag.retriever import detect_audience, rag_retriever
+from backend.app.rag.retriever import detect_audience, rag_retriever, retrieve_topics
 from backend.app.rag.verify_flagship import (
     STOPWORDS,
     _parse_source_sections,
@@ -673,7 +674,7 @@ class AnswerEngineV2:
         return filtered, False, fb_score
 
     async def answer(self, query: str, session_id: str | None = None) -> dict[str, Any]:
-        raw_q = query.strip()
+        raw_q = rewrite(query.strip())
         clean_q = normalize_text(raw_q)
         low_q = clean_q.lower()
         # 1. Smart Cookie one-sentence redirect
@@ -696,6 +697,15 @@ class AnswerEngineV2:
         # 2. Input Guardrails
         guard = check_input_guardrails(clean_q)
         if not guard.passed:
+            # Keep the no-guarantee boundary and the relevant learning steps together.
+            if guard.reason == "anti_guarantee" and self.retrieval_enabled:
+                safe = assist(raw_q, [])
+                if safe and safe["card_id"] == "commerceAI":
+                    safe["guardrail_triggered"] = guard.reason
+                    if session_id:
+                        intent_router.add_turn(session_id, "user", clean_q)
+                        intent_router.add_turn(session_id, "assistant", safe["answer"], topic=safe["topic"])
+                    return safe
             cta_id = "candidate_signup"
             return {
                 "answer": normalize_text(guard.response or ""),
@@ -763,9 +773,11 @@ class AnswerEngineV2:
         def finish_manual(result):
             logger.debug("RETRIEVED_SOURCE_IDS: %s", result["retrieved_ids"])
             if session_id:
-                intent_router.add_turn(session_id, "assistant", result["answer"])
+                intent_router.add_turn(session_id, "assistant", result["answer"], topic=result.get("topic") or ("ai" if "ai interview" in low_q else None))
             return result
 
+        if flow := assist(raw_q, last_turns):
+            return finish_manual(flow)
         manual = manual_lookup(raw_q, last_turns)
         if manual:
             return finish_manual(manual)
@@ -804,7 +816,7 @@ class AnswerEngineV2:
                 "retrieved_ids": [flagship_hit["id"]],
             }
             if session_id:
-                intent_router.add_turn(session_id, "assistant", res["answer"])
+                intent_router.add_turn(session_id, "assistant", res["answer"], topic="ai" if "ai interview" in low_q else None)
             return res
 
         if len(clean_q.split()) >= 3:
@@ -816,7 +828,7 @@ class AnswerEngineV2:
                 logger.warning("Manual embedding search unavailable, continuing with hybrid retrieval", exc_info=True)
 
         # 6. Hybrid Retrieval (Dense + BM25 + RRF + Audience Boost -> top 5)
-        chunks = await asyncio.to_thread(rag_retriever.retrieve, norm_q, top_k=5, audience=audience)
+        chunks = await asyncio.to_thread(retrieve_topics, norm_q, top_k=5, audience=audience)
         retrieved_ids = [c["id"] for c in chunks]
         best_sim = max((c.get("similarity", 0.0) for c in chunks), default=0.0)
         best_bm25 = max((c.get("bm25_score", 0.0) for c in chunks), default=0.0)
@@ -845,12 +857,13 @@ class AnswerEngineV2:
 
         # Honest partial answer + Ask the team when evidence is absent or off-topic
         if not chunks or not cleaned_chunks or (best_sim < 0.44 and best_bm25 < 1.6) or (not has_topic_overlap and best_sim < 0.55):
-            gap_ans = (
-                "CJN is a 24x7 TV channel and streaming network where candidates, colleges and employers connect through video shows on cjnnow.com.\n"
-                "What is confirmed and next:\n"
-                "- That specific detail is not confirmed in the current CJN knowledge guide.\n"
-                "- Ask the CJN team directly so they can share the latest official answer for your case."
-            )
+            options = {
+                "college": ["How do I schedule a campus drive?", "How do I import alumni?"],
+                "employer": ["How can I post a job?", "How do I configure stages?"],
+            }.get(audience, ["How can I prepare for jobs?", "How do I upload my project?"])
+            gap_ans = ("That detail is not confirmed. Which CJN screen or feature do you mean, "
+                       "and what are you trying to do? Leave out passwords and codes. "
+                       "For a private account check, ask the CJN team through Contact.")
             logger.debug("RETRIEVED_SOURCE_IDS: %s | GAP_RESPONSE: sim=%.3f bm25=%.2f overlap=%s", retrieved_ids, best_sim, best_bm25, has_topic_overlap)
             gap_cta = "college_enquiry" if audience == "college" else ("employer_enquiry" if audience == "employer" else cta_id)
             return {
@@ -863,8 +876,7 @@ class AnswerEngineV2:
                 "guardrail_triggered": "low_confidence",
                 "cta_id": gap_cta,
                 "cta_label": _pick_cta_label(gap_cta, session_id),
-                "bridge": _build_session_closing("Use the button below to reach the CJN team directly.", audience, session_id),
-                "follow_up_chips": self._build_followup_chips(["pol_contact_team", "cjn_what_is", "cjn_shows_overview"], audience, clean_q, session_id),
+                "bridge": "", "workflow": "clarify", "follow_up_chips": options,
             }
 
         # 7. Grounded LLM Synthesis with Context Pack + Runtime Sentence Support Checker
@@ -934,7 +946,7 @@ class AnswerEngineV2:
         }
 
         if session_id:
-            intent_router.add_turn(session_id, "assistant", res["answer"])
+            intent_router.add_turn(session_id, "assistant", res["answer"], topic="ai" if "ai interview" in low_q else None)
         return res
 
     async def answer_stream(self, query: str, session_id: str | None = None) -> AsyncGenerator[dict[str, Any], None]:

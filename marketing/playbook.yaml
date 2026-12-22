@@ -103,6 +103,9 @@ ctas:
   portal_join:
     variants: {A: "Start registration", B: "Start registration"}
     destination_key: CJN_PORTAL_JOIN
+  portal_support:
+    variants: {A: "Contact CJN", B: "Contact CJN"}
+    destination_key: CJN_PORTAL_SUPPORT
   portal_all:
     variants: {A: "Open CJN", B: "Open CJN"}
     destination_key: CJN_PORTAL_ALL

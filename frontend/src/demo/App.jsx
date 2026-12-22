@@ -1,3 +1,4 @@
+import {rewrite} from '../assistance.js'
 import {guideReply,retrieve} from '../advisor.js'
 import { discover } from '../discovery'
 import { useLanguage, paths, topic } from '../Language'
@@ -41,6 +42,7 @@ export default function App(){
     setThread(t=>[...t,{sender:'user',content:query},tip])
     return
   }
+  query=rewrite(query)
   if(language.local){
     setThread(t=>[...t,{sender:'user',content:query},language.answer(query,forced,t.at(-1))])
     return

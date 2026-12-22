@@ -178,7 +178,7 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     touch_session(session_id)
     # Track user declines
     decline_phrases = ["no", "no thanks", "not now", "stop", "later", "don't want", "no cta", "never"]
-    if any(query_lower == phrase or query_lower.startswith(phrase + " ") for phrase in decline_phrases):
+    if query_lower.rstrip(".!?") in decline_phrases:
         _session_declines[session_id] += 1
 
     current_declines = _session_declines[session_id]
@@ -212,6 +212,8 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         declines_count=current_declines,
         offer_cross_sell=False
     )
+    if engine_result.get("workflow") in ("clarify", "resolved"):
+        composed.update(cta=None, buttons=[])
     if custom_cta_id and custom_cta_id in playbook.ctas:
         cta_info = playbook.get_cta_details(custom_cta_id)
         if cta_info and composed.get("cta"):
@@ -273,7 +275,9 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
                 "support_score": engine_result.get("support_score", 1.0),
                 "answer_id": engine_result.get("card_id"),
                 "path": path,
-                "tier": engine_result.get("tier")
+                "tier": engine_result.get("tier"),
+                "workflow": engine_result.get("workflow"),
+                "cta_id": (composed.get("cta") or {}).get("id"),
             }
         )
         db.add(user_msg)

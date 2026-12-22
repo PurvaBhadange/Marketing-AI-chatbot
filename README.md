@@ -243,3 +243,22 @@ Try asking “I know Python and SQL, want remote work, and have only two weeks. 
 The browser advisor combines question-level matching with curated scenarios, budget guidance and adjustable planning steps. It looks at up to eight preceding user messages in this tab. English includes the additional Q&A search. Hindi and Marathi support the plan and existing localized guide. These replies run in the widget before the backend chat request. They are not stored in server history. The public demo has no live vacancies or access to personal accounts.
 
 When the source changes, review knowledge/cjn/qa_records.json and run `node frontend/scripts/export-guide.mjs` from the repo root. The export excludes historical AI Interview prices. Check the generated answers before publishing. Run the frontend tests with the backend running. The static site also needs the updated advisor, discovery module and exported answers.
+
+### Guided assistance and recovery
+
+The public demo runs its guidance in the browser. It uses the same reviewed workflows as the API in `frontend/src/assistance.json`. Each entry has input patterns, optional previous topics, an answer, a destination and suggested replies. English has the widest coverage. Selected troubleshooting and pricing paths have Hindi and Marathi replies. The widget falls back to existing language content when a translation is absent. The API returns English guidance.
+
+Try these in a single conversation.
+
+- “Nothing is working” → “OTP not received” → “Still no code”
+- “Tell me about your Python course” → “What about its fees?” → “Is it available online?”
+- “I want to become a data scientist but I don't know where to start” → “I know Excel”
+- “AI Interview vs mock interview” → “Which one is better?” → “How much does it cost?”
+
+The widget uses the last response topic. The API retains this topic in its bounded in-process session history. Restarting the API or changing workers can lose context. Starting a new chat clears the active topic. The assistant has no authenticated CJN account or ticket API. It can explain where to look, suggest checks and prepare a support message. It cannot verify private records or send a request. Never enter OTPs, passwords or documents in chat.
+
+The backend checks reviewed workflows before the existing manual and flagship retrieval paths. Queries reaching hybrid search get one combined search and up to three additional searches for distinct subquestions. Candidates must pass topic and score checks for a reserved slot. This retrieval runs on the backend only.
+
+The authenticated admin page at `/admin` reports stored API activity. Its counters cover answered questions, requests for clarification, troubleshooting, user-confirmed fixes, referrals and missing evidence. These are event counts, not estimates of accuracy. In-browser replies never reach these counters. The existing API chat storage still retains submitted messages. The new workflow metric stores a category only.
+
+Run `python -m pytest tests/test_assistance.py` with the test database configured. Run `npm test -- assistance.spec.js` from `frontend` with the API running or set up a Playwright base URL pointing to the demo build.

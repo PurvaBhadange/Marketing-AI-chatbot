@@ -93,8 +93,11 @@ class IntentRouter:
         # session_id -> dict(role=..., year=..., branch=..., goal=...)
         self.session_profiles: dict[str, dict[str, Any]] = defaultdict(dict)
 
-    def add_turn(self, session_id: str, role: str, content: str):
-        self.session_memory[session_id].append({"role": role, "content": content})
+    def add_turn(self, session_id: str, role: str, content: str, *, topic: str | None = None):
+        turn = {"role": role, "content": content}
+        if topic:
+            turn["topic"] = topic
+        self.session_memory[session_id].append(turn)
         if role == "user":
             self._extract_profile(session_id, content)
 

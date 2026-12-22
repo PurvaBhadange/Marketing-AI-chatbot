@@ -59,6 +59,7 @@ class Settings(BaseSettings):
     CJN_PORTAL_PARTNERSHIP: str = "https://cjnnow.com/for-colleges"
     CJN_PORTAL_BRAND: str = "https://cjnnow.com/advertiser-register"
     CJN_PORTAL_JOIN: str = "https://cjnnow.com/candidate-register"
+    CJN_PORTAL_SUPPORT: str = "https://cjnnow.com/contact"
     CJN_PORTAL_ALL: str = "https://cjnnow.com/"
     CJN_PORTAL_COLLEGE: str = "https://cjnnow.com/school-admin-login"
     CJN_PORTAL_EMPLOYER: str = "https://cjnnow.com/employer-login"
