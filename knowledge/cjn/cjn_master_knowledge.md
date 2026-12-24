@@ -32,7 +32,7 @@
 - **Thirty seconds:** CJN works like a news channel, but for jobs. Colleges introduce themselves, employers turn job descriptions into videos, and students present their talent, stream group discussions and pitch for jobs, all as shows. A QR code under a show leads to an interview, an assessment or training. CJN is not a job portal and not a course provider. \[Summary\]
 - **Two minutes for a candidate:** CJN helps you prepare, present yourself and get noticed. You can prepare for aptitude, interview and technical rounds through training shows. You can present yourself in Talent Parade, explain your project in Project Showcase, or pitch to employers in Shark Tank for Placement from home or college. Alumni mentors guide you on resumes, mock interviews and careers. When an offer comes, the Offer Room helps you understand it and negotiate. QR codes under shows take you to interviews, assessments and training. \[Summary\]
 - **Two minutes for a college:** CJN helps your college show employers what it offers. In a College Infomercial you introduce your departments, labs, students and technologies. In the TPO Showcase your TPO explains the training and preparation your students get, which helps your college stand out among many colleges. You can upload custom shows, see all student data in one place, and let alumni mentor students. Students stream group discussions from home or college, and employers watch from their cabins. \[Summary\]
-- **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Company Infomercial introduces your company, vacancies, vision and mission. JNN turns your job descriptions into videos with a QR code that leads to an interview, an assessment or training. You can watch student video resumes, watch group discussions live or recorded with reports on participation and knowledge, judge pitches in Shark Tank for Placement, and make offers. Nobody needs to come to a studio. \[Summary\]
+- **Two minutes for an employer:** CJN helps you reach students and see talent through video. A Company Infomercial introduces your company, vacancies, vision and mission. JNN turns your job descriptions into videos with a QR code that leads to an interview, an assessment or training. You can watch Project Showcases and Talent Parade clips, watch group discussions live or recorded with reports on participation and knowledge, judge pitches in Shark Tank for Placement, and make offers. Nobody needs to come to a studio. \[Summary\]
 
 ## 2. What CJN Is and Is Not
 
@@ -104,7 +104,7 @@ CJN stakeholders are colleges, students (candidates), alumni and employers. Trai
 **CJN journey for a candidate** \[Summary\]
 
 1. Prepare: watch CJN training shows for aptitude, interview and technical rounds, take the weekly aptitude test and practise.
-2. Present yourself: build a video resume, join Talent Parade, or explain a project in Project Showcase.
+2. Practice privately with AI video resume, or present yourself to employers in Talent Parade and Project Showcase.
 3. Join live rounds: stream group discussions and pitch in Shark Tank for Placement from home or college.
 4. Learn from alumni: get resume reviews, mock interviews and career advice.
 5. Handle the offer: use the Offer Room to accept, negotiate or decline with understanding.
@@ -122,7 +122,7 @@ CJN stakeholders are colleges, students (candidates), alumni and employers. Trai
 
 1. Introduce the company in a Company Infomercial, with vision and mission.
 2. Publish job descriptions as JNN videos with a QR code.
-3. Watch student video resumes and Talent Parade shows.
+3. Watch student Project Showcases and Talent Parade shows.
 4. Watch group discussions live or recorded, with engagement reports.
 5. Judge pitches in Shark Tank for Placement.
 6. Make offers based on performance.
@@ -349,7 +349,7 @@ The CJN home page lists four reasons for video. \[Website\]
 | Practise interviews | Training shows, AI Interview (paid) and mock interviews with alumni |
 | Practise coding | The Practice section with coding problems and a leaderboard |
 | Show employers what they actually built | A Project Showcase |
-| Show their talent | A video resume and Talent Parade |
+| Show their talent | Project Showcase and Talent Parade |
 | Pitch to employers | Shark Tank for Placement |
 | Understand an offer | The Offer Room |
 | Get career advice | Alumni mentoring and Find a Mentor |
@@ -390,7 +390,7 @@ The CJN home page lists four reasons for video. \[Website\]
 
 - Turn your job descriptions into videos that reach students.
 - Watch group discussions from your own cabin, with reports on participation and knowledge.
-- See what candidates can do through video resumes, Talent Parade and live pitches.
+- See what candidates can do through Project Showcases, Talent Parade and live pitches.
 
 **Calls to action:** Join as a candidate. Watch the live channel. Talk to the CJN team about your college. Talk to the CJN team about hiring.
 
@@ -470,7 +470,7 @@ Q: What is the alumni mentoring session on CJN? A: The CJN Alumni-Candidate Ment
 
 Q: How do I find a mentor on CJN? A: The CJN candidate portal has a Find a Mentor section that ranks alumni from your college by fit with your skills and goals. You need to set your college in your profile.
 
-Q: What is a video resume on CJN? A: On CJN, your resume reaches the employer as a video. The CJN home page also says you can build an AI video resume.
+Q: What is a video resume on CJN? A: The AI video resume builder on CJN is for a candidate's own practice and study—to rehearse and refine self-presentation—not for showcasing to employers. To showcase work to employers, candidates use Project Showcase and Talent Parade.
 
 Q: What is Project Showcase on CJN? A: Project Showcase is a CJN video where a candidate explains a project they built. It can be shown to employers or kept on your profile.
 
@@ -534,7 +534,7 @@ Q: Does CJN train me? A: CJN streams training shows presented by trainers. CJN d
 
 Q: How will CJN help our college placements? A: CJN lets your college introduce itself in a College Infomercial, show its placement and training efforts in the TPO Showcase, upload custom shows, see all student data in one place and get visibility with employers.
 
-Q: What is a College Infomercial on CJN? A: The CJN College Infomercial is a show where a college introduces itself to employers, showing its departments, labs, students and the technologies it teaches.
+Q: What is a College Infomercial on CJN? A: The CJN College Infomercial (college showcase) is a show where a college—including tier-3 colleges looking to attract new employers—introduces itself to companies by presenting its infrastructure, departments, labs, technologies taught, project types, events, and training.
 
 Q: What is the TPO Showcase on CJN? A: The CJN TPO Showcase is a show where your Training and Placement Officer explains how students are prepared: aptitude tests and classes, training, speaking courses, events, webinars, guest lectures and planned training.
 
@@ -654,7 +654,7 @@ Q: Which CJN show should I watch first? A: It depends on who you are. Candidates
 
 Q: I am a TPO. Where should I start on CJN? A: Start with the CJN TPO Showcase and College Infomercial to show employers how your college prepares students. Then look at custom shows and student data in one place.
 
-Q: I am an HR manager. Where should I start on CJN? A: Start with a CJN Company Infomercial to introduce your company, then publish job descriptions through JNN with a QR code. You can also watch video resumes and group discussions.
+Q: I am an HR manager. Where should I start on CJN? A: Start with a CJN Company Infomercial to introduce your company, then publish job descriptions through JNN with a QR code. You can also watch Project Showcases, Talent Parade, and group discussions.
 
 Q: Which CJN feature helps if I do not get shortlisted? A: A CJN Project Showcase shows employers what you actually built, which a resume cannot.
 

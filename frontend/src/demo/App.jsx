@@ -1,4 +1,5 @@
 import {guideReply,retrieve} from '../advisor.js'
+import { expandShorthand, understandQuery } from '../nlu.js'
 import { discover } from '../discovery'
 import { useLanguage, paths, topic } from '../Language'
 import React,{useState,useRef,useEffect} from 'react'
@@ -37,6 +38,13 @@ export default function App(){
  function send(query,forced,role){
   query=query.trim()
   if(!query)return
+  if(!forced && !role && !language.local){
+    const nlu=understandQuery(query,language.lang,thread)
+    if(nlu){
+      setThread(t=>[...t,{sender:'user',content:query},nlu])
+      return
+    }
+  }
   const tip=discover(query,language.lang,thread,role)
   if(tip){
     setThread(t=>[...t,{sender:'user',content:query},tip])
@@ -46,9 +54,9 @@ export default function App(){
     setThread(t=>[...t,{sender:'user',content:query},language.answer(query,forced,t.at(-1))])
     return
   }
-  const hit=lookup(query.replace(/\b(?:get|find|land) (?:a )?job\b/ig,'prepare for jobs'))
+  const hit=lookup(expandShorthand(query).replace(/\b(?:get|find|land) (?:a )?job\b/ig,'prepare for jobs'))
   let id=forced || (/[ऀ-ॿ]/.test(query) && topic(query)) || (/\b(guarantee[sd]?|assured)\b/i.test(query)?'pol_no_guarantee':
-   /^(hi|hello|hey|cjn)[!?. ]*$/i.test(query)?'cjn_what_is':hit.score>=0.29?hit.id:null)
+   /^cjn[!?. ]*$/i.test(query)?'cjn_what_is':hit.score>=0.29?hit.id:null)
   if(/^(tell me more|more|what else)[?.! ]*$/i.test(query))id=thread.at(-1).next?.[0]||'cjn_tour_30s'
   const c=cards[id]
   const parts=!forced && hit.score<0.99 ? retrieve(query) : []

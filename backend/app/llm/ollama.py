@@ -34,7 +34,7 @@ class OllamaClient(BaseLLMClient):
                 return status
 
         try:
-            async with httpx.AsyncClient(timeout=httpx.Timeout(1.0, connect=0.3)) as client:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(2.0, connect=1.0), trust_env=False) as client:
                 res = await client.get(f"{self.base_url}/api/tags")
                 available = (res.status_code == 200)
         except Exception:
@@ -45,7 +45,7 @@ class OllamaClient(BaseLLMClient):
 
     async def _post_with_retry(self, endpoint: str, payload: dict[str, Any], stream: bool = False) -> httpx.Response:
         url = f"{self.base_url}{endpoint}"
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
+        async with httpx.AsyncClient(timeout=self.timeout, trust_env=False) as client:
             try:
                 response = await client.post(url, json=payload)
                 response.raise_for_status()
@@ -77,7 +77,7 @@ class OllamaClient(BaseLLMClient):
             "prompt": prompt,
             "stream": False,
             "keep_alive": "10m",
-            "options": {"temperature": 0.1, "num_predict": kwargs.get("num_predict", 192)},
+            "options": {"temperature": 0.0, "seed": 42, "num_predict": kwargs.get("num_predict", 192)},
         }
         if settings.OLLAMA_NUM_THREAD:
             payload["options"]["num_thread"] = settings.OLLAMA_NUM_THREAD
@@ -88,7 +88,7 @@ class OllamaClient(BaseLLMClient):
 
         url = f"{self.base_url}/api/generate"
         eff_timeout = httpx.Timeout(timeout or self.timeout, connect=1.0)
-        async with httpx.AsyncClient(timeout=eff_timeout) as client:
+        async with httpx.AsyncClient(timeout=eff_timeout, trust_env=False) as client:
             try:
                 response = await client.post(url, json=payload)
                 response.raise_for_status()
@@ -123,7 +123,7 @@ class OllamaClient(BaseLLMClient):
         if system_prompt:
             payload["system"] = system_prompt
 
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
             async with client.stream("POST", url, json=payload) as response:
                 response.raise_for_status()
                 async for line in response.aiter_lines():
@@ -166,7 +166,7 @@ class OllamaClient(BaseLLMClient):
             "stream": True,
         }
 
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
+        async with httpx.AsyncClient(timeout=self.timeout, trust_env=False) as client:
             async with client.stream("POST", url, json=payload) as response:
                 response.raise_for_status()
                 async for line in response.aiter_lines():
@@ -181,7 +181,7 @@ class OllamaClient(BaseLLMClient):
 
     async def check_health(self) -> dict[str, Any]:
         """Check if Ollama server is running and model is available."""
-        async with httpx.AsyncClient(timeout=5.0) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=2.0), trust_env=False) as client:
             try:
                 ver_res = await client.get(f"{self.base_url}/api/version")
                 ver = ver_res.json().get("version", "unknown") if ver_res.status_code == 200 else "unreachable"

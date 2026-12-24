@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
 
     # Ollama LLM
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
+    OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
     OLLAMA_MODEL: str = "llama3.2:1b"
     OLLAMA_FALLBACK_MODEL: str = "llama3.2:3b"
     OLLAMA_TIMEOUT_SECONDS: float = 60.0
@@ -67,6 +67,10 @@ class Settings(BaseSettings):
     ADMIN_PASSWORD: str | None = None
 
     # Privacy & Consent
+    # Official CJN Leads API (DEV / TEST only; default DEV)
+    CJN_LEADS_ENV: str = "DEV"
+    CJN_LEADS_API_URL: str | None = None
+
     CONSENT_VERSION: str = "v1.0-2026"
     DATA_RETENTION_DAYS: int = 90
 

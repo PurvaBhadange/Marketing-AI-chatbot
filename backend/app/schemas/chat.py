@@ -56,20 +56,44 @@ class HealthStatus(BaseModel):
 # Phase 2 Marketing Engine Schemas
 class LeadCreateRequest(BaseModel):
     session_id: str | None = None
-    name: str = Field(..., min_length=2, max_length=100)
-    email: EmailStr = Field(..., min_length=5, max_length=255)
-    phone: str | None = Field(default=None, max_length=50)
-    role: str | None = Field(default=None, max_length=50)
-    college: str | None = Field(default=None, max_length=255)
-    notes: str | None = Field(default=None, max_length=1000)
+    name: str = Field(..., min_length=2, max_length=100, description="Full name of the person (required)")
+    email: EmailStr = Field(..., min_length=5, max_length=255, description="Valid email address (required)")
+    organization: str | None = Field(default=None, max_length=255, description="Company, college, or brand name")
+    role: str | None = Field(default=None, max_length=100, description="Role or designation (e.g. HR Manager, TPO, Student)")
+    phone: str | None = Field(default=None, max_length=50, description="Phone or WhatsApp number")
+    message: str | None = Field(default=None, max_length=1000, description="What the person asked or wants")
+    leadType: str = Field(default="general", description="One of: employer, college, sponsor, intern, general")
+    source: str = Field(default="chatbot", description="Always 'chatbot' for chatbot lead submissions")
+    landingPage: str | None = Field(default=None, max_length=500, description="Optional full page URL")
     consent: bool = Field(..., description="Must explicitly be True under DPDP standards")
     is_institution: bool = Field(default=False)
-    utm_campaign: str | None = None
-    utm_content: str | None = None
+    # Backward-compatible optional aliases
+    college: str | None = Field(default=None, max_length=255)
+    notes: str | None = Field(default=None, max_length=1000)
+
+    model_config = {
+        "json_schema_extra": {
+            "example": {
+                "name": "Alex Johnson",
+                "email": "alex@company.com",
+                "organization": "Acme Tech",
+                "role": "HR Manager",
+                "phone": "9876543210",
+                "message": "Interested in posting internships on CJN.",
+                "leadType": "employer",
+                "source": "chatbot",
+                "consent": True,
+            }
+        }
+    }
 
 class LeadResponse(BaseModel):
     lead_id: str
     status: str
+    official_ok: bool = True
+    environment: str = "DEV"
+    lead_type: str = "general"
+    source: str = "chatbot"
     lead_score: int
     temperature: str
     consent_recorded: bool

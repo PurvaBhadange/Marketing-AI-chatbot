@@ -15,11 +15,12 @@ import yaml
 
 from backend.app.core.config import settings
 from backend.app.core.guardrails import check_input_guardrails, sanitize_output
-from backend.app.core.intent_router import intent_router
+from backend.app.core.intent_router import expand_student_shorthand, intent_router
 from backend.app.core.normalizer import normalize_text
 from backend.app.llm.ollama import ollama_client
 from backend.app.marketing.playbook import playbook
 from backend.app.rag.bm25 import normalize_query_text
+from backend.app.rag.career_advisor import career_advisor
 from backend.app.rag.embeddings import embedding_service
 from backend.app.rag.grounding_verifier import sanitize_wording, verify_grounding
 from backend.app.rag.retriever import detect_audience, rag_retriever
@@ -58,7 +59,7 @@ _CLOSING_POOL: dict[str, list[str]] = {
         "Tell me whether you want interview prep, Talent Parade or Shark Tank next.",
         "Open the candidate portal on cjnnow.com or pick a show below to explore further.",
         "Ask about AI Interview, Talent Parade, or Offer Room whenever you are ready.",
-        "Sign in on cjnnow.com to try Practice rounds or build your video resume.",
+        "Sign in on cjnnow.com to try Practice rounds or build a Project Showcase.",
         "Scan the QR code below any CJN candidate show to open the matching action.",
     ],
     "college": [
@@ -70,7 +71,7 @@ _CLOSING_POOL: dict[str, list[str]] = {
     "employer": [
         "Share your hiring focus with the CJN team to explore CJN job videos and campus evaluation.",
         "Connect with the CJN team to set up a Company Infomercial or live pitching session.",
-        "Ask about reviewing student video resumes or proctored group discussion reports next.",
+        "Ask about reviewing student Project Showcases or proctored group discussion reports next.",
         "Reach out to the CJN team to launch a CJN hiring show for your open roles.",
     ],
     "all": [
@@ -425,6 +426,113 @@ class AnswerEngineV2:
             "facts_used": list(dict.fromkeys((e1.get("facts_used") or []) + (e2.get("facts_used") or []))),
         }
 
+    def _build_role_identification_answer(
+        self, query: str, user_profile: dict[str, Any], audience: str
+    ) -> tuple[str, str, list[str]]:
+        """Explain all applicable CJN roles and recommend the best fit(s) based on the user's situation."""
+        low = expand_student_shorthand(query).lower()
+        is_student = bool(
+            user_profile.get("role") == "student"
+            or re.search(r"\b(student|third[\s-]*year|second[\s-]*year|first[\s-]*year|final[\s-]*year|b\.?tech|cse|bca|mca|fresher)\b", low)
+        )
+        is_working = bool(
+            user_profile.get("company")
+            or re.search(r"\b(working|interning|internship|employed|software engineer|developer|analyst)\b", low)
+        )
+        is_hiring = bool(
+            re.search(r"\b(we are hiring|want to hire|post a job|post internships|our company is hiring|recruiters? hiring)\b", low)
+        )
+        is_college = bool(
+            user_profile.get("role") == "college_tpo"
+            or re.search(r"\b(tpo|placement officer|college|faculty|dean|hod|principal)\b", low)
+        )
+        company = user_profile.get("company")
+        year = user_profile.get("year")
+        branch = user_profile.get("branch")
+
+        context_bits = []
+        if year:
+            context_bits.append(year)
+        if branch:
+            context_bits.append(branch)
+        if is_student:
+            context_bits.append("student")
+        if company:
+            context_bits.append(f"currently working/interning at {company}")
+        profile_desc = " ".join(context_bits) if context_bits else "your background"
+
+        if is_hiring and not is_student:
+            rec_line = "Based on your goal to recruit candidates, the Employer role is the right fit."
+            why_line = "- Employer access is built for companies posting vacancies, running assessments, and evaluating applicants."
+            cta = "employer_enquiry"
+            chips = ["emp_reach_students", "emp_company_infomercial", "emp_gd_reports"]
+        elif is_college and not is_student:
+            rec_line = "For campus placements and department showcases, the College / TPO path fits best (while Employer is for hiring companies)."
+            why_line = "- Colleges use College Infomercial and TPO Showcase to present students to hiring employers."
+            cta = "college_enquiry"
+            chips = ["col_infomercial", "col_tpo_showcase", "col_campus_drives"]
+        elif is_student and is_working:
+            rec_line = (
+                f"Based on {profile_desc}, you can actually fit two roles depending on your goal: "
+                "Candidate (Student) as your primary account, and Mentor if you want to guide peers."
+            )
+            why_line = (
+                "- Use Candidate (Student) for your own career growth, project showcasing, interview practice, and future applications.\n"
+                "- Because you already have industry experience"
+                + (f" at {company}" if company else "")
+                + ", you can also contribute as a Mentor through Find a Mentor to share interview and workplace insights with other students.\n"
+                "- Employer is not the right fit here—it is strictly for organizations recruiting and posting job vacancies."
+            )
+            cta = "candidate_signup"
+            chips = ["cand_signup_portal", "cand_alumni_mentoring", "cand_prepare_jobs"]
+        elif is_student or audience == "candidate":
+            rec_line = f"Based on {profile_desc}, you should register as a Candidate (Student)."
+            why_line = (
+                "- Candidate (Student) gives you access to Project Showcase, Practice, AI Interview, Browse Jobs, and AI Video Resume (for personal practice).\n"
+                "- Once you gain work experience or graduate, you can also guide other students as a Mentor; Employer is strictly for companies hiring talent."
+            )
+            cta = "candidate_signup"
+            chips = ["cand_signup_portal", "cand_prepare_jobs", "cand_alumni_mentoring"]
+        else:
+            rec_line = "Choose the role (or combination) that matches your goals on CJN:"
+            why_line = "- Pick Candidate if you are exploring roles/prep, Mentor if you want to guide students, or Employer only if you are recruiting."
+            cta = "candidate_signup"
+            chips = ["cand_signup_portal", "col_placements", "emp_reach_students"]
+
+        ans = (
+            f"{rec_line}\n"
+            "How each role on CJN works:\n"
+            "- Candidate (Student): For students and job seekers (including working students) showcasing projects, practicing with AI Video Resume (for personal study), practicing aptitude/coding, and applying for internships or full-time roles.\n"
+            "- Mentor / Alumni: For students with industry experience, graduates, and professionals who want to guide students through Find a Mentor and share feedback.\n"
+            "- Employer: Strictly for companies and recruiters posting vacancies, running assessments, and hiring candidates.\n"
+            "Why this fits:\n"
+            f"{why_line}"
+        )
+        return ans, cta, chips
+
+    def _build_comparison_answer(self, query: str) -> str:
+        """Compare CJN against course platforms and traditional job boards without promoting competitors."""
+        low = query.lower()
+        has_course = bool(re.search(r"\b(coursera|udemy|edx|upgrad|course)\b", low))
+        has_board = bool(re.search(r"\b(naukri|linkedin|indeed|internshala|glassdoor|job\s*portal|job\s*board)\b", low))
+
+        if has_course and has_board:
+            hook = "CJN combines live video job shows, skill practice, and direct hiring steps in one place—unlike standalone course platforms or text-only job portals."
+        elif has_course:
+            hook = "Unlike pure course platforms that focus mainly on recorded classes, CJN is a 24/7 video career network connecting practice directly to hiring."
+        else:
+            hook = "Unlike traditional text-only job portals, CJN runs as a 24/7 video channel where candidates, colleges, and employers connect through live shows."
+
+        return (
+            f"{hook}\n"
+            "How CJN is different:\n"
+            "- 24/7 Video Job Shows: Employers present roles and expectations in video shows, and candidates pitch their skills via Talent Parade and Project Showcase (while using AI Video Resume for personal practice).\n"
+            "- Instant QR Actions: Each show links directly via QR code to assessments, interviews, or applications.\n"
+            "- Practice + Feedback Together: Includes coding and aptitude Practice, Resume Lab, AI Interview practice, and Find a Mentor guidance from alumni.\n"
+            "What this means for you:\n"
+            "- Instead of only collecting certificates or uploading static PDFs, you can demonstrate real skills and connect with employers and colleges in one workflow."
+        )
+
     def _match_flagship(self, raw_q: str, preferred_audience: str | None = None) -> tuple[dict[str, Any] | None, float]:
         # 1. Exact full match always wins (covers built-in compound entries like AI interview + price)
         nq = _norm_for_flagship(raw_q)
@@ -710,32 +818,180 @@ class AnswerEngineV2:
                 "follow_up_chips": self._build_followup_chips(["cjn_what_is", "pol_contact_team", "cjn_shows_overview"], "all", clean_q, session_id),
             }
 
-        # 3. Profile, Intent & Greeting
-        intent = intent_router.classify_intent(clean_q)
+        # 3. Dynamic Multi-Intent Analysis, Profile & Conversation Memory
+        analysis = intent_router.analyze_query(clean_q, session_id=session_id)
+        if session_id:
+            intent_router.add_turn(session_id, "user", clean_q)
         user_profile = intent_router.get_profile(session_id) if session_id else {}
         last_turns = intent_router.get_history(session_id) if session_id else []
         rewritten_q = intent_router.rewrite_query(clean_q, session_id) if session_id else clean_q
-        if session_id:
-            intent_router.add_turn(session_id, "user", clean_q)
 
-        if intent == "greeting" and len(clean_q.split()) <= 3:
-            cta_id = "watch_live"
-            return {
-                "answer": "Hello! I am the CJN assistant for Continuous Job Network. Ask how CJN helps students, colleges, or employers connect through live video shows.",
-                "tier": "tier_1_flagship",
-                "card_id": "greeting",
+        # 3a. Pure small talk (no RAG, no promotional buttons)
+        if analysis.get("is_pure_small_talk"):
+            kind = analysis.get("small_talk_kind")
+            small_talk_replies = {
+                "greeting": "Hi! 👋",
+                "wellbeing": "I'm doing well, thanks for asking! How are you?",
+                "thanks": "You're welcome! Let me know if you need anything else.",
+                "compliment": "Thank you! Glad I could help. Let me know if you have any more questions.",
+                "farewell": "Goodbye! Best of luck with your goals.",
+                "ack": "Got it! Feel free to ask whenever you have a question.",
+            }
+            reply_txt = small_talk_replies.get(kind, "Hi! 👋")
+            res = {
+                "answer": reply_txt,
+                "tier": "tier_small_talk",
+                "card_id": f"small_talk_{kind}",
                 "confidence": 1.0,
+                "support_score": 1.0,
+                "sources": [],
+                "guardrail_triggered": None,
+                "cta_id": None,
+                "cta_label": None,
+                "bridge": None,
+                "follow_up_chips": [],
+                "suppress_promo": True,
+            }
+            if session_id:
+                intent_router.add_turn(session_id, "assistant", reply_txt)
+            return res
+
+        # 3b. Out-of-context queries: polite refusal without forcing CJN promotions
+        if analysis["primary_intent"] == "out_of_scope":
+            oos_txt = (
+                "I'm designed to help with CJN (Continuous Job Network) and career, placement, or hiring questions, "
+                "so I can't help with that topic. Feel free to ask if you have questions about jobs, internships, "
+                "interview preparation, or CJN features."
+            )
+            res = {
+                "answer": oos_txt,
+                "tier": "tier_out_of_scope",
+                "card_id": "out_of_scope",
+                "confidence": 1.0,
+                "support_score": 1.0,
+                "sources": [],
+                "guardrail_triggered": "out_of_scope",
+                "cta_id": None,
+                "cta_label": None,
+                "bridge": None,
+                "follow_up_chips": [],
+                "suppress_promo": True,
+            }
+            if session_id:
+                intent_router.add_turn(session_id, "assistant", oos_txt)
+            return res
+
+        # 3c. Ambiguous / unclear input: ask a concise clarifying question
+        if analysis["primary_intent"] == "ambiguous":
+            clarify_txt = (
+                "Could you share a little more detail about what you're looking for? "
+                "For example, are you asking about CJN features, which role fits you (student, college, or employer), "
+                "or career and interview preparation?"
+            )
+            res = {
+                "answer": clarify_txt,
+                "tier": "tier_clarify",
+                "card_id": "clarify",
+                "confidence": 0.5,
+                "support_score": 1.0,
+                "sources": [],
+                "guardrail_triggered": None,
+                "cta_id": None,
+                "cta_label": None,
+                "bridge": None,
+                "follow_up_chips": [],
+                "suppress_promo": True,
+            }
+            if session_id:
+                intent_router.add_turn(session_id, "assistant", clarify_txt)
+            return res
+
+        stripped_q = analysis.get("stripped_query") or clean_q
+        intents = analysis.get("intents", [])
+        greeting_prefix = "Hi! 👋 " if analysis.get("small_talk_kind") == "greeting" else ""
+
+        norm_q = normalize_query_text(expand_student_shorthand(rewritten_q))
+        audience = detect_audience(rewritten_q, user_profile)
+
+        # 3d. Role Identification
+        if "role_identification" in intents:
+            role_ans, role_cta, role_chips = self._build_role_identification_answer(
+                stripped_q, user_profile, audience
+            )
+            if "how_to_join" in intents and "Join as a candidate" not in role_ans:
+                role_ans += (
+                    "\nHow to register:\n"
+                    "- Open cjnnow.com, select Join as a candidate (or the matching portal), and complete your profile and academic/skill details."
+                )
+            full_ans = f"{greeting_prefix}{role_ans}".strip()
+            if session_id:
+                intent_router.set_last_topic(session_id, "CJN roles and registration")
+                intent_router.add_turn(session_id, "assistant", full_ans)
+            return {
+                "answer": full_ans,
+                "tier": "tier_1_role_advisor",
+                "card_id": "role_identification",
+                "confidence": 0.95,
                 "support_score": 1.0,
                 "sources": [settings.CJN_URL],
                 "guardrail_triggered": None,
-                "cta_id": cta_id,
-                "cta_label": _pick_cta_label(cta_id, session_id),
-                "bridge": _build_session_closing("Pick a quick question below or tell me your role to get started.", "all", session_id),
-                "follow_up_chips": self._build_followup_chips(["cjn_what_is", "cjn_tour_30s", "cand_prepare_jobs"], "all", clean_q, session_id),
+                "cta_id": role_cta,
+                "cta_label": _pick_cta_label(role_cta, session_id),
+                "bridge": _build_session_closing("", audience if audience != "all" else "candidate", session_id),
+                "follow_up_chips": self._build_followup_chips(role_chips, audience, clean_q, session_id),
+                "retrieved_ids": ["role_identification"],
             }
 
-        norm_q = normalize_query_text(rewritten_q)
-        audience = detect_audience(rewritten_q, user_profile)
+        # 3e. Platform Comparison
+        if "cjn_comparison" in intents:
+            comp_ans = self._build_comparison_answer(stripped_q)
+            if "how_to_join" in intents:
+                comp_ans += (
+                    "\nHow to get started:\n"
+                    "- Visit cjnnow.com, choose Join as a candidate, and complete your profile to access shows, Practice, and Resume Lab."
+                )
+            full_ans = f"{greeting_prefix}{comp_ans}".strip()
+            if session_id:
+                intent_router.set_last_topic(session_id, "How CJN differs from courses and job boards")
+                intent_router.add_turn(session_id, "assistant", full_ans)
+            return {
+                "answer": full_ans,
+                "tier": "tier_1_comparison",
+                "card_id": "cjn_comparison",
+                "confidence": 0.94,
+                "support_score": 1.0,
+                "sources": [settings.CJN_URL],
+                "guardrail_triggered": None,
+                "cta_id": "employer_enquiry" if audience == "employer" else ("college_enquiry" if audience == "college" else "candidate_signup"),
+                "cta_label": _pick_cta_label("employer_enquiry" if audience == "employer" else ("college_enquiry" if audience == "college" else "candidate_signup"), session_id),
+                "bridge": _build_session_closing("", audience, session_id),
+                "follow_up_chips": self._build_followup_chips(["cjn_shows_overview", "cand_prepare_jobs", "cand_signup_portal"], audience, clean_q, session_id),
+                "retrieved_ids": ["cjn_comparison"],
+            }
+
+        # 3f. General Career Advice
+        if "career_advice" in intents and "product_info" not in intents:
+            advice_hit = career_advisor.advise(stripped_q)
+            if advice_hit:
+                full_ans = f"{greeting_prefix}{advice_hit['answer']}".strip()
+                cta_id = advice_hit.get("cta_id") or "candidate_signup"
+                if session_id:
+                    intent_router.set_last_topic(session_id, advice_hit.get("title", "career preparation"))
+                    intent_router.add_turn(session_id, "assistant", full_ans)
+                return {
+                    "answer": full_ans,
+                    "tier": advice_hit["tier"],
+                    "card_id": "career_advice",
+                    "confidence": advice_hit["confidence"],
+                    "support_score": 1.0,
+                    "sources": advice_hit["sources"],
+                    "guardrail_triggered": None,
+                    "cta_id": cta_id,
+                    "cta_label": _pick_cta_label(cta_id, session_id),
+                    "bridge": _build_session_closing(advice_hit.get("bridge", ""), audience, session_id),
+                    "follow_up_chips": advice_hit.get("follow_up_chips", [])[:3],
+                    "retrieved_ids": ["career_advice"],
+                }
 
         # 4. Retrieval disabled guard (for automated verification)
         if not self.retrieval_enabled:
@@ -760,7 +1016,7 @@ class AnswerEngineV2:
             }
 
         # 5. Flagship Answers (hand-authored, verified, exact/semantic + compound combiner)
-        flagship_hit, flag_sim = await asyncio.to_thread(self._match_flagship, clean_q, preferred_audience=audience)
+        flagship_hit, flag_sim = await asyncio.to_thread(self._match_flagship, stripped_q, preferred_audience=audience)
         if not flagship_hit and rewritten_q != clean_q:
             flagship_hit, flag_sim = await asyncio.to_thread(self._match_flagship, rewritten_q, preferred_audience=audience)
 
@@ -768,7 +1024,11 @@ class AnswerEngineV2:
             ans_aud = flagship_hit.get("audience") or audience
             if ans_aud == "all":
                 ans_aud = audience
-            cta_id = flagship_hit.get("cta") or _select_cta(ans_aud, norm_q)
+            cta_id = (
+                "employer_enquiry" if audience == "employer"
+                else "college_enquiry" if audience == "college"
+                else (flagship_hit.get("cta") or _select_cta(ans_aud, norm_q))
+            )
             closing = _build_session_closing(flagship_hit.get("closing", ""), ans_aud, session_id)
             chips = self._build_followup_chips(flagship_hit.get("followups", []), ans_aud, clean_q, session_id)
             logger.debug(
@@ -779,7 +1039,7 @@ class AnswerEngineV2:
                 flagship_hit.get("facts_used", []),
             )
             res = {
-                "answer": flagship_hit["answer"].strip(),
+                "answer": f"{greeting_prefix}{flagship_hit['answer'].strip()}".strip(),
                 "tier": "tier_1_flagship",
                 "card_id": flagship_hit["id"],
                 "confidence": round(flag_sim, 3),
@@ -796,8 +1056,9 @@ class AnswerEngineV2:
                 intent_router.add_turn(session_id, "assistant", res["answer"])
             return res
 
-        # 6. Hybrid Retrieval (Dense + BM25 + RRF + Audience Boost -> top 5)
-        chunks = await asyncio.to_thread(rag_retriever.retrieve, norm_q, top_k=5, audience=audience)
+        # 6. Hybrid Retrieval (Dense + BM25 + RRF + Semantic Reranking + Context Validation)
+        raw_chunks = await asyncio.to_thread(rag_retriever.retrieve, norm_q, top_k=5, audience=audience)
+        chunks = rag_retriever.validate_context(norm_q, raw_chunks) or raw_chunks
         retrieved_ids = [c["id"] for c in chunks]
         best_sim = max((c.get("similarity", 0.0) for c in chunks), default=0.0)
         best_bm25 = max((c.get("bm25_score", 0.0) for c in chunks), default=0.0)
@@ -826,10 +1087,15 @@ class AnswerEngineV2:
 
         # Honest partial answer + Ask the team when evidence is absent or off-topic
         if not chunks or not cleaned_chunks or (best_sim < 0.44 and best_bm25 < 1.6) or (not has_topic_overlap and best_sim < 0.55):
+            partial_fact = ""
+            if cleaned_chunks and (best_sim >= 0.30 or best_bm25 >= 1.0):
+                first_line = re.split(r"(?<=[.!?])\s+", cleaned_chunks[0].strip())[0].strip()
+                if first_line and len(first_line.split()) >= 5:
+                    partial_fact = f"- Related confirmed detail: {first_line}\n"
             gap_ans = (
-                "CJN is a 24x7 TV channel and streaming network where candidates, colleges and employers connect through video shows on cjnnow.com.\n"
+                "That specific detail is not confirmed in the current CJN knowledge guide.\n"
                 "What is confirmed and next:\n"
-                "- That specific detail is not confirmed in the current CJN knowledge guide.\n"
+                f"{partial_fact}"
                 "- Ask the CJN team directly so they can share the latest official answer for your case."
             )
             logger.debug("RETRIEVED_SOURCE_IDS: %s | GAP_RESPONSE: sim=%.3f bm25=%.2f overlap=%s", retrieved_ids, best_sim, best_bm25, has_topic_overlap)
@@ -898,7 +1164,7 @@ class AnswerEngineV2:
                 else ["cand_talent_parade", "cand_shark_tank", "cand_ai_interview"]
             )
         )
-        final_ans = _focus_on_cjn(final_ans, clean_q)
+        final_ans = f"{greeting_prefix}{_focus_on_cjn(final_ans, clean_q)}".strip()
         res = {
             "answer": final_ans,
             "tier": "tier_2_rag_llm" if verified else "tier_2_rag_fallback",

@@ -46,6 +46,16 @@ from backend.app.marketing.challenges import score_aptitude_challenge, evaluate_
 from backend.app.marketing.achievement_check import evaluate_achievements
 from backend.app.marketing.teacher_flow import generate_teacher_pitch
 from backend.app.marketing.lead_scoring import compute_lead_score_and_temperature, validate_lead_consent
+from backend.app.marketing.cjn_leads import (
+    CJNLeadsAPIError,
+    DuplicateLeadError,
+    acquire_submission_slot,
+    build_cjn_leads_payload,
+    forward_lead_to_cjn,
+    normalize_lead_type,
+    release_submission_slot,
+    resolve_cjn_leads_target,
+)
 from backend.app.marketing.share_card import generate_share_card
 from backend.app.marketing.gamification import get_daily_challenge, record_user_activity
 from backend.app.marketing.resume_check import score_resume_quick_check
@@ -203,7 +213,13 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     engine_result = await answer_engine.answer(req.message, session_id=session_id)
 
     # Compose response obeying the Reply Contract (Answer + Bridge + ONE CTA Button)
-    custom_cta_id = engine_result.get("cta_id") or "candidate_signup"
+    custom_cta_id = engine_result.get("cta_id")
+    if custom_cta_id == "employer_enquiry":
+        path = "employer"
+    elif custom_cta_id == "college_enquiry":
+        path = "college"
+    elif custom_cta_id == "candidate_signup":
+        path = "candidate"
     composed = compose_response(
         answer=engine_result["answer"],
         path=path,
@@ -212,7 +228,12 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         declines_count=current_declines,
         offer_cross_sell=False
     )
-    if custom_cta_id and custom_cta_id in playbook.ctas:
+    if engine_result.get("suppress_promo"):
+        composed["cta"] = None
+        composed["buttons"] = []
+        composed["bridge"] = None
+        composed["cross_sell"] = None
+    elif custom_cta_id and custom_cta_id in playbook.ctas:
         cta_info = playbook.get_cta_details(custom_cta_id)
         if cta_info and composed.get("cta"):
             dynamic_label = engine_result.get("cta_label") or cta_info["label"]
@@ -228,7 +249,7 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
                 composed["buttons"][0]["cta_id"] = custom_cta_id
                 composed["buttons"][0]["label"] = dynamic_label
                 composed["buttons"][0]["url"] = composed["cta"]["url"]
-    if engine_result.get("bridge") is not None and current_declines < 2:
+    if not engine_result.get("suppress_promo") and engine_result.get("bridge") is not None and current_declines < 2:
         composed["bridge"] = engine_result["bridge"]
 
     token = None
@@ -502,35 +523,86 @@ async def teacher_flow_endpoint(req: TeacherFlowRequest, db: AsyncSession = Depe
 
 @router.post("/lead", response_model=LeadResponse)
 async def submit_lead(req: LeadCreateRequest, db: AsyncSession = Depends(get_db)):
-    """Consented DPDP lead capture endpoint with automated lead scoring and temperature categorization."""
-    # Mandatory DPDP Consent Check
-    validate_lead_consent(req.consent, consent_version="v1.0")
+    """
+    Consented DPDP lead capture endpoint.
+    Validates DEV/TEST environment allowlist, prevents duplicate submissions,
+    forwards to CJN's official POST /api/leads endpoint (without utm, hp, or elapsedMs),
+    and persists locally in PostgreSQL only after HTTP 200 {"ok": true}.
+    """
+    validate_lead_consent(req.consent, consent_version=settings.CONSENT_VERSION)
+
+    try:
+        resolve_cjn_leads_target()
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+    org_val = req.organization or req.college
+    msg_val = req.message or req.notes
+    lead_type = normalize_lead_type(req.leadType)
+
+    try:
+        dedup_key = acquire_submission_slot(req.email, lead_type, org_val)
+    except DuplicateLeadError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
 
     lead_id = str(uuid.uuid4())
-    lead_score, temperature = compute_lead_score_and_temperature(req.model_dump())
+    accepted = False
+    try:
+        payload = build_cjn_leads_payload(
+            name=req.name,
+            email=req.email,
+            lead_type=lead_type,
+            organization=org_val,
+            role=req.role,
+            phone=req.phone,
+            message=msg_val,
+            landing_page=req.landingPage,
+        )
+        env_name, _ = await forward_lead_to_cjn(payload, lead_id=lead_id)
+        accepted = True
+    except CJNLeadsAPIError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message)
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    finally:
+        release_submission_slot(dedup_key, accepted=accepted)
+
+    score_input = {
+        **req.model_dump(),
+        "college": org_val,
+        "notes": msg_val,
+        "is_institution": req.is_institution or lead_type in ("college", "employer", "sponsor"),
+    }
+    lead_score, temperature = compute_lead_score_and_temperature(score_input)
 
     if db is not None:
         lead_obj = LeadModel(
             id=lead_id,
             session_id=req.session_id,
-            name=req.name,
-            email=req.email,
-            phone=req.phone,
-            role=req.role,
-            college=req.college,
-            notes=req.notes,
+            name=req.name.strip(),
+            email=req.email.strip(),
+            phone=req.phone.strip() if req.phone else None,
+            role=req.role.strip() if req.role else None,
+            college=org_val.strip() if org_val else None,
+            notes=msg_val.strip() if msg_val else None,
             consent=req.consent,
-            consent_version="v1.0",
+            consent_version=settings.CONSENT_VERSION,
             lead_score=lead_score,
             temperature=temperature,
-            is_institution=req.is_institution,
-            utm_campaign=req.utm_campaign,
-            utm_content=req.utm_content
+            is_institution=req.is_institution or lead_type in ("college", "employer", "sponsor"),
+            utm_campaign=lead_type,
+            utm_content="chatbot",
         )
         event = EventModel(
             session_id=req.session_id,
             event_type="lead_submitted",
-            payload_json={"lead_id": lead_id, "temperature": temperature, "lead_score": lead_score}
+            payload_json={
+                "lead_id": lead_id,
+                "lead_type": lead_type,
+                "env": env_name,
+                "temperature": temperature,
+                "lead_score": lead_score,
+            },
         )
         db.add(lead_obj)
         db.add(event)
@@ -538,10 +610,14 @@ async def submit_lead(req: LeadCreateRequest, db: AsyncSession = Depends(get_db)
 
     return LeadResponse(
         lead_id=lead_id,
-        status="received",
+        status="accepted",
+        official_ok=True,
+        environment=env_name,
+        lead_type=lead_type,
+        source="chatbot",
         lead_score=lead_score,
         temperature=temperature,
-        consent_recorded=True
+        consent_recorded=True,
     )
 
 

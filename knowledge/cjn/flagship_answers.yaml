@@ -87,7 +87,7 @@ entries:
       How it runs end to end:
       - Colleges showcase departments and training in College Infomercial and TPO Showcase.
       - Employers turn emailed job descriptions into CJN video job shows with a QR code.
-      - Candidates build AI video resumes, appear on Talent Parade and join group discussions remotely.
+      - Candidates practice with AI video resumes for personal study, appear on Talent Parade and join group discussions remotely.
       - Employers watch from their cabins, judge live pitches in Shark Tank for Placement and extend offers.
       What this means for you:
       - You watch live shows on Watch Live or View CJN TV from mobile or laptop.
@@ -376,7 +376,6 @@ entries:
       How CJN helps you break through:
       - A text resume gives only a brief overview, so record a Project Showcase explaining your real work.
       - Present your skills live on Talent Parade, where employers and teachers can watch and share feedback.
-      - Create an AI video resume in your dashboard so recruiters see your communication first-hand.
       - Book an Alumni-Candidate Mentoring Session or use Find a Mentor for targeted resume reviews.
       What this means for you:
       - Showing what you built in a Project Showcase lets employers see your real work beyond a resume.
@@ -386,7 +385,7 @@ entries:
       - cand_video_resume
       - cand_alumni_mentoring
     cta: candidate_signup
-    closing: Sign in to the CJN candidate portal to add a Project Showcase and video resume to your profile.
+    closing: Sign in to the CJN candidate portal to add a Project Showcase or practice with AI Interview and alumni mentors.
     facts_used:
       - "Section 4.1"
       - "Section 6.5"
@@ -572,14 +571,12 @@ entries:
       - how do employers receive my resume on cjn
       - upload resume and video resume cjn
     answer: |
-      CJN transforms static resumes into video profiles, including an AI video resume builder on the candidate portal.
-      How video resumes work:
-      - Instead of relying only on PDF attachments, your resume reaches employers as an engaging video.
-      - The CJN home page highlights building an AI video resume alongside watching live job shows.
-      - Your dashboard tracks profile completion across education, skills, written resume, video resume and portfolio links.
+      The AI video resume feature on CJN is designed for your own practice and study, not for showcasing to employers.
+      How it works:
+      - Use the AI video resume builder in your candidate portal to rehearse and refine how you present your skills and background.
+      - When you are ready to showcase your work to employers, use Project Showcase and Talent Parade instead.
       What this means for you:
-      - Your resume reaches employers as a video instead of only a static document.
-      - Completing both your standard resume and video resume helps complete your candidate dashboard profile.
+      - You can practice your self-presentation privately at your own pace before presenting live or applying to roles.
     followups:
       - emp_video_resumes
       - cand_project_showcase
@@ -902,17 +899,19 @@ entries:
       - What is a College Infomercial on CJN?
       - What should our College Infomercial include?
       - Who watches our college's show on CJN?
+      - Our tier-3 college struggles to get new companies for campus drives—how can CJN help employers notice our students?
+      - How can our college attract new employers for campus drives?
       - college infomercial kya hota hai
       - cinf channel 1 cjn
       - how does college introduce itself to employers
     answer: |
       A College Infomercial (CINF) is channel 1 on CJN where your institution introduces its campus and capabilities to employers.
       What goes into your College Infomercial:
-      - Present your academic departments, laboratories, student strengths and the technologies you teach.
+      - Present your campus infrastructure, labs, departments, technologies taught, student project types, campus events, and placement training.
       - It serves as the first step in approaching companies with a clear video overview of what your campus offers.
       - Candidates, teachers, TPOs and hiring employers watch shows across the CJN platform.
       What this means for you:
-      - Employers see your departments, labs, students and taught technologies in video before campus drives.
+      - Employers see your infrastructure, labs, technologies taught, project types, events, and training in video before campus drives.
       - Combining College Infomercial with TPO Showcase helps companies notice what your college offers.
     followups:
       - col_tpo_showcase
@@ -1272,12 +1271,11 @@ entries:
       - remote employer hiring on cjn
       - how resumes reach employers on cgn
     answer: |
-      Yes, employers watch student video resumes, Project Showcases and Talent Parade remotely from their own office.
-      What employers see instead of plain PDFs:
-      - Student resumes reach the employer as a video on CJN alongside profile details.
+      No—the AI video resume feature on CJN is strictly for candidates' personal practice and study, not for employer viewing, applications, or shortlisting.
+      What employers watch instead:
       - Talent Parade broadcasts student presentations where employers watch candidates showcase their talent.
       - Project Showcases let candidates walk through actual technical or academic work they built.
-      - Employers and students both participate remotely with zero studio travel required.
+      - Proctored Group Discussions and reports let hiring teams review communication and participation remotely.
       What this means for you:
       - You quickly check presentation clarity and real project ownership before inviting students into live rounds.
       - Hiring teams review pre-qualified college talent efficiently from any location.
@@ -1286,7 +1284,7 @@ entries:
       - emp_judge_candidates
       - cand_video_resume
     cta: employer_enquiry
-    closing: Talk to the CJN team to start reviewing student video resumes from partner colleges.
+    closing: Talk to the CJN team to start reviewing student Project Showcases and Talent Parade from partner colleges.
     facts_used:
       - "Section 1.1"
       - "Section 4.3"

@@ -122,7 +122,7 @@ export default function App() {
 
   const handleSendMessage = async (text, forced, role) => {
     if (!text.trim() || loading || starting || !sessionId) return;
-    const tip = discover(text, language.lang, messages, role);
+    const tip = (role || forced || /^(surprise me|no thanks|stop|not now|no more suggestions|what else|tell me more|more|next)$/i.test(text.trim())) ? discover(text, language.lang, messages, role) : null;
     if (tip || language.local) {
       const id = crypto.randomUUID?.() || Date.now();
       setMessages(prev => [...prev,

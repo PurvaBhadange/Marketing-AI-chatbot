@@ -65,3 +65,14 @@ Thumbs.db
 
 frontend/test-results/
 frontend/playwright-report/
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Generated diagram metadata
+docs/diagrams/*.browser-check.json
+docs/diagrams/*.delivery.json
+docs/diagrams/*.finalize-summary.json
+docs/diagrams/*.finalize.json

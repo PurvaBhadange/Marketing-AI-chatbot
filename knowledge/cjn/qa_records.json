@@ -334,10 +334,10 @@
     "section": "11.2",
     "section_title": "Candidate questions (students, freshers, job seekers)",
     "question": "What is a video resume on CJN?",
-    "answer": "On CJN, your resume reaches the employer as a video. The CJN home page also says you can build an AI video resume.",
+    "answer": "The AI video resume builder on CJN is for a candidate's own practice and study—to rehearse and refine self-presentation—not for showcasing to employers. To showcase work to employers, candidates use Project Showcase and Talent Parade.",
     "audience": "candidate",
     "topic": "candidates",
-    "show_name": ""
+    "show_name": "Talent Parade"
   },
   {
     "qa_id": "qa_11_2_35",
@@ -644,7 +644,7 @@
     "section": "11.3",
     "section_title": "College and TPO questions",
     "question": "What is a College Infomercial on CJN?",
-    "answer": "The CJN College Infomercial is a show where a college introduces itself to employers, showing its departments, labs, students and the technologies it teaches.",
+    "answer": "The CJN College Infomercial (college showcase) is a show where a college—including tier-3 colleges looking to attract new employers—introduces itself to companies by presenting its infrastructure, departments, labs, technologies taught, project types, events, and training.",
     "audience": "college",
     "topic": "colleges",
     "show_name": "College Infomercial"
@@ -1204,7 +1204,7 @@
     "section": "11.7",
     "section_title": "Which Feature Should I Use?",
     "question": "I am an HR manager. Where should I start on CJN?",
-    "answer": "Start with a CJN Company Infomercial to introduce your company, then publish job descriptions through JNN with a QR code. You can also watch video resumes and group discussions.",
+    "answer": "Start with a CJN Company Infomercial to introduce your company, then publish job descriptions through JNN with a QR code. You can also watch Project Showcases, Talent Parade, and group discussions.",
     "audience": "candidate",
     "topic": "candidates",
     "show_name": "Company Infomercial"

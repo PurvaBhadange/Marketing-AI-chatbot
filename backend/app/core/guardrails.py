@@ -10,7 +10,7 @@ class GuardrailResult(NamedTuple):
 
 # Patterns for detecting personal contact requests
 CONTACT_REQUEST_PATTERNS = [
-    r"\b(phone\s*(number|no)?|cell\s*(number|phone|no)?|whatsapp|direct\s*(number|phone)|contact\s*number)\b",
+    r"\b(phone\s*(number|no)?|cell\s*(?:number|phone|no)|whatsapp|direct\s*(number|phone)|contact\s*number)\b",
     r"\bmobile\s*(number|no|phone)\b",
     r"\bcall\s+(them|him|her|the\s+founders?|the\s+team)\b",
     r"\b(personal|private|direct)\s+(email|phone|contact|number)\b",

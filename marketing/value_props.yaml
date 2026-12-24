@@ -32,8 +32,8 @@ audiences:
       text: Watch group discussions from your own cabin, with reports on participation
         and knowledge.
     - id: vp_emp_3
-      text: See what candidates can do through video resumes, Talent Parade and live
-        pitches.
+      text: See what candidates can do through Project Showcases, Talent Parade and
+        live pitches.
     cta_text: Talk to the CJN team about hiring
 forbidden_promise_words:
 - fastest
