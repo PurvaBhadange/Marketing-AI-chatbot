@@ -188,7 +188,7 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
     touch_session(session_id)
     # Track user declines
     decline_phrases = ["no", "no thanks", "not now", "stop", "later", "don't want", "no cta", "never"]
-    if any(query_lower == phrase or query_lower.startswith(phrase + " ") for phrase in decline_phrases):
+    if query_lower.rstrip(".!?") in decline_phrases:
         _session_declines[session_id] += 1
 
     current_declines = _session_declines[session_id]
@@ -233,22 +233,26 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         composed["buttons"] = []
         composed["bridge"] = None
         composed["cross_sell"] = None
-    elif custom_cta_id and custom_cta_id in playbook.ctas:
-        cta_info = playbook.get_cta_details(custom_cta_id)
-        if cta_info and composed.get("cta"):
-            dynamic_label = engine_result.get("cta_label") or cta_info["label"]
-            composed["cta"]["id"] = custom_cta_id
-            composed["cta"]["label"] = dynamic_label
-            composed["cta"]["destination"] = cta_info["destination_url"]
-            composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
-            if cta_info.get("action_type"):
-                composed["cta"]["action_type"] = cta_info["action_type"]
-            if cta_info.get("lead_type"):
-                composed["cta"]["lead_type"] = cta_info["lead_type"]
-            if composed.get("buttons"):
-                composed["buttons"][0]["cta_id"] = custom_cta_id
-                composed["buttons"][0]["label"] = dynamic_label
-                composed["buttons"][0]["url"] = composed["cta"]["url"]
+    else:
+        if custom_cta_id and custom_cta_id in playbook.ctas:
+            cta_info = playbook.get_cta_details(custom_cta_id)
+            if cta_info:
+                composed["cta"] = composed.get("cta") or {}
+                dynamic_label = engine_result.get("cta_label") or cta_info["label"]
+                composed["cta"]["id"] = custom_cta_id
+                composed["cta"]["label"] = dynamic_label
+                composed["cta"]["destination"] = cta_info["destination_url"]
+                composed["cta"]["url"] = f"/r/{custom_cta_id}?variant=A&path={path}&session_id={session_id}"
+                if cta_info.get("action_type"):
+                    composed["cta"]["action_type"] = cta_info["action_type"]
+                if cta_info.get("lead_type"):
+                    composed["cta"]["lead_type"] = cta_info["lead_type"]
+                if composed.get("buttons"):
+                    composed["buttons"][0]["cta_id"] = custom_cta_id
+                    composed["buttons"][0]["label"] = dynamic_label
+                    composed["buttons"][0]["url"] = composed["cta"]["url"]
+        if engine_result.get("workflow") in ("clarify", "resolved"):
+            composed.update(cta=None, buttons=[])
     if not engine_result.get("suppress_promo") and engine_result.get("bridge") is not None and current_declines < 2:
         composed["bridge"] = engine_result["bridge"]
 
@@ -294,7 +298,9 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
                 "support_score": engine_result.get("support_score", 1.0),
                 "answer_id": engine_result.get("card_id"),
                 "path": path,
-                "tier": engine_result.get("tier")
+                "tier": engine_result.get("tier"),
+                "workflow": engine_result.get("workflow"),
+                "cta_id": (composed.get("cta") or {}).get("id"),
             }
         )
         db.add(user_msg)
@@ -303,6 +309,7 @@ async def chat_endpoint(req: ChatRequest, request: Request, db: AsyncSession = D
         await db.commit()
 
     return ChatResponse(
+        evidence=engine_result.get("evidence", []),
         deletion_token=token,
         session_id=session_id,
         answer=composed["answer"],

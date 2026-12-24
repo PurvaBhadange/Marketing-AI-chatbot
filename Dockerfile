@@ -13,6 +13,7 @@ COPY requirements.txt .
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
 COPY backend/ backend/
+COPY frontend/src/manual.json frontend/src/tv.json frontend/src/assistance.json frontend/src/
 COPY marketing/ marketing/
 COPY knowledge/cjn/ knowledge/cjn/
 RUN python -m backend.app.rag.ingest_cjn --rebuild

@@ -174,7 +174,7 @@
     "section": "11.1",
     "section_title": "General questions",
     "question": "Which channels are on the CJN site?",
-    "answer": "The public CJN site lists CJN Career Studio (channel 0), College Infomercial, Company Infomercial, Group Discussion, Job News Network and Talent Parade, each with a LIVE or OFF AIR badge.",
+    "answer": "CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes.",
     "audience": "all",
     "topic": "identity",
     "show_name": "College Infomercial"
@@ -404,10 +404,10 @@
     "section": "11.2",
     "section_title": "Candidate questions (students, freshers, job seekers)",
     "question": "How do I sign up on CJN?",
-    "answer": "The CJN home page has a Join as a candidate button that leads to the candidate login page at cjnnow.com/candidate-login. The detailed sign-up steps are shown there.",
+    "answer": "Select Join as a candidate. Follow Personal → Academic → Skills. - In Personal, enter your full name. Use Send OTP for both email and mobile, checking the country code. Create and confirm a password of at least six characters. - Choose Next, complete your academic details and add your skills. Only enter passwords and OTPs on the official site.",
     "audience": "candidate",
     "topic": "candidates",
-    "show_name": "JNN"
+    "show_name": ""
   },
   {
     "qa_id": "qa_11_2_42",
@@ -744,7 +744,7 @@
     "section": "11.3",
     "section_title": "College and TPO questions",
     "question": "How can our college join CJN?",
-    "answer": "The CJN home page has a For Colleges section and a Contact option. Exact joining steps for colleges are not confirmed here, so the CJN team can guide you.",
+    "answer": "Open For Colleges → Get in touch. Enter your full name, college, designation, work email and 10-digit phone or WhatsApp number. Select Request a partnership call. Ask to walk through one campus drive on the TPO dashboard, from the employer roster to offers and placement reports by year and company.",
     "audience": "college",
     "topic": "colleges",
     "show_name": ""
@@ -924,7 +924,7 @@
     "section": "11.4",
     "section_title": "Employer questions",
     "question": "Which industries do employers on CJN come from?",
-    "answer": "The CJN home page lists sectors such as financial services, IT and technology, healthcare and pharmaceuticals, retail and hospitality, manufacturing, logistics and skilling.",
+    "answer": "CJN highlights 10 industry sectors in the CJN–Saksham Skill Census network. Examples include banking, financial services and insurance (BFSI), IT and BPM, healthcare and pharmaceuticals, retail, FMCG, hospitality, manufacturing, automotive, logistics, transport and skilling.",
     "audience": "employer",
     "topic": "employers",
     "show_name": ""
@@ -934,17 +934,17 @@
     "section": "11.4",
     "section_title": "Employer questions",
     "question": "How can an employer join CJN?",
-    "answer": "The CJN home page has a Hire on CJN button and a For Employers section. Exact joining steps for employers are not confirmed here, so the CJN team can guide you.",
+    "answer": "Open For Employers → Get in touch. Enter your full name, company, role, work email and 10-digit phone or WhatsApp number. Choose Request a demo. Bring one vacancy to see how an AI video job description, a branded show and AI interviews could help you reach and screen candidates from partner colleges. The form requests a demo. It doesn’t publish a job.",
     "audience": "employer",
     "topic": "employers",
-    "show_name": ""
+    "show_name": "AI Interview"
   },
   {
     "qa_id": "qa_11_4_95",
     "section": "11.4",
     "section_title": "Employer questions",
     "question": "Can a company advertise on CJN?",
-    "answer": "The CJN home page says advertisers can reach a candidate audience on the live channel with self-serve ad plans.",
+    "answer": "To reach CJN TV viewers, open Advertiser Registration. Under Contact, enter your name, verify email and mobile using Send OTP, then create and confirm your password. Select Next and complete Brand. CJN offers self-service plans billed through Razorpay. With an active plan, open My Ads → + Create Ad. Keep passwords and codes on the official site.",
     "audience": "employer",
     "topic": "employers",
     "show_name": ""
@@ -1144,7 +1144,7 @@
     "section": "11.6",
     "section_title": "Comparisons and objections",
     "question": "Can I trust the numbers on the CJN home page?",
-    "answer": "The openings, interviews and offers counters on the CJN home page hero are illustrative, not statistics. For real information, ask the CJN team.",
+    "answer": "Openings, Interviews and Offered illustrate the hiring process. I can’t verify those homepage figures as live totals. For your own progress, check applications, interviews and offers on your Dashboard.",
     "audience": "all",
     "topic": "comparison",
     "show_name": ""
@@ -1254,7 +1254,7 @@
     "section": "11.8",
     "section_title": "Contact and Support",
     "question": "Who should I ask about CJN pricing, joining steps or partnerships?",
-    "answer": "Ask the CJN team. Those details are not confirmed here.",
+    "answer": "Choose Join as a candidate, For Employers → Request a demo, For Colleges → Request a partnership call or Advertiser Registration. Confirm current prices before paying.",
     "audience": "all",
     "topic": "identity",
     "show_name": ""

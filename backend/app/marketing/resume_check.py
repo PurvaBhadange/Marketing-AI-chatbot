@@ -59,7 +59,7 @@ def score_resume_quick_check(resume_text: str) -> dict[str, Any]:
     if contact_pts >= 10:
         strengths.append("Clear contact coordinates identified (email/phone/professional profile).")
     else:
-        improvements.append("Ensure your professional email, phone number, and LinkedIn/GitHub links are clearly visible at the top.")
+        improvements.append("Ensure your professional email, phone number, and portfolio links are clearly visible at the top.")
 
     # 2. Section Headings (+20 pts)
     found_sections = []

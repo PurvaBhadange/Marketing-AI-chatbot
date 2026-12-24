@@ -37,9 +37,9 @@
 ## 2. What CJN Is and Is Not
 
 - CJN is a TV channel and streaming platform. Everything on CJN is delivered through video shows. \[Walkthrough\]
-- CJN is not a job portal. CJN is not like Naukri or LinkedIn. CJN does not work as 'employer posts a job, candidate applies, candidate gets selected'. CJN works through video shows. \[Walkthrough\]
+- CJN is not a job portal. CJN does not work as 'employer posts a job, candidate applies, candidate gets selected'. CJN works through video shows. \[Walkthrough\]
 - The CJN home page also says CJN is a streaming platform, not a job board. \[Website\]
-- CJN is not a course or training platform. CJN is not Udemy, not Coursera, and not a YouTube lecture channel. \[Walkthrough\]
+- CJN is not a course or training platform. CJN streams career shows and trainer sessions. \[Walkthrough\]
 - CJN does not provide training itself. CJN is a platform between the trainer and the candidate. Trainers present their sessions, for example resume building, and CJN streams them as a supplement to the candidate's preparation. \[Walkthrough\]
 - CJN is not a quiz platform. Assessment and testing are different from quizzes. CJN offers a weekly aptitude test and assessments. Say 'weekly aptitude test' or 'take a demo', never 'tech placement quiz'. \[Walkthrough\]
 - CJN is not limited to technical students or tech jobs. CJN is for jobs in any field. \[Walkthrough\]
@@ -97,7 +97,7 @@ CJN stakeholders are colleges, students (candidates), alumni and employers. Trai
 
 ### 4.6 Advertisers
 
-- The CJN home page says advertisers can reach a candidate audience on the live channel with self-serve ad plans. \[Website\]
+- To reach CJN TV viewers, open Advertiser Registration. Under Contact, enter your name, verify email and mobile using Send OTP, then create and confirm your password. Select Next and complete Brand. CJN offers self-service plans billed through Razorpay. With an active plan, open My Ads → + Create Ad. Keep passwords and codes on the official site. \[Website\]
 
 ### 4.7 Journey of Each Audience
 
@@ -311,7 +311,7 @@ The CJN home page lists four reasons for video. \[Website\]
 ### 8.1 Public site and home page
 
 - The public CJN site is called CJN Live TV. It has a Guide button, a region selector (IN), dark mode, and a channel list. \[Platform\]
-- Channels: CH 0 CJN Career Studio, CH 1 College Infomercial (CINF), CH 2 Company Infomercial (COMP), CH 3 Group Discussion (GD), CH 4 Job News Network (JNN), CH 5 Talent Parade (TP). Each shows a LIVE or OFF AIR badge. \[Platform\]
+- CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes. Campus includes 1, 5 and 6. Corporate includes 2 and 3. Preparation includes 3, 7 and 8. Job News includes 4. \[Platform\]
 - The CJN home page headline is 'Hiring, reinvented in video'. It invites visitors to watch live job shows, scan to apply and build AI video resumes. \[Website\]
 - The CJN home page has the buttons Watch the live channel and Join as a candidate. The menu has Watch Live, For Employers, For Colleges, About, Contact and Log in. \[Website\]
 - The CJN home page shows tiles for 10 industry sectors, a 24/7 live career channel and video-first hiring. \[Website\]
@@ -436,7 +436,7 @@ Q: Is CJN a TV channel or a website? A: Both. CJN is a streaming platform and TV
 
 Q: What kinds of jobs does CJN cover? A: CJN covers jobs of every kind, not only technical jobs. Vacancies for CAs and accountants are also supported.
 
-Q: Which channels are on the CJN site? A: The public CJN site lists CJN Career Studio (channel 0), College Infomercial, Company Infomercial, Group Discussion, Job News Network and Talent Parade, each with a LIVE or OFF AIR badge.
+Q: Which channels are on the CJN site? A: CJN TV Guide lists 0 CJN Career Studio, 1 College Infomercial, 2 Company Infomercial, 3 Group Discussion, 4 Job News Network, 5 Talent Parade, 6 TPO Showcase, 7 AI Training, 8 Resume Building. Check Live Now in TV Guide for current programmes.
 
 Q: What can I do on the CJN home page? A: On the CJN home page you can watch the live channel, join as a candidate, log in, and read how CJN works for candidates, employers, colleges and advertisers.
 
@@ -484,7 +484,7 @@ Q: Is the AI Interview on CJN free? A: The CJN AI Interview is paid. At the time
 
 Q: Is CJN free for candidates? A: A full pricing statement for CJN is not confirmed. The CJN AI Interview is paid per session. For other features, check the CJN portal or ask the CJN team.
 
-Q: How do I sign up on CJN? A: The CJN home page has a Join as a candidate button that leads to the candidate login page at cjnnow.com/candidate-login. The detailed sign-up steps are shown there.
+Q: How do I sign up on CJN? A: Select Join as a candidate. Follow Personal → Academic → Skills. - In Personal, enter your full name. Use Send OTP for both email and mobile, checking the country code. Create and confirm a password of at least six characters. - Choose Next, complete your academic details and add your skills. Only enter passwords and OTPs on the official site.
 
 Q: Can I apply for jobs on CJN? A: The CJN candidate portal has Browse Jobs with Apply Now and My Applications. CJN's main idea is job-related video shows with QR codes, and the job list supports that.
 
@@ -554,7 +554,7 @@ Q: How can our students do group discussions with employers on CJN? A: Students 
 
 Q: Do our students need to come to a studio? A: No. On CJN, students join from home or college, and employers join remotely.
 
-Q: How can our college join CJN? A: The CJN home page has a For Colleges section and a Contact option. Exact joining steps for colleges are not confirmed here, so the CJN team can guide you.
+Q: How can our college join CJN? A: Open For Colleges → Get in touch. Enter your full name, college, designation, work email and 10-digit phone or WhatsApp number. Select Request a partnership call. Ask to walk through one campus drive on the TPO dashboard, from the employer roster to offers and placement reports by year and company.
 
 Q: Does CJN have a placement office feature? A: The CJN home page describes a built-in placement office with a full TPO workflow of drives, offers and reports inside the platform.
 
@@ -592,11 +592,11 @@ Q: Can employers judge candidates on CJN? A: Yes. In Shark Tank for Placement, e
 
 Q: Does CJN help employers compare colleges? A: A company may have about 100 colleges to choose from. CJN lets colleges present themselves through the College Infomercial and TPO Showcase, so employers can compare them.
 
-Q: Which industries do employers on CJN come from? A: The CJN home page lists sectors such as financial services, IT and technology, healthcare and pharmaceuticals, retail and hospitality, manufacturing, logistics and skilling.
+Q: Which industries do employers on CJN come from? A: CJN highlights 10 industry sectors in the CJN–Saksham Skill Census network. Examples include banking, financial services and insurance (BFSI), IT and BPM, healthcare and pharmaceuticals, retail, FMCG, hospitality, manufacturing, automotive, logistics, transport and skilling.
 
-Q: How can an employer join CJN? A: The CJN home page has a Hire on CJN button and a For Employers section. Exact joining steps for employers are not confirmed here, so the CJN team can guide you.
+Q: How can an employer join CJN? A: Open For Employers → Get in touch. Enter your full name, company, role, work email and 10-digit phone or WhatsApp number. Choose Request a demo. Bring one vacancy to see how an AI video job description, a branded show and AI interviews could help you reach and screen candidates from partner colleges. The form requests a demo. It doesn’t publish a job.
 
-Q: Can a company advertise on CJN? A: The CJN home page says advertisers can reach a candidate audience on the live channel with self-serve ad plans.
+Q: Can a company advertise on CJN? A: To reach CJN TV viewers, open Advertiser Registration. Under Contact, enter your name, verify email and mobile using Send OTP, then create and confirm your password. Select Next and complete Brand. CJN offers self-service plans billed through Razorpay. With an active plan, open My Ads → + Create Ad. Keep passwords and codes on the official site.
 
 Q: How can an employer show its culture on CJN? A: In a CJN Company Infomercial, an employer shares its name, background, vacancies, vision and mission. The CJN home page also mentions branded company shows.
 
@@ -640,7 +640,7 @@ Q: Does CJN guarantee a salary? A: I can't promise any salary. The CJN Offer Roo
 
 Q: Is my data safe on CJN? A: The CJN website footer lists a Privacy Policy, Terms and Conditions, Cookie Policy, Data Protection (GDPR and DPDP), a Grievance Officer and a Data Request option. The cookie banner follows India's DPDP Act 2023.
 
-Q: Can I trust the numbers on the CJN home page? A: The openings, interviews and offers counters on the CJN home page hero are illustrative, not statistics. For real information, ask the CJN team.
+Q: Can I trust the numbers on the CJN home page? A: Openings, Interviews and Offered illustrate the hiring process. I can’t verify those homepage figures as live totals. For your own progress, check applications, interviews and offers on your Dashboard.
 
 Q: Is CJN like a lecture channel? A: No. CJN streams job-related shows like a TV channel. Trainers present shows as a supplement to preparation, and CJN does not provide courses.
 
@@ -666,7 +666,7 @@ Q: Which CJN feature helps me practise interviews? A: CJN has interview preparat
 
 Q: How can I contact the CJN team? A: The CJN website has a Contact option. You can also leave your question with this assistant, and the CJN team can follow up if you agree to be contacted.
 
-Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Ask the CJN team. Those details are not confirmed here.
+Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Choose Join as a candidate, For Employers → Request a demo, For Colleges → Request a partnership call or Advertiser Registration. Confirm current prices before paying.
 
 ## 12. Wording Rules for Answers
 
@@ -677,7 +677,7 @@ Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Ask the
 5. Write CJN, never CGN or CNN, except when mentioning the news channel that inspired CJN.
 6. Keep answers short and in simple words.
 7. Never promise a job, a salary, a reward or an outcome.
-8. Do not name competitor brands unless the user names them first. Compare by category: job portals, course platforms, video-meeting tools.
+8. Keep recommendations on CJN. Never name or promote outside job sites or course platforms, even when a visitor mentions one.
 9. Do not state demo content, sample counters, sample salaries, job counts or company names as facts.
 10. Prices and job counts are snapshots. Say they may change and suggest checking the CJN portal.
 11. When something is not confirmed, say what is known, say that the specific point is not confirmed, and offer the CJN team.
@@ -707,10 +707,10 @@ Q: Who should I ask about CJN pricing, joining steps or partnerships? A: Ask the
 - Prices, job counts and demo viewer numbers are snapshots.
 - An earlier company write-up listed shows named Talent Idol, Career Tank, New Millionaire and Day in the Life. They are not in the walkthrough, so they are not stated. Confirm whether they exist.
 - A web search showed an App Store listing named CJN. Confirm whether CJN has a mobile app.
-- Confirm: sign-up steps for candidates, how colleges and employers join, and any overall pricing for candidates, colleges and employers.
+- Confirm current pricing before quoting fees.
 - Confirm whether the Browse Jobs list and the Practice section should be described as part of the core offer.
 
 * The sections marked \[Summary\] (1.1, 4.7, 6.15, 9.1 and 10.1) are written only from the tagged facts. The CJN team should review them before release, especially the marketing messages in 10.1.
 * Confirm what Volunteer for CJN, Alumni Stories and Alumni Directory contain.
-* Confirm the contact route the assistant may offer to colleges and employers (form, email or phone), and the joining steps for each.
-* The public site lists channels 0 to 5, while the demo lists channels 1 to 8. Confirm which channel carries the training shows.
+* Employer and college forms request a demo or partnership call. Account activation steps after submission remain unconfirmed.
+* TV Guide lists channels 0 to 8. Broadcast schedules change. Never infer the current programme from a screenshot.

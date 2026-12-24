@@ -19,7 +19,6 @@ const DEFAULT_WELCOME = {
     { id: 'btn_cand', label: "I'm a student or job seeker", path: 'candidate' },
     { id: 'btn_col', label: "I'm a college or TPO", path: 'college' },
     { id: 'btn_emp', label: "I'm an employer", path: 'employer' },
-    { id: 'btn_exp', label: 'Just exploring CJN', path: 'exploring' },
     { id: 'btn_tour', label: 'Give me a 30-second tour', path: 'tour' }
   ]
 };
@@ -93,6 +92,10 @@ export default function App() {
   useEffect(() => {
     if (starting || messages.length <= 1) {
       messagesEndRef.current?.parentElement?.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    if (String(messages.at(-1)?.id).startsWith('guide-')) {
+      messagesEndRef.current?.previousElementSibling?.scrollIntoView({ block: 'start' });
       return;
     }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -181,6 +184,7 @@ export default function App() {
                   content: '',
                   answer_id: data.answer_id || null,
                   sources: data.sources || [],
+                  evidence: data.evidence,
                   confidence: data.confidence,
                   bridge: data.bridge,
                   cta: data.cta,
@@ -221,6 +225,7 @@ export default function App() {
                           ...m,
                           answer_id: ev.answer_id || ev.card_id || null,
                           sources: ev.sources || [],
+                          evidence: ev.evidence,
                           confidence: ev.confidence,
                           bridge: ev.bridge,
                           cta: ev.cta,

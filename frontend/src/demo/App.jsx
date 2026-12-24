@@ -1,3 +1,4 @@
+import {rewrite} from '../assistance.js'
 import {guideReply,retrieve} from '../advisor.js'
 import { expandShorthand, understandQuery } from '../nlu.js'
 import { discover } from '../discovery'
@@ -24,7 +25,6 @@ const DEFAULT_WELCOME = {
     { id: 'btn_cand', label: "I'm a student or job seeker", path: 'candidate' },
     { id: 'btn_col', label: "I'm a college or TPO", path: 'college' },
     { id: 'btn_emp', label: "I'm an employer", path: 'employer' },
-    { id: 'btn_exp', label: 'Just exploring CJN', path: 'exploring' },
     { id: 'btn_tour', label: 'Give me a 30-second tour', path: 'tour' }
   ]
 };
@@ -50,6 +50,7 @@ export default function App(){
     setThread(t=>[...t,{sender:'user',content:query},tip])
     return
   }
+  query=rewrite(query)
   if(language.local){
     setThread(t=>[...t,{sender:'user',content:query},language.answer(query,forced,t.at(-1))])
     return

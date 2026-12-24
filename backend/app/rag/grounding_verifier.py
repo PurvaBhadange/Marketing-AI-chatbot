@@ -10,6 +10,7 @@ FORBIDDEN_PROMISE_WORDS = ("fastest", "best", "guaranteed", "instantly", "proven
 SUPPRESSED_LEGACY_SHOWS = ("talent idol", "career tank", "new millionaire", "day in the life")
 
 COMPETITOR_BRANDS = (
+    "glassdoor", "foundit", "wellfound", "ziprecruiter", "timesjobs", "simplyhired", "careerbuilder", "dice.com",
     "naukri", "linkedin", "indeed", "internshala", "shine", "monster",
     "udemy", "coursera", "youtube", "google meet", "zoom", "microsoft teams", "unstop",
 )
@@ -56,7 +57,7 @@ def verify_grounding(
     - No 'tech placement quiz'
     - Never define CJN as a job portal, course provider, or quiz platform
     - No promise words (fastest, best, guaranteed, instantly, proven)
-    - No competitor brand names unless user named them in user_query
+    - No competitor brand names
     - No superseded legacy show names (Talent Idol, Career Tank, etc.)
     - No Smart Cookie mention (unless one-sentence redirect)
     - No phone numbers or emails
@@ -66,7 +67,6 @@ def verify_grounding(
         return False, "empty_response"
 
     low_resp = response_text.lower()
-    low_q = user_query.lower()
     low_ctx = context_text.lower()
 
     # 1. Markdown check
@@ -117,10 +117,13 @@ def verify_grounding(
     if not allow_smartcookie_redirect and ("smart cookie" in low_resp or "smartcookie" in low_resp):
         return False, "forbidden_smart_cookie_mention"
 
-    # 8. Competitor brand names unless user named them
+    # 8. Competitor brand names
     for brand in COMPETITOR_BRANDS:
-        if re.search(rf"\b{re.escape(brand)}\b", low_resp) and not re.search(rf"\b{re.escape(brand)}\b", low_q):
+        if re.search(rf"\b{re.escape(brand)}\b", low_resp):
             return False, f"forbidden_competitor_brand:{brand}"
+
+    if re.search(r"\b(?:use|try|visit|join|check|keep|recommend|search|browse|apply)(?:\s+\w+){0,4}\s+(?:job (?:boards?|portals?|sites?|websites?)|recruitment sites?)\b", low_resp):
+        return False, "external_job_referral"
 
     # 9. PII: never output phone numbers or email addresses
     if _EMAIL_RE.search(response_text):

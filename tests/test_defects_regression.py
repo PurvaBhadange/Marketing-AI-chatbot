@@ -123,10 +123,12 @@ async def test_d7_ai_interview_both_parts_no_captured_and_compound_merge():
 
 
 def test_d8_college_intro_structured_not_single_runon_sentence():
-    app_jsx = (REPO_ROOT / "frontend" / "src" / "App.jsx").read_text(encoding="utf-8")
-    m = re.search(r"college:\s*\{.*?content:\s*\[(.*?)\]\.join", app_jsx, re.DOTALL)
-    assert m, "D8 regression: App.jsx college intro should use multiline bullet array"
-    assert "- " in m.group(1)
+    # The role menu now reads its copy from trails.json in both widgets.
+    import json
+    trails = json.loads((REPO_ROOT / "frontend/src/trails.json").read_text(encoding="utf-8"))
+    intro = trails["campus"]["answers"][0][0]
+    assert intro.count("\n- ") >= 2
+    assert "drive" in intro and "offer" in intro
 
     pb = yaml.safe_load((REPO_ROOT / "marketing" / "playbook.yaml").read_text(encoding="utf-8"))
     col_btn = next(b for b in pb["opening"]["buttons"] if b["path"] == "college")

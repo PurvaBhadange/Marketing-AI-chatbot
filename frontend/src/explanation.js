@@ -1,0 +1,39 @@
+// Each example illustrates a task. It must never imply a live vacancy or account access.
+const examples={
+  mentor:['A message you could send','“Hi, I’m preparing for my first analyst interview. Could you review my one-minute dashboard demo and tell me which decision I need to explain better?”','A specific question makes it easier for a mentor to give useful feedback. After you revise the demo, tell them what changed.'],
+  student:['If you have no work experience','Choose one skill from a job show. If the role asks for Excel, turn a sample sales sheet into a chart and explain what changed. That gives you something concrete to discuss in an interview.','In Project Showcase, describe your own contribution. Ask a mentor whether the chart makes your conclusion clear before you use it in applications.'],
+  post:['Example vacancy','For a support trainee, describe a typical task such as answering customer queries by email. Separate essential writing skills from tools you can teach on the job. That helps first-time applicants judge whether they qualify.','Before you post, compare the title, location and number of openings with your approved hiring request. For screening, ask everyone to draft a reply to the same sample query.'],
+  employer:['What to prepare','Bring one real opening to the demo. For a sales trainee, ask to see how a candidate would discover the job show, apply and reach the interview stage. This shows where your team needs to act.','If you already have employer access, open Jobs → + Post. Include title, job type, location, pay, vacancies, responsibilities and required skills. Review the details before submitting.'],
+  apply:['Before you submit','Match one requirement to a project in your résumé. For a role asking for spreadsheets, describe how you spotted duplicate orders and corrected the totals. Use a real example you can explain.','After submitting, check My Applications for the role. A submitted application records your interest. The employer still decides whom to shortlist.'],
+  internship:['Applying for your first internship','If you have no work experience, use a class assignment. For a marketing internship, describe the audience, what you created and how you assessed the response. This shows how you approach the work.','Check the start date, location and time commitment against your class schedule. Keep a copy of the description so you can prepare for the interview.'],
+  resume:['A stronger résumé line','“Built a booking page” becomes “Added date checks to a booking page so users could spot invalid dates before submitting.” State what you changed and why it mattered. Only include results you can back up.','For a video résumé, say the line aloud. If it takes too long to explain, keep one decision and one outcome, then show the rest in your project demo.'],
+  video:['A sample introduction','“I’m a final-year student interested in operations. During our college festival I used a spreadsheet to flag duplicate registrations. I’d like to use that experience in a coordination role.”','Replace the example with your own work. Play the recording back and check whether someone can identify your target role, contribution and result.'],
+  project:['What to show in the demo','Start with the problem, show one action and explain the result. For example, show a duplicate booking, run your validation check and demonstrate how the second booking is prevented.','If it was a group project, name the part you built and one trade-off you made. Use sample records to keep personal details out of the video.'],
+  interview:['Try a practice question','“Tell me about a time your project failed.” Explain the problem, what you personally changed and how you checked the fix. That helps an interviewer follow your reasoning.','Record a first attempt on your phone. Listen for a vague phrase like “we fixed it” and replace it with the exact step you took. Then try the question again.'],
+  drives:['Planning a campus drive','Confirm the role, eligible courses, graduation year and interview dates with the employer before inviting students. This helps students check eligibility and avoid timetable clashes.','Compare invitations, attendance and offers separately. Low attendance suggests checking timing and communication. A drop after interviews suggests reviewing feedback and planning practice.'],
+  campus:['How to use the reports','Compare participation and offers for one drive. If many students attend but few reach interviews, review eligibility and résumé quality with the employer before the next drive.','For the partnership call, bring a sample role and ask how the placement cell can follow one student from invitation to offer.'],
+  screen:['A fair screening task','For a customer support vacancy, give each applicant the same fictional complaint. Compare accuracy, clarity and whether the reply gives a useful next step.','Decide what a good answer looks like before reviewing submissions. Use interview questions to clarify decisions you cannot judge from the sample alone.'],
+  brand:['Plan one clear action','If you are promoting a career workshop, show who it is for, what visitors will learn and how to register. A single action makes it easier to assess interest.','Check your registration page on mobile before launching. Compare completed registrations with visits to see where people drop off.'],
+  practice:['How to review mistakes','After a timed exercise, separate knowledge gaps from timing problems. If you missed a percentage question, solve it slowly and explain the calculation before timing yourself again.','Try a new question on the same topic the following day. Solving a different example helps check whether you understood the method.'],
+  jobs:['How to choose a listing','Check eligibility first. Then look for a task you can already demonstrate. For a reporting role, a chart you built and a short explanation of the trend can make your experience clearer.','Write down one requirement you meet and one you need to practise. Use the first in your résumé and turn the second into a small project.'],
+  applications:['Reading your progress','An application, a shortlist and an offer represent different stages. If you have applied but received no interview invite, check the status before assuming a decision.','Compare the requirements of roles that got responses with the evidence in your résumé. Use that comparison to choose what to improve next.']
+}
+const aliases={lab:'resume',record:'video',mock:'interview',intern:'internship',ads:'brand',status:'applications',partnership:'campus',demo:'employer',flow:'screen'}
+const expand=/^(?:please )?(?:explain(?: (?:that|this|it))?(?: (?:more|further|in detail))?|tell me more|more details?|(?:give|show) me an example|can you elaborate|elaborate|why|how so)$/
+const brief=/\b(?:briefly|quick answer|in short|one sentence|one line|just the link|short answer)\b/
+export function followDetail(q,last){
+  if(!expand.test(q)||!last?.detail)return
+  return {...last,content:last.detail,detail:undefined,explored:[]}
+}
+export function explain(answer,q){
+  if(!answer||answer.lang!=='en'||answer.awaitingSkills||answer.detail||brief.test(q))return answer
+  const topics=[...new Set((answer.explored||[]).map(id=>aliases[id]||id).filter(id=>Object.hasOwn(examples,id)))]
+  if(topics.length!==1||answer.explored.includes('tour'))return answer
+  const [heading,example,why]=examples[topics[0]]
+  const detail=heading+' · '+example
+  const requested=/\b(?:in detail|step by step|with an example|explain fully)\b/.test(q)
+  const guidance=answer.content.length<435&&!/^(?:where (?:is|can i find)|is .+ (?:free|paid)|how much|what time|does cjn|yes|no)\b/.test(q)
+  if(requested)return {...answer,content:answer.content+'\n'+detail+'\n'+why}
+  return guidance?{...answer,content:answer.content+'\n'+detail,detail:why}
+    :{...answer,detail:detail+'\n'+why}
+}

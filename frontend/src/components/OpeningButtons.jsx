@@ -4,7 +4,7 @@ import { Briefcase, Building2, Users, Compass, PlayCircle, ArrowRight } from 'lu
 export default function OpeningButtons({ buttons, onSelectAction }) {
   if (!buttons || buttons.length === 0) return null;
 
-  const icons={candidate:Briefcase,college:Building2,employer:Users,exploring:Compass,tour:PlayCircle}
+  const icons={candidate:Briefcase,college:Building2,employer:Users,tour:PlayCircle}
   return <div className="roles">{buttons.map(btn=>{
     const Icon=icons[btn.path]||Compass
     return <button key={btn.id||btn.path} onClick={()=>onSelectAction(btn)}>

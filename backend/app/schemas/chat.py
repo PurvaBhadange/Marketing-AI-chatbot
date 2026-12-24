@@ -21,6 +21,7 @@ class ChatRequest(BaseModel):
     is_test: bool = Field(default=False, description="Whether request is an automated test/benchmark")
 
 class ChatResponse(BaseModel):
+    evidence: list[str] = Field(default_factory=list)
     deletion_token: str | None = None
     session_id: str
     answer: str

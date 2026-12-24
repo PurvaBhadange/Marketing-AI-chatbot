@@ -149,7 +149,7 @@ DOMAIN_SIGNAL_RE = re.compile(
     r"\b(cjn|continuous\s*job\s*network|jnn|jobs?|interns?|internships?|careers?|placements?|placement\s*cell|"
     r"resumes?|cv|interviews?|behavioral|star|aptitude|coding|skills?|mentors?|mentoring|alumni|colleges?|campus|tpos?|"
     r"employers?|recruiters?|recruiting|compan(?:y|ies)|hiring|hire|vacanc(?:y|ies)|salary|offers?|students?|candidates?|freshers?|graduates?|"
-    r"training|register|signup|sign\s*up|login|account|portal|role|free|coursera|naukri|linkedin|indeed|internshala|google\s*meet)\b",
+    r"training|demo|advertiser|sponsor|features?|working|broken|error|issue|stuck|problem|bug|crash|otp|upload|failed|register|signup|sign\s*up|login|account|portal|role|free|coursera|naukri|linkedin|indeed|internshala|google\s*meet)\b",
     re.IGNORECASE,
 )
 
@@ -190,8 +190,11 @@ class IntentRouter:
         self.session_profiles: dict[str, dict[str, Any]] = defaultdict(dict)
         self.session_topics: dict[str, str] = {}
 
-    def add_turn(self, session_id: str, role: str, content: str):
-        self.session_memory[session_id].append({"role": role, "content": content})
+    def add_turn(self, session_id: str, role: str, content: str, *, topic: str | None = None):
+        turn = {"role": role, "content": content}
+        if topic:
+            turn["topic"] = topic
+        self.session_memory[session_id].append(turn)
         if role == "user":
             self._extract_profile(session_id, content)
 
