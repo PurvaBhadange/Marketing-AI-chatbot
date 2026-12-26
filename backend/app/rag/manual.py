@@ -140,6 +140,8 @@ FOLLOW = pattern(DATA["campusFollow"])
 
 
 def campus_context(q, history):
+    if re.search(r"\b(our|my|a|tier-?\d+)\s+college\b|\btpo\b|\bcampus drive|\bplacement cell", q):
+        return True
     if OTHER.search(q):
         return False
     if CAMPUS.search(q):

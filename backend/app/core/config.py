@@ -20,7 +20,14 @@ class Settings(BaseSettings):
     APP_HOST: str = "127.0.0.1"
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
 
-    # Ollama LLM
+    # LLM Provider ("hf" = Hugging Face Inference Router, "ollama" = local Ollama)
+    LLM_PROVIDER: str = "hf"
+    HF_API_URL: str = "https://router.huggingface.co/v1/chat/completions"
+    HF_MODEL: str = "meta-llama/Llama-3.2-1B-Instruct"
+    HF_TOKEN: str = ""
+    HF_TIMEOUT_SECONDS: float = 30.0
+
+    # Ollama LLM (used when LLM_PROVIDER=ollama)
     OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
     OLLAMA_MODEL: str = "llama3.2:1b"
     OLLAMA_FALLBACK_MODEL: str = "llama3.2:3b"

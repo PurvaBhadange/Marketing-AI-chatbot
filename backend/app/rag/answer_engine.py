@@ -182,12 +182,14 @@ def _focus_on_cjn(text: str, user_query: str = "") -> str:
 
 def _extract_clean_chunk_text(chunk: dict[str, Any], user_query: str = "") -> str:
     txt = chunk.get("text", "")
-    # Strip both "Q: ... A: ..." and stray "A:" / "Q:" prefixes (D2, D3)
+    # Strip both "Q: ... A: ..." and stray "A:" / "Q:" / metadata prefixes (D2, D3)
     m = re.match(r"^(?:Q:\s*.+?\s+)?A:\s*(.+)$", txt, flags=re.DOTALL | re.IGNORECASE)
     if m:
         txt = m.group(1).strip()
-    txt = re.sub(r"(?:^|\n)\s*(?:Q:|A:|Next step:)\s*", "\n", txt, flags=re.IGNORECASE).strip()
-    txt = re.sub(r"^\[Section[^\]]+\]\s*", "", txt).strip()
+    txt = re.sub(r"(?:^|\n)\s*(?:Q:|A:|Next step:|Calls to action:)\s*[^\n]*(?=\n|$)", "", txt, flags=re.IGNORECASE).strip()
+    txt = re.sub(r"Calls to action:\s*[^.\n]+\.?\s*", "", txt, flags=re.IGNORECASE).strip()
+    txt = re.sub(r"^\[(?:Section[^\]]+|Summary|Walkthrough|Brief)\]\s*", "", txt, flags=re.IGNORECASE).strip()
+    txt = re.sub(r"\s*\[(?:Summary|Walkthrough|Brief)\]\s*$", "", txt, flags=re.IGNORECASE).strip()
     txt = re.sub(r"\bcaptured\b", "listed on the portal", txt, flags=re.IGNORECASE)
     return _focus_on_cjn(txt, user_query)
 
@@ -762,7 +764,7 @@ class AnswerEngineV2:
             )
             try:
                 raw = await asyncio.wait_for(
-                    ollama_client.generate(prompt=prompt, system_prompt=sys_prompt, timeout=timeout, num_predict=256 if detailed else 128),
+                    ollama_client.generate(prompt=prompt, system_prompt=sys_prompt, timeout=timeout, num_predict=384 if detailed else 224),
                     timeout=timeout,
                 )
                 clean = sanitize_wording(normalize_text(sanitize_output(raw)))
@@ -1053,9 +1055,6 @@ class AnswerEngineV2:
 
         if flow := assist(raw_q, last_turns):
             return finish_manual(flow)
-        manual = manual_lookup(raw_q, last_turns)
-        if manual:
-            return finish_manual(manual)
 
         # 5. Flagship Answers (hand-authored, verified, exact/semantic + compound combiner)
         flagship_hit, flag_sim = await asyncio.to_thread(self._match_flagship, stripped_q, preferred_audience=audience)
@@ -1098,7 +1097,16 @@ class AnswerEngineV2:
                 intent_router.add_turn(session_id, "assistant", res["answer"], topic="ai" if "ai interview" in low_q else None)
             return res
 
-        if len(clean_q.split()) >= 3:
+        # 5b. Portal manual lookup for explicit UI/navigation steps (skip broad/multi-part/search queries so Flagship/RAG synthesize full answers)
+        is_multipart_or_broad = bool(_split_compound_clauses(clean_q)) or bool(
+            re.search(r"\b(and evaluate|how can cjn help|why should|compare|difference|internship search|get shortlisted|stand out)\b", clean_q, re.I)
+        )
+        if not is_multipart_or_broad:
+            manual = manual_lookup(raw_q, last_turns)
+            if manual:
+                return finish_manual(manual)
+
+        if not is_multipart_or_broad and len(clean_q.split()) >= 3:
             try:
                 manual = await asyncio.to_thread(manual_lookup, raw_q, last_turns, semantic=True)
                 if manual:
@@ -1114,12 +1122,17 @@ class AnswerEngineV2:
         best_bm25 = max((c.get("bm25_score", 0.0) for c in chunks), default=0.0)
         cta_id = _select_cta(audience, norm_q)
 
-        # Build clean substantive factual texts (never raw qa_question stubs or 1-word 'Yes.' fragments)
+        # Build clean, audience-aligned substantive factual texts (never raw qa_question stubs or off-audience CTA lines)
+        aud_chunks = [
+            ch for ch in chunks
+            if audience == "all" or ch.get("metadata", {}).get("audience", "all") in (audience, "all")
+        ] or chunks
         cleaned_chunks: list[str] = []
-        for ch in chunks:
+        for ch in aud_chunks:
             if ch.get("metadata", {}).get("record_type") == "qa_question":
                 continue
             txt = _extract_clean_chunk_text(ch, clean_q)
+            txt = re.sub(r"^(?:yes|no)[.,!]\s+", "", txt, flags=re.I).strip()
             if not txt or txt.rstrip().endswith("?") or len(txt.split()) < 6:
                 continue
             if txt not in cleaned_chunks:
@@ -1169,18 +1182,25 @@ class AnswerEngineV2:
 
         # 7. Grounded LLM Synthesis with Context Pack + Runtime Sentence Support Checker
         vp_list = playbook.get_audience_value_props(audience)
-        fb_bullets = "\n".join(f"- {c}" for c in cleaned_chunks[1:3])
-        first_sent = re.split(r"(?<=[.!?])\s+", cleaned_chunks[0].strip())[0].strip()
-        if vp_list and fb_bullets:
+        fb_bullets = "\n".join(f"- {c}" for c in cleaned_chunks[:5])
+        vp_bullets = "\n".join(f"- {v}" for v in vp_list[:2])
+        aud_hook = {
+            "employer": "CJN helps your hiring team showcase open roles in video and evaluate candidates through structured assessments, live pitches, and group discussions.",
+            "college": "CJN helps your college present its campus infrastructure, labs, and placement readiness directly to hiring employers.",
+            "candidate": "CJN helps you build job readiness, showcase real projects in video, and connect directly with hiring employers.",
+        }.get(audience, re.split(r"(?<=[.!?])\s+", cleaned_chunks[0].strip())[0].strip())
+        if vp_bullets and fb_bullets:
             fallback_structured = (
-                f"{first_sent}\n"
-                f"What CJN covers here:\n"
+                f"{aud_hook}\n"
+                f"How CJN helps here:\n"
                 f"{fb_bullets}\n"
                 f"Why it matters:\n"
-                f"- {vp_list[0]}"
+                f"{vp_bullets}"
             )
+        elif fb_bullets:
+            fallback_structured = f"{aud_hook}\nHow CJN helps here:\n{fb_bullets}"
         else:
-            fallback_structured = cleaned_chunks[0]
+            fallback_structured = aud_hook
 
         ctx_pack, support_lines = self._build_context_pack(
             clean_q,

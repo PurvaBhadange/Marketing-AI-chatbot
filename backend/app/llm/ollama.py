@@ -5,6 +5,7 @@ from typing import AsyncGenerator, Any
 import httpx
 from backend.app.core.config import settings
 from backend.app.llm.base import BaseLLMClient
+from backend.app.llm.hf_client import HFInferenceClient
 
 logger = logging.getLogger(__name__)
 
@@ -201,4 +202,10 @@ class OllamaClient(BaseLLMClient):
                     "error": type(e).__name__
                 }
 
-ollama_client = OllamaClient()
+def build_llm_client() -> BaseLLMClient:
+    if settings.LLM_PROVIDER.strip().lower() == "hf":
+        return HFInferenceClient()
+    return OllamaClient()
+
+
+ollama_client: BaseLLMClient = build_llm_client()
